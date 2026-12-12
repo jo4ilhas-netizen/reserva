@@ -177,12 +177,14 @@ window.VIDEOS = {
     { t: "Canto Grande ao pôr do sol", d: "A vista do terraço", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/peninsula-dois-mares.jpg" }
   ],
   obra: [
-    { t: "Início da obra · jul/2025", d: "Concreto da hélice", drive: "1nmwC8w5_5GTObkZEdWkc4Rcs68g1DEV-" },
-    { t: "Baldrame · out/2025", d: "Concretagem do baldrame", drive: "1yFmhFtJ4NFglPAU0rVl3DRKahfHryKTQ" },
-    { t: "Laje da garagem · dez/2025", d: "Concretagem", drive: "18-w2DJps1wdvhemQM9K0ONBfUbc1DAy9" },
-    { t: "Rampa e pilares · fev/2026", d: "Concretagem", drive: "18MM9QwaOE5krYv4mRjM07FuPhTU5As8i" },
-    { t: "Laje tipo 01 · abr/2026", d: "Concretagem", drive: "1zVxh2MzBe1KO5ImwTmJxjylaOqHYB_n3" },
-    { t: "Laje tipo 02", d: "Concretagem", drive: "1H2_i5JKIq918Ny7oPxwDIkhwg6VM7lHo" },
-    { t: "Cobertura · out/2026", d: "Última concretagem, vista de drone", drive: "1kAOxsPCSKsTQxYwGq7tLns2I4Jft-oKZ" }
+    { t: "Início da obra · jul/2025", d: "Concreto da hélice", drive: "1nmwC8w5_5GTObkZEdWkc4Rcs68g1DEV-", poster: "img/video/obra-helice.jpg" },
+    { t: "Baldrame · out/2025", d: "Concretagem do baldrame", drive: "1yFmhFtJ4NFglPAU0rVl3DRKahfHryKTQ", poster: "img/video/obra-baldrame.jpg" },
+    { t: "Laje da garagem · dez/2025", d: "Concretagem", drive: "18-w2DJps1wdvhemQM9K0ONBfUbc1DAy9", poster: "img/video/obra-garagem.jpg" },
+    { t: "Rampa e pilares · fev/2026", d: "Concretagem", drive: "18MM9QwaOE5krYv4mRjM07FuPhTU5As8i", poster: "img/video/obra-rampa.jpg" },
+    { t: "Laje tipo 01 · abr/2026", d: "Concretagem", drive: "1zVxh2MzBe1KO5ImwTmJxjylaOqHYB_n3", poster: "img/video/obra-tipo01.jpg" },
+    { t: "Laje tipo 02", d: "Concretagem", drive: "1H2_i5JKIq918Ny7oPxwDIkhwg6VM7lHo", poster: "img/video/obra-tipo02.jpg" },
+    { t: "Laje tipo 03", d: "Concretagem", file: "video/laje-tipo-03.mp4", poster: "img/video/laje-tipo-03.jpg", vertical: true },
+    { t: "Laje do rooftop e piscina", d: "Concretagem", file: "video/laje-rooftop.mp4", poster: "img/video/laje-rooftop.jpg", vertical: true },
+    { t: "Cobertura · out/2026", d: "Última concretagem, vista de drone", drive: "1kAOxsPCSKsTQxYwGq7tLns2I4Jft-oKZ", poster: "img/video/obra-cobertura.jpg" }
   ]
 };
