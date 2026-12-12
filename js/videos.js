@@ -29,7 +29,7 @@
   document.querySelectorAll("[data-videos]").forEach(box=>{
     const L=(window.VIDEOS||{})[box.dataset.videos]||[];
     box.innerHTML=L.map((v,i)=>`<button class="vcard${box.dataset.videos==="obra"?" obra":""}" data-i="${i}">
-      <span class="vthumb"${v.poster?` style="background-image:url(${v.poster})"`:""}><i></i></span>
+      <span class="vthumb"${v.poster?` style="background-image:url(${v.poster})"`:""}>${v.tag?`<em class="vtag">${v.tag}</em>`:""}<i></i></span>
       <b>${v.t}</b><small>${v.d||""}</small></button>`).join("");
     box.onclick=e=>{ const b=e.target.closest(".vcard"); if(b) open(L[b.dataset.i]); };
   });
