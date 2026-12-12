@@ -4,6 +4,7 @@
   const L=()=>({es:"es",en:"en"}[(document.documentElement.lang||"pt").slice(0,2)]||"pt");
   const HOME=[
     ["#empreendimentos",{pt:"Empreendimentos",es:"Proyectos",en:"Residences"}],
+    ["#historia",{pt:"Nossa história",es:"Nuestra historia",en:"Our story"}],
     ["#decorados",{pt:"Decorados",es:"Decorados",en:"Furnished units"}],
     ["#por-que",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],
     ["#videos",{pt:"Vídeos",es:"Videos",en:"Videos"}],
@@ -23,7 +24,7 @@
     btn.setAttribute("aria-label",t[0]);
     let items;
     if(home) items=HOME.map(([h,n])=>[h,n[l]]);
-    else items=[["index.html",t[3]]].concat([...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]));
+    else items=[["index.html",t[3]],["index.html#historia",{pt:"Nossa história",es:"Nuestra historia",en:"Our story"}[l]]].concat([...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]));
     const pages=PAGES, aqui={pt:"Você está aqui",es:"Estás aquí",en:"You are here"}[l]||"Você está aqui";
     ov.innerHTML=`<div class="mnav-top"><span class="mnav-brand">Reserva Mariscal<small>Empreendimentos</small></span><button class="mnav-x" aria-label="${t[1]}">${t[1]} <b>×</b></button></div>
       <div class="mnav-cards">${pages.map(p=>`<a class="mc${p[0]===here?" here":""}" href="${p[0]===here?"#top":p[0]}"><img src="${p[2]}" alt=""><span><small>${p[0]===here?aqui:p[3][l]}</small><b>${p[1]}</b></span><i></i></a>`).join("")}</div>
