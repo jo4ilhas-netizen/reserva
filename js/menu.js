@@ -11,7 +11,7 @@
     ["#localizacao",{pt:"Localização",es:"Ubicación",en:"Location"}],
     ["#corretor",{pt:"Para corretores",es:"Para corredores",en:"For brokers"}]
   ];
-  const PAGES=[["mariscal.html","Reserva Mariscal"],["araucaria.html","Reserva Araucária"]];
+  const PAGES=[["mariscal.html","Reserva Mariscal","img/mariscal-fachada.jpg",{pt:"Entregue · Mariscal",es:"Entregado · Mariscal",en:"Delivered · Mariscal"}],["araucaria.html","Reserva Araucária","img/araucaria-obra-aerea.jpg",{pt:"Em obra · Canto Grande",es:"En obra · Canto Grande",en:"Under construction · Canto Grande"}]];
   const T={pt:["Menu","Fechar","Falar com o comercial","Início"],es:["Menú","Cerrar","Hablar con ventas","Inicio"],en:["Menu","Close","Talk to sales","Home"]};
   const here=location.pathname.split("/").pop()||"index.html";
   const tools=document.querySelector(".nav .tools, header .tools"); if(!tools) return;
@@ -26,8 +26,8 @@
     else items=[["index.html",t[3]]].concat([...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]));
     const pages=PAGES.filter(p=>p[0]!==here);
     ov.innerHTML=`<div class="mnav-top"><span class="mnav-brand">Reserva Mariscal<small>Empreendimentos</small></span><button class="mnav-x" aria-label="${t[1]}">${t[1]} <b>×</b></button></div>
+      <div class="mnav-cards">${pages.map(p=>`<a class="mc" href="${p[0]}"><img src="${p[2]}" alt=""><span><small>${p[3][l]}</small><b>${p[1]}</b></span><i></i></a>`).join("")}</div>
       <nav class="mnav-list">${items.map((it,i)=>`<a href="${it[0]}" style="--d:${i*45}ms"><em>${String(i+1).padStart(2,"0")}</em>${it[1]}</a>`).join("")}</nav>
-      <div class="mnav-pages">${pages.map(p=>`<a href="${p[0]}">${p[1]} <i></i></a>`).join("")}</div>
       <button class="btn btn-copper mnav-wa" data-wa>${t[2]}</button>`;
     const lang=document.querySelector(".nav .lang");
     if(lang){ const c=lang.cloneNode(true); c.classList.add("mnav-lang"); c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ const o=lang.querySelector(`[data-lang="${b.dataset.lang}"]`); o&&o.click(); })); ov.appendChild(c); }
