@@ -63,7 +63,7 @@
     <p class="big" data-i18n-html="manP">Um prédio entregue em Mariscal. <span>Outro subindo no Canto Grande.</span></p>
     <div class="duo-b">
       <a class="db" href="mariscal.html"><img src="img/mariscal-fachada.jpg" alt="Fachada do Reserva Mariscal, entregue em 2023" loading="lazy"><span class="db-tag" data-i18n="dbT1">Entregue · 2023</span><span class="db-cap"><b>Reserva Mariscal</b><small data-i18n="dbS1">Mariscal · 150 m da praia</small><i></i></span></a>
-      <a class="db" href="araucaria.html"><img src="img/araucaria-obra-aerea.jpg" alt="Obra do Reserva Araucária no Canto Grande, com o mar ao fundo" loading="lazy"><span class="db-tag live" data-i18n="dbT2">Em obra · entrega set/2028</span><span class="db-cap"><b>Reserva Araucária</b><small data-i18n="dbS2">Canto Grande · foto da obra</small><i></i></span></a>
+      <a class="db" href="araucaria.html"><img src="img/araucaria-concretagem.jpg" alt="Obra do Reserva Araucária no Canto Grande, com a última laje concretada" loading="lazy"><span class="db-tag live" data-i18n="dbT2">Em obra · entrega set/2028</span><span class="db-cap"><b>Reserva Araucária</b><small data-i18n="dbS2">Canto Grande · última laje, out/2026</small><i></i></span></a>
     </div>
     <p class="man-sub" data-i18n-html="manSub">O Reserva Mariscal foi entregue em 2023, e quem comprou ali viu o apartamento pronto antes de assinar. Hoje os proprietários já estão escriturando. O Reserva Araucária, em obra no Canto Grande, tem registro de incorporação R2-46.545 e patrimônio de afetação, que mantém o dinheiro da obra separado das contas da empresa. <span class="nArV"></span> dos <span class="nArT"></span> apartamentos já foram vendidos.</p>
     <div class="stats">
@@ -113,7 +113,7 @@
           <button class="heart" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
         </div>
         <div class="emp-body">
-          <h3><a href="mariscal.html">Reserva Mariscal</a></h3>
+          <h3><a href="mariscal.html">Reserva Mariscal<i class="h3-go" aria-hidden="true"></i></a></h3>
           <p class="where">Rua Andaluzita, 439 · Mariscal, Bombinhas · <span data-i18n="delivered">entregue em ago/2023</span></p>
           <p class="emp-perks" data-i18n="mPerks">Matrícula individualizada · aceita financiamento bancário e consórcio</p>
           <div class="specs">
@@ -121,7 +121,7 @@
             <div><b>2–3</b><span data-i18n="suites">suítes</span></div>
             <div><b>2–3</b><span data-i18n="vagas">vagas</span></div>
           </div>
-          <a class="emp-go" href="mariscal.html"><span data-i18n="goEmp">Conhecer o empreendimento</span><i aria-hidden="true"></i></a>
+          <a class="emp-go" href="mariscal.html#espelho"><span data-i18n="goEmp">Escolher minha unidade</span><i aria-hidden="true"></i></a>
           <div class="price">
             <div><small data-i18n="from">A partir de</small><strong class="pr" data-emp="mariscal" data-i18n="consult">Sob consulta</strong></div>
             <button class="btn btn-line" data-wa="Reserva Mariscal" data-i18n="getTable">Receber tabela</button>
@@ -136,14 +136,14 @@
           <button class="heart" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
         </div>
         <div class="emp-body">
-          <h3><a href="araucaria.html">Reserva Araucária</a></h3>
+          <h3><a href="araucaria.html">Reserva Araucária<i class="h3-go" aria-hidden="true"></i></a></h3>
           <p class="where">Av. Araucária, 192 · Canto Grande, Bombinhas · <span>entrega set/2028</span></p>
           <div class="specs">
             <div><b>42–108</b><span>m² privativos</span></div>
             <div><b>Flat · 2</b><span data-i18n="suites">suítes</span></div>
             <div><b>1–2</b><span data-i18n="vagas">vagas</span></div>
           </div>
-          <a class="emp-go" href="araucaria.html"><span data-i18n="goEmp">Conhecer o empreendimento</span><i aria-hidden="true"></i></a>
+          <a class="emp-go" href="araucaria.html#espelho"><span data-i18n="goEmp">Escolher minha unidade</span><i aria-hidden="true"></i></a>
           <div class="price">
             <div><small data-i18n="from">A partir de</small><strong class="pr" data-emp="araucaria" data-i18n="consult">Sob consulta</strong></div>
             <button class="btn btn-line" data-wa="Reserva Araucária" data-i18n="getTable">Receber tabela</button>
@@ -779,8 +779,8 @@ Object.assign(EN,{rgE:"Around home",rg1:"Quatro Ilhas, the beach next to Marisca
 Object.assign(ES,{wyE:"Por qué Mariscal y Canto Grande",wyCG:"Canto Grande es una península dentro de Bombinhas, con mar casi por todos lados. De un lado está la playa de olas de Mariscal, del otro la bahía de agua clara donde descansan los barcos y se pone el sol. Aquí empezó Reserva, en 2021, con el Reserva Mariscal a 150 metros de la arena. El Reserva Araucária llegó después, en el corazón de Canto Grande, a cuatro minutos a pie del mar y con terraza orientada al atardecer."});
 Object.assign(EN,{wyE:"Why Mariscal and Canto Grande",wyCG:"Canto Grande is a peninsula within Bombinhas, with sea on almost every side. On one side lies the surf beach of Mariscal, on the other the clear-water bay where the boats rest and the sun goes down. This is where Reserva began, in 2021, with Reserva Mariscal 150 meters from the sand. Reserva Araucária came next, in the heart of Canto Grande, a four-minute walk from the sea, with a terrace facing the sunset."});
 Object.assign(ES,{phIl:"Imagen ilustrativa del proyecto"}); Object.assign(EN,{phIl:"Illustrative image of the project"});
-Object.assign(ES,{goEmp:"Conocer el proyecto",goSee:"Ver el proyecto"}); Object.assign(EN,{goEmp:"Discover the residence",goSee:"View the residence"});
-Object.assign(ES,{dbT1:"Entregado · 2023",dbS1:"Mariscal · a 150 m de la playa",dbT2:"En obra · entrega sep/2028",dbS2:"Canto Grande · foto de la obra"}); Object.assign(EN,{dbT1:"Delivered · 2023",dbS1:"Mariscal · 150 m from the beach",dbT2:"Under construction · Sep 2028",dbS2:"Canto Grande · construction photo"});
+Object.assign(ES,{goEmp:"Elegir mi unidad",goSee:"Ver el proyecto"}); Object.assign(EN,{goEmp:"Choose my unit",goSee:"View the residence"});
+Object.assign(ES,{dbT1:"Entregado · 2023",dbS1:"Mariscal · a 150 m de la playa",dbT2:"En obra · entrega sep/2028",dbS2:"Canto Grande · última losa, oct/2026"}); Object.assign(EN,{dbT1:"Delivered · 2023",dbS1:"Mariscal · 150 m from the beach",dbT2:"Under construction · Sep 2028",dbS2:"Canto Grande · top slab poured, Oct 2026"});
 applyLang(lang); onDayScroll();
 </script>
 <script src="js/dados.js"></script>

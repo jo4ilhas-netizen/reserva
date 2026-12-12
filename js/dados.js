@@ -182,6 +182,7 @@ window.VIDEOS = {
     { t: "Laje da garagem · dez/2025", d: "Concretagem", drive: "18-w2DJps1wdvhemQM9K0ONBfUbc1DAy9" },
     { t: "Rampa e pilares · fev/2026", d: "Concretagem", drive: "18MM9QwaOE5krYv4mRjM07FuPhTU5As8i" },
     { t: "Laje tipo 01 · abr/2026", d: "Concretagem", drive: "1zVxh2MzBe1KO5ImwTmJxjylaOqHYB_n3" },
-    { t: "Laje tipo 02", d: "Concretagem", drive: "1H2_i5JKIq918Ny7oPxwDIkhwg6VM7lHo" }
+    { t: "Laje tipo 02", d: "Concretagem", drive: "1H2_i5JKIq918Ny7oPxwDIkhwg6VM7lHo" },
+    { t: "Cobertura · out/2026", d: "Última concretagem, vista de drone", drive: "1kAOxsPCSKsTQxYwGq7tLns2I4Jft-oKZ" }
   ]
 };

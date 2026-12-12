@@ -11,7 +11,7 @@
     ["#localizacao",{pt:"Localização",es:"Ubicación",en:"Location"}],
     ["#corretor",{pt:"Para corretores",es:"Para corredores",en:"For brokers"}]
   ];
-  const PAGES=[["mariscal.html","Reserva Mariscal","img/mariscal-fachada.jpg",{pt:"Entregue · Mariscal",es:"Entregado · Mariscal",en:"Delivered · Mariscal"}],["araucaria.html","Reserva Araucária","img/araucaria-obra-aerea.jpg",{pt:"Em obra · Canto Grande",es:"En obra · Canto Grande",en:"Under construction · Canto Grande"}]];
+  const PAGES=[["mariscal.html","Reserva Mariscal","img/mariscal-fachada.jpg",{pt:"Entregue · Mariscal",es:"Entregado · Mariscal",en:"Delivered · Mariscal"}],["araucaria.html","Reserva Araucária","img/araucaria-concretagem.jpg",{pt:"Em obra · Canto Grande",es:"En obra · Canto Grande",en:"Under construction · Canto Grande"}]];
   const T={pt:["Menu","Fechar","Falar com o comercial","Início"],es:["Menú","Cerrar","Hablar con ventas","Inicio"],en:["Menu","Close","Talk to sales","Home"]};
   const here=location.pathname.split("/").pop()||"index.html";
   const tools=document.querySelector(".nav .tools, header .tools"); if(!tools) return;
