@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=43">
+<link rel="stylesheet" href="css/site.css?v=44">
 </head>
 <body>
 
@@ -62,7 +62,7 @@
     <p class="big" data-i18n-html="manP">Um prédio entregue em Mariscal. <span>Outro subindo no Canto Grande.</span></p>
     <div class="duo-b">
       <a class="db" href="mariscal.html"><img src="img/mariscal-fachada.jpg" alt="Fachada do Reserva Mariscal" loading="lazy"><span class="db-tag" data-i18n="dbT1">Pronto para morar</span><span class="db-cap"><b>Reserva Mariscal</b><small data-i18n="dbS1">Mariscal · 150 m da praia</small><i></i></span></a>
-      <a class="db" href="araucaria.html"><img src="img/araucaria-concretagem.jpg" alt="Obra do Reserva Araucária no Canto Grande, com a última laje concretada" loading="lazy"><span class="db-tag live" data-i18n="dbT2">Em obra · entrega set/2028</span><span class="db-cap"><b>Reserva Araucária</b><small data-i18n="dbS2">Canto Grande · última laje, out/2026</small><i></i></span></a>
+      <a class="db" href="araucaria.html"><img src="img/araucaria-concretagem.jpg" alt="Obra do Reserva Araucária no Canto Grande" loading="lazy"><span class="db-tag live" data-i18n="dbT2">Em obra · entrega set/2028</span><span class="db-cap"><b>Reserva Araucária</b><small data-i18n="dbS2">Canto Grande · 3 min a pé do mar</small><i></i></span></a>
     </div>
     <p class="man-sub" data-i18n-html="manSub">O Reserva Mariscal foi construído com capital próprio e só abriu as vendas depois da entrega das chaves. Cada unidade tem matrícula individualizada, e quem comprou já está escriturando. O Reserva Araucária, em obra no Canto Grande, tem registro de incorporação R2-46.545 e patrimônio de afetação, ou seja, o dinheiro da obra fica separado das contas da construtora. <span class="nArV"></span> dos <span class="nArT"></span> apartamentos já foram vendidos.</p>
     <div class="stats">
@@ -107,7 +107,7 @@
       <article class="emp rv" data-id="mariscal">
         <div class="emp-media">
           <a class="emp-hit" href="mariscal.html" aria-label="Ver o empreendimento"><span data-i18n="goSee">Ver o empreendimento</span></a>
-          <img loading="lazy" decoding="async" src="img/mariscal-fachada.jpg" alt="Fachada do Residencial Reserva Mariscal">
+          <img loading="lazy" decoding="async" src="img/mariscal-card.jpg" alt="Fachada do Reserva Mariscal">
           <span class="badge" data-i18n="ready">Pronto para morar</span>
           <button class="heart" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
         </div>
@@ -137,6 +137,7 @@
         <div class="emp-body">
           <h3>Reserva Araucária</h3>
           <p class="where">Av. Araucária, 192 · Canto Grande, Bombinhas · <span>entrega set/2028</span></p>
+          <p class="emp-perks" data-i18n="aPerks">Registro de incorporação R2-46.545 · patrimônio de afetação</p>
           <div class="specs">
             <div><b>42–108</b><span>m² privativos</span></div>
             <div><b>Flat · 2</b><span data-i18n="suites">suítes</span></div>
@@ -444,7 +445,7 @@ const ES = {
   manSub:"Edificios boutique en Bombinhas, con pocas unidades, arquitectura de autor y terminaciones pensadas para quien hace de la playa su lugar para vivir.",
   st1:"a pie hasta la playa",st2:"emprendimientos en Bombinhas",st3:"primera entrega",
   empEye:"Emprendimientos",empH:"Dos direcciones, el mismo cuidado.",empP:"Elige el tuyo, guárdalo en favoritos y recibe la tabla completa por WhatsApp.",
-  ready:"Listo para vivir",mPerks:"Matrícula individual · acepta financiamiento bancario y consórcio",building:"En obra",delivered:"entregado en ago/2023",pool:"piscina panorámica con vista al mar",
+  ready:"Listo para vivir",mPerks:"Matrícula individual · acepta financiamiento bancario y consórcio",aPerks:"Registro de incorporación R2-46.545 · patrimonio de afectación",building:"En obra",delivered:"entregado en ago/2023",pool:"piscina panorámica con vista al mar",
   dorm:"dormitorios",suites:"suites",vagas:"cocheras",from:"Desde",consult:"Consultar",getTable:"Recibir tabla",
   d1e:"06:30 · Amanecer",d1h:"El día empieza en la arena.",d1p:"Una caminata por la Playa de Mariscal antes que todos despierten. Dos minutos de casa al mar.",
   d2e:"10:00 · Mañana",d2h:"Mar abierto, mente liviana.",d2p:"Buceo, sol y la calma de una playa que conserva la naturaleza de Bombinhas.",
@@ -472,7 +473,7 @@ const EN = {
   cEye:"Contact",cH:"Talk to the people who know every unit.",cP:"You deal directly with the developer. Floor plans, availability, visits to the show units and payment terms, with no middlemen.",cRole:"Sales manager",cB:"Chat on WhatsApp",cPaulo:"Leading every project, from the land to handing over the keys.",
   st1:"walk to the beach",st2:"developments in Bombinhas",st3:"first delivery",
   empEye:"Residences",empH:"Two addresses, the same care.",empP:"Pick yours, save it to favorites and get the full price list on WhatsApp.",
-  ready:"Ready to move in",mPerks:"Individual property title · bank financing and consórcio accepted",building:"Under construction",delivered:"delivered Aug/2023",pool:"rooftop pool with sea view",
+  ready:"Ready to move in",mPerks:"Individual property title · bank financing and consórcio accepted",aPerks:"Development registered under R2-46.545 · ring-fenced project funds",building:"Under construction",delivered:"delivered Aug/2023",pool:"rooftop pool with sea view",
   dorm:"bedrooms",suites:"suites",vagas:"parking spaces",from:"From",consult:"On request",getTable:"Get price list",
   d1e:"6:30 am · Sunrise",d1h:"The day starts on the sand.",d1p:"A walk along Mariscal Beach before everyone wakes up. Two minutes from home to the sea.",
   d2e:"10:00 am · Morning",d2h:"Open sea, clear mind.",d2p:"Diving, sunshine and the calm of a beach that keeps Bombinhas' nature intact.",
@@ -803,7 +804,7 @@ Object.assign(ES,{wyE:"Por qué Mariscal y Canto Grande",wyCG:"Canto Grande es u
 Object.assign(EN,{wyE:"Why Mariscal and Canto Grande",wyCG:"Canto Grande is a peninsula within Bombinhas, with sea on almost every side. On one side lies the surf beach of Mariscal, on the other the clear-water bay where the boats rest and the sun goes down. This is where Reserva began, in 2021, with Reserva Mariscal 150 meters from the sand. Reserva Araucária came next, in the centre of Canto Grande, a three-minute walk from the sea, with a terrace facing the sunset."});
 Object.assign(ES,{phIl:"Imagen ilustrativa del proyecto"}); Object.assign(EN,{phIl:"Illustrative image of the project"});
 Object.assign(ES,{goEmp:"Elegir mi unidad",goSee:"Ver el proyecto"}); Object.assign(EN,{goEmp:"Choose my unit",goSee:"View the residence"});
-Object.assign(ES,{dbT1:"Listo para vivir",dbS1:"Mariscal · a 150 m de la playa",dbT2:"En obra · entrega sep/2028",dbS2:"Canto Grande · última losa, oct/2026"}); Object.assign(EN,{dbT1:"Ready to move in",dbS1:"Mariscal · 150 m from the beach",dbT2:"Under construction · Sep 2028",dbS2:"Canto Grande · top slab poured, Oct 2026"});
+Object.assign(ES,{dbT1:"Listo para vivir",dbS1:"Mariscal · a 150 m de la playa",dbT2:"En obra · entrega sep/2028",dbS2:"Canto Grande · a 3 min a pie del mar"}); Object.assign(EN,{dbT1:"Ready to move in",dbS1:"Mariscal · 150 m from the beach",dbT2:"Under construction · Sep 2028",dbS2:"Canto Grande · 3 min walk to the sea"});
 Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Mariscal.</em>"}); Object.assign(EN,{sbH:"The life you want, <em>150 metres from the sea at Mariscal.</em>"});
 /* ============ Capa: troca de foto a cada 5 s ============ */
 (function(){
@@ -824,7 +825,7 @@ Object.assign(EN,{heroC1:"Canto Grande peninsula at sunset",heroC2:"Canto Grande
 Object.assign(ES,{hiEye:"Nuestra historia",hiH:"Elegimos Bombinhas <em>para construir.</em>",hiP0:"Al frente de la empresa está Paulo Henrique Campilongo, que acompaña cada proyecto de cerca.",hiP1:"Nuestra trayectoria en Bombinhas comenzó en 2021, con el Reserva Mariscal. El edificio se construyó con capital propio y se entregó con el área de ocio equipada y decorada con mobiliario de 4 Elementos, ascensor integrado a Alexa y cocheras preparadas para auto eléctrico.",hiP2:"Hoy el Reserva Araucária crece en Canto Grande, a pocos pasos del mar, con entrega prevista para septiembre de 2028. Los próximos proyectos ya están en planificación.",hiQ:"Creemos mucho en el potencial constructivo de esta región.",hiCap:"Paulo Henrique Campilongo · CEO"});
 Object.assign(EN,{hiEye:"Our story",hiH:"We chose Bombinhas <em>to build.</em>",hiP0:"The company is led by Paulo Henrique Campilongo, who follows every project closely.",hiP1:"Our story in Bombinhas began in 2021 with Reserva Mariscal. The building was financed with our own capital and delivered with its leisure area fully equipped and furnished by 4 Elementos, an Alexa-enabled elevator and parking ready for electric cars.",hiP2:"Today Reserva Araucária is rising in Canto Grande, a short walk from the sea, with delivery planned for September 2028. The next developments are already being planned.",hiQ:"We truly believe in the building potential of this region.",hiCap:"Paulo Henrique Campilongo · CEO"});applyLang(lang); onDayScroll();
 </script>
-<script src="js/dados.js?v=14"></script>
+<script src="js/dados.js?v=15"></script>
 <script src="js/videos.js?v=3"></script>
 <script src="js/menu.js?v=2"></script>
 <script>

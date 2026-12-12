@@ -12,7 +12,7 @@ window.EMPREENDIMENTOS = {
     status: "Pronto para morar",
     endereco: "Rua Andaluzita, 439 · Mariscal, Bombinhas · SC",
     mapa: "Rua Andaluzita, 439, Mariscal, Bombinhas - SC",
-    numeros: [["150", "m", "até a areia"], ["14", "", "unidades, apenas"], ["3", "", "apartamentos decorados"], ["2023", "", "entregue"]],
+    numeros: [["150", "m", "até a areia"], ["14", "", "unidades no prédio"], ["3", "", "apartamentos decorados"], ["2023", "", "entregue"]],
     fatos: [
       ["Obra", "2021 a 2023 · entregue"],
       ["Unidades", "14 · Garden, Tipo e Duplex"],
@@ -155,23 +155,23 @@ window.VIDEOS = {
   home: [
     { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", file: "video/paulo-34-anos.mp4", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
     { t: "Institucional", d: "Quem somos e como construímos", drive: "1KBSSZdyuYS20BcFX-YbChh4KfhFp6Vxm", poster: "img/video/v-institucional.jpg" },
-    { t: "Gedan Rocco · Rocco Imob", d: "Sobre a parceria com a Reserva", file: "video/depo-gedan.mp4", poster: "img/video/n-depo-gedan.jpg", vertical: true, tag: "Parceiro" },
     { t: "Praias com Bandeira Azul", d: "O que a certificação avalia em Bombinhas", file: "video/bandeira-azul.mp4", poster: "img/video/n-bandeira-azul.jpg", vertical: true },
     { t: "Trilha do Morro do Macaco", d: "A subida até a vista dos dois mares", file: "video/trilha-macaco.mp4", poster: "img/video/n-trilha-macaco.jpg", vertical: true },
     { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", file: "video/pordosol.mp4", poster: "img/video/n-pordosol.jpg", vertical: true },
-    { t: "Depoimento de cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" },
-    { t: "Depoimento · Jessica Thomazoni", d: "Corretora", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true },
+    { t: "Depoimento · Gedan Rocco", d: "Rocco Imob, imobiliária parceira", file: "video/depo-gedan.mp4", poster: "img/video/n-depo-gedan.jpg", vertical: true, tag: "Parceiro" },
+    { t: "Depoimento · Cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" },
+    { t: "Depoimento · Jessica Thomazoni", d: "Corretora parceira", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true },
     { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.jpg", vertical: true }
   ],
   mariscal: [
     { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", file: "video/apt-302.mp4", poster: "img/video/n-apt-302.jpg", vertical: true },
-    { t: "O que te trouxe a Mariscal?", d: "Perguntamos para quem estava na areia", file: "video/praia-entrevista.mp4", poster: "img/video/n-praia-entrevista.jpg", vertical: true },
     { t: "Cobertura 304", d: "Unidade disponível", file: "video/apt-304.mp4", poster: "img/video/c-c304.jpg", vertical: true },
-    { t: "Garden 102", d: "Unidade disponível", drive: "1PZbiUbIaAF0ARt0bi-tB_E06j4nalsxw", poster: "img/video/v-g102.jpg" },
     { t: "Tipo 203", d: "Unidade disponível", drive: "1yoapc9g7XnuePxnmyigBpC9xG6-zedVL", poster: "img/video/c-t203.jpg" },
-    { t: "Para corretores", d: "O prédio apresentado em um minuto", file: "video/corretores.mp4", poster: "img/video/n-corretores.jpg", vertical: true },
-    { t: "Praia do Mariscal de drone", d: "150 m da porta até a areia", drive: "16KM3EDgscSR57UkKkCvX-vt9qS71emK5", poster: "img/video/v-drone.jpg" },
-    { t: "Depoimento de cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" }
+    { t: "Garden 102", d: "Unidade disponível", drive: "1PZbiUbIaAF0ARt0bi-tB_E06j4nalsxw", poster: "img/video/v-g102.jpg" },
+    { t: "O que te trouxe a Mariscal?", d: "Perguntamos para quem estava na areia", file: "video/praia-entrevista.mp4", poster: "img/video/n-praia-entrevista.jpg", vertical: true },
+    { t: "Praia de Mariscal vista de drone", d: "150 m da porta até a areia", drive: "16KM3EDgscSR57UkKkCvX-vt9qS71emK5", poster: "img/video/v-drone.jpg" },
+    { t: "Depoimento · Cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" },
+    { t: "Para corretores", d: "O prédio apresentado em um minuto", file: "video/corretores.mp4", poster: "img/video/n-corretores.jpg", vertical: true }
   ],
   araucaria: [
     { t: "Comentado pelo construtor", d: "O projeto explicado por quem constrói", drive: "15rGJlGOldrWcRQHTy2GPOD8Nl_1JrxVr", poster: "img/video/v-construtor.jpg" },
@@ -186,9 +186,9 @@ window.VIDEOS = {
     { t: "Laje da garagem · dez/2025", d: "Concretagem", drive: "18-w2DJps1wdvhemQM9K0ONBfUbc1DAy9", poster: "img/video/obra-garagem.jpg" },
     { t: "Rampa e pilares · fev/2026", d: "Concretagem", drive: "18MM9QwaOE5krYv4mRjM07FuPhTU5As8i", poster: "img/video/obra-rampa.jpg" },
     { t: "Laje tipo 01 · abr/2026", d: "Concretagem", drive: "1zVxh2MzBe1KO5ImwTmJxjylaOqHYB_n3", poster: "img/video/obra-tipo01.jpg" },
-    { t: "Laje tipo 02", d: "Concretagem", drive: "1H2_i5JKIq918Ny7oPxwDIkhwg6VM7lHo", poster: "img/video/obra-tipo02.jpg" },
-    { t: "Laje tipo 03", d: "Concretagem", file: "video/laje-tipo-03.mp4", poster: "img/video/laje-tipo-03.jpg", vertical: true },
-    { t: "Laje do rooftop e piscina", d: "Última concretagem", file: "video/laje-rooftop.mp4", poster: "img/video/laje-rooftop.jpg", vertical: true },
+    { t: "Laje tipo 02 · jun/2026", d: "Concretagem", drive: "1H2_i5JKIq918Ny7oPxwDIkhwg6VM7lHo", poster: "img/video/obra-tipo02.jpg" },
+    { t: "Laje tipo 03 · ago/2026", d: "Concretagem", file: "video/laje-tipo-03.mp4", poster: "img/video/laje-tipo-03.jpg", vertical: true },
+    { t: "Rooftop e piscina · out/2026", d: "Concretagem", file: "video/laje-rooftop.mp4", poster: "img/video/laje-rooftop.jpg", vertical: true },
     { t: "O decorado", d: "O que falta para a entrega", file: "video/decorado-entrega.mp4", poster: "img/video/n-decorado-entrega.jpg", vertical: true }
   ]
 };
