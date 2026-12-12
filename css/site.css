@@ -478,11 +478,10 @@ footer.ft{background:var(--ink);color:rgba(255,255,255,.72);padding:9vh 0 3.5vh;
 .vframe .vsnd{display:flex}
 .why-cg{max-width:760px;margin:1.2rem 0 0;line-height:1.7;opacity:.85}
 .scene .sr-real{opacity:var(--sr-o,0);object-position:40% 50%}
-/* Fotos reais atrás do círculo, uma por período do dia */
-.day-bg{position:absolute;inset:0;pointer-events:none;z-index:0}
-.day-bg-in{position:sticky;top:0;height:100vh;overflow:hidden}
-.day-bg-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s linear}
-.day-bg-in::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,20,.25),rgba(10,14,20,.6))}
-.day-inner{position:relative;z-index:1}
-.day .step h3,.day .step p,.day .step .eyebrow,.day .clock{text-shadow:0 2px 18px rgba(0,0,0,.45)}
-@media (max-width:900px){.day-bg-in::after{background:rgba(10,14,20,.5)}}
+
+/* Foto pequena embaixo de cada texto do dia */
+.step-ph{margin:1.4rem 0 0;max-width:440px;border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -20px rgba(0,0,0,.55);position:relative}
+.step-ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.step-ph.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:transparent;box-shadow:none;border-radius:0}
+.step-ph.duo img{aspect-ratio:4/5;border-radius:14px;box-shadow:0 18px 40px -20px rgba(0,0,0,.55)}
+.step-ph figcaption{position:absolute;right:10px;bottom:8px;font-size:.62rem;letter-spacing:.06em;color:#fff;opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.6)}
