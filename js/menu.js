@@ -24,9 +24,9 @@
     let items;
     if(home) items=HOME.map(([h,n])=>[h,n[l]]);
     else items=[["index.html",t[3]]].concat([...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]));
-    const pages=PAGES.filter(p=>p[0]!==here);
+    const pages=PAGES, aqui={pt:"Você está aqui",es:"Estás aquí",en:"You are here"}[l]||"Você está aqui";
     ov.innerHTML=`<div class="mnav-top"><span class="mnav-brand">Reserva Mariscal<small>Empreendimentos</small></span><button class="mnav-x" aria-label="${t[1]}">${t[1]} <b>×</b></button></div>
-      <div class="mnav-cards">${pages.map(p=>`<a class="mc" href="${p[0]}"><img src="${p[2]}" alt=""><span><small>${p[3][l]}</small><b>${p[1]}</b></span><i></i></a>`).join("")}</div>
+      <div class="mnav-cards">${pages.map(p=>`<a class="mc${p[0]===here?" here":""}" href="${p[0]===here?"#top":p[0]}"><img src="${p[2]}" alt=""><span><small>${p[0]===here?aqui:p[3][l]}</small><b>${p[1]}</b></span><i></i></a>`).join("")}</div>
       <nav class="mnav-list">${items.map((it,i)=>`<a href="${it[0]}" style="--d:${i*45}ms"><em>${String(i+1).padStart(2,"0")}</em>${it[1]}</a>`).join("")}</nav>
       <button class="btn btn-copper mnav-wa" data-wa>${t[2]}</button>`;
     const lang=document.querySelector(".nav .lang");
