@@ -246,10 +246,11 @@
 
 <!-- UM DIA EM MARISCAL -->
 <section class="day" id="um-dia">
+  <div class="day-bg" aria-hidden="true"><div class="day-bg-in"><img src="img/dia/amanhecer.jpg" alt="" loading="lazy" style="object-position:30% 60%"><img src="img/mariscal-praia.jpg" alt="" loading="lazy"><img src="img/araucaria-piscina.jpg" alt="" loading="lazy"><img src="img/dia/por-do-sol.jpg" alt="" loading="lazy" style="object-position:50% 70%"><img src="img/dia/noite.jpg" alt="" loading="lazy"></div></div>
   <div class="wrap day-inner">
     <div class="day-visual">
       <div class="scene has-pen" aria-hidden="true">
-        <div class="sky"></div><div class="stars"></div><div class="sun"></div><div class="pen"><img src="img/peninsula-dia-circulo.jpg" alt="" loading="lazy"><i class="pen-warm"></i><i class="pen-glow"></i></div><img class="ss-real" src="img/por-do-sol-circulo.jpg" alt="" loading="lazy"><img class="ss-real sr-real" src="img/nascer-do-sol-circulo.jpg" alt="" loading="lazy">
+        <div class="sky"></div><div class="stars"></div><div class="sun"></div><div class="pen"><img src="img/peninsula-dia-circulo.jpg" alt="" loading="lazy"><i class="pen-warm"></i><i class="pen-glow"></i></div>
         <div class="islands"><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 L40 40 Q70 22 100 38 L140 60Z M220 60 Q250 20 290 30 Q320 36 350 60Z" fill="var(--isl,#3E5A6E)"/></svg></div>
         <div class="sea"></div><div class="sand"></div>
       </div>
@@ -645,6 +646,7 @@ function onDayScroll(){
   day.style.setProperty("--pen-f", `brightness(${L(A.br,B.br)}) saturate(${L(A.sat,B.sat)})`);
   day.style.setProperty("--pen-w", mix(A.w,B.w,k)); day.style.setProperty("--pen-wa", L(A.wa,B.wa)); day.style.setProperty("--pen-gl", L(A.gl,B.gl));
   day.style.setProperty("--sun-y", (36-24*Math.sin(Math.PI*sk))+"%");
+  day.querySelectorAll(".day-bg img").forEach((im,n)=>{ im.style.opacity = n===i ? 1-k : n===i+1 ? k : 0; }); /* fotos reais de fundo, uma por período */
   day.style.setProperty("--sr-o", t<8.6?1 : t<9.6?1-(t-8.6) : 0); /* nascer do sol real na Praia de Mariscal */
   day.style.setProperty("--ss-o", t<17.6?0 : t<18.5?(t-17.6)/0.9 : t<20.3?1 : Math.max(0,1-(t-20.3)/0.9)); /* pôr do sol real na baía do Canto Grande */
   day.style.setProperty("--sun-o", t>19 ? Math.max(0,1-(t-19)/0.9) : 1); /* depois do pôr do sol, o sol some atrás da baía */
