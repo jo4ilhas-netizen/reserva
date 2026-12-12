@@ -8,7 +8,7 @@
     ["#decorados",{pt:"Decorados",es:"Decorados",en:"Furnished units"}],
     ["#por-que",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],
     ["#videos",{pt:"Vídeos",es:"Videos",en:"Videos"}],
-    ["#um-dia",{pt:"Um dia em Mariscal",es:"Un día en Mariscal",en:"A day in Mariscal"}],
+    ["#um-dia",{pt:"Um dia em Bombinhas",es:"Un día en Bombinhas",en:"A day in Bombinhas"}],
     ["#localizacao",{pt:"Localização",es:"Ubicación",en:"Location"}],
     ["#corretor",{pt:"Para corretores",es:"Para corredores",en:"For brokers"}]
   ];
