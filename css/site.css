@@ -577,3 +577,18 @@ footer.ft{background:var(--ink);color:rgba(255,255,255,.72);padding:9vh 0 3.5vh;
 .sb::after{background:radial-gradient(ellipse at 50% 45%,rgba(10,16,24,.6),rgba(10,16,24,.3) 70%),linear-gradient(180deg,rgba(10,16,24,.25),rgba(10,16,24,.55))}
 .sb-h{text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .loc .eyebrow{color:#F2C9A6}.ft-copy{color:rgba(255,255,255,.62)}
+/* Abertura limpa, no espírito institucional: foto, frase e um único convite */
+.hero-bg{background-image:url(../img/mariscal-praia.jpg);background-position:center 40%}
+.hero-tint{display:none}
+.hero-tint::after,.hero::before{content:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,28,.35) 0%,rgba(12,18,28,0) 28%,rgba(12,18,28,0) 52%,rgba(12,18,28,.55) 100%);pointer-events:none}
+.hero-content{z-index:1;grid-template-columns:1fr;justify-items:center;text-align:center;padding-bottom:16vh}
+.hero h1{max-width:16ch;margin-inline:auto;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .now{display:none}
+.hero-go{display:inline-block;margin-top:2.2rem;color:#fff;text-decoration:none;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;padding-bottom:.6rem;border-bottom:1px solid rgba(255,255,255,.6);transition:border-color .3s,letter-spacing .4s}
+.hero-go:hover{border-color:#F2C9A6;letter-spacing:.36em}
+.scroll-cue{z-index:1}
+.hero{align-items:flex-start}
+.hero-content{padding-top:clamp(120px,19vh,190px);padding-bottom:0}
+.hero::after{background:linear-gradient(180deg,rgba(12,18,28,.42) 0%,rgba(12,18,28,.18) 38%,rgba(12,18,28,0) 55%,rgba(12,18,28,.35) 100%)}
+@media (max-width:600px){.hero-content{padding-top:150px}.hero-bg{background-position:62% 40%}}

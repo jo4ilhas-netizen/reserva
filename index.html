@@ -34,17 +34,12 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="hero-bg" role="img" aria-label="Piscina panorâmica com vista para o mar"></div>
+  <div class="hero-bg" role="img" aria-label="Praia de Mariscal vista do alto"></div>
   <div class="hero-tint" id="heroTint"></div>
   <div class="hero-content">
     <div class="rv">
-      <p class="eyebrow" style="color:#F2C9A6" data-i18n="heroEye">Praia de Mariscal · Bombinhas · SC</p>
       <h1 data-i18n-html="heroH">Seu refúgio para chamar de lar, <em>perto do mar.</em></h1>
-      <p data-i18n="heroP">Empreendimentos de alto padrão para quem quer viver Mariscal o ano inteiro.</p>
-      <div class="ctas">
-        <a href="#empreendimentos" class="btn btn-copper" data-i18n="heroB1">Conhecer os empreendimentos</a>
-        <button class="btn btn-ghost" data-wa data-i18n="talk">Falar com o comercial</button>
-      </div>
+      <a href="#empreendimentos" class="hero-go" data-i18n="heroB1">Conhecer os empreendimentos</a>
     </div>
     <aside class="now rv" aria-live="polite">
       <p class="eyebrow" data-i18n="nowEye">Agora em Mariscal</p>
@@ -696,7 +691,7 @@ function tick(){
   cd.innerHTML = [[d,L[0]],[h,L[1]],[m,L[2]]].map(([v,l])=>`<span>${String(v).padStart(2,"0")}<small>${l}</small></span>`).join("");
 }
 tick(); setInterval(tick, 30000);
-if(store.get("rm-rib-off")!=="1"){ setTimeout(()=>{rib.classList.add("show");document.body.classList.add("has-ribbon")},1800); }
+if(store.get("rm-rib-off")!=="1"){ const ribOn=()=>{ if(scrollY>innerHeight*.7){ rib.classList.add("show"); document.body.classList.add("has-ribbon"); removeEventListener("scroll",ribOn); } }; addEventListener("scroll",ribOn,{passive:true}); ribOn(); }
 document.getElementById("ribX").onclick=()=>{ rib.classList.remove("show"); document.body.classList.remove("has-ribbon"); store.set("rm-rib-off","1"); };
 
 /* ============ Valorização: Índice FipeZap, venda residencial, dez/2025 (PDF oficial fipe.org.br) ============ */
