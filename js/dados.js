@@ -156,25 +156,25 @@ window.CONTATO = { comercial: "554797326550", corretores: {} };
    ===================================================================== */
 window.VIDEOS = {
   home: [
-    { t: "Institucional", d: "Quem somos e como construímos", drive: "1KBSSZdyuYS20BcFX-YbChh4KfhFp6Vxm", poster: "img/mariscal-fachada.jpg" },
-    { t: "Depoimento de cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/cob302-living.jpg" },
-    { t: "O condomínio", d: "Um tour pelo Reserva Mariscal com o comercial", drive: "1pHbD1FZrZFjN3WgfqPJFUENhCOWPwlk8", poster: "img/cob302-porta.jpg" },
-    { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/peninsula-dois-mares.jpg" },
-    { t: "Mirante do Morro do Macaco", d: "A vista dos dois mares", drive: "1OD8884-YhTEJO6sFmIm2fBo0Tgfqygmy", poster: "img/canto-grande.jpg" }
+    { t: "Institucional", d: "Quem somos e como construímos", drive: "1KBSSZdyuYS20BcFX-YbChh4KfhFp6Vxm", poster: "img/video/v-institucional.jpg" },
+    { t: "Depoimento de cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" },
+    { t: "O condomínio", d: "Um tour pelo Reserva Mariscal com o comercial", drive: "1pHbD1FZrZFjN3WgfqPJFUENhCOWPwlk8", poster: "img/video/v-condominio.jpg" },
+    { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/video/v-pordosol.jpg" },
+    { t: "Mirante do Morro do Macaco", d: "A vista dos dois mares", drive: "1OD8884-YhTEJO6sFmIm2fBo0Tgfqygmy", poster: "img/video/v-mirante.jpg" }
   ],
   mariscal: [
-    { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", drive: "1hqq7pbJG9AjwK6x71E5A94f_QJ5f8pGT", poster: "img/cob302-living.jpg" },
-    { t: "Garden 102", d: "Unidade disponível", drive: "1PZbiUbIaAF0ARt0bi-tB_E06j4nalsxw", poster: "img/mariscal-fachada.jpg" },
-    { t: "Tipo 203", d: "Unidade disponível", drive: "1yoapc9g7XnuePxnmyigBpC9xG6-zedVL", poster: "img/mariscal-fachada.jpg" },
-    { t: "Cobertura 304", d: "Unidade disponível", drive: "1pcWJEVKMTuVNt-IpuUKqb7QmOP_yvUoy", poster: "img/mariscal-fachada.jpg" },
-    { t: "Praia do Mariscal de drone", d: "150 m da porta até a areia", drive: "16KM3EDgscSR57UkKkCvX-vt9qS71emK5", poster: "img/mariscal-praia-2min.jpg" },
-    { t: "Depoimento de cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/cob302-cozinha.jpg" }
+    { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", drive: "1hqq7pbJG9AjwK6x71E5A94f_QJ5f8pGT", poster: "img/video/v-dec302.jpg" },
+    { t: "Garden 102", d: "Unidade disponível", drive: "1PZbiUbIaAF0ARt0bi-tB_E06j4nalsxw", poster: "img/video/v-g102.jpg" },
+    { t: "Tipo 203", d: "Unidade disponível", drive: "1yoapc9g7XnuePxnmyigBpC9xG6-zedVL", poster: "img/video/v-t203.jpg" },
+    { t: "Cobertura 304", d: "Unidade disponível", drive: "1pcWJEVKMTuVNt-IpuUKqb7QmOP_yvUoy", poster: "img/video/v-c304.jpg" },
+    { t: "Praia do Mariscal de drone", d: "150 m da porta até a areia", drive: "16KM3EDgscSR57UkKkCvX-vt9qS71emK5", poster: "img/video/v-drone.jpg" },
+    { t: "Depoimento de cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" }
   ],
   araucaria: [
-    { t: "Comentado pelo construtor", d: "O projeto explicado por quem constrói", drive: "15rGJlGOldrWcRQHTy2GPOD8Nl_1JrxVr", poster: "img/araucaria-piscina.jpg" },
-    { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", drive: "1KLJcP-lHmnHBBzb2F7qh76HiHYsG4alP", poster: "img/araucaria-salao.jpg" },
-    { t: "Localização", d: "Entre dois mares", drive: "1aayxbgXp9HInp8da40K0PtEHQtCN47bq", poster: "img/canto-grande.jpg" },
-    { t: "Canto Grande ao pôr do sol", d: "A vista do terraço", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/peninsula-dois-mares.jpg" }
+    { t: "Comentado pelo construtor", d: "O projeto explicado por quem constrói", drive: "15rGJlGOldrWcRQHTy2GPOD8Nl_1JrxVr", poster: "img/video/v-construtor.jpg" },
+    { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", drive: "1KLJcP-lHmnHBBzb2F7qh76HiHYsG4alP", poster: "img/video/v-plantas.jpg" },
+    { t: "Localização", d: "Entre dois mares", drive: "1aayxbgXp9HInp8da40K0PtEHQtCN47bq", poster: "img/video/v-localizacao.jpg" },
+    { t: "Canto Grande ao pôr do sol", d: "A vista do terraço", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/video/v-pordosol.jpg" }
   ],
   obra: [
     { t: "Início da obra · jul/2025", d: "Concreto da hélice", drive: "1nmwC8w5_5GTObkZEdWkc4Rcs68g1DEV-", poster: "img/video/obra-helice.jpg" },
