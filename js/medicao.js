@@ -2,7 +2,7 @@
    Enquanto os dois códigos abaixo estiverem vazios, nada é carregado e nenhum aviso aparece.
    Para ligar: crie as contas, cole os códigos aqui e publique.
    GA4: código no formato G-XXXXXXXXXX  |  Clarity: código de 10 letras/números do projeto. */
-window.MEDICAO = { ga4: "", clarity: "" };
+window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "" };
 
 (function () {
   const M = window.MEDICAO;
