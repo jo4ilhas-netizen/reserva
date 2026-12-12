@@ -1,0 +1,123 @@
+/* =====================================================================
+   Tradução das páginas de empreendimento (ES / EN).
+   Cada linha: "texto em português": ["español", "English"].
+   O texto em português precisa ser IGUAL ao que aparece na página.
+   O idioma é o mesmo escolhido na página inicial (rm-lang).
+   ===================================================================== */
+(function(){
+const D = {
+  /* topo e menu */
+  "Disponibilidade":["Disponibilidad","Availability"],"Fotos":["Fotos","Photos"],"Vídeos":["Videos","Videos"],"Localização":["Ubicación","Location"],
+  "Falar com o comercial":["Hablar con ventas","Talk to sales"],"Início":["Inicio","Home"],"Empreendimentos":["Emprendimientos","Residences"],
+  "Pronto para morar":["Listo para vivir","Ready to move in"],"Em obras · entrega set/2028":["En obra · entrega sep/2028","Under construction · delivery Sep/2028"],
+  "Entre dois mares, a três minutos da praia.":["Entre dos mares, a tres minutos de la playa.","Between two seas, three minutes from the beach."],
+  /* números */
+  "até a areia":["hasta la arena","to the sand"],"unidades, apenas":["unidades, solamente","units only"],"apartamentos decorados":["departamentos decorados","decorated apartments"],"entregue":["entregado","delivered"],
+  "mares, um de cada lado":["mares, uno a cada lado","seas, one on each side"],"a pé da praia":["a pie de la playa","walk to the beach"],"pavimentos, edifício boutique":["pisos, edificio boutique","floors, boutique building"],"entrega prevista":["entrega prevista","expected delivery"],
+  /* ficha */
+  "Obra":["Obra","Construction"],"Unidades":["Unidades","Units"],"Suítes":["Suites","Suites"],"Área privativa":["Área privada","Private area"],"Praia":["Playa","Beach"],"Matrículas":["Matrículas","Property titles"],
+  "2021 a 2023 · entregue":["2021 a 2023 · entregado","2021 to 2023 · delivered"],"14 · Garden, Tipo e Duplex":["14 · Garden, Tipo y Dúplex","14 · Garden, Standard and Duplex"],"2 ou 3":["2 o 3","2 or 3"],"75 a 151 m²":["75 a 151 m²","75 to 151 m²"],
+  "150 m · 2 min a pé":["150 m · 2 min a pie","150 m · 2-minute walk"],"individualizadas":["individuales","individual"],
+  "Projeto":["Proyecto","Architecture"],"Edifício":["Edificio","Building"],"Tipologias":["Tipologías","Unit types"],"Incorporação":["Registro","Registration"],
+  "ago/2025 a set/2028":["ago/2025 a sep/2028","Aug/2025 to Sep/2028"],"boutique · 1 torre · 6 pav.":["boutique · 1 torre · 6 pisos","boutique · 1 tower · 6 floors"],
+  "Flat 42 m² · 2 suítes · coberturas":["Flat 42 m² · 2 suites · penthouses","Flat 42 m² · 2 suites · penthouses"],"3 min a pé, dos dois lados":["3 min a pie, de ambos lados","3-minute walk, on both sides"],
+  "R2-46.545 · patrimônio de afetação":["R2-46.545 · patrimonio de afectación","R2-46.545 · ring-fenced project assets"],
+  /* compra segura (Mariscal) */
+  "Compra segura":["Compra segura","Secure purchase"],"Pronto, regularizado e com a chave na mão.":["Listo, regularizado y con la llave en la mano.","Ready, fully registered and keys in hand."],
+  "Matrícula individualizada":["Matrícula individual","Individual property title"],"Cada unidade já tem matrícula própria no Registro de Imóveis.":["Cada unidad ya tiene su propia matrícula en el Registro de la Propiedad.","Each unit already has its own title at the Property Registry."],
+  "Escritura imediata":["Escritura inmediata","Immediate deed transfer"],"Quem comprou já está escriturando a sua unidade. Sem espera de obra nem de documentação.":["Quien compró ya está escriturando su unidad. Sin esperar obra ni documentación.","Buyers are already receiving the deeds to their units. No waiting for construction or paperwork."],
+  "Financiamento bancário":["Financiamiento bancario","Bank financing"],"Aceitamos financiamento bancário para a compra da sua unidade.":["Aceptamos financiamiento bancario para la compra de tu unidad.","We accept bank financing for the purchase of your unit."],
+  "Consórcio":["Consórcio","Consórcio"],"Também aceitamos consórcio imobiliário como forma de pagamento.":["También aceptamos consórcio inmobiliario (sistema brasileño de compra en grupo) como forma de pago.","We also accept consórcio, Brazil's group purchase plan, as payment."],
+  /* espelho */
+  "Espelho de disponibilidade":["Mapa de disponibilidad","Availability chart"],"Escolha a sua unidade.":["Elige tu unidad.","Choose your unit."],"Espelho":["Mapa","Chart"],"Lista":["Lista","List"],
+  "Todas":["Todas","All"],"Só disponíveis":["Solo disponibles","Available only"],"Unid.":["Unid.","Unit"],"Tipo":["Tipo","Type"],"Privativa":["Privada","Private"],"Vagas":["Cocheras","Parking"],"Status":["Estado","Status"],"Total":["Total","Total"],
+  "Disponível":["Disponible","Available"],"Decorado à venda":["Decorado a la venta","Decorated, for sale"],"Decorado · à venda":["Decorado · a la venta","Decorated · for sale"],"Vendido":["Vendido","Sold"],"Reservado":["Reservado","Reserved"],
+  "Disponibilidade de dezembro/2026. Sujeita a alteração sem aviso.":["Disponibilidad de diciembre/2026. Sujeta a cambios sin aviso.","Availability as of December 2026. Subject to change without notice."],
+  "Toque em uma unidade para ver os detalhes.":["Toca una unidad para ver los detalles.","Tap a unit to see the details."],
+  "Receber valor e condições":["Recibir precio y condiciones","Get price and terms"],"Agendar visita":["Agendar visita","Book a visit"],
+  "Valores e condições são enviados pelo WhatsApp, pelo comercial ou pelo seu corretor.":["Precios y condiciones se envían por WhatsApp, por ventas o por tu corredor.","Prices and terms are sent on WhatsApp by our sales team or your broker."],
+  "Esta unidade já foi vendida. Veja as disponíveis no espelho ou fale com a gente.":["Esta unidad ya fue vendida. Mira las disponibles en el mapa o habla con nosotros.","This unit has been sold. See the available ones on the chart or talk to us."],
+  "Ver disponíveis no WhatsApp":["Ver disponibles por WhatsApp","See available units on WhatsApp"],
+  "Garden":["Garden","Garden"],"Duplex":["Dúplex","Duplex"],"Cobertura duplex":["Penthouse dúplex","Duplex penthouse"],"Cobertura":["Penthouse","Penthouse"],"Flat":["Flat","Studio flat"],"2 suítes":["2 suites","2 suites"],
+  "3º andar":["3.er piso","3rd floor"],"4º andar":["4.º piso","4th floor"],"5º andar":["5.º piso","5th floor"],"6º · coberturas e rooftop":["6.º · penthouses y rooftop","6th · penthouses and rooftop"],
+  /* galeria e diferenciais */
+  "Pronto, entregue e decorado.":["Listo, entregado y decorado.","Ready, delivered and decorated."],"Rooftop, mar e cidade aos pés.":["Rooftop, mar y ciudad a tus pies.","Rooftop, sea and town at your feet."],
+  "Cobertura 302 decorada · living":["Penthouse 302 decorado · living","Penthouse 302, decorated · living room"],"Cobertura 302 decorada · cozinha e estar":["Penthouse 302 decorado · cocina y estar","Penthouse 302, decorated · kitchen and lounge"],
+  "Da porta até a areia em 2 minutos":["De la puerta a la arena en 2 minutos","From the door to the sand in 2 minutes"],"Hall dos apartamentos":["Hall de los departamentos","Apartment lobby"],
+  "A orla, com calçadão, ciclovia e restinga":["La costanera, con paseo, ciclovía y restinga","The waterfront, with boardwalk, bike path and dunes"],"Praia de Mariscal vista do alto":["Playa de Mariscal desde lo alto","Mariscal Beach from above"],"Verão no Mariscal":["Verano en Mariscal","Summer in Mariscal"],
+  "Rooftop com piscina e vista para os dois mares":["Rooftop con piscina y vista a los dos mares","Rooftop pool overlooking both seas"],"Salão gourmet":["Salón gourmet","Gourmet lounge"],"Fachada":["Fachada","Facade"],
+  "A península, com mar aberto de um lado e a baía do outro":["La península, con mar abierto de un lado y la bahía del otro","The peninsula, with open sea on one side and the bay on the other"],"Canto Grande e a baía":["Canto Grande y la bahía","Canto Grande and the bay"],
+  "O trapiche do Canto Grande, no mar de dentro":["El muelle de Canto Grande, en el mar de adentro","The Canto Grande pier, on the inner sea"],"Barcos, pedras e mata no Canto Grande":["Barcos, rocas y mata en Canto Grande","Boats, rocks and forest in Canto Grande"],
+  "Praia do Mariscal, a 3 minutos":["Playa de Mariscal, a 3 minutos","Mariscal Beach, 3 minutes away"],"A península entre os dois mares":["La península entre los dos mares","The peninsula between two seas"],
+  "Piscina, 2 salões de festas e espaço kids":["Piscina, 2 salones de fiestas y espacio kids","Pool, 2 party rooms and kids' area"],"Elevador inteligente integrado à Alexa":["Ascensor inteligente integrado a Alexa","Smart elevator integrated with Alexa"],
+  "Vagas com ponto para carro elétrico":["Cocheras con punto para auto eléctrico","Parking with EV charging point"],"Box de praia espaçoso":["Box de playa amplio","Spacious beach storage"],"Persiana integrada":["Persiana integrada","Built-in blinds"],"Piso vinílico nas áreas íntimas":["Piso vinílico en las áreas íntimas","Vinyl flooring in bedrooms"],
+  "Rooftop com piscina climatizada panorâmica":["Rooftop con piscina climatizada panorámica","Rooftop with heated panoramic pool"],"Prainha infantil e SPA":["Playita infantil y SPA","Kids' splash area and spa"],"Salão gourmet mobiliado pela 4 Elementos":["Salón gourmet amueblado por 4 Elementos","Gourmet lounge furnished by 4 Elementos"],
+  "Churrasqueira a carvão e terraço com vista do pôr do sol":["Parrilla a carbón y terraza con vista al atardecer","Charcoal grill and sunset-view terrace"],"Mini market 24 h exclusivo dos moradores":["Mini market 24 h exclusivo para residentes","24-hour residents-only mini market"],
+  "Todas as vagas preparadas para carro elétrico":["Todas las cocheras preparadas para auto eléctrico","All parking spaces ready for EV charging"],"Reaproveitamento da água da chuva":["Reutilización del agua de lluvia","Rainwater reuse"],"Box de praia e banheiro no hall":["Box de playa y baño en el hall","Beach storage and lobby restroom"],
+  /* vídeos */
+  "Por dentro, em vídeo.":["Por dentro, en video.","Inside, on video."],"Andamento da obra":["Avance de la obra","Construction progress"],"Acompanhe cada concretagem.":["Sigue cada etapa de hormigonado.","Follow every concrete pour."],
+  "Cobertura 302 decorada":["Penthouse 302 decorado","Decorated penthouse 302"],"Tour pela cobertura à venda":["Recorrido por el penthouse a la venta","Tour of the penthouse for sale"],"Unidade disponível":["Unidad disponible","Available unit"],
+  "Garden 102":["Garden 102","Garden 102"],"Tipo 203":["Tipo 203","Unit 203"],"Cobertura 304":["Penthouse 304","Penthouse 304"],"Praia do Mariscal de drone":["Playa de Mariscal en dron","Mariscal Beach by drone"],"150 m da porta até a areia":["150 m de la puerta a la arena","150 m from the door to the sand"],
+  "Depoimento de cliente":["Testimonio de cliente","Client testimonial"],"Quem já mora conta como é":["Quien ya vive cuenta cómo es","Residents tell what it's like"],
+  "Comentado pelo construtor":["Comentado por el constructor","Explained by the builder"],"O projeto explicado por quem constrói":["El proyecto explicado por quien lo construye","The project explained by the people building it"],
+  "Plantas comentadas":["Plantas comentadas","Floor plans explained"],"Flat, 2 suítes e coberturas":["Flat, 2 suites y penthouses","Flat, 2 suites and penthouses"],"Entre dois mares":["Entre dos mares","Between two seas"],
+  "Canto Grande ao pôr do sol":["Canto Grande al atardecer","Canto Grande at sunset"],"A vista do terraço":["La vista desde la terraza","The view from the terrace"],
+  "Início da obra · jul/2025":["Inicio de la obra · jul/2025","Construction start · Jul 2025"],"Concreto da hélice":["Hormigón de pilotes","Pile foundations"],"Baldrame · out/2025":["Vigas de fundación · oct/2025","Ground beams · Oct 2025"],"Concretagem do baldrame":["Hormigonado de las vigas de fundación","Ground beam pour"],
+  "Laje da garagem · dez/2025":["Losa del garaje · dic/2025","Garage slab · Dec 2025"],"Concretagem":["Hormigonado","Concrete pour"],"Rampa e pilares · fev/2026":["Rampa y pilares · feb/2026","Ramp and columns · Feb 2026"],
+  "Laje tipo 01 · abr/2026":["Losa tipo 01 · abr/2026","Floor slab 01 · Apr 2026"],"Laje tipo 02":["Losa tipo 02","Floor slab 02"],
+  /* localização, rodapé, botões */
+  "Rua Andaluzita, 439. A 150 m da areia.":["Rua Andaluzita, 439. A 150 m de la arena.","Rua Andaluzita, 439. 150 m from the sand."],"Avenida Araucária, 192. Entre dois mares.":["Avenida Araucária, 192. Entre dos mares.","Avenida Araucária, 192. Between two seas."],
+  "Sou corretor":["Soy corredor","I'm a broker"],"Imagens meramente ilustrativas. Disponibilidade sujeita a alteração.":["Imágenes ilustrativas. Disponibilidad sujeta a cambios.","Images for illustration only. Availability subject to change."],
+  /* janela do WhatsApp */
+  "Antes de abrir o WhatsApp":["Antes de abrir WhatsApp","Before opening WhatsApp"],"Você já é atendido por um corretor?":["¿Ya te atiende un corredor?","Are you already working with a broker?"],
+  "Sim, já tenho corretor":["Sí, ya tengo corredor","Yes, I have a broker"],"Avisamos ele para continuar o atendimento.":["Le avisamos para que siga la atención.","We'll let them know so they can continue."],
+  "Não, quero atendimento":["No, quiero atención","No, I'd like assistance"],"Falo direto com o comercial da Reserva.":["Hablo directo con ventas de Reserva.","Talk directly to Reserva's sales team."],
+  "Nome do seu corretor":["Nombre de tu corredor","Your broker's name"],"Abrir WhatsApp":["Abrir WhatsApp","Open WhatsApp"],"Ex.: Ana, imobiliária X":["Ej.: Ana, inmobiliaria X","E.g. Ana, X Realty"],"Fechar":["Cerrar","Close"]
+};
+/* frases com número */
+const R = [
+  [/^Unidade (\w+)$/, ["Unidad $1","Unit $1"]],
+  [/^(\d+) suítes$/, ["$1 suites","$1 suites"]],
+  [/^de (\d+) unidades disponíveis$/, ["de $1 unidades disponibles","of $1 units available"]],
+  [/^Reserva Mariscal Empreendimentos · Matrícula ([\d.]+) · Comercial (.+)$/, ["Reserva Mariscal Empreendimentos · Matrícula $1 · Ventas $2","Reserva Mariscal Empreendimentos · Property registration $1 · Sales $2"]],
+  [/^Reserva Mariscal Empreendimentos · Registro de incorporação ([\w.-]+) · Comercial (.+)$/, ["Reserva Mariscal Empreendimentos · Registro de incorporación $1 · Ventas $2","Reserva Mariscal Empreendimentos · Development registration $1 · Sales $2"]],
+  [/^Unidade (\w+), (.+)$/, ["Unidad $1, $2","Unit $1, $2"]]
+];
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const nl=(navigator.language||"").toLowerCase();
+const lang = store.get("rm-lang") || (nl.startsWith("es")?"es":nl.startsWith("pt")?"pt":nl?"en":"pt");
+window.RM_LANG = lang;
+const k = lang==="es"?0:lang==="en"?1:-1;
+
+function t(s){
+  if(k<0) return null;
+  const tr=s.trim(); if(!tr) return null;
+  if(D[tr]) return s.replace(tr, D[tr][k]);
+  for(const [re,out] of R){ if(re.test(tr)) return s.replace(tr, tr.replace(re,out[k])); }
+  if(k===1 && /^\d+,\d{2} m²$/.test(tr)) return s.replace(tr, tr.replace(",", "."));
+  return null;
+}
+function run(root){
+  if(k<0) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)?2:1});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n=>{ const v=t(n.nodeValue); if(v!=null) n.nodeValue=v; });
+  (root.querySelectorAll?root:document).querySelectorAll("[alt],[placeholder],[aria-label],[title]").forEach(el=>{
+    ["alt","placeholder","aria-label","title"].forEach(a=>{ if(el.hasAttribute(a)){ const v=t(el.getAttribute(a)); if(v!=null) el.setAttribute(a,v); } });
+  });
+}
+/* seletor de idioma no topo */
+function addSwitch(){
+  const tools=document.querySelector("header .tools"); if(!tools || tools.querySelector(".lang")) return;
+  const box=document.createElement("div"); box.className="lang";
+  box.innerHTML=["pt","es","en"].map(l=>`<button data-lang="${l}"${l===lang?' class="on"':""}><span>${l.toUpperCase()}</span></button>`).join("");
+  box.onclick=e=>{ const b=e.target.closest("button"); if(!b||b.dataset.lang===lang) return; store.set("rm-lang",b.dataset.lang); location.reload(); };
+  tools.prepend(box);
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  addSwitch();
+  document.documentElement.lang = {es:"es",en:"en"}[lang]||"pt-BR";
+  run(document.body);
+  if(k>=0) new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) run(n); else if(n.nodeType===3){ const v=t(n.nodeValue); if(v!=null) n.nodeValue=v; } }))).observe(document.body,{childList:true,subtree:true});
+});
+})();

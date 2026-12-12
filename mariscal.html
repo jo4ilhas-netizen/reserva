@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- PRÉVIA: tirar quando o site for aprovado -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva Mariscal | Apartamentos prontos a 150 m da Praia de Mariscal, Bombinhas</title>
+<meta name="description" content="Apartamentos e coberturas duplex de 2 e 3 suítes, prontos para morar, a 150 m da Praia de Mariscal em Bombinhas, SC. Matrícula individualizada e escritura imediata. Aceita financiamento bancário e consórcio.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ApartmentComplex","name":"Reserva Mariscal","description":"Apartamentos e coberturas duplex de 2 e 3 suítes, prontos para morar, a 150 m da Praia de Mariscal. Matrícula individualizada, escritura imediata, aceita financiamento bancário e consórcio.","address":{"@type":"PostalAddress","streetAddress":"Rua Andaluzita, 439","addressLocality":"Bombinhas","addressRegion":"SC","addressCountry":"BR"},"numberOfAccommodationUnits":14}
+</script>
+<link rel="icon" href="img/logo-rm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/empreendimento.css">
+</head>
+<body data-emp="mariscal">
+
+<header class="solid">
+  <div class="wrap nav">
+    <a href="index.html" class="brand"><img src="img/logo-rm.png" alt="Reserva Mariscal"><span>Reserva Mariscal<small>Empreendimentos</small></span></a>
+    <nav class="menu">
+      <a href="#espelho">Disponibilidade</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#local">Localização</a>
+      <a href="araucaria.html">Reserva Araucária</a>
+    </nav>
+    <div class="tools"><button class="btn btn-copper" data-wa="Reserva Mariscal">Falar com o comercial</button></div>
+  </div>
+</header>
+
+<section class="e-hero">
+  <div class="bg" id="eHeroBg"></div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Início</a> · Empreendimentos</p>
+    <h1>Reserva Mariscal</h1>
+    <p id="eAddr"></p>
+    <span class="e-status" id="eStatus"></span>
+  </div>
+</section>
+
+<div class="wrap facts rv" id="facts"></div>
+
+<section class="buy" id="compra">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="byE">Compra segura</p>
+    <h2 class="rv" data-i18n="byH">Pronto, regularizado e com a chave na mão.</h2>
+    <div class="buy-grid">
+      <div class="rv"><b data-i18n="by1h">Matrícula individualizada</b><p data-i18n="by1">Cada unidade já tem matrícula própria no Registro de Imóveis.</p></div>
+      <div class="rv"><b data-i18n="by2h">Escritura imediata</b><p data-i18n="by2">Quem comprou já está escriturando a sua unidade. Sem espera de obra nem de documentação.</p></div>
+      <div class="rv"><b data-i18n="by3h">Financiamento bancário</b><p data-i18n="by3">Aceitamos financiamento bancário para a compra da sua unidade.</p></div>
+      <div class="rv"><b data-i18n="by4h">Consórcio</b><p data-i18n="by4">Também aceitamos consórcio imobiliário como forma de pagamento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="esp" id="espelho">
+  <div class="wrap">
+    <div class="esp-head rv">
+      <div>
+        <p class="eyebrow">Espelho de disponibilidade</p>
+        <h2>Escolha a sua unidade.</h2>
+        <p class="counter" id="counter"></p>
+      </div>
+      <div class="view-toggle"><button class="on" data-v="mapa">Espelho</button><button data-v="lista">Lista</button></div>
+    </div>
+    <div class="filters rv" id="filters" style="margin-bottom:1.6rem"></div>
+    <div class="esp-grid">
+      <div>
+        <div id="viewMapa"><div class="building rv" id="building"></div></div>
+        <div id="viewLista" hidden>
+          <table class="list" id="list"><thead><tr><th>Unid.</th><th>Tipo</th><th class="hide-m">Suítes</th><th>Privativa</th><th class="hide-m">Vagas</th><th>Status</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div class="legend"><span><i style="background:#fff;border:1px solid var(--navy)"></i>Disponível</span><span><i style="background:var(--copper)"></i>Decorado à venda</span><span><i style="background:#E7E2DC"></i>Vendido</span></div>
+        <p class="note" style="font-size:.78rem;color:var(--muted);margin-top:.6rem">Disponibilidade de dezembro/2026. Sujeita a alteração sem aviso.</p>
+      </div>
+      <aside class="panel" id="panel"><p class="empty">Toque em uma unidade para ver os detalhes.</p></aside>
+    </div>
+  </div>
+</section>
+
+<section class="gal" id="galeria">
+  <div class="wrap">
+    <p class="eyebrow rv">Fotos</p>
+    <h2 class="rv" style="margin:.6rem 0 2rem">Pronto, entregue e decorado.</h2>
+    <div class="gal-track" id="galTrack"></div>
+    <ul class="difs rv" id="difs"></ul>
+  </div>
+</section>
+
+<section class="videos" id="videos" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow rv">Vídeos</p>
+    <h2 class="rv" style="margin:.6rem 0 2rem">Por dentro, em vídeo.</h2>
+    <div class="vgrid rv" data-videos="mariscal"></div>
+  </div>
+</section>
+
+<section class="loc" id="local">
+  <div class="wrap">
+    <p class="eyebrow">Localização</p>
+    <h2>Rua Andaluzita, 439. A 150 m da areia.</h2>
+    <iframe id="mapFrame" title="Mapa do Reserva Mariscal" loading="lazy"></iframe>
+    <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+      <button class="btn btn-copper" data-wa="visita ao Reserva Mariscal">Agendar visita</button>
+      <a class="btn btn-line" style="border-color:#fff;color:#fff" href="index.html#corretor">Sou corretor</a>
+    </div>
+  </div>
+</section>
+
+<footer></footer>
+<script src="js/rodape.js"></script>
+
+<button class="wa-fab" data-wa="Reserva Mariscal"><span>Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></i></button>
+<div class="lightbox" id="lb"><img alt=""></div>
+<div class="modal" id="waModal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Fechar">×</button>
+    <p class="eyebrow">Antes de abrir o WhatsApp</p>
+    <h3>Você já é atendido por um corretor?</h3>
+    <div class="choice" id="stepA">
+      <button data-ans="yes"><b>Sim, já tenho corretor</b><span>Avisamos ele para continuar o atendimento.</span></button>
+      <button data-ans="no"><b>Não, quero atendimento</b><span>Falo direto com o comercial da Reserva.</span></button>
+    </div>
+    <div id="stepB" class="hidden">
+      <label for="brokerName">Nome do seu corretor</label>
+      <input id="brokerName" placeholder="Ex.: Ana, imobiliária X">
+      <button class="btn btn-copper" id="sendB">Abrir WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/dados.js"></script>
+<script src="js/empreendimento.js"></script>
+<script src="js/videos.js"></script>
+<script src="js/i18n-emp.js"></script>
+</body>
+</html>
