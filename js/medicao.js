@@ -1,0 +1,71 @@
+/* Medição de acessos (Google Analytics 4 + Microsoft Clarity), dentro da LGPD.
+   Enquanto os dois códigos abaixo estiverem vazios, nada é carregado e nenhum aviso aparece.
+   Para ligar: crie as contas, cole os códigos aqui e publique.
+   GA4: código no formato G-XXXXXXXXXX  |  Clarity: código de 10 letras/números do projeto. */
+window.MEDICAO = { ga4: "", clarity: "" };
+
+(function () {
+  const M = window.MEDICAO;
+  if (!M.ga4 && !M.clarity) return;
+
+  const KEY = "rm-consent";
+  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const set = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  const L = (document.documentElement.lang || "pt").slice(0, 2);
+  const T = {
+    pt: ["Usamos cookies de medição para saber quantas pessoas visitam o site e o que mais interessa. Nenhum dado é vendido.", "Aceitar", "Recusar"],
+    es: ["Usamos cookies de medición para saber cuántas personas visitan el sitio y qué les interesa. Ningún dato se vende.", "Aceptar", "Rechazar"],
+    en: ["We use analytics cookies to learn how many people visit the site and what interests them. No data is sold.", "Accept", "Decline"]
+  }[L] || null;
+
+  function load() {
+    if (M.ga4) {
+      const s = document.createElement("script"); s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + M.ga4; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date()); gtag("config", M.ga4, { anonymize_ip: true });
+    }
+    if (M.clarity) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", M.clarity);
+    }
+  }
+
+  /* Eventos que importam para o comercial */
+  window.rmTrack = function (name, data) {
+    try {
+      if (window.gtag) gtag("event", name, data || {});
+      if (window.clarity) clarity("event", name);
+    } catch (e) {}
+  };
+  const origOpen = window.open;
+  window.open = function (url) {
+    if (typeof url === "string" && /wa\.me|whatsapp\.com/.test(url)) {
+      const txt = decodeURIComponent((url.split("text=")[1] || "")).slice(0, 100);
+      rmTrack("whatsapp", { pagina: location.pathname.split("/").pop() || "index.html", mensagem: txt });
+    }
+    return origOpen.apply(window, arguments);
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href*='#espelho'], .emp-go");
+    if (a) rmTrack("escolher_unidade", { destino: a.getAttribute("href") });
+  });
+  document.addEventListener("play", e => {
+    if (e.target.tagName === "VIDEO") rmTrack("video", { arquivo: (e.target.currentSrc || "").split("/").pop() });
+  }, true);
+
+  const c = get();
+  if (c === "sim") { load(); return; }
+  if (c === "nao" || !T) return;
+
+  const bar = document.createElement("div");
+  bar.className = "consent";
+  bar.innerHTML = `<p>${T[0]}</p><div><button class="c-no">${T[2]}</button><button class="c-yes">${T[1]}</button></div>`;
+  document.body.appendChild(bar);
+  bar.querySelector(".c-yes").onclick = () => { set("sim"); bar.remove(); load(); };
+  bar.querySelector(".c-no").onclick = () => { set("nao"); bar.remove(); };
+})();
