@@ -6,21 +6,25 @@
   function open(v){
     let m=document.getElementById("vModal");
     if(!m){ m=document.createElement("div"); m.id="vModal"; m.className="vmodal"; document.body.appendChild(m);
-      m.onclick=ev=>{ if(ev.target===m||ev.target.closest(".vx")){ m.classList.remove("open"); m.innerHTML=""; } }; }
+      m.onclick=ev=>{ if(ev.target===m||ev.target.closest(".vx")) close(); };
+      addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+      addEventListener("popstate",()=>{ if(m.classList.contains("open")) close(true); }); }
     const player=v.file
       ?`<video src="${v.file}" controls autoplay playsinline></video>`
       :`<iframe src="${src(v)}" allow="autoplay; fullscreen" allowfullscreen title="${v.t}"></iframe>`;
     const cta=v.wa?`<button class="btn vcta" data-wa="${v.wa}">${v.waT||"Falar com o comercial"}</button>`:"";
     /* Vídeo próprio: o cliente escolhe com ou sem som. Começa com som, porque ele clicou para assistir. */
-    const lg=(document.documentElement.lang||"pt").slice(0,2), S={pt:["Som ligado","Sem som"],es:["Con sonido","Sin sonido"],en:["Sound on","Sound off"]}[lg]||["Som ligado","Sem som"];
+    const lg=(document.documentElement.lang||"pt").slice(0,2), S={pt:["Som ligado","Sem som","Fechar"],es:["Con sonido","Sin sonido","Cerrar"],en:["Sound on","Sound off","Close"]}[lg]||["Som ligado","Sem som","Fechar"];
     const snd=v.file?`<button class="vsnd" type="button"></button>`:"";
-    m.innerHTML=`<div class="vframe${v.vertical?" vert":""}"><button class="vx" aria-label="Fechar">×</button>${player}${snd}<p>${v.t}</p>${cta}</div>`;
-    m.classList.add("open");
+    m.innerHTML=`<div class="vframe${v.vertical?" vert":""}"><button class="vx" aria-label="${S[2]}">${S[2]} <b>×</b></button>${player}${snd}<p>${v.t}</p>${cta}</div>`;
+    m.classList.add("open"); if(!history.state||!history.state.vmodal) history.pushState({vmodal:1},"");
     const ve=m.querySelector("video"), sb=m.querySelector(".vsnd");
     if(ve&&sb){ const paint=()=>{ sb.textContent=(ve.muted?"🔇 ":"🔊 ")+(ve.muted?S[1]:S[0]); };
       ve.muted=false; ve.play().catch(()=>{ ve.muted=true; ve.play().catch(()=>{}); paint(); });
       sb.onclick=()=>{ ve.muted=!ve.muted; paint(); }; ve.addEventListener("volumechange",paint); paint(); }
   }
+  /* Fecha e volta para onde a pessoa estava. O botão voltar do celular também fecha. */
+  function close(fromBack){ const m=document.getElementById("vModal"); if(!m||!m.classList.contains("open")) return; m.classList.remove("open"); m.innerHTML=""; if(!fromBack&&history.state&&history.state.vmodal) history.back(); }
   window.openVideo=open;
   document.querySelectorAll("[data-videos]").forEach(box=>{
     const L=(window.VIDEOS||{})[box.dataset.videos]||[];
