@@ -592,3 +592,16 @@ footer.ft{background:var(--ink);color:rgba(255,255,255,.72);padding:9vh 0 3.5vh;
 .hero-content{padding-top:clamp(120px,19vh,190px);padding-bottom:0}
 .hero::after{background:linear-gradient(180deg,rgba(12,18,28,.42) 0%,rgba(12,18,28,.18) 38%,rgba(12,18,28,0) 55%,rgba(12,18,28,.35) 100%)}
 @media (max-width:600px){.hero-content{padding-top:150px}.hero-bg{background-position:62% 40%}}
+.hero-bg{background-image:url(../img/peninsula-dois-mares.jpg);background-position:50% 55%}@media (max-width:600px){.hero-bg{background-position:50% 55%}}
+/* Enquadramento da capa: mais céu no computador, corte próprio no celular */
+.hero-bg{background-position:50% 22%}
+@media (max-width:700px){.hero-bg{background-image:url(../img/peninsula-dois-mares-mobile.jpg);background-position:50% 100%}}
+/* "Agora em Mariscal" volta como uma linha discreta no pé da foto */
+.hero .now{display:flex;position:absolute;z-index:1;left:50%;bottom:clamp(1.4rem,4vh,2.4rem);transform:translateX(-50%);align-items:center;gap:.9rem;white-space:nowrap;min-width:0;padding:.55rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(10,16,24,.28);backdrop-filter:blur(8px);font-size:.78rem}
+.hero .now .eyebrow{margin:0;font-size:.56rem;color:#F2C9A6}
+.hero .now b{font-weight:500;font-size:.82rem}
+.hero .now small{font-size:.74rem;opacity:.85}
+.hero .now .sun-track{display:none}
+.hero .now small:empty{display:none}
+.scroll-cue{display:none}
+@media (max-width:600px){.hero .now{gap:.6rem;padding:.5rem .9rem;font-size:.7rem}.hero .now .eyebrow{display:none}}
