@@ -407,7 +407,7 @@
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 /* ============ CONFIG (editar aqui) ============ */
 const CONFIG = {
-  comercial: { nome: "Comercial Reserva Mariscal", fone: "5547997326550" },
+  comercial: { nome: "Comercial Reserva Mariscal", fone: "554797326550" },
   // Corretores parceiros: link do site = .../?c=apelido
   corretores: {
     // exemplo: marcos: { nome: "Marcos Silva", fone: "5547999999999" },
@@ -798,7 +798,7 @@ Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Ma
   const load=s=>{ if(s.dataset.d && !s.style.backgroundImage){ s.style.backgroundImage="url("+(mob?s.dataset.m:s.dataset.d)+")"; } };
   let i=0, timer=null;
   const go=()=>{ slides[i].classList.remove("on"); dots[i]&&dots[i].classList.remove("on"); i=(i+1)%slides.length; load(slides[(i+1)%slides.length]); slides[i].classList.add("on"); dots[i]&&dots[i].classList.add("on"); cap.dataset.i18n=slides[i].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",(ES[cap.dataset.i18n]||""),(EN[cap.dataset.i18n]||"")); };
-  const start=()=>{ if(!timer) timer=setInterval(()=>{ if(scrollY<innerHeight) go(); },5000); };
+  const start=()=>{ if(!timer) timer=setInterval(()=>{ if(scrollY<innerHeight) go(); },9000); };
   const stop=()=>{ clearInterval(timer); timer=null; };
   addEventListener("load",()=>{ load(slides[1]); start(); });
   document.addEventListener("visibilitychange",()=>document.hidden?stop():start());

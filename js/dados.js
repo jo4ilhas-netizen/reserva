@@ -147,7 +147,7 @@ window.EMPREENDIMENTOS = {
     })()
   }
 };
-window.CONTATO = { comercial: "5547997326550", corretores: {} };
+window.CONTATO = { comercial: "554797326550", corretores: {} };
 
 /* =====================================================================
    VÍDEOS (Drive). Para tocar no site, o vídeo precisa estar como
