@@ -42,7 +42,6 @@
   $("evoEtapas").innerHTML=O.etapas.map(([nm,p,q])=>{
     const st=p===100?"ok":(p===null||p>0)?"and":"", lb=p===100?"Concluída":p===null?"Em andamento":p>0?p+"%":"A iniciar";
     return `<li class="${st}"><div><b>${nm}</b><small>${q}</small></div><span>${lb}</span><div class="evo-bar"><i data-w="${p===null?100:p}" style="width:0"></i></div></li>`;}).join("");
-  $("evoNota").textContent=`Percentual acumulado pelo cronograma físico-financeiro da obra. Atualizado em ${O.data}. Entrega das chaves prevista para ${O.chaves}.`;
   const io=new IntersectionObserver(es=>{ if(!es.some(z=>z.isIntersecting)) return; io.disconnect(); box.classList.add("on"); show(ai,true);
     box.querySelectorAll(".evo-bar i").forEach(z=>z.style.width=z.dataset.w+"%"); },{threshold:.2});
   io.observe(box); addEventListener("resize",()=>show(+rng.value));
