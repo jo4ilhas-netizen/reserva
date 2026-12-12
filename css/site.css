@@ -461,3 +461,18 @@ footer.ft{background:var(--ink);color:rgba(255,255,255,.72);padding:9vh 0 3.5vh;
 .rg-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem .9rem .8rem;color:#fff;font-size:.82rem;line-height:1.35;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .rg-cred{display:block;margin-top:.6rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
 @media (max-width:800px){.rg-grid{grid-template-columns:1fr 1fr}}
+/* Pôr do sol real (vídeo do Canto Grande) entra no fim da tarde */
+.scene .ss-real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 70%;z-index:2;opacity:var(--ss-o,0);transition:opacity .2s;pointer-events:none}
+/* Dois balões empilhados */
+.vdock{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:10px;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s,transform .35s,bottom .3s}
+.vdock.on{opacity:1;transform:none;pointer-events:auto}
+.vdock .vbub{position:relative;left:auto;bottom:auto;opacity:1;transform:none;pointer-events:auto}
+.vdock.exp .vbub.mini{opacity:0;pointer-events:none;width:0;margin:0}
+.vdock .vb-x{position:absolute;top:-8px;right:-8px;z-index:2;width:22px;height:22px;border-radius:50%;background:#fff;color:#1d2229;font-size:14px;line-height:20px;border:0;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.vdock.exp .vb-x{opacity:0;pointer-events:none}
+.vb-snd{position:absolute;top:10px;right:10px;z-index:1;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z'/%3E%3C/svg%3E") center/14px no-repeat}
+.vbub.mini .vb-snd{top:auto;right:-2px;bottom:-2px;width:20px;height:20px;background-size:12px;background-color:#b5602f}
+@media (max-width:600px){.vdock{left:12px}}
+/* Botão de som no vídeo aberto */
+.vsnd{display:inline-flex;align-items:center;gap:.4rem;margin:.6rem auto 0;padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:.78rem;letter-spacing:.08em;cursor:pointer}
+.vframe .vsnd{display:flex}

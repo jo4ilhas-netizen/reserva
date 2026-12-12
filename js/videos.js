@@ -11,8 +11,15 @@
       ?`<video src="${v.file}" controls autoplay playsinline></video>`
       :`<iframe src="${src(v)}" allow="autoplay; fullscreen" allowfullscreen title="${v.t}"></iframe>`;
     const cta=v.wa?`<button class="btn vcta" data-wa="${v.wa}">${v.waT||"Falar com o comercial"}</button>`:"";
-    m.innerHTML=`<div class="vframe${v.vertical?" vert":""}"><button class="vx" aria-label="Fechar">×</button>${player}<p>${v.t}</p>${cta}</div>`;
+    /* Vídeo próprio: o cliente escolhe com ou sem som. Começa com som, porque ele clicou para assistir. */
+    const lg=(document.documentElement.lang||"pt").slice(0,2), S={pt:["Som ligado","Sem som"],es:["Con sonido","Sin sonido"],en:["Sound on","Sound off"]}[lg]||["Som ligado","Sem som"];
+    const snd=v.file?`<button class="vsnd" type="button"></button>`:"";
+    m.innerHTML=`<div class="vframe${v.vertical?" vert":""}"><button class="vx" aria-label="Fechar">×</button>${player}${snd}<p>${v.t}</p>${cta}</div>`;
     m.classList.add("open");
+    const ve=m.querySelector("video"), sb=m.querySelector(".vsnd");
+    if(ve&&sb){ const paint=()=>{ sb.textContent=(ve.muted?"🔇 ":"🔊 ")+(ve.muted?S[1]:S[0]); };
+      ve.muted=false; ve.play().catch(()=>{ ve.muted=true; ve.play().catch(()=>{}); paint(); });
+      sb.onclick=()=>{ ve.muted=!ve.muted; paint(); }; ve.addEventListener("volumechange",paint); paint(); }
   }
   window.openVideo=open;
   document.querySelectorAll("[data-videos]").forEach(box=>{

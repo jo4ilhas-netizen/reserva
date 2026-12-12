@@ -1,26 +1,43 @@
-/* Balão de vídeo próprio (canto inferior esquerdo). Aparece depois do topo, toca sem som, abre o vídeo com botão para o WhatsApp. */
+/* Balões de vídeo (canto inferior esquerdo, um sobre o outro). Ficam como bolinhas, tocam sem som
+   e abrem o vídeo grande, onde o cliente escolhe assistir com ou sem som. */
 (function(){
-  if(localStorage.getItem("rm-vb-off")) return;
-  const T={pt:["Um Reserva decorado","Unidade 201 · vendida","Quero o meu assim"],es:["Un Reserva decorado","Unidad 201 · vendida","Quiero el mío así"],en:["A furnished Reserva","Unit 201 · sold","I want mine like this"]};
+  if(localStorage.getItem("rm-vb-off2")) return;
   const L=()=>({es:"es",en:"en"}[(document.documentElement.lang||"pt").slice(0,2)]||"pt");
-  const V={file:"video/decorado-201.mp4",poster:"img/deco/deco-201-01.jpg",from:2.4,to:9,wa:"apartamento decorado como o 201 do Reserva Mariscal"};
-  const b=document.createElement("div"); b.className="vbub"; b.setAttribute("aria-label","Vídeo");
-  b.innerHTML=`<button class="vb-open"><video muted playsinline preload="none" poster="${V.poster}"></video><span class="vb-play"></span><span class="vb-t"><b></b><small></small></span></button><button class="vb-x" aria-label="Fechar">×</button>`;
-  document.body.appendChild(b);
-  const vid=b.querySelector("video");
-  const txt=()=>{ const t=T[L()]; b.querySelector("b").textContent=t[0]; b.querySelector("small").textContent=t[1]; };
+  const LIST=[
+    {id:"casa",file:"video/sua-casa.mp4",poster:"img/video/sua-casa.jpg",from:1,to:9,sound:true,
+     T:{pt:["Sua casa, seu refúgio","Com som"],es:["Tu casa, tu refugio","Con sonido"],en:["Your home, your retreat","With sound"]},
+     cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"vídeo Sua casa, seu refúgio"},
+    {id:"d201",file:"video/decorado-201.mp4",poster:"img/deco/deco-201-01.jpg",from:2.4,to:9,sound:true,
+     T:{pt:["Um Reserva decorado","Unidade 201 · vendida"],es:["Un Reserva decorado","Unidad 201 · vendida"],en:["A furnished Reserva","Unit 201 · sold"]},
+     cta:{pt:"Quero o meu assim",es:"Quiero el mío así",en:"I want mine like this"},wa:"apartamento decorado como o 201 do Reserva Mariscal"}
+  ];
+  const dock=document.createElement("div"); dock.className="vdock"; document.body.appendChild(dock);
+  const bubs=LIST.map(V=>{
+    const b=document.createElement("div"); b.className="vbub mini"; b.dataset.id=V.id;
+    b.innerHTML=`<button class="vb-open" aria-label="Abrir vídeo"><video muted playsinline loop preload="none" poster="${V.poster}"></video><span class="vb-play"></span>${V.sound?'<span class="vb-snd" aria-hidden="true"></span>':""}<span class="vb-t"><b></b><small></small></span></button>`;
+    dock.appendChild(b);
+    const vid=b.querySelector("video");
+    vid.addEventListener("timeupdate",()=>{ if(vid.currentTime>V.to) vid.currentTime=V.from; });
+    b.querySelector(".vb-open").onclick=()=>{ const l=L(); vid.pause();
+      window.openVideo&&window.openVideo({file:V.file,t:V.T[l][0],vertical:true,sound:V.sound,wa:V.wa,waT:V.cta[l]}); };
+    b.addEventListener("mouseenter",()=>expand(b,0)); b.addEventListener("mouseleave",()=>shrink());
+    return {b,vid,V};
+  });
+  const x=document.createElement("button"); x.className="vb-x"; x.setAttribute("aria-label","Fechar vídeos"); x.textContent="×"; dock.appendChild(x);
+  x.onclick=()=>{ dock.remove(); localStorage.setItem("rm-vb-off2","1"); };
+  const txt=()=>{ const l=L(); bubs.forEach(({b,V})=>{ b.querySelector("b").textContent=V.T[l][0]; b.querySelector("small").textContent=V.T[l][1]; }); };
   txt(); new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
-  setTimeout(()=>{ vid.src=V.file; vid.currentTime=V.from; vid.play().catch(()=>{}); },4000);
-  vid.addEventListener("timeupdate",()=>{ if(vid.currentTime>V.to) vid.currentTime=V.from; });
+  /* Só um abre por vez. Os outros somem enquanto ele está aberto, para não cobrir o site. */
+  let tm;
+  function expand(b,ms){ clearTimeout(tm); dock.classList.add("exp"); bubs.forEach(o=>o.b.classList.toggle("mini",o.b!==b)); b.classList.add("big"); bubs.forEach(o=>{ if(o.b!==b) o.b.classList.remove("big"); }); if(ms) tm=setTimeout(shrink,ms); }
+  function shrink(){ clearTimeout(tm); dock.classList.remove("exp"); bubs.forEach(o=>{ o.b.classList.add("mini"); o.b.classList.remove("big"); }); }
+  setTimeout(()=>bubs.forEach(({vid,V})=>{ vid.src=V.file; vid.currentTime=V.from; vid.play().catch(()=>{}); }),4000);
   const hero=document.querySelector(".hero,header.hero,#top");
   const rib=document.getElementById("ribbon");
-  /* Fica como bolinha. Abre como cartão por 5 s na primeira vez e quando o mouse passa por cima. */
-  b.classList.add("mini"); let intro=false, tm;
-  const open=ms=>{ b.classList.remove("mini"); clearTimeout(tm); if(ms) tm=setTimeout(()=>b.classList.add("mini"),ms); };
-  b.addEventListener("mouseenter",()=>open(0)); b.addEventListener("mouseleave",()=>b.classList.add("mini"));
-  const show=()=>{ const on=scrollY > (hero?hero.offsetHeight*.6:400); b.classList.toggle("on", on); if(on&&!intro){ intro=true; setTimeout(()=>open(5000),600); } const rh=(rib&&rib.classList.contains("show")&&getComputedStyle(rib).display!=="none")?rib.offsetHeight:0; b.style.bottom=(rh+(innerWidth<600?12:18))+"px"; };
-  addEventListener("resize",show);
-  addEventListener("scroll",show,{passive:true}); show();
-  b.querySelector(".vb-x").onclick=()=>{ b.remove(); localStorage.setItem("rm-vb-off","1"); };
-  b.querySelector(".vb-open").onclick=()=>{ const t=T[L()]; vid.pause(); window.openVideo&&window.openVideo({file:V.file,t:t[0],vertical:true,wa:V.wa,waT:t[2]}); };
+  let intro=false;
+  const show=()=>{ const on=scrollY > (hero?hero.offsetHeight*.6:400); dock.classList.toggle("on", on);
+    if(on&&!intro){ intro=true; setTimeout(()=>expand(bubs[0].b,5000),600); }
+    const rh=(rib&&rib.classList.contains("show")&&getComputedStyle(rib).display!=="none")?rib.offsetHeight:0;
+    dock.style.bottom=(rh+(innerWidth<600?12:18))+"px"; };
+  addEventListener("resize",show); addEventListener("scroll",show,{passive:true}); show();
 })();
