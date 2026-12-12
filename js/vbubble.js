@@ -1,7 +1,7 @@
 /* Balões de vídeo (canto inferior esquerdo, um sobre o outro). Ficam como bolinhas, tocam sem som
    e abrem o vídeo grande, onde o cliente escolhe assistir com ou sem som. */
 (function(){
-  if(localStorage.getItem("rm-vb-off2")) return;
+  try{ if(localStorage.getItem("rm-vb-off2")) return; }catch(e){}
   const L=()=>({es:"es",en:"en"}[(document.documentElement.lang||"pt").slice(0,2)]||"pt");
   const LIST=[
     {id:"casa",file:"video/sua-casa.mp4",poster:"img/video/sua-casa.jpg",from:1,to:9,sound:true,
@@ -24,7 +24,7 @@
     return {b,vid,V};
   });
   const x=document.createElement("button"); x.className="vb-x"; x.setAttribute("aria-label","Fechar vídeos"); x.textContent="×"; dock.appendChild(x);
-  x.onclick=()=>{ dock.remove(); localStorage.setItem("rm-vb-off2","1"); };
+  x.onclick=()=>{ dock.remove(); try{ localStorage.setItem("rm-vb-off2","1"); }catch(e){} };
   const txt=()=>{ const l=L(); bubs.forEach(({b,V})=>{ b.querySelector("b").textContent=V.T[l][0]; b.querySelector("small").textContent=V.T[l][1]; }); };
   txt(); new MutationObserver(txt).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   /* Só um abre por vez. Os outros somem enquanto ele está aberto, para não cobrir o site. */

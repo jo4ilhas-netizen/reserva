@@ -1,6 +1,6 @@
 /* =====================================================================
    DADOS DOS EMPREENDIMENTOS
-   Fonte: "Tabela Disponibilidade ... - Dez26.pdf" (Drive).
+   Fonte: tabela interna de disponibilidade (dez/2026).
    Aqui fica SÓ o que pode ser público: unidade, tipologia, área, vagas e status.
    Valores e condições NÃO entram aqui (ficam na área do corretor).
    Status: "disponivel" | "decorado" | "vendido" | "reservado"
@@ -82,7 +82,7 @@ window.EMPREENDIMENTOS = {
       ["Praia", "3 min a pé, dos dois lados"],
       ["Incorporação", "R2-46.545 · patrimônio de afetação"]
     ],
-    diferenciais: ["Rooftop com piscina climatizada panorâmica", "Prainha infantil e SPA", "Salão gourmet mobiliado pela 4 Elementos", "Churrasqueira a carvão e terraço com vista do pôr do sol", "Mini market 24 h exclusivo dos moradores", "Elevador inteligente integrado à Alexa", "Todas as vagas preparadas para carro elétrico", "Reaproveitamento da água da chuva", "Box de praia e banheiro no hall"],
+    diferenciais: ["Rooftop com piscina climatizada panorâmica", "Prainha infantil e SPA", "Salão gourmet mobiliado pela 4 Elementos", "Churrasqueira a carvão e terraço com vista do pôr do sol", "Mini market 24 h só para moradores", "Elevador inteligente integrado à Alexa", "Todas as vagas preparadas para carro elétrico", "Reaproveitamento da água da chuva", "Box de praia e banheiro no hall"],
     hero: "img/araucaria-fachada.jpg",
     galeria: [
       ["img/araucaria-piscina.jpg", "Rooftop com piscina e vista para os dois mares"],

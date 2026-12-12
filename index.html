@@ -169,7 +169,7 @@
     </div>
     <div class="partner4 rv">
       <a class="logo4" href="https://www.instagram.com/4elementosoficial" target="_blank" rel="noopener"><img src="img/logos/4elementos.png" alt="4 Elementos"><small data-i18n="p4s">Mobiliário selecionado desde 2004 · Balneário Camboriú</small></a>
-      <p class="lead" style="max-width:48ch" data-i18n="p4p">O serviço de decoração com a 4 Elementos é exclusivo de quem compra nos empreendimentos Reserva. Fale com o comercial e veja como funciona para a sua unidade.</p>
+      <p class="lead" style="max-width:48ch" data-i18n="p4p">O serviço de decoração com a 4 Elementos é oferecido só a quem compra nos empreendimentos Reserva. Fale com o comercial e veja como funciona para a sua unidade.</p>
       <button class="btn btn-line" data-wa="decoração da minha unidade Reserva com a 4 Elementos" data-i18n="p4b">Quero a minha decorada</button>
     </div>
   </div>
@@ -189,8 +189,8 @@
   </figure>
   <div class="wrap">
     <div class="why-intro rv">
-      <p class="lead" data-i18n="wyL">Enquanto o litoral vizinho subiu em torres, Bombinhas fez outra escolha. Protegeu a natureza e limitou o que se constrói. Por isso o mar ainda aparece entre os prédios, e o metro quadrado continua subindo.</p>
-      <p class="why-cg" data-i18n="wyCG">O Canto Grande é uma península dentro de Bombinhas, com mar em quase todos os lados. De um lado fica a praia de ondas do Mariscal, do outro a baía de água clara onde os barcos descansam e o sol se põe. Foi aqui que a Reserva começou, em 2021, com o Reserva Mariscal a 150 metros da areia. O Reserva Araucária veio depois, no coração do Canto Grande, a quatro minutos a pé do mar e com terraço voltado para o pôr do sol.</p>
+      <p class="lead" data-i18n="wyL">Enquanto o litoral vizinho subiu em torres, Bombinhas fez outra escolha. Protegeu a natureza e limitou o que se constrói. Por isso o mar ainda aparece entre os prédios, e o metro quadrado segue em alta.</p>
+      <p class="why-cg" data-i18n="wyCG">O Canto Grande é uma península dentro de Bombinhas, com mar em quase todos os lados. De um lado fica a praia de ondas do Mariscal, do outro a baía de água clara onde os barcos descansam e o sol se põe. Foi aqui que a Reserva começou, em 2021, com o Reserva Mariscal a 150 metros da areia. O Reserva Araucária veio depois, no centro do Canto Grande, a três minutos a pé do mar e com terraço voltado para o pôr do sol.</p>
     </div>
     <div class="pillars">
       <div class="pillar rv"><b data-i18n="pl1h">Península</b><p data-i18n="pl1">Bombinhas é cercada de mar, e o Canto Grande é uma península dentro dela. Como o território é pequeno, sobra pouco terreno para construir. Isso segura o preço de quem já comprou.</p></div>
@@ -484,7 +484,7 @@ const EN = {
 /* Entre dois mares, valorização, história e vídeos */
 Object.assign(ES,{
   wyE:"Por qué Mariscal",wyH:"Entre dos mares.",wyS:"De un lado, el mar abierto de Mariscal. Del otro, la bahía serena de Canto Grande, con sus barcos y el atardecer. Entre los dos, tres minutos a pie.",
-  wyL:"Mientras la costa vecina creció en torres, Bombinhas eligió otro camino. Protegió la naturaleza y limitó lo que se construye. Por eso el mar todavía aparece entre los edificios, y el metro cuadrado sigue subiendo.",
+  wyL:"Mientras la costa vecina creció en torres, Bombinhas eligió otro camino. Protegió la naturaleza y limitó lo que se construye. Por eso el mar todavía aparece entre los edificios, y el metro cuadrado sigue en alza.",
   pl1h:"Península",pl1:"Bombinhas está rodeada de mar, y Canto Grande es una península dentro de ella. Territorio limitado significa poco terreno, poca oferta y más valor para quien ya está dentro.",
   pl2h:"39 playas",pl2:"Una para cada día. Mar abierto en Mariscal, agua calma y cristalina para bucear, calas escondidas.",
   pl3:"del territorio es área de preservación permanente. Cerros, restinga y mata atlántica que no se convertirán en edificios.",pl3s:"Dato de la Municipalidad de Bombinhas",
@@ -561,7 +561,7 @@ const modal = document.getElementById("waModal");
 let pendingSubject = "";
 function waOpen(fone, text){ window.open("https://wa.me/"+fone+"?text="+encodeURIComponent(text), "_blank", "noopener"); }
 function baseMsg(subject){
-  const s = subject ? tr(` sobre o ${subject}`,` sobre ${subject}`,` about ${subject}`) : "";
+  const s = subject ? tr(` sobre ${/^(Reserva|flat|decorado|apartamento|vídeo)/i.test(subject)?"o ":""}${subject}`,` sobre ${subject}`,` about ${subject}`) : "";
   return tr(`Olá! Vi o site da Reserva Mariscal e quero mais informações${s}.`,`Hola! Vi el sitio de Reserva Mariscal y quiero más información${s}.`,`Hello! I saw the Reserva Mariscal website and would like more information${s}.`);
 }
 document.addEventListener("click", e=>{
@@ -601,7 +601,8 @@ document.querySelectorAll(".emp .heart").forEach(h=>h.onclick=()=>{
 });
 document.getElementById("favPill").onclick=()=>{
   pendingSubject = favs.map(f=>NAMES[f]).join(" e ");
-  document.querySelector(".wa-fab").click();
+  if(corretor){ waOpen(corretor.fone, baseMsg(pendingSubject)); return; }
+  document.getElementById("stepA").classList.remove("hidden"); document.getElementById("stepB").classList.add("hidden"); modal.classList.add("open");
 };
 renderFavs();
 
@@ -770,7 +771,7 @@ Object.assign(ES,{dcVid:"Ver el video",dc1s:"82 m² · 2 suites · vista al mar.
 Object.assign(EN,{dcVid:"Watch the video",dc1s:"82 m² · 2 suites · sea view. Delivered in 2023"});
 Object.assign(ES,{dcIlu:"Imagen ilustrativa del proyecto"});
 Object.assign(EN,{dcIlu:"Artist's impression"});
-Object.assign(ES,{p4p:"El servicio de decoración con 4 Elementos es exclusivo para quien compra en los emprendimientos Reserva. Habla con ventas y mira cómo funciona para tu unidad.",p4b:"Quiero la mía decorada"});
+Object.assign(ES,{p4p:"El servicio de decoración con 4 Elementos se ofrece solo a quien compra en los emprendimientos Reserva. Habla con ventas y mira cómo funciona para tu unidad.",p4b:"Quiero la mía decorada"});
 Object.assign(EN,{p4p:"Interior design by 4 Elementos is offered only to buyers in Reserva developments. Talk to sales to see how it works for your unit.",p4b:"I want mine furnished"});
 Object.assign(ES,{decoP:"Construimos y también decoramos. Desde 2023, los decorados y las áreas comunes de nuestros edificios reciben muebles y objetos elegidos por 4 Elementos, que trabaja en diseño de interiores desde 2004. Quien compra un Reserva puede recibir su departamento así, listo para vivir o alquilar."});
 Object.assign(EN,{decoP:"We build, and we furnish too. Since 2023, the show units and common areas of our buildings have been furnished with pieces chosen by 4 Elementos, an interior design studio working since 2004. Buyers of a Reserva home can receive theirs the same way, ready to live in or rent out."});
@@ -784,8 +785,8 @@ Object.assign(ES,{wFoot:"a pie",wCar:"en auto"});
 Object.assign(EN,{wFoot:"on foot",wCar:"by car"});
 Object.assign(ES,{rgE:"Alrededor de casa",rg1:"Quatro Ilhas, la playa vecina de Mariscal",rg2:"Playa de Bombinhas, de agua calma y barcos anclados",rg3:"La Costeira, donde la mata baja hasta el mar",rg4:"Calas escondidas, a pocos minutos en barco o por sendero",rgC:"Fotos aéreas de Tiago Flores"});
 Object.assign(EN,{rgE:"Around home",rg1:"Quatro Ilhas, the beach next to Mariscal",rg2:"Bombinhas Beach, calm water and boats at anchor",rg3:"The Costeira, where the forest runs down to the sea",rg4:"Hidden coves, a few minutes away by boat or trail",rgC:"Aerial photos by Tiago Flores"});
-Object.assign(ES,{wyE:"Por qué Mariscal y Canto Grande",wyCG:"Canto Grande es una península dentro de Bombinhas, con mar casi por todos lados. De un lado está la playa de olas de Mariscal, del otro la bahía de agua clara donde descansan los barcos y se pone el sol. Aquí empezó Reserva, en 2021, con el Reserva Mariscal a 150 metros de la arena. El Reserva Araucária llegó después, en el corazón de Canto Grande, a cuatro minutos a pie del mar y con terraza orientada al atardecer."});
-Object.assign(EN,{wyE:"Why Mariscal and Canto Grande",wyCG:"Canto Grande is a peninsula within Bombinhas, with sea on almost every side. On one side lies the surf beach of Mariscal, on the other the clear-water bay where the boats rest and the sun goes down. This is where Reserva began, in 2021, with Reserva Mariscal 150 meters from the sand. Reserva Araucária came next, in the heart of Canto Grande, a four-minute walk from the sea, with a terrace facing the sunset."});
+Object.assign(ES,{wyE:"Por qué Mariscal y Canto Grande",wyCG:"Canto Grande es una península dentro de Bombinhas, con mar casi por todos lados. De un lado está la playa de olas de Mariscal, del otro la bahía de agua clara donde descansan los barcos y se pone el sol. Aquí empezó Reserva, en 2021, con el Reserva Mariscal a 150 metros de la arena. El Reserva Araucária llegó después, en el centro de Canto Grande, a tres minutos a pie del mar y con terraza orientada al atardecer."});
+Object.assign(EN,{wyE:"Why Mariscal and Canto Grande",wyCG:"Canto Grande is a peninsula within Bombinhas, with sea on almost every side. On one side lies the surf beach of Mariscal, on the other the clear-water bay where the boats rest and the sun goes down. This is where Reserva began, in 2021, with Reserva Mariscal 150 meters from the sand. Reserva Araucária came next, in the centre of Canto Grande, a three-minute walk from the sea, with a terrace facing the sunset."});
 Object.assign(ES,{phIl:"Imagen ilustrativa del proyecto"}); Object.assign(EN,{phIl:"Illustrative image of the project"});
 Object.assign(ES,{goEmp:"Elegir mi unidad",goSee:"Ver el proyecto"}); Object.assign(EN,{goEmp:"Choose my unit",goSee:"View the residence"});
 Object.assign(ES,{dbT1:"Listo para vivir",dbS1:"Mariscal · a 150 m de la playa",dbT2:"En obra · entrega sep/2028",dbS2:"Canto Grande · última losa, oct/2026"}); Object.assign(EN,{dbT1:"Ready to move in",dbS1:"Mariscal · 150 m from the beach",dbT2:"Under construction · Sep 2028",dbS2:"Canto Grande · top slab poured, Oct 2026"});
