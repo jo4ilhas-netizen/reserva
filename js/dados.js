@@ -24,23 +24,17 @@ window.EMPREENDIMENTOS = {
     diferenciais: ["Piscina, 2 salões de festas e espaço kids", "Elevador inteligente integrado à Alexa", "Vagas com ponto para carro elétrico", "Box de praia espaçoso", "Persiana integrada", "Piso vinílico nas áreas íntimas"],
     hero: "img/mariscal-fachada.jpg",
     galeria: [
-      ["img/mariscal-lazer/fachada.jpg", "Fachada do Reserva Mariscal, na Rua Andaluzita"],
-      ["img/mariscal-lazer/piscina.jpg", "Piscina com deck de madeira e espreguiçadeiras"],
-      ["img/mariscal-lazer/deck-gourmet.jpg", "Deck da piscina ligado ao espaço gourmet"],
-      ["img/mariscal-lazer/gourmet.jpg", "Espaço gourmet com cozinha completa e churrasqueira"],
-      ["img/mariscal-lazer/gourmet-piscina.jpg", "Espaço gourmet com a piscina ao fundo"],
-      ["img/mariscal-lazer/gourmet-ilha.jpg", "Ilha do espaço gourmet, aberta para o deck"],
-      ["img/mariscal-lazer/gourmet-cozinha.jpg", "Cozinha do espaço gourmet"],
+      ["img/mariscal-lazer/fachada-drone.jpg", "Fachada do Reserva Mariscal, na Rua Andaluzita"],
       ["img/mariscal-lazer/salao-jogos.jpg", "Salão de festas com mesa de sinuca e churrasqueira"],
+      ["img/mariscal-lazer/piscina.jpg", "Piscina com deck de madeira e espreguiçadeiras"],
+      ["img/mariscal-lazer/gourmet.jpg", "Espaço gourmet com cozinha completa"],
+      ["img/mariscal-lazer/deck-gourmet.jpg", "Deck da piscina ligado ao espaço gourmet"],
+      ["img/mariscal-lazer/piscina-cima.jpg", "Piscina e área de lazer vistas do alto"],
       ["img/mariscal-lazer/hall.jpg", "Hall de entrada"],
-      ["img/mariscal-lazer/piscina-deck.jpg", "Piscina e sofá externo"],
       ["img/cob302-living.jpg", "Cobertura 302 decorada · living"],
-      ["img/cob302-cozinha.jpg", "Cobertura 302 decorada · cozinha e estar"],
-      ["img/mariscal-praia-2min.jpg", "Da porta até a areia em 2 minutos"],
-      ["img/cob302-porta.jpg", "Hall dos apartamentos"],
-      ["img/mariscal-calcadao.jpg", "A orla, com calçadão, ciclovia e restinga"],
-      ["img/mariscal-aerea.jpg", "Praia de Mariscal vista do alto"],
-      ["img/mariscal-orla.jpg", "Verão no Mariscal"]
+      ["img/mariscal-lazer/cob302-hidro.jpg", "Cobertura 302 decorada · terraço com hidromassagem"],
+      ["img/mariscal-lazer/predio-mar.jpg", "O Reserva Mariscal com o mar ao fundo"],
+      ["img/mariscal-lazer/localizacao-praia.jpg", "A 150 metros da Praia de Mariscal"]
     ],
     andares: { 1: "Garden", 2: "Tipo", 3: "Duplex" },
     unidades: [
@@ -85,15 +79,16 @@ window.EMPREENDIMENTOS = {
     diferenciais: ["Rooftop com piscina climatizada panorâmica", "Prainha infantil e SPA", "Salão gourmet mobiliado pela 4 Elementos", "Churrasqueira a carvão e terraço com vista do pôr do sol", "Mini market 24 h só para moradores", "Elevador inteligente integrado à Alexa", "Todas as vagas preparadas para carro elétrico", "Reaproveitamento da água da chuva", "Box de praia e banheiro no hall"],
     hero: "img/araucaria-fachada.jpg",
     galeria: [
-      ["img/araucaria-piscina.jpg", "Rooftop com piscina e vista para os dois mares"],
-      ["img/araucaria-salao.jpg", "Salão gourmet"],
-      ["img/araucaria-fachada.jpg", "Fachada"],
-      ["img/peninsula-dia.jpg", "A península, com mar aberto de um lado e a baía do outro"],
-      ["img/canto-grande.jpg", "Canto Grande e a baía"],
-      ["img/canto-grande-trapiche.jpg", "O trapiche do Canto Grande, no mar de dentro"],
-      ["img/canto-grande-morro.jpg", "Barcos, pedras e mata no Canto Grande"],
-      ["img/mariscal-praia.jpg", "Praia do Mariscal, a 3 minutos"],
-      ["img/peninsula-dois-mares.jpg", "A península entre os dois mares"]
+      ["img/araucaria/fachada-frontal.jpg", "Fachada do Reserva Araucária, na Avenida Araucária"],
+      ["img/araucaria-piscina.jpg", "Rooftop com piscina e vista para o mar"],
+      ["img/araucaria-salao.jpg", "Salão gourmet do rooftop"],
+      ["img/araucaria/terraco.jpg", "Terraço da cobertura no fim da tarde"],
+      ["img/araucaria/fachada-noturna.jpg", "Entrada do prédio à noite"],
+      ["img/araucaria/flat-living.jpg", "Flat · living e cozinha"],
+      ["img/araucaria/2s-living.jpg", "Apartamento de 2 suítes · living"],
+      ["img/araucaria/cob-living.jpg", "Cobertura · living"],
+      ["img/araucaria/rooftop-planta.jpg", "Planta do rooftop"],
+      ["img/araucaria/fachada-rua.jpg", "O prédio visto da avenida"]
     ],
     andares: { 3: "3º andar", 4: "4º andar", 5: "5º andar", 6: "6º · coberturas e rooftop" },
     unidades: [
@@ -156,23 +151,30 @@ window.CONTATO = { comercial: "554797326550", corretores: {} };
    ===================================================================== */
 window.VIDEOS = {
   home: [
+    { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", file: "video/paulo-34-anos.mp4", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
     { t: "Institucional", d: "Quem somos e como construímos", drive: "1KBSSZdyuYS20BcFX-YbChh4KfhFp6Vxm", poster: "img/video/v-institucional.jpg" },
+    { t: "Trilha do Morro do Macaco", d: "Uma subida curta até a vista dos dois mares", file: "video/trilha-macaco.mp4", poster: "img/video/n-trilha-macaco.jpg", vertical: true },
     { t: "Depoimento de cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" },
     { t: "O condomínio", d: "Um tour pelo Reserva Mariscal com o comercial", drive: "1pHbD1FZrZFjN3WgfqPJFUENhCOWPwlk8", poster: "img/video/v-condominio.jpg" },
-    { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/video/v-pordosol.jpg" },
-    { t: "Mirante do Morro do Macaco", d: "A vista dos dois mares", drive: "1OD8884-YhTEJO6sFmIm2fBo0Tgfqygmy", poster: "img/video/v-mirante.jpg" }
+    { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/video/v-pordosol.jpg" }
   ],
   mariscal: [
-    { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", drive: "1hqq7pbJG9AjwK6x71E5A94f_QJ5f8pGT", poster: "img/video/v-dec302.jpg" },
+    { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", file: "video/apt-302.mp4", poster: "img/video/n-apt-302.jpg", vertical: true },
+    { t: "Cobertura 304", d: "Unidade disponível", file: "video/apt-304.mp4", poster: "img/video/n-apt-304.jpg", vertical: true },
     { t: "Garden 102", d: "Unidade disponível", drive: "1PZbiUbIaAF0ARt0bi-tB_E06j4nalsxw", poster: "img/video/v-g102.jpg" },
     { t: "Tipo 203", d: "Unidade disponível", drive: "1yoapc9g7XnuePxnmyigBpC9xG6-zedVL", poster: "img/video/v-t203.jpg" },
-    { t: "Cobertura 304", d: "Unidade disponível", drive: "1pcWJEVKMTuVNt-IpuUKqb7QmOP_yvUoy", poster: "img/video/v-c304.jpg" },
+    { t: "Praia do Mariscal, Bandeira Azul", d: "O que a certificação avalia na praia em frente", file: "video/bandeira-azul.mp4", poster: "img/video/n-bandeira-azul.jpg", vertical: true },
+    { t: "Para corretores", d: "O prédio apresentado em um minuto", file: "video/corretores.mp4", poster: "img/video/n-corretores.jpg", vertical: true },
     { t: "Praia do Mariscal de drone", d: "150 m da porta até a areia", drive: "16KM3EDgscSR57UkKkCvX-vt9qS71emK5", poster: "img/video/v-drone.jpg" },
     { t: "Depoimento de cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" }
   ],
   araucaria: [
     { t: "Comentado pelo construtor", d: "O projeto explicado por quem constrói", drive: "15rGJlGOldrWcRQHTy2GPOD8Nl_1JrxVr", poster: "img/video/v-construtor.jpg" },
     { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", drive: "1KLJcP-lHmnHBBzb2F7qh76HiHYsG4alP", poster: "img/video/v-plantas.jpg" },
+    { t: "O decorado, pela Voo Arquitetura", d: "Como o projeto de interiores foi pensado", file: "video/voo-arq.mp4", poster: "img/video/n-voo-arq.jpg", vertical: true },
+    { t: "No escritório da Voo", d: "A escolha dos materiais do decorado", file: "video/escritorio-voo.mp4", poster: "img/video/n-escritorio-voo.jpg", vertical: true },
+    { t: "Depoimento · Jessica Thomazoni", d: "Corretora", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true },
+    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.jpg", vertical: true },
     { t: "Localização", d: "Entre dois mares", drive: "1aayxbgXp9HInp8da40K0PtEHQtCN47bq", poster: "img/video/v-localizacao.jpg" },
     { t: "Canto Grande ao pôr do sol", d: "A vista do terraço", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/video/v-pordosol.jpg" }
   ],
@@ -184,7 +186,38 @@ window.VIDEOS = {
     { t: "Laje tipo 01 · abr/2026", d: "Concretagem", drive: "1zVxh2MzBe1KO5ImwTmJxjylaOqHYB_n3", poster: "img/video/obra-tipo01.jpg" },
     { t: "Laje tipo 02", d: "Concretagem", drive: "1H2_i5JKIq918Ny7oPxwDIkhwg6VM7lHo", poster: "img/video/obra-tipo02.jpg" },
     { t: "Laje tipo 03", d: "Concretagem", file: "video/laje-tipo-03.mp4", poster: "img/video/laje-tipo-03.jpg", vertical: true },
-    { t: "Laje do rooftop e piscina", d: "Concretagem", file: "video/laje-rooftop.mp4", poster: "img/video/laje-rooftop.jpg", vertical: true },
-    { t: "Cobertura · out/2026", d: "Última concretagem, vista de drone", drive: "1kAOxsPCSKsTQxYwGq7tLns2I4Jft-oKZ", poster: "img/video/obra-cobertura.jpg" }
+    { t: "Laje do rooftop e piscina", d: "Última concretagem", file: "video/laje-rooftop.mp4", poster: "img/video/laje-rooftop.jpg", vertical: true },
+    { t: "O decorado", d: "O que falta para a entrega", file: "video/decorado-entrega.mp4", poster: "img/video/n-decorado-entrega.jpg", vertical: true }
+  ]
+};
+
+/* Evolução da obra do Araucária (página araucaria.html).
+   COMO ATUALIZAR TODO MÊS:
+   1. "atual" = o mês que o site mostra como hoje (ex.: "jan/27").
+   2. "data" = dia da atualização.
+   3. Se o % real do mês sair diferente do previsto, troque o número desse mês em "curva".
+   4. Ajuste as etapas (pct 0 a 100, ou null quando está em andamento sem % medido) e o "destaque".
+   Fonte: cronograma físico-financeiro da obra (percentual acumulado, sem valores em reais). */
+window.OBRA = {
+  atual: "dez/26",
+  data: "12/12/2026",
+  chaves: "set/2028",
+  destaque: "A laje reduzida da cobertura será concretada em 18/12/2026. Em janeiro começa a estrutura da caixa d’água.",
+  curva: [
+    ["mai/25",0.6],["jun/25",0.6],["jul/25",2.2],["ago/25",4.4],["set/25",5.9],["out/25",8.3],["nov/25",9.5],["dez/25",11.9],
+    ["jan/26",12.9],["fev/26",14.1],["mar/26",15.4],["abr/26",17.6],["mai/26",18.9],["jun/26",21.2],["jul/26",22.9],["ago/26",25.2],["set/26",27.3],["out/26",29.8],["nov/26",32.1],["dez/26",34.1],
+    ["jan/27",37.3],["fev/27",41.7],["mar/27",46.3],["abr/27",51.5],["mai/27",56.1],["jun/27",59.2],["jul/27",62.7],["ago/27",65.9],["set/27",69.1],["out/27",71.5],["nov/27",74.4],["dez/27",75.9],
+    ["jan/28",79.8],["fev/28",83.9],["mar/28",86.9],["abr/28",89.7],["mai/28",92.6],["jun/28",94.4],["jul/28",99.8],["ago/28",99.9],["set/28",100]
+  ],
+  etapas: [
+    ["Instalação do canteiro", 100, "mai a jun/2025"],
+    ["Terraplanagem", 100, "jun a set/2025"],
+    ["Fundações e sistema sanitário", 100, "jul a out/2025"],
+    ["Estrutura", 94, "ago/2025 a fev/2027 · laje reduzida em 18/12"],
+    ["Alvenaria", null, "desde abr/2026 · tipo 2 fecha em 18/12"],
+    ["Contrapiso", 0, "fev a ago/2027"],
+    ["Revestimentos e gesso", 0, "mar a out/2027"],
+    ["Fachadas e pintura", 0, "abr a nov/2027"],
+    ["Telhado", 0, "nov/2027"]
   ]
 };
