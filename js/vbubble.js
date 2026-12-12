@@ -3,7 +3,7 @@
 (function(){
   try{ if(localStorage.getItem("rm-vb-off2")) return; }catch(e){}
   const L=()=>({es:"es",en:"en"}[(document.documentElement.lang||"pt").slice(0,2)]||"pt");
-  const LIST=[
+  const LIST=window.VBUBBLES||[
     {id:"casa",file:"video/sua-casa.mp4",poster:"img/video/sua-casa.jpg",from:1,to:9,sound:true,
      T:{pt:["Sua casa, seu refúgio","Com som"],es:["Tu casa, tu refugio","Con sonido"],en:["Your home, your retreat","With sound"]},
      cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"vídeo Sua casa, seu refúgio"},
@@ -19,7 +19,7 @@
     const vid=b.querySelector("video");
     vid.addEventListener("timeupdate",()=>{ if(vid.currentTime>V.to) vid.currentTime=V.from; });
     b.querySelector(".vb-open").onclick=()=>{ const l=L(); vid.pause();
-      window.openVideo&&window.openVideo({file:V.file,t:V.T[l][0],vertical:true,sound:V.sound,wa:V.wa,waT:V.cta[l]}); };
+      window.openVideo&&window.openVideo(V.file?{file:V.file,t:V.T[l][0],vertical:true,sound:V.sound,wa:V.wa,waT:V.cta[l]}:{drive:V.drive,t:V.T[l][0],wa:V.wa,waT:V.cta[l]}); };
     b.addEventListener("mouseenter",()=>expand(b,0)); b.addEventListener("mouseleave",()=>shrink());
     return {b,vid,V};
   });
@@ -31,8 +31,8 @@
   let tm;
   function expand(b,ms){ clearTimeout(tm); dock.classList.add("exp"); bubs.forEach(o=>o.b.classList.toggle("mini",o.b!==b)); b.classList.add("big"); bubs.forEach(o=>{ if(o.b!==b) o.b.classList.remove("big"); }); if(ms) tm=setTimeout(shrink,ms); }
   function shrink(){ clearTimeout(tm); dock.classList.remove("exp"); bubs.forEach(o=>{ o.b.classList.add("mini"); o.b.classList.remove("big"); }); }
-  setTimeout(()=>bubs.forEach(({vid,V})=>{ vid.src=V.file; vid.currentTime=V.from; vid.play().catch(()=>{}); }),4000);
-  const hero=document.querySelector(".hero,header.hero,#top");
+  setTimeout(()=>bubs.forEach(({vid,V})=>{ if(!V.file) return; vid.src=V.file; vid.currentTime=V.from; vid.play().catch(()=>{}); }),4000);
+  const hero=document.querySelector(".hero,header.hero,.e-hero,#top");
   const rib=document.getElementById("ribbon");
   let intro=false;
   const show=()=>{ const on=scrollY > (hero?hero.offsetHeight*.6:400); dock.classList.toggle("on", on);

@@ -153,17 +153,18 @@ window.VIDEOS = {
   home: [
     { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", file: "video/paulo-34-anos.mp4", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
     { t: "Institucional", d: "Quem somos e como construímos", drive: "1KBSSZdyuYS20BcFX-YbChh4KfhFp6Vxm", poster: "img/video/v-institucional.jpg" },
-    { t: "Trilha do Morro do Macaco", d: "Uma subida curta até a vista dos dois mares", file: "video/trilha-macaco.mp4", poster: "img/video/n-trilha-macaco.jpg", vertical: true },
+    { t: "Praias com Bandeira Azul", d: "O que a certificação avalia em Bombinhas", file: "video/bandeira-azul.mp4", poster: "img/video/n-bandeira-azul.jpg", vertical: true },
+    { t: "Trilha do Morro do Macaco", d: "A subida até a vista dos dois mares", file: "video/trilha-macaco.mp4", poster: "img/video/n-trilha-macaco.jpg", vertical: true },
+    { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/video/v-pordosol.jpg" },
     { t: "Depoimento de cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" },
-    { t: "O condomínio", d: "Um tour pelo Reserva Mariscal com o comercial", drive: "1pHbD1FZrZFjN3WgfqPJFUENhCOWPwlk8", poster: "img/video/v-condominio.jpg" },
-    { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/video/v-pordosol.jpg" }
+    { t: "Depoimento · Jessica Thomazoni", d: "Corretora", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true },
+    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.jpg", vertical: true }
   ],
   mariscal: [
     { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", file: "video/apt-302.mp4", poster: "img/video/n-apt-302.jpg", vertical: true },
     { t: "Cobertura 304", d: "Unidade disponível", file: "video/apt-304.mp4", poster: "img/video/n-apt-304.jpg", vertical: true },
     { t: "Garden 102", d: "Unidade disponível", drive: "1PZbiUbIaAF0ARt0bi-tB_E06j4nalsxw", poster: "img/video/v-g102.jpg" },
     { t: "Tipo 203", d: "Unidade disponível", drive: "1yoapc9g7XnuePxnmyigBpC9xG6-zedVL", poster: "img/video/v-t203.jpg" },
-    { t: "Praia do Mariscal, Bandeira Azul", d: "O que a certificação avalia na praia em frente", file: "video/bandeira-azul.mp4", poster: "img/video/n-bandeira-azul.jpg", vertical: true },
     { t: "Para corretores", d: "O prédio apresentado em um minuto", file: "video/corretores.mp4", poster: "img/video/n-corretores.jpg", vertical: true },
     { t: "Praia do Mariscal de drone", d: "150 m da porta até a areia", drive: "16KM3EDgscSR57UkKkCvX-vt9qS71emK5", poster: "img/video/v-drone.jpg" },
     { t: "Depoimento de cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" }
@@ -173,10 +174,7 @@ window.VIDEOS = {
     { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", drive: "1KLJcP-lHmnHBBzb2F7qh76HiHYsG4alP", poster: "img/video/v-plantas.jpg" },
     { t: "O decorado, pela Voo Arquitetura", d: "Como o projeto de interiores foi pensado", file: "video/voo-arq.mp4", poster: "img/video/n-voo-arq.jpg", vertical: true },
     { t: "No escritório da Voo", d: "A escolha dos materiais do decorado", file: "video/escritorio-voo.mp4", poster: "img/video/n-escritorio-voo.jpg", vertical: true },
-    { t: "Depoimento · Jessica Thomazoni", d: "Corretora", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true },
-    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.jpg", vertical: true },
-    { t: "Localização", d: "Entre dois mares", drive: "1aayxbgXp9HInp8da40K0PtEHQtCN47bq", poster: "img/video/v-localizacao.jpg" },
-    { t: "Canto Grande ao pôr do sol", d: "A vista do terraço", drive: "1mk6eB9wwofCF9xutcGIFVWR7KiS1Ik-e", poster: "img/video/v-pordosol.jpg" }
+    { t: "Localização", d: "Entre dois mares", drive: "1aayxbgXp9HInp8da40K0PtEHQtCN47bq", poster: "img/video/v-localizacao.jpg" }
   ],
   obra: [
     { t: "Início da obra · jul/2025", d: "Concreto da hélice", drive: "1nmwC8w5_5GTObkZEdWkc4Rcs68g1DEV-", poster: "img/video/obra-helice.jpg" },
