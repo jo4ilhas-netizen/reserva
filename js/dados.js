@@ -77,7 +77,7 @@ window.EMPREENDIMENTOS = {
       ["Incorporação", "R2-46.545 · patrimônio de afetação"]
     ],
     diferenciais: ["Rooftop com piscina climatizada panorâmica", "Prainha infantil e SPA", "Salão gourmet mobiliado pela 4 Elementos", "Churrasqueira a carvão e terraço com vista do pôr do sol", "Mini market 24 h só para moradores", "Elevador inteligente integrado à Alexa", "Todas as vagas preparadas para carro elétrico", "Reaproveitamento da água da chuva", "Box de praia e banheiro no hall"],
-    hero: "img/araucaria-fachada.jpg",
+    hero: "img/araucaria/fachada-frontal.jpg",
     galeria: [
       ["img/araucaria/fachada-frontal.jpg", "Fachada do Reserva Araucária, na Avenida Araucária"],
       ["img/araucaria-piscina.jpg", "Rooftop com piscina e vista para o mar"],
