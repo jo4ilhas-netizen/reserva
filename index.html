@@ -249,7 +249,7 @@
   <div class="wrap day-inner">
     <div class="day-visual">
       <div class="scene has-pen" aria-hidden="true">
-        <div class="sky"></div><div class="stars"></div><div class="sun"></div><div class="pen"><img src="img/peninsula-dia-circulo.jpg" alt="" loading="lazy"><i class="pen-warm"></i><i class="pen-glow"></i></div><img class="ss-real" src="img/por-do-sol-circulo.jpg" alt="" loading="lazy">
+        <div class="sky"></div><div class="stars"></div><div class="sun"></div><div class="pen"><img src="img/peninsula-dia-circulo.jpg" alt="" loading="lazy"><i class="pen-warm"></i><i class="pen-glow"></i></div><img class="ss-real" src="img/por-do-sol-circulo.jpg" alt="" loading="lazy"><img class="ss-real sr-real" src="img/nascer-do-sol-circulo.jpg" alt="" loading="lazy">
         <div class="islands"><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 L40 40 Q70 22 100 38 L140 60Z M220 60 Q250 20 290 30 Q320 36 350 60Z" fill="var(--isl,#3E5A6E)"/></svg></div>
         <div class="sea"></div><div class="sand"></div>
       </div>
@@ -645,6 +645,7 @@ function onDayScroll(){
   day.style.setProperty("--pen-f", `brightness(${L(A.br,B.br)}) saturate(${L(A.sat,B.sat)})`);
   day.style.setProperty("--pen-w", mix(A.w,B.w,k)); day.style.setProperty("--pen-wa", L(A.wa,B.wa)); day.style.setProperty("--pen-gl", L(A.gl,B.gl));
   day.style.setProperty("--sun-y", (36-24*Math.sin(Math.PI*sk))+"%");
+  day.style.setProperty("--sr-o", t<8.6?1 : t<9.6?1-(t-8.6) : 0); /* nascer do sol real na Praia de Mariscal */
   day.style.setProperty("--ss-o", t<17.6?0 : t<18.5?(t-17.6)/0.9 : t<20.3?1 : Math.max(0,1-(t-20.3)/0.9)); /* pôr do sol real na baía do Canto Grande */
   day.style.setProperty("--sun-o", t>19 ? Math.max(0,1-(t-19)/0.9) : 1); /* depois do pôr do sol, o sol some atrás da baía */
   const hh=Math.floor(t), mm=Math.round((t-hh)*60/5)*5;
