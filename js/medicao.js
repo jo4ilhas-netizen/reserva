@@ -50,9 +50,19 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1" };
     }
     return origOpen.apply(window, arguments);
   };
+  const pag = () => (location.pathname.split("/").pop() || "index.html").replace(".html", "");
   document.addEventListener("click", e => {
-    const a = e.target.closest("a[href*='#espelho'], .emp-go");
+    const t = e.target;
+    const a = t.closest("a[href*='#espelho'], .emp-go");
     if (a) rmTrack("escolher_unidade", { destino: a.getAttribute("href") });
+    const u = t.closest("[data-un]");
+    if (u) rmTrack("ver_unidade", { unidade: u.dataset.un, empreendimento: pag() });
+    const ig = t.closest("a[href*='instagram.com']");
+    if (ig) rmTrack("instagram", { perfil: ig.getAttribute("href").split("instagram.com/")[1] || "" });
+    const lg = t.closest("[data-lang]");
+    if (lg) rmTrack("idioma", { idioma: lg.dataset.lang });
+    const vb = t.closest(".vbub");
+    if (vb && t.closest(".vb-open")) rmTrack("balao_video", { balao: vb.dataset.id, pagina: pag() });
   });
   document.addEventListener("play", e => {
     if (e.target.tagName === "VIDEO") rmTrack("video", { arquivo: (e.target.currentSrc || "").split("/").pop() });
