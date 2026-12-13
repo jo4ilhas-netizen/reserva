@@ -30,11 +30,11 @@ window.EMPREENDIMENTOS = {
       ["img/mariscal-cond/04-hall.jpg", "Hall de entrada"],
       ["img/mariscal-cond/05-hall-estar.jpg", "Hall com estar e acesso aos elevadores"],
       ["img/mariscal-cond/06-gourmet.jpg", "Espaço gourmet no térreo, aberto para o deck"],
-      ["img/mariscal-cond/07-gourmet-mesa.jpg", "Espaço gourmet com cozinha completa e mesa de jantar"],
+      ["img/mariscal-cond/07-gourmet-cozinha.jpg", "Cozinha do espaço gourmet com churrasqueira"],
       ["img/mariscal-cond/08-deck.jpg", "Deck que liga o espaço gourmet à piscina"],
       ["img/mariscal-cond/09-piscina.jpg", "Piscina com deck de madeira no térreo"],
       ["img/mariscal-cond/10-festas.jpg", "Salão de festas com mesa de sinuca"],
-      ["img/mariscal-cond/11-festas-cozinha.jpg", "Salão de festas com cozinha e bancada"],
+      ["img/mariscal-cond/11-festas-mesa.jpg", "Salão de festas com mesa de jantar"],
       ["img/mariscal-cond/12-kids.jpg", "Espaço kids"],
       ["img/mariscal-cond/13-predio-mar.jpg", "O Reserva Mariscal com o mar ao fundo"]
     ],
