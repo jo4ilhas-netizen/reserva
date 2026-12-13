@@ -201,6 +201,8 @@
 
   document.getElementById("hs").innerHTML = h;
 
+  /* Catálogos em PDF. O do Mariscal entra quando houver versão sem o mapa de vagas e sem a página de condições. */
+  const CAT = { araucaria: { pt: "docs/catalogo-reserva-araucaria.pdf", es: "docs/catalogo-reserva-araucaria-es.pdf" } };
   const prazo = { mariscal: "Pronto para morar · entregue em 2023", araucaria: "Em obras · entrega prevista para setembro de 2028" };
   const perto = { mariscal: "A 150 metros da Praia de Mariscal, cerca de 2 minutos a pé.", araucaria: "No Canto Grande, a 3 minutos a pé das praias dos dois lados da península." };
 
@@ -215,6 +217,7 @@
         <p class="hs-addr">${esc(D.endereco)}</p>
         <div class="hs-nums">${D.numeros.map(x => `<div><b>${x[0]}${x[1] ? "<small style='font-size:.5em'> " + x[1] + "</small>" : ""}</b><span>${esc(x[2])}</span></div>`).join("")}</div>
         <ul class="hs-dif">${D.diferenciais.slice(0,6).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        ${CAT[k] ? `<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem"><a class="hs-wa" href="${CAT[k].pt}" target="_blank" rel="noopener" data-cat="${k}">Baixar o catálogo (PDF)</a>${CAT[k].es ? `<a class="hs-btn2" style="padding:.6rem 1.1rem" href="${CAT[k].es}" target="_blank" rel="noopener" data-cat="${k}-es">Catálogo en español</a>` : ""}</div>` : ""}
       </div></div>`;
 
     const L = livres(k), by = {};
