@@ -717,3 +717,6 @@ h1,h2,h3,.hero h1{text-wrap:balance}.emp-body{display:flex;flex-direction:column
 .blink-act{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.8rem}
 .blink-note{font-size:.82rem;color:var(--muted);margin:.8rem 0 0}
 @media (max-width:640px){.blink-form{grid-template-columns:1fr}}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.hero-vid.on{opacity:1}
+.hero.vid-on h1,.hero.vid-on .hero-go{text-shadow:0 2px 28px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.35)}

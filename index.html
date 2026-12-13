@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=49">
+<link rel="stylesheet" href="css/site.css?v=50">
 </head>
 <body>
 
@@ -54,6 +54,7 @@
   <div class="hero-bg on" role="img" aria-label="Península do Canto Grande ao pôr do sol, entre a baía e o mar aberto" data-cap="heroC1"></div>
   <div class="hero-bg" role="img" aria-label="Península do Canto Grande de dia, entre a baía e o mar aberto" data-cap="heroC2" data-d="img/peninsula-dia.jpg" data-m="img/peninsula-dia-mobile.jpg"></div>
   <div class="hero-bg" role="img" aria-label="Praia de Mariscal vista do alto" data-cap="heroC3" data-d="img/mariscal-costao.jpg" data-m="img/mariscal-costao-mobile.jpg"></div>
+  <video class="hero-vid" id="heroVid" muted playsinline preload="none" aria-hidden="true"></video>
   <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   <p class="hero-cap" id="heroCap" data-i18n="heroC1">Península do Canto Grande ao pôr do sol</p>
   <div class="hero-tint" id="heroTint"></div>
@@ -81,7 +82,7 @@
       <a class="db" href="mariscal.html"><img src="img/mariscal-fachada.jpg" alt="Fachada do Reserva Mariscal, na Praia de Mariscal em Bombinhas" loading="lazy"><span class="db-tag" data-i18n="dbT1">Pronto para morar</span><span class="db-cap"><b>Reserva Mariscal</b><small data-i18n="dbS1">Mariscal · 150 m da praia</small><i></i></span></a>
       <a class="db" href="araucaria.html"><img src="img/araucaria-concretagem.jpg" alt="Obra do Reserva Araucária no Canto Grande" loading="lazy"><span class="db-tag live" data-i18n="dbT2">Em obra · entrega set/2028</span><span class="db-cap"><b>Reserva Araucária</b><small data-i18n="dbS2">Canto Grande · 3 min a pé do mar</small><i></i></span></a>
     </div>
-    <p class="man-sub" data-i18n-html="manSub">O Reserva Mariscal foi construído com capital próprio e só abriu as vendas depois da entrega das chaves. Cada unidade tem matrícula individualizada, e quem comprou já está escriturando. O Reserva Araucária, em obra no Canto Grande, tem registro de incorporação R2-46.545 e patrimônio de afetação, ou seja, o dinheiro da obra fica separado das contas da construtora. <span class="nArV"></span> dos <span class="nArT"></span> apartamentos já foram vendidos.</p>
+    <p class="man-sub" data-i18n-html="manSub">Primeiro a obra, depois a venda. Assim nasceu o Reserva Mariscal, erguido com capital próprio e entregue com matrícula individual em cada unidade. O Reserva Araucária, no Canto Grande, tem incorporação registrada (R2-46.545) e patrimônio de afetação, que mantém o dinheiro da obra separado.</p>
     <div class="stats">
       <div><b>2 min</b><span data-i18n="st1">a pé até a praia</span></div>
       <div><b id="statSold">—</b><span data-i18n="st2">apartamentos vendidos</span></div>
@@ -842,6 +843,7 @@ Object.assign(ES,{manSub:"Reserva Mariscal tiene matrícula individual por unida
 Object.assign(EN,{manSub:"Every unit at Reserva Mariscal has its own registered title, and buyers are already signing their deeds. Reserva Araucária, under construction in Canto Grande, holds incorporation registry R2-46.545 and a ring-fenced project fund, which keeps the construction money apart from the company's accounts. <span class=\"nArV\"></span> of the <span class=\"nArT\"></span> apartments are already sold."});
 Object.assign(ES,{manP:"Un edificio entregado en Mariscal. <span>Otro en obra en Canto Grande.</span>",manSub:"Reserva Mariscal se construyó con capital propio y abrió las ventas recién después de la entrega de llaves. Cada unidad tiene matrícula individual, y quien compró ya está escriturando. Reserva Araucária, en obra en Canto Grande, tiene registro de incorporación R2-46.545 y patrimonio de afectación, que mantiene el dinero de la obra separado de las cuentas de la empresa. Ya se vendieron <span class=\"nArV\"></span> de los <span class=\"nArT\"></span> departamentos.",oppP:"Penthouse dúplex en Reserva Mariscal, entregado decorado y amueblado. El proyecto es del estudio de la arquitecta Fernanda Conssoni y los muebles sueltos son de 4 Elementos. Recibe la llave y disfruta la temporada, para vivir o alquilar.",dc4s:"Tipo 01 · 41,50 m² · 1 cochera. El flat armado tal como va a quedar, para ver el tamaño real antes de comprar en pozo. Abre para visitas el 21 de diciembre.",crP:"Proyecto",crM:"Mobiliario",crMs:"Muebles sueltos"});
 Object.assign(EN,{manP:"One building delivered in Mariscal. <span>Another rising in Canto Grande.</span>",manSub:"Reserva Mariscal was built with the company's own capital and went on sale only after completion. Every unit has its own registered title, and buyers are already signing their deeds. Reserva Araucária, under construction in Canto Grande, holds incorporation registry R2-46.545 and a ring-fenced project fund, which keeps the construction money apart from the company's accounts. <span class=\"nArV\"></span> of the <span class=\"nArT\"></span> apartments are already sold.",oppP:"Duplex penthouse at Reserva Mariscal, delivered decorated and furnished. Interior design by architect Fernanda Conssoni's studio, loose furniture by 4 Elementos. Get the keys and enjoy the season, to live in or to rent out.",dc4s:"Type 01 · 41.50 m² · 1 parking space. The flat set up exactly as it will be, so you can see the real size before buying off-plan. Open for visits on December 21.",crP:"Design",crM:"Furniture",crMs:"Loose furniture"});
+Object.assign(ES,{manSub:"Primero la obra, después la venta. Así nació Reserva Mariscal, levantado con capital propio y entregado con matrícula individual en cada unidad. Reserva Araucária, en Canto Grande, tiene incorporación registrada (R2-46.545) y patrimonio de afectación, que mantiene separado el dinero de la obra."}); Object.assign(EN,{manSub:"First we build, then we sell. That is how Reserva Mariscal began, built with our own capital and delivered with an individual registered title for every unit. Reserva Araucária, in Canto Grande, has a registered incorporation (R2-46.545) and a ring-fenced project fund that keeps the construction money separate."});
 Object.assign(ES,{tl1:"<b>2021</b>Llegamos a Bombinhas y empezamos la obra de Reserva Mariscal, en Rua Andaluzita, a 150 m de la playa.",tl2:"<b>2023</b>Reserva Mariscal entregado y abierto a la venta, con amenities equipados y decorado por 4 Elementos. La unidad 201 fue el primer decorado."});
 Object.assign(EN,{tl1:"<b>2021</b>We arrived in Bombinhas and started building Reserva Mariscal, on Rua Andaluzita, 150 m from the beach.",tl2:"<b>2023</b>Reserva Mariscal delivered and opened for sale, with furnished amenities decorated by 4 Elementos. Unit 201 was the first show unit."});
 Object.assign(ES,{nmH:"Quien tiene un Reserva sabe lo que tiene.",nmCap:"La puerta de un departamento del Reserva Mariscal, abierta por Jonatan Veríssimo, gerente comercial.",nm1:"El nombre Reserva nació de las ganas de llevar a Bombinhas algo que todavía no existía, uniendo naturaleza, arte y terminaciones que elegiríamos para nuestra propia casa. Reserva es también lo que se guarda. Bombinhas guarda más del 70% de su territorio como área de preservación, y es en ese lugar donde construimos.",nm2:"Para cada parte del proyecto llamamos a quien es referencia en lo que hace. La arquitectura de Araucária es de Cibeli Spolti. Los decorados llevan la firma de Voo Arquitetura y de la arquitecta Fernanda Conssoni, con muebles de 4 Elementos. Y cada edificio tiene pocas unidades, 14 en Mariscal y 30 en Araucária, a pocos minutos a pie de la playa."});
@@ -882,7 +884,16 @@ Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Ma
   const go=()=>{ slides[i].classList.remove("on"); dots[i]&&dots[i].classList.remove("on"); i=(i+1)%slides.length; load(slides[(i+1)%slides.length]); slides[i].classList.add("on"); dots[i]&&dots[i].classList.add("on"); cap.dataset.i18n=slides[i].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",(ES[cap.dataset.i18n]||""),(EN[cap.dataset.i18n]||"")); };
   const start=()=>{ if(!timer) timer=setInterval(()=>{ if(scrollY<innerHeight) go(); },9000); };
   const stop=()=>{ clearInterval(timer); timer=null; };
-  addEventListener("load",()=>{ load(slides[1]); start(); });
+  /* Vídeo de abertura (Mariscal de drone). Toca uma vez e depois as fotos seguem. Pula em conexão lenta ou economia de dados. */
+  const hv=document.getElementById("heroVid"), cn=navigator.connection||{};
+  const useVid=hv && !cn.saveData && !/(^|-)(2g|3g)$/.test(cn.effectiveType||"");
+  const after=()=>{ if(!hv) return; hv.classList.remove("on"); hv.parentNode.classList.remove("vid-on"); setTimeout(()=>{ cap.dataset.i18n=slides[0].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",ES[cap.dataset.i18n]||"",EN[cap.dataset.i18n]||""); },400); load(slides[1]); start(); };
+  if(useVid){
+    hv.poster=mob?"img/hero-mariscal-poster-m.jpg":"img/hero-mariscal-poster.jpg"; hv.src=mob?"video/hero-mariscal-m.mp4":"video/hero-mariscal.mp4";
+    hv.addEventListener("playing",()=>{ hv.classList.add("on"); hv.parentNode.classList.add("vid-on"); cap.dataset.i18n="heroC3"; cap.textContent=tr(PT.heroC3,ES.heroC3,EN.heroC3); },{once:true});
+    hv.addEventListener("ended",after,{once:true}); hv.addEventListener("error",after,{once:true});
+    hv.play().catch(after);
+  } else addEventListener("load",()=>{ load(slides[1]); start(); });
   document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
 })();
 Object.assign(PT,{heroC1:"Península do Canto Grande ao pôr do sol",heroC2:"Canto Grande, entre a baía e o mar aberto",heroC3:"Praia de Mariscal vista do alto"});
