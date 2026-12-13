@@ -178,7 +178,7 @@ window.VIDEOS = {
     { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", drive: "1KLJcP-lHmnHBBzb2F7qh76HiHYsG4alP", poster: "img/video/v-plantas.jpg" },
     { t: "O decorado, pela Voo Arquitetura", d: "Como o projeto de interiores foi pensado", file: "video/voo-arq.mp4", poster: "img/video/n-voo-arq.jpg", vertical: true },
     { t: "No escritório da Voo", d: "A escolha dos materiais do decorado", file: "video/escritorio-voo.mp4", poster: "img/video/n-escritorio-voo.jpg", vertical: true },
-    { t: "Localização", d: "Entre dois mares", drive: "1aayxbgXp9HInp8da40K0PtEHQtCN47bq", poster: "img/video/v-localizacao.jpg" }
+    { t: "Localização", d: "Entre dois mares, vista de drone em jul/2026", file: "video/localizacao-araucaria.mp4", poster: "img/video/n-localizacao-araucaria.jpg", vertical: true }
   ],
   obra: [
     { t: "Início da obra · jul/2025", d: "Concreto da hélice", drive: "1nmwC8w5_5GTObkZEdWkc4Rcs68g1DEV-", poster: "img/video/obra-helice.jpg" },
