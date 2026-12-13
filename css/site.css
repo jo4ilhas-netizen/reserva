@@ -721,3 +721,4 @@ h1,h2,h3,.hero h1{text-wrap:balance}.emp-body{display:flex;flex-direction:column
 .hero-vid.on{opacity:1}
 .hero.vid-on h1,.hero.vid-on .hero-go{text-shadow:0 2px 28px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.35)}
 .consent.open{flex-direction:column;align-items:stretch}.consent .c-btns{display:flex;gap:.5rem;flex-shrink:0;justify-content:flex-end;flex-wrap:wrap}.consent .c-pref{display:grid;gap:.7rem;padding:.2rem 0}.consent .c-pref[hidden]{display:none}.consent .c-pref label{display:flex;gap:.6rem;align-items:flex-start;line-height:1.45;opacity:.92;cursor:pointer}.consent .c-pref input{margin-top:.2rem;accent-color:#B8703F;width:16px;height:16px;flex-shrink:0}.consent .c-pref b{font-weight:600}
+.db-cap b,.db-cap small{padding-right:60px}@media (max-width:600px){.db-cap b,.db-cap small{padding-right:0}}
