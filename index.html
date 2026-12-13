@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=44">
+<link rel="stylesheet" href="css/site.css?v=47">
 </head>
 <body>
 
@@ -102,7 +102,7 @@
       <span class="tag" data-i18n="oppTag">Oportunidade · decorado</span>
       <h2 data-i18n="oppH">Cobertura 302, pronta para este verão.</h2>
       <p class="lead" data-i18n="oppP">Cobertura duplex no Reserva Mariscal, entregue decorada e mobiliada. O projeto é do escritório da arquiteta Fernanda Conssoni e os móveis soltos são da 4 Elementos. É pegar a chave e aproveitar a temporada, para morar ou alugar.</p>
-      <div class="credits"><span><small data-i18n="crP">Projeto</small><em class="wm">Arq. Fernanda Conssoni</em></span><span><small data-i18n="crMs">Móveis soltos</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div>
+      <div class="credits"><span><small data-i18n="crP">Projeto</small><em class="wm">Arq. Fernanda Conssoni</em></span><span><small data-i18n="crMs">Móveis soltos</small><a class="cr-link" href="https://www.instagram.com/4elementosoficial" target="_blank" rel="noopener" aria-label="4 Elementos no Instagram"><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></a></span></div>
       <div class="specs">
         <div><b>3</b><span data-i18n="suites">suítes</span></div>
         <div><b>3</b><span data-i18n="vagas">vagas</span></div>
@@ -291,6 +291,13 @@
     <div class="vgrid rv" data-videos="home"></div>
   </div>
 </section>
+<section class="videos depo" id="depoimentos">
+  <div class="wrap">
+    <p class="eyebrow rv" data-i18n="dpE">Depoimentos</p>
+    <h2 class="rv" style="margin:.6rem 0 2rem" data-i18n="dpH">Quem conhece conta.</h2>
+    <div class="vgrid rv" data-videos="depo"></div>
+  </div>
+</section>
 
 <!-- UM DIA EM BOMBINHAS -->
 <section class="day" id="um-dia">
@@ -402,7 +409,7 @@
 </section>
 
 <footer></footer>
-<script src="js/rodape.js"></script>
+<script src="js/rodape.js?v=2"></script>
 
 <!-- WHATSAPP -->
 <button class="wa-fab" data-wa><span id="fabLabel" data-i18n="talk">Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
@@ -536,7 +543,7 @@ Object.assign(ES,{
   tl4:"<b>Jul 2025</b>Comienza la obra de Reserva Araucária, edificio boutique firmado por Cibeli Spolti Arquitetura, en Canto Grande.",
   tl5:"<b>Dic 2026</b>Penthouse 302 decorado a la venta en Mariscal e inauguración del flat 302 decorado en Araucária.",
   tl6:"<b>Sep 2028</b>Entrega prevista de Reserva Araucária.",
-  vdE:"En video",vdH:"Míralo antes de venir."
+  vdE:"En video",vdH:"Míralo antes de venir.",dpE:"Testimonios",dpH:"Quien lo conoce lo cuenta."
 });
 Object.assign(EN,{
   wyE:"Why Mariscal",wyH:"Between two seas.",wyS:"On one side, the open sea of Mariscal. On the other, the calm bay of Canto Grande, with its boats and sunsets. Between them, a three-minute walk.",
@@ -560,7 +567,7 @@ Object.assign(EN,{
   tl4:"<b>Jul 2025</b>Construction begins on Reserva Araucária, a boutique building designed by Cibeli Spolti Arquitetura in Canto Grande.",
   tl5:"<b>Dec 2026</b>Decorated penthouse 302 for sale at Mariscal and opening of the decorated flat 302 at Araucária.",
   tl6:"<b>Sep 2028</b>Expected delivery of Reserva Araucária.",
-  vdE:"On video",vdH:"See it before you come."
+  vdE:"On video",vdH:"See it before you come.",dpE:"Testimonials",dpH:"Hear it from people who know."
 });
 const PT = {};
 document.querySelectorAll("[data-i18n]").forEach(el=>PT[el.dataset.i18n]=el.textContent);
@@ -842,9 +849,9 @@ Object.assign(EN,{heroC1:"Canto Grande peninsula at sunset",heroC2:"Canto Grande
 Object.assign(ES,{hiEye:"Nuestra historia",hiH:"Elegimos Bombinhas <em>para construir.</em>",hiP0:"Al frente de la empresa está Paulo Henrique Campilongo, que acompaña cada proyecto de cerca.",hiP1:"Nuestra trayectoria en Bombinhas comenzó en 2021, con el Reserva Mariscal. El edificio se construyó con capital propio y se entregó con el área de ocio equipada y decorada con mobiliario de 4 Elementos, ascensor integrado a Alexa y cocheras preparadas para auto eléctrico.",hiP2:"Hoy el Reserva Araucária crece en Canto Grande, a pocos pasos del mar, con entrega prevista para septiembre de 2028. Los próximos proyectos ya están en planificación.",hiQ:"Creemos mucho en el potencial constructivo de esta región.",hiCap:"Paulo Henrique Campilongo · CEO"});
 Object.assign(EN,{hiEye:"Our story",hiH:"We chose Bombinhas <em>to build.</em>",hiP0:"The company is led by Paulo Henrique Campilongo, who follows every project closely.",hiP1:"Our story in Bombinhas began in 2021 with Reserva Mariscal. The building was financed with our own capital and delivered with its leisure area fully equipped and furnished by 4 Elementos, an Alexa-enabled elevator and parking ready for electric cars.",hiP2:"Today Reserva Araucária is rising in Canto Grande, a short walk from the sea, with delivery planned for September 2028. The next developments are already being planned.",hiQ:"We truly believe in the building potential of this region.",hiCap:"Paulo Henrique Campilongo · CEO"});applyLang(lang); onDayScroll();
 </script>
-<script src="js/dados.js?v=21"></script>
+<script src="js/dados.js?v=22"></script>
 <script src="js/videos.js?v=3"></script>
-<script src="js/menu.js?v=2"></script>
+<script src="js/menu.js?v=3"></script>
 <script>
 /* Balões de vídeo da página inicial (institucional) */
 window.VBUBBLES=[

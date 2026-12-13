@@ -153,15 +153,17 @@ window.CONTATO = { comercial: "554797326550", corretores: {} };
    ===================================================================== */
 window.VIDEOS = {
   home: [
-    { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", file: "video/paulo-34-anos.mp4", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
     { t: "Institucional", d: "Quem somos e como construímos", drive: "1KBSSZdyuYS20BcFX-YbChh4KfhFp6Vxm", poster: "img/video/v-institucional.jpg" },
     { t: "Praias com Bandeira Azul", d: "O que a certificação avalia em Bombinhas", file: "video/bandeira-azul.mp4", poster: "img/video/n-bandeira-azul.jpg", vertical: true },
     { t: "Trilha do Morro do Macaco", d: "A subida até a vista dos dois mares", file: "video/trilha-macaco.mp4", poster: "img/video/n-trilha-macaco.jpg", vertical: true },
     { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", file: "video/pordosol.mp4", poster: "img/video/n-pordosol.jpg", vertical: true },
-    { t: "Depoimento · Gedan Rocco", d: "Rocco Imob, imobiliária parceira", file: "video/depo-gedan.mp4", poster: "img/video/n-depo-gedan.jpg", vertical: true, tag: "Parceiro" },
+  ],
+  depo: [
+    { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", file: "video/paulo-34-anos.mp4", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
     { t: "Depoimento · Cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" },
     { t: "Depoimento · Jessica Thomazoni", d: "Corretora parceira", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true },
-    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.jpg", vertical: true }
+    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.jpg", vertical: true },
+    { t: "Depoimento · Gedan Rocco", d: "Rocco Imob, imobiliária parceira", file: "video/depo-gedan.mp4", poster: "img/video/n-depo-gedan.jpg", vertical: true, tag: "Parceiro" }
   ],
   mariscal: [
     { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", file: "video/apt-302.mp4", poster: "img/video/n-apt-302.jpg", vertical: true },
