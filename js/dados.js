@@ -167,7 +167,7 @@ window.VIDEOS = {
     { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", file: "video/apt-302.mp4", poster: "img/video/n-apt-302.jpg", vertical: true },
     { t: "Cobertura 304", d: "Unidade disponível", file: "video/apt-304.mp4", poster: "img/video/c-c304.jpg", vertical: true },
     { t: "Tipo 203", d: "Unidade disponível", drive: "1yoapc9g7XnuePxnmyigBpC9xG6-zedVL", poster: "img/video/c-t203.jpg" },
-    { t: "Garden 102", d: "Unidade disponível", drive: "1PZbiUbIaAF0ARt0bi-tB_E06j4nalsxw", poster: "img/video/v-g102.jpg" },
+    { t: "Garden 102", d: "Apresentado por Alfredo, corretor da VRM", file: "video/garden-102.mp4", poster: "img/video/n-garden-102.jpg", vertical: true, tag: "Parceiro" },
     { t: "O que te trouxe a Mariscal?", d: "Perguntamos para quem estava na areia", file: "video/praia-entrevista.mp4", poster: "img/video/n-praia-entrevista.jpg", vertical: true },
     { t: "Praia de Mariscal vista de drone", d: "150 m da porta até a areia", drive: "16KM3EDgscSR57UkKkCvX-vt9qS71emK5", poster: "img/video/v-drone.jpg" },
     { t: "Depoimento · Cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" },
