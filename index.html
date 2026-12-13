@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=50">
+<link rel="stylesheet" href="css/site.css?v=51">
 </head>
 <body>
 
@@ -405,13 +405,14 @@
         <form class="blink-form hidden" id="blinkForm" autocomplete="off">
           <label>Seu nome<input id="blinkNome" required maxlength="40" placeholder="Ex.: Ana Souza"></label>
           <label>Seu WhatsApp com DDD<input id="blinkFone" required inputmode="tel" placeholder="(47) 99999-9999"></label>
+          <label>CRECI (opcional)<input id="blinkCreci" maxlength="20" placeholder="Ex.: 12345-F"></label>
           <button class="btn btn-copper" type="submit">Gerar link</button>
         </form>
         <div class="blink-out hidden" id="blinkOut">
           <small>Seu link</small>
           <input id="blinkUrl" readonly>
           <div class="blink-act"><button class="btn btn-copper" type="button" id="blinkCopy">Copiar link</button><button class="btn btn-line" type="button" id="blinkWa">Mandar para o meu WhatsApp</button></div>
-          <p class="blink-note">Quem abrir o site por esse link e tocar em qualquer botão de WhatsApp fala direto com você. O site lembra o seu nome nas próximas visitas do mesmo cliente.</p>
+          <p class="blink-note">O link abre a sua página, com o seu nome, as unidades disponíveis, fotos, vídeo e mapa. Todo botão de WhatsApp chama você, inclusive no site completo, que lembra o seu nome nas próximas visitas do mesmo cliente.</p>
         </div>
       </div>
       <div style="display:flex;gap:1rem;flex-wrap:wrap">
@@ -658,7 +659,7 @@ document.getElementById("brokerArea").href = CONFIG.areaCorretor;
     if(!nome||f.length<12||f.length>13){ $("blinkFone").setCustomValidity(t()[8]); $("blinkFone").reportValidity(); return; }
     $("blinkFone").setCustomValidity(""); fone=f;
     const slug=nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30);
-    const url="https://reservamariscal.com.br/?c="+slug+"&n="+encodeURIComponent(nome)+"&f="+f;
+    const cr=($("blinkCreci").value||"").trim().replace(/[^\w./-]/g,"").slice(0,20); const url="https://reservamariscal.com.br/corretor.html?n="+encodeURIComponent(nome)+"&f="+f+(cr?"&cr="+encodeURIComponent(cr):"");
     $("blinkUrl").value=url; $("blinkOut").classList.remove("hidden");
     window.rmTrack&&rmTrack("link_corretor",{corretor:slug});
   };
@@ -916,6 +917,6 @@ window.VBUBBLES=[
 ];
 </script>
 <script src="js/vbubble.js?v=5"></script>
-<script src="js/medicao.js?v=6" defer></script>
+<script src="js/medicao.js?v=7" defer></script>
 </body>
 </html>

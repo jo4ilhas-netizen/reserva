@@ -19,15 +19,16 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1" };
     en: ["We use analytics cookies to learn how many people visit the site and what interests them. No data is sold.", "Accept", "Decline"]
   }[L] || null;
 
-  function load() {
-    if (M.ga4) {
+  function load(o) {
+    o = o || { ga: 1, cl: 1 };
+    if (M.ga4 && o.ga) {
       const s = document.createElement("script"); s.async = true;
       s.src = "https://www.googletagmanager.com/gtag/js?id=" + M.ga4; document.head.appendChild(s);
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { dataLayer.push(arguments); };
       gtag("js", new Date()); gtag("config", M.ga4, { anonymize_ip: true });
     }
-    if (M.clarity) {
+    if (M.clarity && o.cl) {
       (function (c, l, a, r, i, t, y) {
         c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
         t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
@@ -71,12 +72,24 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1" };
 
   const c = get();
   if (c === "sim") { load(); return; }
+  if (c === "ga" || c === "cl") { load({ ga: c === "ga", cl: c === "cl" }); return; }
   if (c === "nao" || !T) return;
+  const P = {
+    pt: ["Preferências", "Medição de visitas", "Google Analytics. Conta visitas, páginas e cliques, sem identificar você.", "Mapa de cliques", "Microsoft Clarity. Mostra onde as pessoas clicam e rolam a página, de forma anônima.", "Salvar escolha"],
+    es: ["Preferencias", "Medición de visitas", "Google Analytics. Cuenta visitas, páginas y clics, sin identificarte.", "Mapa de clics", "Microsoft Clarity. Muestra dónde se hace clic y cómo se recorre la página, de forma anónima.", "Guardar"],
+    en: ["Preferences", "Visit analytics", "Google Analytics. Counts visits, pages and clicks without identifying you.", "Click map", "Microsoft Clarity. Shows where people click and scroll, anonymously.", "Save choice"]
+  }[L];
 
   const bar = document.createElement("div");
   bar.className = "consent";
-  bar.innerHTML = `<p>${T[0]} <a href="politica-de-privacidade.html" style="color:inherit;text-decoration:underline">${{pt:"Política de privacidade",es:"Política de privacidad",en:"Privacy policy"}[L]}</a></p><div><button class="c-no">${T[2]}</button><button class="c-yes">${T[1]}</button></div>`;
+  bar.innerHTML = `<p>${T[0]} <a href="politica-de-privacidade.html" style="color:inherit;text-decoration:underline">${{pt:"Política de privacidade",es:"Política de privacidad",en:"Privacy policy"}[L]}</a></p><div class="c-pref" hidden><label><input type="checkbox" id="cGa" checked><span><b>${P[1]}</b> ${P[2]}</span></label><label><input type="checkbox" id="cCl" checked><span><b>${P[3]}</b> ${P[4]}</span></label></div><div class="c-btns"><button class="c-no">${T[2]}</button><button class="c-more">${P[0]}</button><button class="c-yes">${T[1]}</button></div>`;
   document.body.appendChild(bar);
   bar.querySelector(".c-yes").onclick = () => { set("sim"); bar.remove(); load(); };
   bar.querySelector(".c-no").onclick = () => { set("nao"); bar.remove(); };
+  const more = bar.querySelector(".c-more"), pref = bar.querySelector(".c-pref");
+  more.onclick = () => {
+    if (pref.hidden) { pref.hidden = false; bar.classList.add("open"); more.textContent = P[5]; return; }
+    const ga = bar.querySelector("#cGa").checked, cl = bar.querySelector("#cCl").checked;
+    set(ga && cl ? "sim" : ga ? "ga" : cl ? "cl" : "nao"); bar.remove(); if (ga || cl) load({ ga, cl });
+  };
 })();

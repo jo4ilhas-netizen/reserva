@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu corretor | Reserva Mariscal</title>
+<meta name="description" content="Página do corretor parceiro com os empreendimentos Reserva Mariscal e Reserva Araucária, em Bombinhas, SC.">
+<meta property="og:title" content="Reserva Mariscal e Reserva Araucária · Bombinhas">
+<meta property="og:description" content="Unidades disponíveis, fotos, vídeos e localização. Fale direto com o seu corretor.">
+<meta property="og:image" content="https://reservamariscal.com.br/img/hero-mariscal-poster.jpg">
+<link rel="icon" href="img/logo-rm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=51">
+<style>
+.hsp{--pad:min(1120px,90vw)}
+.hs-in{width:var(--pad);margin-inline:auto}
+.hs-top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 5vw;color:#fff;transition:background .4s,color .4s}
+.hs-top.solid{background:rgba(251,249,246,.95);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.hs-brand{display:flex;align-items:center;gap:.6rem;color:inherit;text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:1.15rem}
+.hs-brand img{width:34px;height:34px;border-radius:50%;background:#fff}
+.hs-wa{display:inline-flex;align-items:center;gap:.5rem;background:#B8703F;color:#fff;border:0;border-radius:999px;padding:.6rem 1.1rem;font:inherit;font-size:.78rem;letter-spacing:.06em;cursor:pointer;text-decoration:none}
+.hs-hero{position:relative;min-height:max(100svh,640px);color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:#1C2638}
+.hs-hero video,.hs-hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,28,.45) 0%,rgba(12,18,28,0) 30%,rgba(12,18,28,.2) 55%,rgba(12,18,28,.85) 100%)}
+.hs-hero .hs-in{position:relative;z-index:1;padding:0 0 8vh;display:grid;grid-template-columns:1.3fr .9fr;gap:3rem;align-items:end}
+.hs-eye{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;opacity:.85;margin:0 0 1rem}
+.hs-hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.02;margin:0;text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.hs-hero h1 em{color:#F2C9A6}
+.hs-card{background:rgba(251,249,246,.96);color:var(--ink);border-radius:18px;padding:1.5rem 1.6rem;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hs-card small{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--copper)}
+.hs-card .nm{font-family:"Cormorant Garamond",serif;font-size:2rem;line-height:1.1;margin:.35rem 0 .15rem}
+.hs-card .cr{font-size:.8rem;color:var(--muted);margin:0 0 1.1rem}
+.hs-card .acts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.hs-card .acts .hs-wa{grid-column:1/-1;justify-content:center;padding:.85rem}
+.hs-btn2{display:flex;justify-content:center;align-items:center;border:1px solid rgba(0,0,0,.18);border-radius:999px;padding:.65rem;font:inherit;font-size:.76rem;color:inherit;background:none;cursor:pointer;text-decoration:none}
+.hs-sec{padding:12vh 0}
+.hs-sec.alt{background:var(--sand)}
+.hs-sec h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;margin:.4rem 0 1rem}
+.hs-sec h2 em{color:var(--copper)}
+.hs-lead{max-width:60ch;color:var(--muted);margin:0 0 3rem}
+.hs-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 2rem}
+.hs-tabs button{font:inherit;font-size:.78rem;letter-spacing:.06em;border:1px solid rgba(0,0,0,.18);background:none;border-radius:999px;padding:.55rem 1.1rem;cursor:pointer;color:inherit}
+.hs-tabs button.on{background:var(--navy-deep);border-color:var(--navy-deep);color:#fff}
+.hs-emp{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:start}
+.hs-emp img.cover{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
+.hs-st{display:inline-block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-bottom:.4rem}
+.hs-emp h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:2.2rem;margin:0 0 .3rem}
+.hs-addr{font-size:.85rem;color:var(--muted);margin:0 0 1.4rem}
+.hs-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem 1.5rem;margin:0 0 1.6rem}
+.hs-nums b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:2.2rem;line-height:1;color:var(--navy-deep)}
+.hs-nums span{font-size:.78rem;color:var(--muted)}
+.hs-dif{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem}
+.hs-dif li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--copper);margin-right:.7rem;vertical-align:middle}
+.hs-floor{margin:0 0 1.6rem}
+.hs-floor h4{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 .7rem}
+.hs-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.8rem}
+.hs-u{background:#fff;border-radius:14px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.hs-u .n{display:flex;justify-content:space-between;align-items:baseline}
+.hs-u .n b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:1.6rem}
+.hs-u .n i{font-style:normal;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:#2E7D5B;background:#E7F3EC;border-radius:999px;padding:.2rem .6rem}
+.hs-u .n i.dec{color:var(--copper);background:#F6EADF}
+.hs-u p{margin:0;font-size:.84rem;color:var(--muted)}
+.hs-u button{margin-top:.5rem;align-self:flex-start;font:inherit;font-size:.74rem;letter-spacing:.05em;border:0;background:none;color:var(--copper);padding:0;cursor:pointer;border-bottom:1px solid currentColor}
+.hs-tabela{margin-top:2.4rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;background:var(--navy-deep);color:#fff;border-radius:18px;padding:1.6rem 1.8rem}
+.hs-tabela p{margin:0;flex:1 1 300px;font-size:.95rem;opacity:.9}
+.hs-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.hs-gal figure{margin:0;position:relative;overflow:hidden;border-radius:14px;aspect-ratio:4/3}
+.hs-gal figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.hs-gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.hs-gal figure:hover img{transform:scale(1.04)}
+.hs-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.4rem .9rem .7rem;font-size:.75rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.hs-map{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem;align-items:center}
+.hs-map iframe{width:100%;aspect-ratio:4/3;border:0;border-radius:18px;background:#e9e4dd}
+.hs-map .go{display:inline-flex;margin-top:1rem}
+.hs-foot{background:var(--navy-deep);color:rgba(255,255,255,.75);padding:9vh 0 5vh;font-size:.8rem}
+.hs-foot .big{font-family:"Cormorant Garamond",serif;font-size:clamp(1.8rem,3.5vw,2.6rem);color:#fff;line-height:1.1;margin:0 0 1.4rem}
+.hs-foot a{color:#fff}
+.hs-foot .legal2{margin-top:6vh;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.12);font-size:.72rem;line-height:1.7;opacity:.7}
+.hs-nob{padding:22vh 0;text-align:center}
+@media (max-width:820px){
+  .hs-hero .hs-in{grid-template-columns:1fr;gap:1.6rem;padding-bottom:5vh}
+  .hs-emp,.hs-map{grid-template-columns:1fr;gap:1.6rem}
+  .hs-gal{grid-template-columns:1fr 1fr}
+  .hs-gal figure:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
+  .hs-top .hs-wa span{display:none}
+}
+</style>
+</head>
+<body class="hsp">
+
+<div class="hs-top" id="top">
+  <a class="hs-brand" href="#" id="toSite"><img src="img/logo-rm.png" alt=""> Reserva Mariscal</a>
+  <button class="hs-wa" data-wa type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.7a11 11 0 0 1-4.3-3.9c-.4-.5-1-1.6-1-2.8 0-1.2.6-1.8.9-2.1.2-.2.5-.3.6-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg><span id="topWa">Falar com o corretor</span></button>
+</div>
+
+<main id="hs"></main>
+
+<footer class="hs-foot">
+  <div class="hs-in">
+    <p class="big" id="ftBig">Quer visitar o decorado ou receber a tabela?</p>
+    <button class="hs-wa" data-wa type="button" id="ftWa">Chamar no WhatsApp</button>
+    <p style="margin-top:2rem"><a href="#" id="ftSite">Ver o site completo da Reserva Mariscal</a></p>
+    <div class="legal2">
+      <p>Página do corretor parceiro, feita a partir do site da Reserva Mariscal Empreendimentos (CNPJ 40.059.576/0001-49). O atendimento é feito pelo corretor indicado acima.</p>
+      <p>Imagens, perspectivas e decorados são ilustrativos. Móveis e objetos de decoração não fazem parte da unidade, salvo quando previsto em contrato. Disponibilidade e condições sujeitas a alteração sem aviso. Reserva Araucária com incorporação registrada sob o R2-46.545 e patrimônio de afetação.</p>
+      <p><a href="politica-de-privacidade.html">Política de privacidade</a> · <a href="#" onclick="try{localStorage.removeItem('rm-consent')}catch(e){};location.reload();return false">Preferências de cookies</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/dados.js?v=24"></script>
+<script>
+(function(){
+  const E = window.EMPREENDIMENTOS, q = new URLSearchParams(location.search);
+  const store = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}} };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const COMERCIAL = { nome: "Comercial Reserva Mariscal", fone: (window.CONTATO && CONTATO.comercial) || "554797326550" };
+
+  /* Corretor vem do link (?n=Nome&f=55DDDNUMERO&cr=CRECI). Sem link válido, usa o último salvo; sem nada, o comercial. */
+  let b = null; const n = (q.get("n")||"").trim(), f = (q.get("f")||"").replace(/\D/g,""), cr = (q.get("cr")||"").trim().slice(0,20);
+  if (n && f.length >= 12 && f.length <= 13) { b = { nome: n.slice(0,40), fone: f, creci: cr }; store.set("rm-corretor-x", JSON.stringify(b)); }
+  else { try { b = JSON.parse(store.get("rm-corretor-x") || "null"); } catch(e) {} }
+  const isB = !!b; if (!b) b = { nome: COMERCIAL.nome, fone: COMERCIAL.fone };
+  const first = b.nome.split(" ")[0];
+  document.title = (isB ? b.nome + " · " : "") + "Reserva Mariscal e Reserva Araucária";
+
+  const siteUrl = "index.html" + (isB ? "?n=" + encodeURIComponent(b.nome) + "&f=" + b.fone : "");
+  document.getElementById("toSite").href = siteUrl; document.getElementById("ftSite").href = siteUrl;
+
+  const wa = txt => window.open("https://wa.me/" + b.fone + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+  const hi = isB ? "Olá " + first + ", " : "Olá, ";
+  document.querySelectorAll("[data-wa]").forEach(x => x.onclick = () => wa(hi + "vi a sua página da Reserva Mariscal e quero mais informações."));
+  if (isB) document.getElementById("topWa").textContent = "Falar com " + first;
+
+  /* Quais empreendimentos mostrar: ?e=mariscal, ?e=araucaria ou os dois */
+  const keys = ["araucaria", "mariscal"].filter(k => !q.get("e") || q.get("e") === k);
+  const mob = matchMedia("(max-width:700px)").matches;
+  const numFmt = v => String(v).replace(".", ",");
+  const livres = k => E[k].unidades.filter(u => u.status === "disponivel" || u.status === "decorado");
+
+  let h = "";
+  /* Abertura */
+  h += `<section class="hs-hero">
+    <img class="poster" src="${mob ? "img/hero-mariscal-poster-m.jpg" : "img/hero-mariscal-poster.jpg"}" alt="Praia de Mariscal vista do alto">
+    <video id="hv" muted playsinline loop preload="none" poster="${mob ? "img/hero-mariscal-poster-m.jpg" : "img/hero-mariscal-poster.jpg"}" aria-hidden="true"></video>
+    <div class="hs-in">
+      <div>
+        <p class="hs-eye">Mariscal e Canto Grande · Bombinhas · SC</p>
+        <h1>Dois endereços perto do mar, <em>com quem conhece cada um.</em></h1>
+      </div>
+      <div class="hs-card">
+        <small>${isB ? "Seu corretor" : "Atendimento"}</small>
+        <p class="nm">${esc(b.nome)}</p>
+        <p class="cr">${b.creci ? "CRECI " + esc(b.creci) + " · " : ""}+${b.fone.slice(0,2)} (${b.fone.slice(2,4)}) ${b.fone.slice(4,-4)}-${b.fone.slice(-4)}</p>
+        <div class="acts">
+          <button class="hs-wa" type="button" id="cWa">Conversar no WhatsApp</button>
+          <a class="hs-btn2" href="tel:+${b.fone}">Ligar</a>
+          <button class="hs-btn2" type="button" id="vcf">Salvar contato</button>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
+  /* Empreendimentos */
+  h += `<section class="hs-sec"><div class="hs-in">
+    <p class="hs-eye" style="color:var(--copper)">Os empreendimentos</p>
+    <h2>Primeiro a obra, <em>depois a venda.</em></h2>
+    <p class="hs-lead">O Reserva Mariscal foi erguido com capital próprio e entregue com matrícula individual em cada unidade. O Reserva Araucária, no Canto Grande, tem incorporação registrada (R2-46.545) e patrimônio de afetação, que mantém o dinheiro da obra separado.</p>
+    ${keys.length > 1 ? `<div class="hs-tabs" role="tablist">${keys.map((k,i) => `<button type="button" data-k="${k}" class="${i?"":"on"}">${E[k].nome}</button>`).join("")}</div>` : ""}
+    <div id="empBox"></div>
+  </div></section>`;
+
+  /* Unidades disponíveis */
+  h += `<section class="hs-sec alt" id="unidades"><div class="hs-in">
+    <p class="hs-eye" style="color:var(--copper)">Unidades disponíveis</p>
+    <h2>Escolha a sua <em>e peça o valor.</em></h2>
+    <p class="hs-lead">A lista é atualizada pela incorporadora. Valores e condições mudam ao longo da obra, por isso ${isB ? first : "a equipe"} manda a tabela do dia direto no seu WhatsApp.</p>
+    <div id="unBox"></div>
+    <div class="hs-tabela"><p>Quer a tabela completa, com todas as unidades, valores e formas de pagamento?</p><button class="hs-wa" type="button" id="tabWa">Pedir a tabela atualizada</button></div>
+  </div></section>`;
+
+  /* Galeria */
+  h += `<section class="hs-sec"><div class="hs-in">
+    <p class="hs-eye" style="color:var(--copper)">Galeria</p>
+    <h2>Como é <em>por dentro.</em></h2>
+    <div id="galBox"></div>
+  </div></section>`;
+
+  /* Localização */
+  h += `<section class="hs-sec alt"><div class="hs-in hs-map">
+    <div>
+      <p class="hs-eye" style="color:var(--copper)">Localização</p>
+      <h2 id="mapH"></h2>
+      <p class="hs-lead" id="mapP" style="margin-bottom:0"></p>
+      <a class="hs-wa go" id="mapGo" target="_blank" rel="noopener">Abrir no mapa</a>
+    </div>
+    <iframe id="mapF" loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div></section>`;
+
+  document.getElementById("hs").innerHTML = h;
+
+  const prazo = { mariscal: "Pronto para morar · entregue em 2023", araucaria: "Em obras · entrega prevista para setembro de 2028" };
+  const perto = { mariscal: "A 150 metros da Praia de Mariscal, cerca de 2 minutos a pé.", araucaria: "No Canto Grande, a 3 minutos a pé das praias dos dois lados da península." };
+
+  function show(k) {
+    const D = E[k];
+    document.querySelectorAll(".hs-tabs button").forEach(x => x.classList.toggle("on", x.dataset.k === k));
+    document.getElementById("empBox").innerHTML = `<div class="hs-emp">
+      <img class="cover" src="${D.hero}" alt="${esc(D.nome)}" loading="lazy">
+      <div>
+        <span class="hs-st">${prazo[k]}</span>
+        <h3>${esc(D.nome)}</h3>
+        <p class="hs-addr">${esc(D.endereco)}</p>
+        <div class="hs-nums">${D.numeros.map(x => `<div><b>${x[0]}${x[1] ? "<small style='font-size:.5em'> " + x[1] + "</small>" : ""}</b><span>${esc(x[2])}</span></div>`).join("")}</div>
+        <ul class="hs-dif">${D.diferenciais.slice(0,6).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div></div>`;
+
+    const L = livres(k), by = {};
+    L.forEach(u => (by[u.andar] = by[u.andar] || []).push(u));
+    const andarNome = a => (D.andares && D.andares[a]) || (a == 1 ? "Térreo · garden" : a + "º andar");
+    document.getElementById("unBox").innerHTML = L.length ? Object.keys(by).sort((a,b) => a-b).map(a => `<div class="hs-floor"><h4>${andarNome(a)}</h4><div class="hs-units">${by[a].map(u => `
+      <div class="hs-u"><div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">Decorado</i>` : `<i>Disponível</i>`}</div>
+      <p>${esc(u.tipo)}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + u.suites + (u.suites > 1 ? " suítes" : " suíte")} · ${numFmt(u.priv.toFixed(2))} m² privativos${u.vagas ? " · " + u.vagas + (u.vagas > 1 ? " vagas" : " vaga") : ""}</p>
+      <button type="button" data-un="${u.un}">Pedir valor desta unidade</button></div>`).join("")}</div></div>`).join("")
+      : `<p class="hs-lead">No momento todas as unidades deste empreendimento estão vendidas. Fale com ${isB ? first : "a equipe"} para entrar na lista de revenda.</p>`;
+    document.querySelectorAll("#unBox [data-un]").forEach(x => x.onclick = () => wa(hi + "vi na sua página a unidade " + x.dataset.un + " do " + D.nome + ". Pode me mandar o valor e as condições?"));
+    document.getElementById("tabWa").onclick = () => wa(hi + "pode me mandar a tabela atualizada do " + D.nome + "?");
+
+    document.getElementById("galBox").innerHTML = `<div class="hs-gal">${D.galeria.slice(0,7).map(g => `<figure><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`;
+
+    document.getElementById("mapH").innerHTML = esc(D.endereco.split("·")[0].trim()) + ` <em>${esc(k === "mariscal" ? "Mariscal" : "Canto Grande")}</em>`;
+    document.getElementById("mapP").textContent = perto[k];
+    document.getElementById("mapGo").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(D.mapa);
+    document.getElementById("mapF").src = "https://www.google.com/maps?q=" + encodeURIComponent(D.mapa) + "&output=embed";
+  }
+  document.querySelectorAll(".hs-tabs button").forEach(x => x.onclick = () => show(x.dataset.k));
+  show(keys[0]);
+
+  document.getElementById("cWa").onclick = () => wa(hi + "vi a sua página da Reserva Mariscal e quero mais informações.");
+
+  /* Salvar contato (vCard) */
+  document.getElementById("vcf").onclick = () => {
+    const v = ["BEGIN:VCARD","VERSION:3.0","FN:" + b.nome, "ORG:" + (isB ? "Corretor parceiro · Reserva Mariscal" : "Reserva Mariscal Empreendimentos"), "TEL;TYPE=CELL:+" + b.fone, b.creci ? "NOTE:CRECI " + b.creci : "", "URL:" + location.href, "END:VCARD"].filter(Boolean).join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = b.nome.replace(/[^\wÀ-ú ]/g,"") + ".vcf"; a.click();
+  };
+
+  /* Vídeo de abertura em loop, só se a conexão permitir */
+  const hv = document.getElementById("hv"), cn = navigator.connection || {};
+  if (!cn.saveData && !/(^|-)(2g|3g)$/.test(cn.effectiveType || "") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hv.src = mob ? "video/hero-mariscal-m.mp4" : "video/hero-mariscal.mp4"; hv.play().catch(() => {});
+  }
+
+  const top = document.getElementById("top");
+  addEventListener("scroll", () => top.classList.toggle("solid", scrollY > innerHeight * .6), { passive: true });
+})();
+</script>
+<script src="js/medicao.js?v=7"></script>
+</body>
+</html>
