@@ -7,6 +7,7 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1" };
 (function () {
   const M = window.MEDICAO;
   if (!M.ga4 && !M.clarity) return;
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { window.rmTrack = function () {}; return; }
 
   const KEY = "rm-consent";
   const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
