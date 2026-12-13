@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=47">
+<link rel="stylesheet" href="css/site.css?v=49">
 </head>
 <body>
 
@@ -262,6 +262,7 @@
       <div class="name rv">
         <p class="eyebrow" data-i18n="nmE">Por que Reserva</p>
         <h3 data-i18n="nmH">Quem tem um Reserva sabe o que tem.</h3>
+        <figure class="nm-ph"><img loading="lazy" decoding="async" src="img/jonatan-porta.jpg" alt="Jonatan Veríssimo, gestor comercial, abre a porta de um apartamento do Reserva Mariscal"><figcaption data-i18n="nmCap">A porta de um apartamento do Reserva Mariscal, aberta por Jonatan Veríssimo, gestor comercial.</figcaption></figure>
         <p data-i18n="nm1">O nome Reserva nasceu da vontade de entregar em Bombinhas algo que ainda não existia, juntando natureza, arte e um acabamento que a gente escolheria para a própria casa. Reserva é também o que se guarda. Bombinhas guarda mais de 70% do território como área de preservação, e é nesse lugar que a gente constrói.</p><p data-i18n="nm2">Para cada parte do projeto, chamamos quem é referência no que faz. A arquitetura do Araucária é da Cibeli Spolti. Os decorados levam a assinatura da Voo Arquitetura e da arquiteta Fernanda Conssoni, com móveis da 4 Elementos. E cada prédio tem poucas unidades, 14 no Mariscal e 30 no Araucária, a poucos minutos a pé da praia.</p>
       </div>
       <ol class="timeline rv">
@@ -366,7 +367,7 @@
     <div class="rv">
       <p class="eyebrow" data-i18n="cEye">Atendimento</p>
       <h2 data-i18n="cH">Fale com quem conhece cada unidade.</h2>
-      <p class="lead" data-i18n="cP">O atendimento é direto com a incorporadora. Plantas, disponibilidade, visita aos decorados e condições, sem intermediário.</p>
+      <p class="lead" data-i18n="cP">A equipe comercial da incorporadora e os corretores parceiros trabalham com as mesmas plantas, tabelas e condições. Se você já tem um corretor, ele segue com você em todo o atendimento.</p>
     </div>
     <article class="consultant rv">
       <img src="img/jonatan.jpg" alt="Jonatan Veríssimo, gestor comercial da Reserva Mariscal Empreendimentos" loading="lazy">
@@ -399,6 +400,20 @@
         <li data-i18n="p2">Acesse a tabela completa, condições e comissão na área do corretor.</li>
         <li data-i18n="p3">Baixe fotos, vídeos, plantas e book sempre atualizados.</li>
       </ol>
+      <div class="blink" id="blink">
+        <button class="blink-open" type="button" id="blinkOpen">Gerar meu link agora</button>
+        <form class="blink-form hidden" id="blinkForm" autocomplete="off">
+          <label>Seu nome<input id="blinkNome" required maxlength="40" placeholder="Ex.: Ana Souza"></label>
+          <label>Seu WhatsApp com DDD<input id="blinkFone" required inputmode="tel" placeholder="(47) 99999-9999"></label>
+          <button class="btn btn-copper" type="submit">Gerar link</button>
+        </form>
+        <div class="blink-out hidden" id="blinkOut">
+          <small>Seu link</small>
+          <input id="blinkUrl" readonly>
+          <div class="blink-act"><button class="btn btn-copper" type="button" id="blinkCopy">Copiar link</button><button class="btn btn-line" type="button" id="blinkWa">Mandar para o meu WhatsApp</button></div>
+          <p class="blink-note">Quem abrir o site por esse link e tocar em qualquer botão de WhatsApp fala direto com você. O site lembra o seu nome nas próximas visitas do mesmo cliente.</p>
+        </div>
+      </div>
       <div style="display:flex;gap:1rem;flex-wrap:wrap">
         <button class="btn btn-copper" data-wa-partner data-i18n="pB1">Quero ser parceiro</button>
         <a class="btn btn-line" href="#" id="brokerArea" data-i18n="pB2">Área do corretor</a>
@@ -409,7 +424,7 @@
 </section>
 
 <footer></footer>
-<script src="js/rodape.js?v=2"></script>
+<script src="js/rodape.js?v=4"></script>
 
 <!-- WHATSAPP -->
 <button class="wa-fab" data-wa><span id="fabLabel" data-i18n="talk">Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
@@ -465,7 +480,7 @@ const ES = {
   heroP:"Emprendimientos de alto estándar para vivir Mariscal todo el año.",heroB1:"Conocer los emprendimientos",
   nowEye:"Ahora en Mariscal",scroll:"Desliza",manEye:"Reserva Mariscal Emprendimientos",
   manP:"Pocas direcciones. <span>Todas cerca del mar.</span>",
-  cEye:"Atención",cH:"Habla con quien conoce cada unidad.",cP:"La atención es directa con la desarrolladora. Plantas, disponibilidad, visitas a los decorados y condiciones, sin intermediarios.",cRole:"Gerente comercial",cB:"Conversar por WhatsApp",cPaulo:"Al frente de cada proyecto, del terreno a la entrega de la llave.",
+  cEye:"Atención",cH:"Habla con quien conoce cada unidad.",cP:"El equipo comercial de la desarrolladora y los corredores asociados trabajan con los mismos planos, tablas y condiciones. Si ya tienes un corredor, él te acompaña en toda la atención.",cRole:"Gerente comercial",cB:"Conversar por WhatsApp",cPaulo:"Al frente de cada proyecto, del terreno a la entrega de la llave.",
   manSub:"Edificios boutique en Bombinhas, con pocas unidades, arquitectura de autor y terminaciones pensadas para quien hace de la playa su lugar para vivir.",
   st1:"a pie hasta la playa",st2:"emprendimientos en Bombinhas",st3:"primera entrega",
   empEye:"Emprendimientos",empH:"Dos direcciones, el mismo cuidado.",empP:"Elige el tuyo, guárdalo en favoritos y recibe la tabla completa por WhatsApp.",
@@ -494,7 +509,7 @@ const EN = {
   nowEye:"Now in Mariscal",scroll:"Scroll",manEye:"Reserva Mariscal Empreendimentos",
   manP:"Few addresses. <span>All close to the sea.</span>",
   manSub:"Boutique buildings in Bombinhas, with few units, signature architecture and finishes made for those who choose the beach as the place to live.",
-  cEye:"Contact",cH:"Talk to the people who know every unit.",cP:"You deal directly with the developer. Floor plans, availability, visits to the show units and payment terms, with no middlemen.",cRole:"Sales manager",cB:"Chat on WhatsApp",cPaulo:"Leading every project, from the land to handing over the keys.",
+  cEye:"Contact",cH:"Talk to the people who know every unit.",cP:"The developer's sales team and our partner brokers work with the same floor plans, price lists and terms. If you already have a broker, they stay with you all the way.",cRole:"Sales manager",cB:"Chat on WhatsApp",cPaulo:"Leading every project, from the land to handing over the keys.",
   st1:"walk to the beach",st2:"developments in Bombinhas",st3:"first delivery",
   empEye:"Residences",empH:"Two addresses, the same care.",empP:"Pick yours, save it to favorites and get the full price list on WhatsApp.",
   ready:"Ready to move in",mPerks:"Individual property title · bank financing and consórcio accepted",aPerks:"Development registered under R2-46.545 · ring-fenced project funds",building:"Under construction",delivered:"delivered Aug/2023",pool:"rooftop pool with sea view",
@@ -588,7 +603,8 @@ document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>applyLang(b.d
 /* ============ Corretor pelo link (?c=apelido) ============ */
 const params = new URLSearchParams(location.search);
 const cKey = (params.get("c")||store.get("rm-corretor")||"").toLowerCase();
-const corretor = CONFIG.corretores[cKey] || null;
+const corretor = CONFIG.corretores[cKey] || brokerX();
+function brokerX(){ const n=params.get("n"), f=(params.get("f")||"").replace(/\D/g,""); if(n&&f.length>=12&&f.length<=13){ const b={nome:n.slice(0,40),fone:f}; store.set("rm-corretor-x",JSON.stringify(b)); return b; } try{ return JSON.parse(store.get("rm-corretor-x")||"null"); }catch(e){ return null; } }
 if(corretor) store.set("rm-corretor", cKey);
 function setBrokerLabel(){
   if(!corretor) return;
@@ -624,6 +640,32 @@ document.getElementById("sendB").onclick=()=>{
 };
 document.querySelector("[data-wa-partner]").onclick=()=>waOpen(CONFIG.comercial.fone, tr("Olá! Sou corretor e quero ser parceiro da Reserva Mariscal.","Hola! Soy corredor y quiero ser asociado de Reserva Mariscal.","Hello! I am a broker and would like to partner with Reserva Mariscal."));
 document.getElementById("brokerArea").href = CONFIG.areaCorretor;
+
+/* ============ Gerador do link do corretor ============ */
+(function(){
+  const $=id=>document.getElementById(id), form=$("blinkForm"); if(!form) return;
+  const L={pt:["Gerar meu link agora","Seu nome","Seu WhatsApp com DDD","Gerar link","Seu link","Copiar link","Mandar para o meu WhatsApp","Link copiado","Confira o número com DDD"],
+           es:["Generar mi enlace ahora","Tu nombre","Tu WhatsApp con código de área","Generar enlace","Tu enlace","Copiar enlace","Enviarlo a mi WhatsApp","Enlace copiado","Revisa el número con código de área"],
+           en:["Create my link now","Your name","Your WhatsApp with area code","Create link","Your link","Copy link","Send it to my WhatsApp","Link copied","Check the number and area code"]};
+  const t=()=>L[lang]||L.pt;
+  function paint(){ const x=t(); $("blinkOpen").textContent=x[0]; const lb=form.querySelectorAll("label"); lb[0].firstChild.textContent=x[1]; lb[1].firstChild.textContent=x[2]; form.querySelector("button").textContent=x[3]; $("blinkOut").querySelector("small").textContent=x[4]; $("blinkCopy").textContent=x[5]; $("blinkWa").textContent=x[6]; }
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]}); paint();
+  $("blinkOpen").onclick=()=>{ $("blinkOpen").classList.add("hidden"); form.classList.remove("hidden"); $("blinkNome").focus(); };
+  let fone="";
+  form.onsubmit=e=>{ e.preventDefault();
+    const nome=$("blinkNome").value.trim().replace(/\s+/g," "); let f=$("blinkFone").value.replace(/\D/g,"");
+    if(f.length===10||f.length===11) f="55"+f;
+    if(!nome||f.length<12||f.length>13){ $("blinkFone").setCustomValidity(t()[8]); $("blinkFone").reportValidity(); return; }
+    $("blinkFone").setCustomValidity(""); fone=f;
+    const slug=nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30);
+    const url="https://reservamariscal.com.br/?c="+slug+"&n="+encodeURIComponent(nome)+"&f="+f;
+    $("blinkUrl").value=url; $("blinkOut").classList.remove("hidden");
+    window.rmTrack&&rmTrack("link_corretor",{corretor:slug});
+  };
+  $("blinkFone").oninput=()=>$("blinkFone").setCustomValidity("");
+  $("blinkCopy").onclick=()=>{ const u=$("blinkUrl"); (navigator.clipboard?navigator.clipboard.writeText(u.value):Promise.reject()).catch(()=>{u.select();document.execCommand("copy");}); $("blinkCopy").textContent=t()[7]; setTimeout(paint,1800); };
+  $("blinkWa").onclick=()=>window.open("https://wa.me/"+fone+"?text="+encodeURIComponent($("blinkUrl").value),"_blank","noopener");
+})();
 
 /* ============ Favoritos ============ */
 const NAMES = { mariscal:"Reserva Mariscal", araucaria:"Reserva Araucária" };
@@ -802,8 +844,8 @@ Object.assign(ES,{manP:"Un edificio entregado en Mariscal. <span>Otro en obra en
 Object.assign(EN,{manP:"One building delivered in Mariscal. <span>Another rising in Canto Grande.</span>",manSub:"Reserva Mariscal was built with the company's own capital and went on sale only after completion. Every unit has its own registered title, and buyers are already signing their deeds. Reserva Araucária, under construction in Canto Grande, holds incorporation registry R2-46.545 and a ring-fenced project fund, which keeps the construction money apart from the company's accounts. <span class=\"nArV\"></span> of the <span class=\"nArT\"></span> apartments are already sold.",oppP:"Duplex penthouse at Reserva Mariscal, delivered decorated and furnished. Interior design by architect Fernanda Conssoni's studio, loose furniture by 4 Elementos. Get the keys and enjoy the season, to live in or to rent out.",dc4s:"Type 01 · 41.50 m² · 1 parking space. The flat set up exactly as it will be, so you can see the real size before buying off-plan. Open for visits on December 21.",crP:"Design",crM:"Furniture",crMs:"Loose furniture"});
 Object.assign(ES,{tl1:"<b>2021</b>Llegamos a Bombinhas y empezamos la obra de Reserva Mariscal, en Rua Andaluzita, a 150 m de la playa.",tl2:"<b>2023</b>Reserva Mariscal entregado y abierto a la venta, con amenities equipados y decorado por 4 Elementos. La unidad 201 fue el primer decorado."});
 Object.assign(EN,{tl1:"<b>2021</b>We arrived in Bombinhas and started building Reserva Mariscal, on Rua Andaluzita, 150 m from the beach.",tl2:"<b>2023</b>Reserva Mariscal delivered and opened for sale, with furnished amenities decorated by 4 Elementos. Unit 201 was the first show unit."});
-Object.assign(ES,{nmH:"Quien tiene un Reserva sabe lo que tiene.",nm1:"El nombre Reserva nació de las ganas de llevar a Bombinhas algo que todavía no existía, uniendo naturaleza, arte y terminaciones que elegiríamos para nuestra propia casa. Reserva es también lo que se guarda. Bombinhas guarda más del 70% de su territorio como área de preservación, y es en ese lugar donde construimos.",nm2:"Para cada parte del proyecto llamamos a quien es referencia en lo que hace. La arquitectura de Araucária es de Cibeli Spolti. Los decorados llevan la firma de Voo Arquitetura y de la arquitecta Fernanda Conssoni, con muebles de 4 Elementos. Y cada edificio tiene pocas unidades, 14 en Mariscal y 30 en Araucária, a pocos minutos a pie de la playa."});
-Object.assign(EN,{nmH:"Those who own a Reserva know what they have.",nm1:"The Reserva name came from wanting to bring Bombinhas something it did not have yet, combining nature, art and finishes we would choose for our own home. A reserve is also something you keep. Bombinhas keeps more than 70% of its land as protected area, and that is where we build.",nm2:"For every part of the project we bring in someone who leads in their field. Araucária\u0027s architecture is by Cibeli Spolti. The show units are signed by Voo Arquitetura and architect Fernanda Conssoni, with furniture by 4 Elementos. And each building has few units, 14 at Mariscal and 30 at Araucária, a short walk from the beach."});
+Object.assign(ES,{nmH:"Quien tiene un Reserva sabe lo que tiene.",nmCap:"La puerta de un departamento del Reserva Mariscal, abierta por Jonatan Veríssimo, gerente comercial.",nm1:"El nombre Reserva nació de las ganas de llevar a Bombinhas algo que todavía no existía, uniendo naturaleza, arte y terminaciones que elegiríamos para nuestra propia casa. Reserva es también lo que se guarda. Bombinhas guarda más del 70% de su territorio como área de preservación, y es en ese lugar donde construimos.",nm2:"Para cada parte del proyecto llamamos a quien es referencia en lo que hace. La arquitectura de Araucária es de Cibeli Spolti. Los decorados llevan la firma de Voo Arquitetura y de la arquitecta Fernanda Conssoni, con muebles de 4 Elementos. Y cada edificio tiene pocas unidades, 14 en Mariscal y 30 en Araucária, a pocos minutos a pie de la playa."});
+Object.assign(EN,{nmH:"Those who own a Reserva know what they have.",nmCap:"The door to a Reserva Mariscal apartment, opened by Jonatan Veríssimo, sales manager.",nm1:"The Reserva name came from wanting to bring Bombinhas something it did not have yet, combining nature, art and finishes we would choose for our own home. A reserve is also something you keep. Bombinhas keeps more than 70% of its land as protected area, and that is where we build.",nm2:"For every part of the project we bring in someone who leads in their field. Araucária\u0027s architecture is by Cibeli Spolti. The show units are signed by Voo Arquitetura and architect Fernanda Conssoni, with furniture by 4 Elementos. And each building has few units, 14 at Mariscal and 30 at Araucária, a short walk from the beach."});
 Object.assign(ES,{dc4s:"Tipo 01 · 41,50 m² · 1 cochera. Entra, siéntate en el sofá y recorre cada metro cuadrado del flat antes de elegir el tuyo. Visitas desde el 21 de diciembre."});
 Object.assign(EN,{dc4s:"Type 01 · 41.50 m² · 1 parking space. Walk in, sit on the sofa and check every square metre of the flat before choosing yours. Visits from December 21."});
 Object.assign(ES,{dcVid:"Ver el video",dc1s:"82 m² · 2 suites · vista al mar. Entregado en 2023"});
@@ -849,7 +891,7 @@ Object.assign(EN,{heroC1:"Canto Grande peninsula at sunset",heroC2:"Canto Grande
 Object.assign(ES,{hiEye:"Nuestra historia",hiH:"Elegimos Bombinhas <em>para construir.</em>",hiP0:"Al frente de la empresa está Paulo Henrique Campilongo, que acompaña cada proyecto de cerca.",hiP1:"Nuestra trayectoria en Bombinhas comenzó en 2021, con el Reserva Mariscal. El edificio se construyó con capital propio y se entregó con el área de ocio equipada y decorada con mobiliario de 4 Elementos, ascensor integrado a Alexa y cocheras preparadas para auto eléctrico.",hiP2:"Hoy el Reserva Araucária crece en Canto Grande, a pocos pasos del mar, con entrega prevista para septiembre de 2028. Los próximos proyectos ya están en planificación.",hiQ:"Creemos mucho en el potencial constructivo de esta región.",hiCap:"Paulo Henrique Campilongo · CEO"});
 Object.assign(EN,{hiEye:"Our story",hiH:"We chose Bombinhas <em>to build.</em>",hiP0:"The company is led by Paulo Henrique Campilongo, who follows every project closely.",hiP1:"Our story in Bombinhas began in 2021 with Reserva Mariscal. The building was financed with our own capital and delivered with its leisure area fully equipped and furnished by 4 Elementos, an Alexa-enabled elevator and parking ready for electric cars.",hiP2:"Today Reserva Araucária is rising in Canto Grande, a short walk from the sea, with delivery planned for September 2028. The next developments are already being planned.",hiQ:"We truly believe in the building potential of this region.",hiCap:"Paulo Henrique Campilongo · CEO"});applyLang(lang); onDayScroll();
 </script>
-<script src="js/dados.js?v=22"></script>
+<script src="js/dados.js?v=23"></script>
 <script src="js/videos.js?v=3"></script>
 <script src="js/menu.js?v=3"></script>
 <script>
@@ -864,6 +906,6 @@ window.VBUBBLES=[
 ];
 </script>
 <script src="js/vbubble.js?v=4"></script>
-<script src="js/medicao.js?v=5" defer></script>
+<script src="js/medicao.js?v=6" defer></script>
 </body>
 </html>

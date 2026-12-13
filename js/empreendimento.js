@@ -98,7 +98,7 @@ $("#mapFrame").src = "https://maps.google.com/maps?q="+encodeURIComponent(E.mapa
 /* WhatsApp (mesma regra da página inicial) */
 const C = window.CONTATO;
 const cKey=(new URLSearchParams(location.search).get("c")||store.get("rm-corretor")||"").toLowerCase();
-const corretor=C.corretores[cKey]||null;
+const corretor=C.corretores[cKey]||(()=>{ const p=new URLSearchParams(location.search), n=p.get("n"), f=(p.get("f")||"").replace(/\D/g,""); if(n&&f.length>=12&&f.length<=13){ const b={nome:n.slice(0,40),fone:f}; store.set("rm-corretor-x",JSON.stringify(b)); return b; } try{ return JSON.parse(store.get("rm-corretor-x")||"null"); }catch(e){ return null; } })();
 const modal=$("#waModal"); let subj="";
 const waOpen=(f,t)=>window.open("https://wa.me/"+f+"?text="+encodeURIComponent(t),"_blank","noopener");
 const L=()=>window.RM_LANG||"pt";

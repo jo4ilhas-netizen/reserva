@@ -75,7 +75,7 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1" };
 
   const bar = document.createElement("div");
   bar.className = "consent";
-  bar.innerHTML = `<p>${T[0]}</p><div><button class="c-no">${T[2]}</button><button class="c-yes">${T[1]}</button></div>`;
+  bar.innerHTML = `<p>${T[0]} <a href="politica-de-privacidade.html" style="color:inherit;text-decoration:underline">${{pt:"Política de privacidade",es:"Política de privacidad",en:"Privacy policy"}[L]}</a></p><div><button class="c-no">${T[2]}</button><button class="c-yes">${T[1]}</button></div>`;
   document.body.appendChild(bar);
   bar.querySelector(".c-yes").onclick = () => { set("sim"); bar.remove(); load(); };
   bar.querySelector(".c-no").onclick = () => { set("nao"); bar.remove(); };
