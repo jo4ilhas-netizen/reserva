@@ -17,7 +17,7 @@
     b.innerHTML=`<button class="vb-open" aria-label="Abrir vídeo"><video muted playsinline loop preload="none" poster="${V.poster}"></video><span class="vb-play"></span>${V.sound?'<span class="vb-snd" aria-hidden="true"></span>':""}<span class="vb-t"><b></b><small></small></span></button>`;
     dock.appendChild(b);
     const vid=b.querySelector("video");
-    vid.addEventListener("timeupdate",()=>{ if(vid.currentTime>V.to) vid.currentTime=V.from; });
+    vid.addEventListener("timeupdate",()=>{ if(!V.prev&&vid.currentTime>V.to) vid.currentTime=V.from; });
     b.querySelector(".vb-open").onclick=()=>{ const l=L(); vid.pause();
       window.openVideo&&window.openVideo(V.file?{file:V.file,t:V.T[l][0],vertical:true,sound:V.sound,wa:V.wa,waT:V.cta[l]}:{drive:V.drive,t:V.T[l][0],wa:V.wa,waT:V.cta[l]}); };
     b.addEventListener("mouseenter",()=>expand(b,0)); b.addEventListener("mouseleave",()=>shrink());
@@ -31,7 +31,7 @@
   let tm;
   function expand(b,ms){ clearTimeout(tm); dock.classList.add("exp"); bubs.forEach(o=>o.b.classList.toggle("mini",o.b!==b)); b.classList.add("big"); bubs.forEach(o=>{ if(o.b!==b) o.b.classList.remove("big"); }); if(ms) tm=setTimeout(shrink,ms); }
   function shrink(){ clearTimeout(tm); dock.classList.remove("exp"); bubs.forEach(o=>{ o.b.classList.add("mini"); o.b.classList.remove("big"); }); }
-  setTimeout(()=>bubs.forEach(({vid,V})=>{ if(!V.file) return; vid.src=V.file; vid.currentTime=V.from; vid.play().catch(()=>{}); }),4000);
+  setTimeout(()=>bubs.forEach(({vid,V})=>{ if(!V.file) return; vid.src=V.prev||V.file; if(!V.prev) vid.currentTime=V.from; vid.play().catch(()=>{}); }),4000);
   const hero=document.querySelector(".hero,header.hero,.e-hero,#top");
   const rib=document.getElementById("ribbon");
   let intro=false;
