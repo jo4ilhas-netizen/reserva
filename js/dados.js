@@ -204,7 +204,7 @@ window.OBRA = {
   atual: "dez/26",
   data: "12/12/2026",
   chaves: "set/2028",
-  destaque: "A laje reduzida da cobertura será concretada em 18/12/2026. Em janeiro começa a estrutura da caixa d’água.",
+  destaque: "O tipo 02 está com a alvenaria concluída e o tipo 01 já tem as instalações feitas. A laje reduzida da cobertura será concretada em 18/12/2026, e em janeiro começa a estrutura da caixa d’água.",
   curva: [
     ["mai/25",0.6],["jun/25",0.6],["jul/25",2.2],["ago/25",4.4],["set/25",5.9],["out/25",8.3],["nov/25",9.5],["dez/25",11.9],
     ["jan/26",12.9],["fev/26",14.1],["mar/26",15.4],["abr/26",17.6],["mai/26",18.9],["jun/26",21.2],["jul/26",22.9],["ago/26",25.2],["set/26",27.3],["out/26",29.8],["nov/26",32.1],["dez/26",34.1],
