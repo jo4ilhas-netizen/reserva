@@ -207,15 +207,15 @@ window.OBRA = {
   destaque: "O tipo 02 está com a alvenaria concluída e o tipo 01 já tem as instalações feitas. A laje reduzida da cobertura será concretada em 18/12/2026, e em janeiro começa a estrutura da caixa d’água.",
   curva: [
     ["mai/25",0.6],["jun/25",0.6],["jul/25",2.2],["ago/25",4.4],["set/25",5.9],["out/25",8.3],["nov/25",9.5],["dez/25",11.9],
-    ["jan/26",12.9],["fev/26",14.1],["mar/26",15.4],["abr/26",17.6],["mai/26",18.9],["jun/26",21.2],["jul/26",22.9],["ago/26",25.2],["set/26",27.3],["out/26",29.8],["nov/26",32.1],["dez/26",34.1],
+    ["jan/26",12.9],["fev/26",14.1],["mar/26",15.4],["abr/26",17.6],["mai/26",18.9],["jun/26",21.2],["jul/26",22.9],["ago/26",25.2],["set/26",27.3],["out/26",29.8],["nov/26",32.1],["dez/26",37],
     ["jan/27",37.3],["fev/27",41.7],["mar/27",46.3],["abr/27",51.5],["mai/27",56.1],["jun/27",59.2],["jul/27",62.7],["ago/27",65.9],["set/27",69.1],["out/27",71.5],["nov/27",74.4],["dez/27",75.9],
     ["jan/28",79.8],["fev/28",83.9],["mar/28",86.9],["abr/28",89.7],["mai/28",92.6],["jun/28",94.4],["jul/28",99.8],["ago/28",99.9],["set/28",100]
   ],
   etapas: [
     ["Canteiro, terraplanagem e fundações", 100, "mai a out/2025"],
     ["Estrutura", 94, "ago/2025 a fev/2027 · laje reduzida em 18/12"],
-    ["Alvenaria", null, "abr/2026 a abr/2027"],
-    ["Instalações e reboco interno", null, "jun/2026 a mai/2027"],
+    ["Alvenaria", null, "abr/2026 a abr/2027 · tipo 02 concluído"],
+    ["Instalações e reboco interno", null, "jun/2026 a mai/2027 · instalações do tipo 01 concluídas"],
     ["Impermeabilização e contrapiso", 0, "jan a ago/2027"],
     ["Revestimentos, gesso e pintura interna", 0, "mar a nov/2027"],
     ["Fachadas, esquadrias e telhado", 0, "abr/2027 a jun/2028"],
