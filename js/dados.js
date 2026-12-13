@@ -71,7 +71,7 @@ window.EMPREENDIMENTOS = {
     mapa: "Avenida Araucária, 192, Canto Grande, Bombinhas - SC",
     numeros: [["2", "", "mares, um de cada lado"], ["3", "min", "a pé da praia"], ["6", "", "pavimentos, edifício boutique"], ["2028", "", "entrega prevista"]],
     fatos: [
-      ["Obra", "ago/2025 a set/2028"],
+      ["Obra", "jul/2025 a set/2028"],
       ["Projeto", "Cibeli Spolti Arquitetura"],
       ["Edifício", "boutique · 1 torre · 6 pav."],
       ["Tipologias", "Flat 42 m² · 2 suítes · coberturas"],

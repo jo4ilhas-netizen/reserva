@@ -19,7 +19,7 @@ const D = {
   "2021 a 2023 · entregue":["2021 a 2023 · entregado","2021 to 2023 · delivered"],"14 · Garden, Tipo e Duplex":["14 · Garden, Tipo y Dúplex","14 · Garden, Standard and Duplex"],"2 ou 3":["2 o 3","2 or 3"],"75 a 151 m²":["75 a 151 m²","75 to 151 m²"],
   "150 m · 2 min a pé":["150 m · 2 min a pie","150 m · 2-minute walk"],"individualizadas":["individuales","individual"],
   "Projeto":["Proyecto","Architecture"],"Edifício":["Edificio","Building"],"Tipologias":["Tipologías","Unit types"],"Incorporação":["Registro","Registration"],
-  "ago/2025 a set/2028":["ago/2025 a sep/2028","Aug/2025 to Sep/2028"],"boutique · 1 torre · 6 pav.":["boutique · 1 torre · 6 pisos","boutique · 1 tower · 6 floors"],
+  "jul/2025 a set/2028":["jul/2025 a sep/2028","Jul/2025 to Sep/2028"],"boutique · 1 torre · 6 pav.":["boutique · 1 torre · 6 pisos","boutique · 1 tower · 6 floors"],
   "Flat 42 m² · 2 suítes · coberturas":["Flat 42 m² · 2 suites · penthouses","Flat 42 m² · 2 suites · penthouses"],"3 min a pé, dos dois lados":["3 min a pie, de ambos lados","3-minute walk, on both sides"],
   "R2-46.545 · patrimônio de afetação":["R2-46.545 · patrimonio de afectación","R2-46.545 · ring-fenced project assets"],
   /* compra segura (Mariscal) */
