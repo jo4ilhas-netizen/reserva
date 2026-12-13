@@ -63,6 +63,24 @@
 .hs-u .n i.dec{color:var(--copper);background:#F6EADF}
 .hs-u p{margin:0;font-size:.84rem;color:var(--muted)}
 .hs-u button{margin-top:.5rem;align-self:flex-start;font:inherit;font-size:.74rem;letter-spacing:.05em;border:0;background:none;color:var(--copper);padding:0;cursor:pointer;border-bottom:1px solid currentColor}
+.hs-u .th{display:block;width:calc(100% + 2.4rem);margin:-1.1rem -1.2rem .6rem;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0;cursor:pointer;border:0;padding:0;background:#e9e4dd}
+.hs-u .th img{width:100%;height:100%;object-fit:cover;border-radius:14px 14px 0 0;display:block}
+.hs-u .th span{position:absolute;right:.6rem;bottom:.6rem;background:rgba(12,18,28,.7);color:#fff;font-size:.68rem;letter-spacing:.06em;border-radius:999px;padding:.3rem .7rem}
+.hs-u .th{position:relative}
+.hs-u .bt{display:flex;gap:1.2rem;flex-wrap:wrap}
+.lbx{position:fixed;inset:0;z-index:100;background:#0b1019;display:flex;flex-direction:column;color:#fff}
+.lbx[hidden]{display:none}
+.lbx-h{display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;gap:1rem}
+.lbx-h b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.5rem}
+.lbx-h button{font:inherit;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.lbx-s{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;scrollbar-width:none}
+.lbx-s::-webkit-scrollbar{display:none}
+.lbx-s figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4vw;gap:.8rem}
+.lbx-s img{max-width:100%;max-height:68vh;object-fit:contain;border-radius:10px}
+.lbx-s figcaption{font-size:.85rem;opacity:.8;text-align:center}
+.lbx-f{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 5vw 1.4rem}
+.lbx-f .nav{display:flex;gap:.5rem}
+.lbx-f .nav button{font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;cursor:pointer;font-size:1.1rem}
 .hs-tabela{margin-top:2.4rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;background:var(--navy-deep);color:#fff;border-radius:18px;padding:1.6rem 1.8rem}
 .hs-tabela p{margin:0;flex:1 1 300px;font-size:.95rem;opacity:.9}
 .hs-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
@@ -97,6 +115,8 @@
 
 <main id="hs"></main>
 
+<div class="lbx" id="lbx" hidden role="dialog" aria-modal="true"><div class="lbx-h"><b id="lbxT"></b><button type="button" id="lbxX">Fechar</button></div><div class="lbx-s" id="lbxS"></div><div class="lbx-f"><span id="lbxN" style="font-size:.8rem;opacity:.7"></span><div class="nav"><button type="button" id="lbxP" aria-label="Anterior">&larr;</button><button type="button" id="lbxNx" aria-label="Próxima">&rarr;</button></div><button class="hs-wa" type="button" id="lbxWa">Pedir valor</button></div></div>
+
 <footer class="hs-foot">
   <div class="hs-in">
     <p class="big" id="ftBig">Quer visitar o decorado ou receber a tabela?</p>
@@ -110,7 +130,7 @@
   </div>
 </footer>
 
-<script src="js/dados.js?v=24"></script>
+<script src="js/dados.js?v=25"></script>
 <script>
 (function(){
   const E = window.EMPREENDIMENTOS, q = new URLSearchParams(location.search);
@@ -206,6 +226,25 @@
   const prazo = { mariscal: "Pronto para morar · entregue em 2023", araucaria: "Em obras · entrega prevista para setembro de 2028" };
   const perto = { mariscal: "A 150 metros da Praia de Mariscal, cerca de 2 minutos a pé.", araucaria: "No Canto Grande, a 3 minutos a pé das praias dos dois lados da península." };
 
+  const fotosDe = (D, u) => (D.fotos && D.fotos[u.un]) || (D.fotosTipo && D.fotosTipo[u.tipo]) || [];
+  const lbx = document.getElementById("lbx"), lbS = document.getElementById("lbxS");
+  let lbUn = null, lbD = null;
+  function abrir(D, u) {
+    const F = fotosDe(D, u); if (!F.length) return; lbUn = u; lbD = D;
+    document.getElementById("lbxT").textContent = D.nome + " · " + u.un;
+    lbS.innerHTML = F.map(f => `<figure><img src="${f[0]}" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join("");
+    lbx.hidden = false; document.body.style.overflow = "hidden"; lbS.scrollLeft = 0; cnt();
+    window.rmTrack && rmTrack("ver_unidade", { unidade: u.un, empreendimento: D.nome, origem: "pagina_corretor" });
+  }
+  const cnt = () => { const n = lbS.children.length, i = Math.round(lbS.scrollLeft / (lbS.clientWidth || 1)); document.getElementById("lbxN").textContent = (i + 1) + " de " + n; };
+  const fechar = () => { lbx.hidden = true; document.body.style.overflow = ""; };
+  lbS.addEventListener("scroll", cnt, { passive: true });
+  document.getElementById("lbxX").onclick = fechar;
+  addEventListener("keydown", e => { if (lbx.hidden) return; if (e.key === "Escape") fechar(); if (e.key === "ArrowRight") lbS.scrollBy({ left: lbS.clientWidth, behavior: "smooth" }); if (e.key === "ArrowLeft") lbS.scrollBy({ left: -lbS.clientWidth, behavior: "smooth" }); });
+  document.getElementById("lbxP").onclick = () => lbS.scrollBy({ left: -lbS.clientWidth, behavior: "smooth" });
+  document.getElementById("lbxNx").onclick = () => lbS.scrollBy({ left: lbS.clientWidth, behavior: "smooth" });
+  document.getElementById("lbxWa").onclick = () => wa(hi + "vi as fotos da unidade " + lbUn.un + " do " + lbD.nome + " na sua página. Pode me mandar o valor e as condições?");
+
   function show(k) {
     const D = E[k];
     document.querySelectorAll(".hs-tabs button").forEach(x => x.classList.toggle("on", x.dataset.k === k));
@@ -224,14 +263,15 @@
     L.forEach(u => (by[u.andar] = by[u.andar] || []).push(u));
     const andarNome = a => (D.andares && D.andares[a]) || (a == 1 ? "Térreo · garden" : a + "º andar");
     document.getElementById("unBox").innerHTML = L.length ? Object.keys(by).sort((a,b) => a-b).map(a => `<div class="hs-floor"><h4>${andarNome(a)}</h4><div class="hs-units">${by[a].map(u => `
-      <div class="hs-u"><div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">Decorado</i>` : `<i>Disponível</i>`}</div>
+      <div class="hs-u">${fotosDe(D,u).length ? `<button type="button" class="th" data-ft="${u.un}"><img src="${fotosDe(D,u)[0][0]}" alt="" loading="lazy"><span>${fotosDe(D,u).length} ${fotosDe(D,u).length > 1 ? "imagens" : "imagem"}</span></button>` : ""}<div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">Decorado</i>` : `<i>Disponível</i>`}</div>
       <p>${esc(u.tipo)}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + u.suites + (u.suites > 1 ? " suítes" : " suíte")} · ${numFmt(u.priv.toFixed(2))} m² privativos${u.vagas ? " · " + u.vagas + (u.vagas > 1 ? " vagas" : " vaga") : ""}</p>
-      <button type="button" data-un="${u.un}">Pedir valor desta unidade</button></div>`).join("")}</div></div>`).join("")
+      <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">Ver fotos e planta</button>` : ""}<button type="button" data-un="${u.un}">Pedir valor desta unidade</button></div></div>`).join("")}</div></div>`).join("")
       : `<p class="hs-lead">No momento todas as unidades deste empreendimento estão vendidas. Fale com ${isB ? first : "a equipe"} para entrar na lista de revenda.</p>`;
     document.querySelectorAll("#unBox [data-un]").forEach(x => x.onclick = () => wa(hi + "vi na sua página a unidade " + x.dataset.un + " do " + D.nome + ". Pode me mandar o valor e as condições?"));
+    document.querySelectorAll("#unBox [data-ft]").forEach(x => x.onclick = () => abrir(D, D.unidades.find(u => u.un === x.dataset.ft)));
     document.getElementById("tabWa").onclick = () => wa(hi + "pode me mandar a tabela atualizada do " + D.nome + "?");
 
-    document.getElementById("galBox").innerHTML = `<div class="hs-gal">${D.galeria.slice(0,7).map(g => `<figure><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`;
+    document.getElementById("galBox").innerHTML = `<div class="hs-gal">${D.galeria.map(g => `<figure><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`;
 
     document.getElementById("mapH").innerHTML = esc(D.endereco.split("·")[0].trim()) + ` <em>${esc(k === "mariscal" ? "Mariscal" : "Canto Grande")}</em>`;
     document.getElementById("mapP").textContent = perto[k];

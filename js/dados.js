@@ -28,7 +28,7 @@ window.EMPREENDIMENTOS = {
       ["img/mariscal-cond/02-fachada.jpg", "Fachada do Reserva Mariscal"],
       ["img/mariscal-cond/03-entrada.jpg", "Entrada social com rampa de acesso"],
       ["img/mariscal-cond/04-hall.jpg", "Hall de entrada"],
-      ["img/mariscal-cond/05-hall-estar.jpg", "Hall com estar e acesso aos elevadores"],
+      ["img/mariscal-cond/05-hall-estar.jpg", "Hall com estar e acesso ao elevador"],
       ["img/mariscal-cond/06-gourmet.jpg", "Espaço gourmet no térreo, aberto para o deck"],
       ["img/mariscal-cond/07-gourmet-cozinha.jpg", "Cozinha do espaço gourmet com churrasqueira"],
       ["img/mariscal-cond/08-deck.jpg", "Deck que liga o espaço gourmet à piscina"],
