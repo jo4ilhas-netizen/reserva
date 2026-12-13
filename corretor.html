@@ -143,8 +143,8 @@
   let h = "";
   /* Abertura */
   h += `<section class="hs-hero">
-    <img class="poster" src="${mob ? "img/hero-mariscal-poster-m.jpg" : "img/hero-mariscal-poster.jpg"}" alt="Praia de Mariscal vista do alto">
-    <video id="hv" muted playsinline loop preload="none" poster="${mob ? "img/hero-mariscal-poster-m.jpg" : "img/hero-mariscal-poster.jpg"}" aria-hidden="true"></video>
+    <img class="poster" src="${mob ? "img/hero-mariscal-poster-m.jpg?v=2" : "img/hero-mariscal-poster.jpg"}" alt="Praia de Mariscal vista do alto">
+    <video id="hv" muted playsinline loop preload="none" poster="${mob ? "img/hero-mariscal-poster-m.jpg?v=2" : "img/hero-mariscal-poster.jpg"}" aria-hidden="true"></video>
     <div class="hs-in">
       <div>
         <p class="hs-eye">Mariscal e Canto Grande · Bombinhas · SC</p>
@@ -252,7 +252,7 @@
   /* Vídeo de abertura em loop, só se a conexão permitir */
   const hv = document.getElementById("hv"), cn = navigator.connection || {};
   if (!cn.saveData && !/(^|-)(2g|3g)$/.test(cn.effectiveType || "") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    hv.src = mob ? "video/hero-mariscal-m.mp4" : "video/hero-mariscal.mp4"; hv.play().catch(() => {});
+    hv.src = mob ? "video/hero-mariscal-m.mp4?v=2" : "video/hero-mariscal.mp4"; hv.play().catch(() => {});
   }
 
   const top = document.getElementById("top");
