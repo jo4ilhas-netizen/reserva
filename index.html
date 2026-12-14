@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=53">
+<link rel="stylesheet" href="css/site.css?v=54">
 </head>
 <body>
 
@@ -887,7 +887,8 @@ Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Ma
   const useVid=hv && !cn.saveData && !/(^|-)(2g|3g)$/.test(cn.effectiveType||"");
   const after=()=>{ if(!hv) return; hv.classList.remove("on"); hv.parentNode.classList.remove("vid-on"); setTimeout(()=>{ cap.dataset.i18n=slides[0].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",ES[cap.dataset.i18n]||"",EN[cap.dataset.i18n]||""); },400); load(slides[1]); start(); };
   if(useVid){
-    hv.poster=mob?"img/hero-mariscal-poster-m.jpg?v=3":"img/hero-mariscal-poster.jpg"; hv.src=mob?"video/hero-mariscal-m.mp4?v=3":"video/hero-mariscal.mp4";
+    hv.classList.add("on"); hv.parentNode.classList.add("vid-on");
+    hv.poster=mob?"img/hero-mariscal-poster-m.jpg?v=4":"img/hero-mariscal-poster.jpg?v=4"; hv.src=mob?"video/hero-mariscal-m.mp4?v=4":"video/hero-mariscal.mp4?v=4";
     hv.addEventListener("playing",()=>{ hv.classList.add("on"); hv.parentNode.classList.add("vid-on"); cap.dataset.i18n="heroC3"; cap.textContent=tr(PT.heroC3,ES.heroC3,EN.heroC3); },{once:true});
     hv.addEventListener("ended",after,{once:true}); hv.addEventListener("error",after,{once:true});
     hv.play().catch(after);
