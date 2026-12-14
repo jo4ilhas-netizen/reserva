@@ -1,0 +1,76 @@
+/* Um dia em Bombinhas em formato de revista de viagem: três capítulos numerados (manhã, tarde, noite),
+   foto de abertura em página inteira e grade assimétrica. Carregado só em um-dia-em-bombinhas.html, depois de site.css. */
+.rd{background:var(--sand);color:var(--ink);overflow-x:clip}
+.rd figure{margin:0}
+.rd .ph img,.rd .cap-hero img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Abertura */
+.rd-intro{padding:clamp(4rem,11vh,8rem) 0 clamp(4rem,10vh,7rem)}
+.rd-intro-in{border-top:1px solid rgba(26,30,38,.35);padding-top:1.4rem;display:grid;gap:2.4rem}
+.rd-mast h1{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.7rem,7.4vw,6.6rem);line-height:.98;letter-spacing:-.01em;margin:1rem 0 0;color:var(--ink)}
+.rd-drop{font-size:1.06rem;line-height:1.75;color:var(--muted);max-width:40rem}
+.rd-drop::first-letter{float:left;font-family:var(--serif);font-size:4.6em;line-height:.8;padding:.08em .12em 0 0;color:var(--copper)}
+.rd-toc{list-style:none;margin:2.4rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem}
+.rd-toc a{display:inline-flex;align-items:baseline;gap:.6rem;font-family:var(--serif);font-size:1.35rem;color:var(--ink);border-bottom:1px solid transparent;transition:border-color .4s var(--ease)}
+.rd-toc a:hover{border-color:var(--copper)}
+.rd-toc i{font-style:italic;color:var(--copper);font-size:1rem}
+
+/* Capítulo */
+.cap{padding:clamp(3rem,8vh,6rem) 0 clamp(5rem,14vh,10rem)}
+.cap-head{border-top:1px solid rgba(26,30,38,.35);padding-top:1.4rem;display:grid;gap:.6rem 2.6rem;align-items:end;margin-bottom:clamp(2rem,5vh,3.5rem)}
+.cap-n{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--copper);font-size:clamp(3.4rem,8vw,7.5rem);line-height:.8}
+.cap-head h2{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(2.6rem,6vw,5.4rem);line-height:.95;margin:0;color:var(--ink)}
+.cap-lede{font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.35;color:var(--ink);max-width:30rem}
+
+/* Foto de abertura em página inteira */
+.cap-hero{position:relative;margin:0 0 clamp(4rem,11vh,8rem)!important;height:min(84svh,780px);overflow:hidden}
+.cap-hero figcaption{position:absolute;left:0;right:0;bottom:1.2rem;color:#fff;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.cap-hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,rgba(10,16,24,.45),rgba(10,16,24,0));pointer-events:none}
+.cap-hero figcaption{z-index:1}
+
+/* Momentos e fotos da grade */
+.cap-grid{display:grid;grid-template-columns:1fr;gap:3rem}
+.mom .eyebrow{color:var(--copper)}
+.mom h3{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.9rem,3vw,2.7rem);line-height:1.05;margin:.8rem 0 1rem;color:var(--ink)}
+.mom p:not(.eyebrow){font-size:1.02rem;line-height:1.7;color:var(--muted);max-width:36ch}
+.mom h3::before{content:"";display:block;width:2.4rem;height:1px;background:var(--copper);margin-bottom:1.1rem}
+.ph{display:flex;flex-direction:column}
+.ph img{border-radius:2px}
+.ph figcaption{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--muted);padding-top:.7rem;border-top:1px solid rgba(26,30,38,.2);margin-top:.8rem}
+.g-port-l img,.g-port-r img,.g-port-r2 img,.g-port-s img{aspect-ratio:4/5}
+.g-wide-l img,.g-mid img{aspect-ratio:3/2}
+.g-sq-l img{aspect-ratio:1}
+
+@media (min-width:900px){
+  .rd-intro-in{grid-template-columns:repeat(12,1fr);column-gap:2.6rem;align-items:end}
+  .rd-mast{grid-column:1/8}
+  .rd-introtx{grid-column:8/13}
+  .cap-head{grid-template-columns:repeat(12,1fr);column-gap:2.6rem}
+  .cap-n{grid-column:1/3}
+  .cap-head h2{grid-column:3/8}
+  .cap-lede{grid-column:8/13;padding-bottom:.4rem}
+  .cap-hero figcaption{bottom:1.6rem}
+  .cap-grid{grid-template-columns:repeat(12,1fr);column-gap:2.6rem;row-gap:6rem;align-items:start}
+  .g-txt-l{grid-column:1/6;align-self:center}
+  .g-txt-r{grid-column:9/13}
+  .g-end{align-self:end;padding-bottom:3.4rem}
+  .g-mid-y{align-self:center}
+  .g-port-r{grid-column:7/12}
+  .g-port-l{grid-column:2/7}
+  .g-wide-l{grid-column:1/9}
+  .g-mid{grid-column:4/11}
+  .g-sq-l{grid-column:1/6}
+  .g-port-r2{grid-column:7/12;margin-top:9rem}
+  .g-port-s{grid-column:2/6}
+}
+@media (max-width:899px){
+  .cap-head{grid-template-columns:auto 1fr;column-gap:1.2rem}
+  .cap-lede{grid-column:1/-1;margin-top:.8rem}
+  .cap-hero{height:min(64svh,540px)}
+  .rd-toc{gap:.5rem 1.6rem}
+}
+
+/* Fecho da página no mesmo tom de areia */
+.pg-end{background:var(--sand);border-top:0}
+.pg-end .wrap{border-top:1px solid rgba(26,30,38,.35);padding-top:clamp(3rem,8vh,5rem)}
+.pg-end h2{font-style:italic;font-weight:500}

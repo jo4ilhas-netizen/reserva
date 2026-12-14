@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=91">
-</head>
+<link rel="stylesheet" href="css/revista-dia.css?v=1">
 </head>
 <body class="pg">
 <header class="solid">
@@ -37,32 +37,67 @@
     <div class="tools"><button class="btn btn-copper" data-wa="">Falar com o comercial</button></div>
   </div>
 </header>
-<main>
-<section class="pg-intro">
-  <div class="wrap rv">
-    <p class="eyebrow" data-i18n="pgDayE">Um dia em Bombinhas</p>
-    <h1 data-i18n="pgDayH">Do amanhecer à noite, a pé.</h1>
-    <p class="lead" data-i18n="pgDayP">Desça a página e veja como passa um dia entre o Mariscal e o Canto Grande. O céu muda com a hora.</p>
+<main class="rd">
+<section class="rd-intro">
+  <div class="wrap rd-intro-in">
+    <div class="rd-mast rv">
+      <p class="eyebrow" data-i18n="pgDayE">Um dia em Bombinhas</p>
+      <h1 data-i18n="pgDayH">Do amanhecer à noite, a pé.</h1>
+    </div>
+    <div class="rd-introtx rv" style="transition-delay:.1s">
+      <p class="rd-drop" data-i18n="pgDayP">Entre a Praia de Mariscal e a baía do Canto Grande, um dia inteiro cabe numa caminhada. São três capítulos, da primeira luz na areia ao passeio pela orla depois do jantar.</p>
+      <ol class="rd-toc">
+        <li><a href="#manha"><i>01</i><span data-i18n="capM">Manhã</span></a></li>
+        <li><a href="#tarde"><i>02</i><span data-i18n="capT">Tarde</span></a></li>
+        <li><a href="#noite"><i>03</i><span data-i18n="capN">Noite</span></a></li>
+      </ol>
+    </div>
   </div>
 </section>
-<section class="day" id="um-dia">
-  <div class="wrap day-inner">
-    <div class="day-visual">
-      <div class="scene has-pen" aria-hidden="true">
-        <div class="sky"></div><div class="stars"></div><div class="sun"></div><div class="pen"><img src="img/peninsula-dia-circulo.jpg" alt="" loading="lazy"><i class="pen-warm"></i><i class="pen-glow"></i></div>
-        <div class="islands"><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 60 L40 40 Q70 22 100 38 L140 60Z M220 60 Q250 20 290 30 Q320 36 350 60Z" fill="var(--isl,#3E5A6E)"/></svg></div>
-        <div class="sea"></div><div class="sand"></div>
-      </div>
-      <div class="clock" id="dayClock">06:30</div>
+<section class="rd-story" id="um-dia">
+  <article class="cap" id="manha">
+    <div class="wrap cap-head rv">
+      <span class="cap-n">01</span>
+      <h2 data-i18n="capM">Manhã</h2>
+      <p class="cap-lede" data-i18n="cap1P">A manhã começa com o sol saindo do mar na Praia de Mariscal e segue até a baía do Canto Grande, a três minutos a pé.</p>
     </div>
-    <div class="day-steps">
-      <div class="step" data-t="6.5"><p class="eyebrow" data-i18n="d1e">06:30 · Amanhecer</p><h3 data-i18n="d1h">O dia começa na areia.</h3><p data-i18n="d1p">Do Reserva Mariscal até a areia são 150 metros. Dá para caminhar na praia antes do café.</p><figure class="step-ph"><img src="img/dia/amanhecer.jpg" alt="Sol nascendo no mar com uma canoa na areia" loading="lazy" style="object-position:50% 58%"></figure></div>
-      <div class="step" data-t="10"><p class="eyebrow" data-i18n="d2e">10:00 · Manhã</p><h3 data-i18n="d2h">Ondas de um lado, baía do outro.</h3><p data-i18n="d2p">O Mariscal tem mar aberto e onda. No Canto Grande, a três minutos a pé, a água é calma para nadar com as crianças.</p><figure class="step-ph duo"><img src="img/mariscal-calcadao.jpg" alt="Ondas na Praia de Mariscal" loading="lazy"><img src="img/canto-grande-trapiche.jpg" alt="Baía calma do Canto Grande com o trapiche" loading="lazy"></figure></div>
-      <div class="step" data-t="15"><p class="eyebrow" data-i18n="d3e">15:00 · Tarde</p><h3 data-i18n="d3h">A tarde pode ser de trilha.</h3><p data-i18n="d3p">Mais de 70% de Bombinhas é área de preservação. Os morros de mata atlântica têm trilhas com mirantes para o mar.</p><figure class="step-ph"><img src="img/dia/trilha-macaco.jpg" alt="Placa da Trilha Ecológica do Morro do Macaco, em Bombinhas" loading="lazy" style="object-position:50% 55%"></figure></div>
-      <div class="step" data-t="18.5"><p class="eyebrow" data-i18n="d4e">18:30 · Pôr do sol</p><h3 data-i18n="d4h">O sol se põe do lado da baía.</h3><p data-i18n="d4p">Quem quer ver o pôr do sol vai até o Canto Grande, a três minutos de casa, onde os barcos ficam ancorados.</p><figure class="step-ph"><img src="img/dia/por-do-sol.jpg" alt="Pôr do sol na baía do Canto Grande com barcos" loading="lazy" style="object-position:50% 62%"></figure></div>
-      <div class="step" data-t="21.5"><p class="eyebrow" data-i18n="d5e">21:30 · Noite</p><h3 data-i18n="d5h">À noite, a família caminha na orla.</h3><p data-i18n="d5p">Depois do jantar, dá para descer a pé com as crianças e andar pela orla iluminada, sem pressa, ouvindo o mar.</p><figure class="step-ph"><img src="img/dia/noite-orla.jpg" alt="Orla de Bombinhas iluminada à noite, vista de drone" loading="lazy" decoding="async" style="object-position:50% 60%"></figure></div>
+    <figure class="cap-hero rv"><img src="img/mariscal-praia.jpg" alt="Praia de Mariscal vista do alto, com o mar aberto e os morros ao fundo" loading="lazy" decoding="async" style="object-position:50% 55%"><figcaption class="wrap" data-i18n="fcM0">Praia de Mariscal vista do alto</figcaption></figure>
+    <div class="wrap cap-grid">
+      <div class="mom g-txt-l rv"><p class="eyebrow" data-i18n="d1e">6h30 · Amanhecer</p><h3 data-i18n="d1h">O dia começa na areia.</h3><p data-i18n="d1p">Do Reserva Mariscal até a areia são 150 metros. Dá para caminhar na praia antes do café.</p></div>
+      <figure class="ph g-port-r rv"><img src="img/dia/amanhecer.jpg" alt="Sol nascendo no mar com uma canoa na areia" loading="lazy" decoding="async" style="object-position:50% 60%"><figcaption data-i18n="fcM1">Canoa na areia ao amanhecer</figcaption></figure>
+      <figure class="ph g-wide-l rv"><img src="img/mariscal-calcadao.jpg" alt="Ondas na Praia de Mariscal vistas do alto" loading="lazy" decoding="async"><figcaption data-i18n="fcM2">Mar aberto e onda no Mariscal</figcaption></figure>
+      <div class="mom g-txt-r g-end rv"><p class="eyebrow" data-i18n="d2e">10h · Manhã</p><h3 data-i18n="d2h">Ondas de um lado, baía do outro.</h3><p data-i18n="d2p">O Mariscal tem mar aberto e onda. No Canto Grande, a três minutos a pé, a água é calma para nadar com as crianças.</p></div>
+      <figure class="ph g-mid rv"><img src="img/canto-grande-morro.jpg" alt="Baía calma do Canto Grande com barcos e o trapiche" loading="lazy" decoding="async"><figcaption data-i18n="fcM3">Água calma na baía do Canto Grande</figcaption></figure>
     </div>
-  </div>
+  </article>
+  <article class="cap" id="tarde">
+    <div class="wrap cap-head rv">
+      <span class="cap-n">02</span>
+      <h2 data-i18n="capT">Tarde</h2>
+      <p class="cap-lede" data-i18n="cap2P">À tarde, o mar divide a cena com os morros preservados que cercam a cidade.</p>
+    </div>
+    <figure class="cap-hero rv"><img src="img/bombinhas-mata.jpg" alt="Morros de mata atlântica em volta de Bombinhas, com o mar ao fundo" loading="lazy" decoding="async" style="object-position:50% 45%"><figcaption class="wrap" data-i18n="fcT0">Mata atlântica nos morros de Bombinhas</figcaption></figure>
+    <div class="wrap cap-grid">
+      <figure class="ph g-port-l rv"><img src="img/dia/trilha-macaco.jpg" alt="Placa da Trilha Ecológica do Morro do Macaco, em Bombinhas" loading="lazy" decoding="async" style="object-position:50% 55%"><figcaption data-i18n="fcT1">Trilha Ecológica do Morro do Macaco</figcaption></figure>
+      <div class="mom g-txt-r g-mid-y rv"><p class="eyebrow" data-i18n="d3e">15h · Tarde</p><h3 data-i18n="d3h">A tarde pode ser de trilha.</h3><p data-i18n="d3p">Mais de 70% de Bombinhas é área de preservação. Os morros de mata atlântica têm trilhas com mirantes para o mar.</p></div>
+      <figure class="ph g-sq-l rv"><img src="img/canto-grande.jpg" alt="Canto Grande visto do alto, entre os morros e o mar" loading="lazy" decoding="async" style="object-position:62% 50%"><figcaption data-i18n="fcT2">Canto Grande entre os morros e o mar</figcaption></figure>
+      <figure class="ph g-port-r2 rv"><img src="img/mariscal-passarela.jpg" alt="Passarela de madeira sobre a restinga até a praia" loading="lazy" decoding="async" style="object-position:55% 50%"><figcaption data-i18n="fcT3">Passarela sobre a restinga até o mar</figcaption></figure>
+    </div>
+  </article>
+  <article class="cap" id="noite">
+    <div class="wrap cap-head rv">
+      <span class="cap-n">03</span>
+      <h2 data-i18n="capN">Noite</h2>
+      <p class="cap-lede" data-i18n="cap3P">No fim do dia, a luz desce sobre a baía do Canto Grande e a orla se acende para o passeio da noite.</p>
+    </div>
+    <figure class="cap-hero rv"><img src="img/dia/noite-orla.jpg" alt="Orla de Bombinhas iluminada à noite, vista de drone" loading="lazy" decoding="async" style="object-position:50% 60%"><figcaption class="wrap" data-i18n="fcN0">A orla iluminada vista do alto</figcaption></figure>
+    <div class="wrap cap-grid">
+      <div class="mom g-txt-l rv"><p class="eyebrow" data-i18n="d4e">18h30 · Pôr do sol</p><h3 data-i18n="d4h">O sol se põe do lado da baía.</h3><p data-i18n="d4p">Quem quer ver o pôr do sol vai até o Canto Grande, a três minutos de casa, onde os barcos ficam ancorados.</p></div>
+      <figure class="ph g-port-r rv"><img src="img/dia/por-do-sol.jpg" alt="Pôr do sol na baía do Canto Grande com barcos" loading="lazy" decoding="async" style="object-position:50% 62%"><figcaption data-i18n="fcN1">Barcos ancorados na baía ao pôr do sol</figcaption></figure>
+      <figure class="ph g-port-s rv"><img src="img/video/v-pordosol.jpg" alt="Caiaque entre os barcos na baía do Canto Grande no fim da tarde" loading="lazy" decoding="async" style="object-position:50% 60%"><figcaption data-i18n="fcN2">Caiaque na baía no fim da tarde</figcaption></figure>
+      <div class="mom g-txt-r g-end rv"><p class="eyebrow" data-i18n="d5e">21h30 · Noite</p><h3 data-i18n="d5h">À noite, a família caminha na orla.</h3><p data-i18n="d5p">Depois do jantar, dá para descer a pé com as crianças e andar pela orla iluminada, sem pressa, ouvindo o mar.</p></div>
+    </div>
+  </article>
 </section>
 </main>
 <section class="pg-end">
@@ -92,7 +127,7 @@
   </div>
 </div>
 <script src="js/dados.js?v=40"></script>
-<script src="js/pagina.js?v=1"></script>
+<script src="js/pagina.js?v=2"></script>
 <script src="js/menu.js?v=8"></script>
 <script src="js/i18n-emp.js?v=8"></script>
 <script src="js/medicao.js?v=8" defer></script>

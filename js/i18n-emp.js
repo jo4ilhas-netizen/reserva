@@ -6,6 +6,19 @@
    ===================================================================== */
 (function(){
 const D = {
+  /* ensaio por ambiente, galeria do Reserva Mariscal */
+  "Seis ambientes do Reserva Mariscal fotografados como estão hoje, da cobertura 302 às áreas comuns. A cobertura foi decorada pelo escritório da arquiteta Fernanda Consoni e está à venda.":["Seis ambientes del Reserva Mariscal fotografiados tal como están hoy, del penthouse 302 a las áreas comunes. El penthouse fue decorado por el estudio de la arquitecta Fernanda Consoni y está a la venta.","Six spaces at Reserva Mariscal photographed as they are today, from penthouse 302 to the common areas. The penthouse was decorated by architect Fernanda Consoni's studio and is for sale."],
+  "Rua Andaluzita, 439":["Rua Andaluzita, 439","Rua Andaluzita, 439"],"A chegada":["La llegada","Arrival"],
+  "Porta de madeira, revestimento claro e rampa de acesso na entrada do prédio.":["Puerta de madera, revestimiento claro y rampa de acceso en la entrada del edificio.","Wooden door, light cladding and an access ramp at the building entrance."],
+  "Cobertura 302":["Penthouse 302","Penthouse 302"],"A mesa diante da mata":["La mesa frente al bosque","A table facing the forest"],"Pronto, decorado e com curadoria 4 Elementos.":["Listo, decorado y con curaduría de 4 Elementos.","Ready, decorated and curated by 4 Elementos."],
+  "Living, jantar e cozinha num só ambiente. Quando a esquadria de alumínio se abre por inteiro, a mesa passa a fazer parte do terraço.":["Living, comedor y cocina en un solo ambiente. Cuando la carpintería de aluminio se abre por completo, la mesa pasa a ser parte de la terraza.","Living, dining and kitchen in a single space. When the aluminium frame slides fully open, the table becomes part of the terrace."],
+  "A suíte":["La suite","The suite"],"Cabeceira de palhinha, piso vinílico amadeirado e armário com nichos abertos.":["Cabecero de esterilla, piso vinílico símil madera y placard con nichos abiertos.","Cane headboard, wood-look vinyl floor and a wardrobe with open shelving."],
+  "O terraço":["La terraza","The terrace"],"Mesa ao ar livre, hidromassagem com deck de madeira e a mata à frente.":["Mesa al aire libre, hidromasaje con deck de madera y el bosque enfrente.","Outdoor table, hot tub on a wooden deck and the forest ahead."],
+  "Térreo":["Planta baja","Ground floor"],"O salão gourmet":["El salón gourmet","The gourmet room"],
+  "Mesa longa com banco estofado, ilha de madeira e cozinha com churrasqueira, aberta para o deck.":["Mesa larga con banco tapizado, isla de madera y cocina con parrilla, abierta al deck.","Long table with an upholstered bench, wooden island and a kitchen with barbecue, open to the deck."],
+  "Deck e piscina":["Deck y piscina","Deck and pool"],"Do salão gourmet até a piscina, deck de madeira e parede de pedra.":["Del salón gourmet a la piscina, deck de madera y pared de piedra.","From the gourmet room to the pool, a wooden deck and a stone wall."],
+  "Áreas comuns":["Áreas comunes","Common areas"],"O salão de jogos":["La sala de juegos","The games room"],
+  "Mesa de sinuca e cozinha integrada, com mobiliário da 4 Elementos.":["Mesa de pool y cocina integrada, con mobiliario de 4 Elementos.","Pool table and open kitchen, furnished by 4 Elementos."],
   /* topo e menu */
   "Disponibilidade":["Disponibilidad","Availability"],"Fotos":["Fotos","Photos"],"Vídeos":["Videos","Videos"],"Localização":["Ubicación","Location"],
   "Falar com o comercial":["Hablar con ventas","Talk to sales"],"Início":["Inicio","Home"],"Empreendimentos":["Emprendimientos","Residences"],
