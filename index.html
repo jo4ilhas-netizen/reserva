@@ -691,7 +691,7 @@ document.getElementById("brokerArea").href = CONFIG.areaCorretor;
     if(!nome||f.length<12||f.length>13){ $("blinkFone").setCustomValidity(t()[8]); $("blinkFone").reportValidity(); return; }
     $("blinkFone").setCustomValidity(""); fone=f;
     const slug=nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30);
-    const cr=($("blinkCreci").value||"").trim().replace(/[^\w./-]/g,"").slice(0,20); const url="https://reservamariscal.com.br/corretor.html?n="+encodeURIComponent(nome)+"&f="+f+(cr?"&cr="+encodeURIComponent(cr):"");
+    const cr=($("blinkCreci").value||"").trim().replace(/[^\w./-]/g,"").slice(0,20); const url="https://reservamariscal.com.br/corretor.html?n="+encodeURIComponent(nome)+"&f="+f+(cr?"&cr="+encodeURIComponent(cr):"")+"&utm_source=corretor&utm_medium=link&utm_campaign="+encodeURIComponent(nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));
     $("blinkUrl").value=url; $("blinkOut").classList.remove("hidden");
     window.rmTrack&&rmTrack("link_corretor",{corretor:slug});
   };
