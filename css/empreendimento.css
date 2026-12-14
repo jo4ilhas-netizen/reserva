@@ -124,3 +124,6 @@ header.solid-always{background:rgba(251,249,246,.94);backdrop-filter:blur(14px);
 /* Araucária no padrão da própria marca, verde mata e cobre */
 body[data-emp="araucaria"]{--navy:#223024;--navy-deep:#1A251C;--copper:#B8723F;--copper-soft:#C6824B}
 body[data-emp="araucaria"] .eyebrow{color:#B8723F}
+body[data-emp="araucaria"] .ara-mark{display:block;height:52px;width:auto;margin:0 0 1rem}
+body[data-emp="araucaria"] main h2,body[data-emp="araucaria"] section h2{color:#223024}
+@media (max-width:700px){body[data-emp="araucaria"] .ara-mark{height:40px}}

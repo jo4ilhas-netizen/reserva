@@ -822,3 +822,8 @@ footer.ft{background:#E8E0D5;color:var(--muted)}
   .why-hero figcaption,.why-hero figcaption *{color:var(--ink)}
   .why-hero figcaption .eyebrow{color:#A35C2A}
 }
+/* menu dos 3 risquinhos também no computador, como painel lateral */
+@media (min-width:901px){
+  .burger{display:block}
+  .mnav{left:auto;width:min(440px,100%);box-shadow:-30px 0 60px -30px rgba(28,38,56,.35);overflow-y:auto}
+}
