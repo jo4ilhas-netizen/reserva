@@ -31,7 +31,8 @@
       <div class="mnav-cards">${pages.map(p=>`<a class="mc${p[0]===here?" here":""}" href="${p[0]===here?"#top":p[0]}"><img src="${p[2]}" alt=""><span><small>${p[0]===here?aqui:p[3][l]}</small><b>${p[1]}</b></span><i></i></a>`).join("")}</div>
       <nav class="mnav-list">${items.map((it,i)=>`<a href="${it[0]}" style="--d:${i*45}ms"><em>${String(i+1).padStart(2,"0")}</em>${it[1]}</a>`).join("")}</nav>
       <button class="btn btn-copper mnav-wa" data-wa>${t[2]}</button>
-      <a class="mnav-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener">Instagram @reservamariscal</a>`;
+      <a class="mnav-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener">Instagram @reservamariscal</a>
+      <a class="mnav-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener">YouTube @ReservaMariscal</a>`;
     const lang=document.querySelector(".nav .lang");
     if(lang){ const c=lang.cloneNode(true); c.classList.add("mnav-lang"); c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ const o=lang.querySelector(`[data-lang="${b.dataset.lang}"]`); o&&o.click(); })); ov.appendChild(c); }
   }

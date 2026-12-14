@@ -32,7 +32,8 @@
     f.innerHTML=`
     <div class="wrap ft-top">
       <div class="ft-brand"><div class="ft-wm">Reserva Mariscal<small>Empreendimentos</small></div><p>${t.slogan}</p>
-        <a class="ft-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@reservamariscal</a></div>
+        <a class="ft-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@reservamariscal</a>
+        <a class="ft-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a></div>
       <nav><h5>${t.emps}</h5><a href="mariscal.html">${t.mar}<small>${t.marS}</small></a><a href="araucaria.html">${t.ara}<small>${t.araS}</small></a><a href="${home}#historia">${t.hist}</a></nav>
       <nav><h5>${t.deco}</h5><a href="${home}#decorados">${t.deco}</a><a href="https://www.instagram.com/4elementosoficial" target="_blank" rel="noopener">4 Elementos<small>@4elementosoficial</small></a></nav>
       <nav><h5>${t.at}</h5><a href="#" data-wa>${t.wa}<small>(47) 99732-6550</small></a><a href="#" data-wa>${t.visita}</a><a href="${home}#corretor">${t.parc}</a></nav>

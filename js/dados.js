@@ -33,8 +33,10 @@ window.EMPREENDIMENTOS = {
       ["img/mariscal-cond/07-gourmet-cozinha.jpg", "Cozinha do espaço gourmet com churrasqueira"],
       ["img/mariscal-cond/08-deck.jpg", "Deck que liga o espaço gourmet à piscina"],
       ["img/mariscal-cond/09-piscina.jpg", "Piscina com deck de madeira no térreo"],
-      ["img/mariscal-cond/10-festas.jpg", "Salão de festas com mesa de sinuca"],
-      ["img/mariscal-cond/11-festas-mesa.jpg", "Salão de festas com mesa de jantar"],
+      ["img/mariscal-cond/10-festas.jpg", "Salão de jogos com mesa de sinuca e cozinha"],
+      ["img/mariscal-cond/14-jogos.jpg", "Salão de jogos"],
+      ["img/mariscal-cond/15-jogos-sinuca.jpg", "Mesa de sinuca no salão de jogos"],
+      ["img/mariscal-cond/11-festas-mesa.jpg", "Salão de jogos com mesa de jantar"],
       ["img/mariscal-cond/12-kids.jpg", "Espaço kids"],
       ["img/mariscal-cond/13-predio-mar.jpg", "O Reserva Mariscal com o mar ao fundo"]
     ],
@@ -58,9 +60,9 @@ window.EMPREENDIMENTOS = {
     // fotos reais de cada unidade (Drive dos corretores, pasta FOTOS UNIDADES)
     fotos: (()=>{ const f=(un,caps)=>caps.map((c,i)=>[`img/unidades/mariscal-${un}-${String(i+1).padStart(2,"0")}.jpg`,c]);
       return {
-        "302": f("302",["Living e jantar integrados","Sala de estar","Living com TV e entrada","Sala de TV","Mesa de jantar e copa","Jantar com a cozinha integrada","Cozinha completa","Cooktop e coifa","Copa e rack de TV","Lavabo decorado","Hall de entrada e lavabo","Corredor e porta da 302"]),
-        "304": f("304",["Sacada com churrasqueira e vista para o mar","Living com sacada","Living do piso superior","Piso superior com sacada","Living com sacada envidraçada","Sala","Sala e escada","Mezanino com vista da sacada","Vista do mar a partir da sacada","Churrasqueira de frente para o mar","Sacada com churrasqueira"]),
-        "203": f("203",["Living com vista para o morro","Living com vista para o verde","Living com churrasqueira","Churrasqueira no living","Living envidraçado","Sala com janela ampla","Living e área de serviço","Circulação e quartos","Hall de entrada e quartos","Área de serviço"]),
+        "302": f("302",["Hall do andar e porta da 302","Entrada e lavabo","Lavabo decorado","Sala de estar","Sala de TV","Living com TV e entrada","Cozinha e living integrados","Cozinha completa","Cooktop e coifa","Mesa de jantar","Jantar e living","Mesa de jantar e copa","Jantar com a cozinha integrada","Jantar e cozinha","Living e jantar integrados","Living com cortinas de linho","Escada para o piso superior","Circulação e suíte","Escritório junto à escada","Escrivaninha e escada","Suíte vista da entrada","Penteadeira e banheiro da suíte","Banheiro da suíte","Banheiro da suíte","Suíte com cabeceira de palhinha","Suíte e armário","Suíte","Suíte com armário aberto","Suíte e armário","Suíte com vista para o morro","Suíte com janela para o verde","Circulação dos quartos","Quarto com duas camas","Quarto com duas camas","Quarto de solteiro","Quarto com duas camas e armário","Quarto e armário","Banheiro","Banheiro","Banheiro com bancada","Banheiro","Corredor","Quarto e banheiro","Suíte","Suíte com armário","Suíte com armário","Suíte","Suíte","Quarto com vista para o morro","Corredor","Corredor e escada","Living com sacada","Terraço com mesa e living","Terraço com vista para o morro","Terraço com mesa","Terraço e vista","Churrasqueira e cozinha do terraço","Vista do terraço","Terraço com jardim","Terraço coberto","Piscina do terraço","Cooktop do terraço","Pia do terraço","Pia e aquecedor do terraço"]),
+        "304": f("304",["Living com sacada envidraçada","Living integrado à sacada","Living e sacada","Sala com sacada","Living com churrasqueira na sacada","Cozinha com janela","Living e sacada envidraçada","Sacada com churrasqueira e vista para o mar","Churrasqueira de frente para o mar","Vista do mar a partir da sacada","Sacada envidraçada com churrasqueira","Living e escada","Hall de entrada","Lavabo","Lavabo e escada","Escada para o piso superior","Escada","Escada e quartos","Quarto","Quarto","Quarto e circulação","Suíte com banheiro","Banheiro","Banheiro da suíte","Quarto","Quarto","Quarto","Circulação dos quartos"]),
+        "203": f("203",["Porta de entrada da 203","Hall e acesso aos quartos","Living com vista para o morro","Living com janela ampla","Living com churrasqueira e vista","Churrasqueira no living","Living e área de serviço","Sala com vista para o verde","Banheiro com janela","Circulação dos quartos","Banheiro social","Acesso ao quarto","Quarto com janela","Quarto","Quarto com vista","Banheiro","Banheiro da suíte","Quarto","Suíte com banheiro","Banheiro","Quarto","Quarto","Suíte","Quarto","Quarto com janela","Hall do andar e porta da 203","Living visto da entrada"]),
         "102": f("102",["Living integrado ao jardim","Living com pé-direito duplo","Deck com churrasqueira e jardim","Jardim gramado e deck","Living com vista do jardim","Living e escada","Living, deck e lavanderia","Deck e jardim","Escada com corrimão inox","Escada vista de cima"])
       }; })()
   },
@@ -171,6 +173,8 @@ window.VIDEOS = {
     { t: "Decorado 202 · antes e depois", d: "Unidade vendida, antes e depois da decoração", file: "video/decorado-202.mp4", poster: "img/video/n-decorado-202.jpg", vertical: true },
     { t: "Cobertura 304", d: "Unidade disponível", file: "video/apt-304.mp4", poster: "img/video/c-c304.jpg", vertical: true },
     { t: "Tipo 203", d: "Unidade disponível", drive: "1yoapc9g7XnuePxnmyigBpC9xG6-zedVL", poster: "img/video/c-t203.jpg" },
+    { t: "Salão de jogos", d: "Mesa de sinuca, cozinha e mobiliário da 4 Elementos", file: "video/salao-jogos.mp4", poster: "img/video/n-salao-jogos.jpg" },
+    { t: "Espaço gourmet", d: "Cozinha completa no térreo", file: "video/salao-gourmet.mp4", poster: "img/video/n-salao-gourmet.jpg", vertical: true },
     { t: "Garden 102", d: "Apresentado por Alfredo, corretor da VRM", file: "video/garden-102.mp4", poster: "img/video/n-garden-102.jpg", vertical: true, tag: "Parceiro" },
     { t: "O que te trouxe a Mariscal?", d: "Perguntamos para quem estava na areia", file: "video/praia-entrevista.mp4", poster: "img/video/n-praia-entrevista.jpg", vertical: true },
     { t: "Praia de Mariscal vista de drone", d: "150 m da porta até a areia", drive: "16KM3EDgscSR57UkKkCvX-vt9qS71emK5", poster: "img/video/v-drone.jpg" },

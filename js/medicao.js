@@ -59,6 +59,8 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1" };
     if (a) rmTrack("escolher_unidade", { destino: a.getAttribute("href") });
     const u = t.closest("[data-un]");
     if (u) rmTrack("ver_unidade", { unidade: u.dataset.un, empreendimento: pag() });
+    const yt = t.closest("a[href*='youtube.com/@']");
+    if (yt) rmTrack("youtube", { canal: "ReservaMariscal" });
     const ig = t.closest("a[href*='instagram.com']");
     if (ig) rmTrack("instagram", { perfil: ig.getAttribute("href").split("instagram.com/")[1] || "" });
     const lg = t.closest("[data-lang]");
