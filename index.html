@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=59">
+<link rel="stylesheet" href="css/site.css?v=60">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa o condomínio?","acceptedAnswer":{"@type":"Answer","text":"O valor muda conforme a unidade e o rateio de cada prédio. O comercial envia o demonstrativo mais recente do Reserva Mariscal e a estimativa do Reserva Araucária junto com a tabela."}},{"@type":"Question","name":"E o IPTU?","acceptedAnswer":{"@type":"Answer","text":"No Reserva Mariscal cada unidade tem matrícula própria, então o IPTU é individual. Informamos o valor do último carnê da unidade que você escolher."}},{"@type":"Question","name":"Posso alugar por temporada?","acceptedAnswer":{"@type":"Answer","text":"As regras de locação estão na convenção de cada condomínio. Enviamos o documento para você ler antes de decidir."}},{"@type":"Question","name":"Os prédios aceitam animais de estimação?","acceptedAnswer":{"@type":"Answer","text":"A convenção define as regras para pets. Pergunte ao comercial e mandamos o trecho que trata do assunto."}},{"@type":"Question","name":"Como funciona o pagamento na planta, no Reserva Araucária?","acceptedAnswer":{"@type":"Answer","text":"A condição é montada para cada compra, com entrada e parcelas ao longo da obra. A tabela é atualizada todo mês pelo CUB, o índice que acompanha o custo da construção em Santa Catarina. O comercial ou o seu corretor faz a simulação para a unidade escolhida."}},{"@type":"Question","name":"Qual o prazo de entrega e onde vejo o acabamento?","acceptedAnswer":{"@type":"Answer","text":"A entrega do Reserva Araucária está prevista para setembro de 2028, com a tolerância de 180 dias que a lei permite. O memorial descritivo, que lista cada acabamento, faz parte do registro da incorporação e enviamos a versão completa."}},{"@type":"Question","name":"Sou estrangeiro. Posso comprar?","acceptedAnswer":{"@type":"Answer","text":"Pode. É preciso ter CPF, que se pede no consulado do Brasil, e o dinheiro entra por remessa bancária registrada. A compra pode ser feita por procuração, sem estar aqui na assinatura. O aeroporto de Navegantes fica a cerca de 1h20 de carro e o de Florianópolis a cerca de 1h40."}},{"@type":"Question","name":"Quais custos tenho além do valor do imóvel?","acceptedAnswer":{"@type":"Answer","text":"O ITBI, imposto pago à prefeitura de Bombinhas, e as taxas de escritura e registro no cartório. Quem financia paga também a avaliação e as tarifas do banco. Na simulação, o comercial mostra esses valores para a sua unidade."}}]}</script>
 </head>
 <body>
@@ -71,7 +71,7 @@
       <p class="eyebrow" data-i18n="nowEye">Agora em Mariscal</p>
       <b id="nowPhase">—</b>
       <small id="nowTime">—</small><small id="nowWx" class="now-wx"></small>
-      <div class="sun-track"><svg viewBox="0 0 200 46" preserveAspectRatio="none"><path d="M4 44 Q100 -30 196 44" fill="none" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 4"/><circle id="sunDot" r="5" fill="#E6D3BC"/></svg></div>
+      <div class="sun-track"><svg viewBox="0 0 200 46" preserveAspectRatio="none"><path d="M4 44 Q100 -30 196 44" fill="none" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 4"/><circle id="sunDot" r="5" fill="#F2C9A6"/></svg></div>
     </aside>
   <div class="scroll-cue" data-i18n="scroll">Role</div>
 </section>
@@ -747,7 +747,7 @@ function updateNow(){
   const k = Math.min(1,Math.max(0,(h-6)/13)); // 6h → 19h
   const x = 4+192*k, y = 44 - 4*(1-(2*k-1)**2)*37;
   const dot = document.getElementById("sunDot"); dot.setAttribute("cx",x); dot.setAttribute("cy",y);
-  dot.setAttribute("fill", (h<6||h>19.3) ? "#C9D4E8" : "#E6D3BC");
+  dot.setAttribute("fill", (h<6||h>19.3) ? "#C9D4E8" : "#F2C9A6");
 }
 setInterval(updateNow, 60000);
 
@@ -756,8 +756,8 @@ const KEYS = [ // hora, céu (topo/base), sol, mar, fundo seção, ilhas, estrel
   {t:6.5, a:"#F6C6A8",b:"#9FB8CF",sun:"#FFD9A8",sea:"#5D7F96",bg:"#C9B6A8",isl:"#56677A",st:0,br:.82,sat:.9,w:"#FF9A6A",wa:.5,gl:.7},
   {t:10,  a:"#8EC5E8",b:"#D8ECF5",sun:"#FFF6D6",sea:"#2F7FA3",bg:"#7FA9C2",isl:"#3E6A5A",st:0,br:1.06,sat:1.05,w:"#FFF4DC",wa:.05,gl:.25},
   {t:15,  a:"#6FB3DE",b:"#CFE6F2",sun:"#FFF1C4",sea:"#26739A",bg:"#5E8FAE",isl:"#3B6455",st:0,br:1.02,sat:1.1,w:"#FFE2A0",wa:.15,gl:.3},
-  {t:18.5,a:"#3B4A6B",b:"#E08A4E",sun:"#FFB070",sea:"#5A4E5E",bg:"#8C6A4A",isl:"#2C2F3E",st:.15,br:.76,sat:1.2,w:"#FF6E2A",wa:.6,gl:.85},
-  {t:21.5,a:"#0E1628",b:"#22304D",sun:"#E8ECF5",sea:"#121B2E",bg:"#26221E",isl:"#0B101C",st:1,br:.48,sat:.6,w:"#1B2C66",wa:.7,gl:.1}
+  {t:18.5,a:"#3B4A6B",b:"#E08A4E",sun:"#FFB070",sea:"#5A4E5E",bg:"#A35C2A",isl:"#2C2F3E",st:.15,br:.76,sat:1.2,w:"#FF6E2A",wa:.6,gl:.85},
+  {t:21.5,a:"#0E1628",b:"#22304D",sun:"#E8ECF5",sea:"#121B2E",bg:"#1C2638",isl:"#0B101C",st:1,br:.48,sat:.6,w:"#1B2C66",wa:.7,gl:.1}
 ];
 const hex=c=>c.match(/\w\w/g).map(x=>parseInt(x,16));
 const mix=(c1,c2,k)=>"rgb("+hex(c1).map((v,i)=>Math.round(v+(hex(c2)[i]-v)*k)).join(",")+")";
@@ -830,9 +830,9 @@ function drawVal(){
   const loc=tr("pt-BR","es","en-US"), fmt=n=>"R$ "+n.toLocaleString(loc);
   const rows=VALORIZACAO.map(([n,v,g])=>[n||tr("Média Brasil","Promedio Brasil","Brazil average"), v, "+"+g.toLocaleString(loc,{minimumFractionDigits:2})+"% "+tr("em 2025","en 2025","in 2025")]);
   s.innerHTML = rows.map(([n,v,g],i)=>{ const y=top+i*row, w=v/max*bw, br=i===rows.length-1;
-    return `<text x="0" y="${y}" font-size="13" fill="${br?"#8a837c":"#26221E"}" letter-spacing=".02em">${n}</text>
-    <rect class="vbar" x="${x0}" y="${y+8}" width="${w.toFixed(1)}" height="14" rx="2" fill="${br?"#C9C2BA":(i<2?"#8C6A4A":"#3E3832")}" style="transform-origin:0 0;transform:scaleX(0)"/>
-    <text x="${(w+10).toFixed(1)}" y="${y+20}" font-size="14" fill="#26221E">${fmt(v)}</text>
+    return `<text x="0" y="${y}" font-size="13" fill="${br?"#8a837c":"#1C2638"}" letter-spacing=".02em">${n}</text>
+    <rect class="vbar" x="${x0}" y="${y+8}" width="${w.toFixed(1)}" height="14" rx="2" fill="${br?"#C9C2BA":(i<2?"#A35C2A":"#34496A")}" style="transform-origin:0 0;transform:scaleX(0)"/>
+    <text x="${(w+10).toFixed(1)}" y="${y+20}" font-size="14" fill="#1C2638">${fmt(v)}</text>
     <text x="${W}" y="${y+20}" font-size="12" text-anchor="end" fill="#8a837c">${g}</text>`; }).join("");
   const bars=s.querySelectorAll(".vbar"), grow=()=>bars.forEach((b,i)=>{ b.style.transition=`transform 1.4s cubic-bezier(.2,.7,.2,1) ${i*.12}s`; b.style.transform="scaleX(1)"; });
   if(valShown){ bars.forEach(b=>b.style.transform="scaleX(1)"); return; }
