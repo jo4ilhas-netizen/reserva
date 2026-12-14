@@ -40,6 +40,7 @@ const D = {
   "Ver disponíveis no WhatsApp":["Ver disponibles por WhatsApp","See available units on WhatsApp"],
   "Garden":["Garden","Garden"],"Duplex":["Dúplex","Duplex"],"Cobertura duplex":["Penthouse dúplex","Duplex penthouse"],"Cobertura":["Penthouse","Penthouse"],"Flat":["Flat","Studio flat"],"2 suítes":["2 suites","2 suites"],
   "3º andar":["3.er piso","3rd floor"],"4º andar":["4.º piso","4th floor"],"5º andar":["5.º piso","5th floor"],"6º · coberturas e rooftop":["6.º · penthouses y rooftop","6th · penthouses and rooftop"],
+  "Entre dois mares":["Entre dos mares","Between two seas"],"Valorização":["Valorización","Appreciation"],"Um dia em Bombinhas":["Un día en Bombinhas","A day in Bombinhas"],"O dia":["El día","The day"],"Por que Mariscal":["Por qué Mariscal","Why Mariscal"],"Empreendimentos":["Emprendimientos","Residences"],"Reserva Mariscal Empreendimentos":["Reserva Mariscal Empreendimentos","Reserva Mariscal Empreendimentos"],
   /* galeria e diferenciais */
   "Rua Andaluzita":["Rua Andaluzita","Rua Andaluzita"],"A 150 metros da Praia de Mariscal":["A 150 metros de la Playa de Mariscal","150 metres from Mariscal Beach"],
   "Tijolo aparente, vidro e jardim vertical":["Ladrillo visto, vidrio y jardín vertical","Exposed brick, glass and a vertical garden"],"Hall de entrada":["Hall de entrada","Entrance lobby"],"A chegada ao Reserva Mariscal":["La llegada al Reserva Mariscal","Arriving at Reserva Mariscal"],

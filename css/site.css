@@ -981,3 +981,27 @@ footer.ft{background:#E8E0D5;color:var(--muted)}
 .emp-go:hover{background:none}
 .price{border-top:1px solid rgba(31,42,60,.12);padding-top:1.2rem}
 .badge.obra{background:rgba(255,255,255,.94);color:#1F2A3C}
+
+/* ===== Páginas de conteúdo (Por que Mariscal, Um dia em Bombinhas) ===== */
+body.pg main{padding-top:84px}
+.pg-intro{padding:clamp(4rem,10vh,7rem) 0 clamp(2rem,5vh,3rem);text-align:center}
+.pg-intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,4rem);line-height:1.08;margin:.8rem 0 1rem}
+.pg-intro .lead{max-width:36rem;margin:0 auto;color:var(--muted)}
+.pg-end{padding:clamp(5rem,12vh,8rem) 0;text-align:center;border-top:1px solid rgba(31,42,60,.1)}
+.pg-end h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);margin:.8rem 0 2rem}
+.pg-end-go{display:flex;flex-wrap:wrap;gap:1.6rem 2.4rem;justify-content:center;align-items:center}
+.pg-end-go .emp-go{margin:0}
+/* chamada curta na página inicial */
+.teaser-go{display:inline-flex;align-items:center;gap:.9rem;margin-top:1.8rem;color:inherit;text-decoration:none;font-size:var(--lbl-size);letter-spacing:var(--lbl-track);text-transform:uppercase;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:6px}
+.teaser-go:hover{color:#F2C9A6}
+@media (max-width:700px){.why-hero .teaser-go{color:#A35C2A}}
+.tz-day{padding:clamp(5rem,12vh,8rem) 0}
+.tz-in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.tz-ph{margin:0;border-radius:4px;overflow:hidden}
+.tz-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.tz-tx h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.6vw,3rem);margin:.8rem 0 1rem}
+.tz-tx .lead{color:var(--muted)}
+.tz-tx .teaser-go{color:#A35C2A}
+@media (max-width:800px){.tz-in{grid-template-columns:1fr}}
+.ribbon{display:none!important}
+.why .story{margin-top:clamp(4rem,10vh,6.5rem)}

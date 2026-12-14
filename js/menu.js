@@ -5,11 +5,11 @@
   const HOME=[
     ["#empreendimentos",{pt:"Empreendimentos",es:"Proyectos",en:"Residences"}],
     ["#decorados",{pt:"Decorados",es:"Decorados",en:"Furnished units"}],
-    ["#por-que",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],
+    ["por-que-mariscal.html",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],
     ["#videos",{pt:"Vídeos",es:"Videos",en:"Videos"}],
     ["#localizacao",{pt:"Localização",es:"Ubicación",en:"Location"}],
     ["#historia",{pt:"Nossa história",es:"Nuestra historia",en:"Our story"}],
-    ["#um-dia",{pt:"Um dia em Bombinhas",es:"Un día en Bombinhas",en:"A day in Bombinhas"}],
+    ["um-dia-em-bombinhas.html",{pt:"Um dia em Bombinhas",es:"Un día en Bombinhas",en:"A day in Bombinhas"}],
     ["#depoimentos",{pt:"Depoimentos",es:"Testimonios",en:"Testimonials"}],
     ["#corretor",{pt:"Para corretores",es:"Para corredores",en:"For brokers"}]
   ];
