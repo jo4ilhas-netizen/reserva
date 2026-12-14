@@ -1,0 +1,31 @@
+/* Ensaio por ambiente, pagina do Reserva Mariscal */
+.ens-head{border-top:1px solid rgba(31,42,68,.18);padding-top:1.6rem;display:grid;gap:1.4rem;margin-bottom:3.5rem}
+.ens-head h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.6rem,5.6vw,5rem);line-height:1.02;margin:.5rem 0 0}
+.ens-head .lead{max-width:46ch;margin:0}
+.ens-head .lead::first-letter{font-family:var(--serif);float:left;font-size:3.4em;line-height:.8;padding:.08em .12em 0 0;color:#A65A2A}
+.ens{counter-reset:amb;display:grid;gap:5.5rem}
+.amb{counter-increment:amb;display:grid;gap:1.1rem;margin:0}
+.amb img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}
+.amb figcaption{border-top:1px solid rgba(31,42,68,.18);padding-top:.8rem;display:grid;gap:.35rem}
+.amb figcaption::before{content:counter(amb,decimal-leading-zero);font-family:var(--serif);font-style:italic;color:#A65A2A;font-size:1.05rem}
+.amb small{letter-spacing:.22em;text-transform:uppercase;font-size:.66rem;opacity:.7}
+.amb b{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.1}
+.amb p{margin:0;max-width:44ch;opacity:.85}
+.amb-par{display:grid;gap:1.1rem}
+.amb-par img+img{aspect-ratio:4/3}
+@media (min-width:900px){
+  .ens-head{grid-template-columns:5fr 6fr;align-items:end;column-gap:4rem}
+  .ens{grid-template-columns:repeat(12,1fr);column-gap:2.6rem;row-gap:6.5rem;align-items:start}
+  .amb{grid-column:1/13}
+  .amb.full{margin:0 calc(50% - 50vw);grid-column:1/13}
+  .amb.full img{aspect-ratio:21/9;max-height:86svh}
+  .amb.full figcaption{width:min(1200px,88vw);margin:0 auto}
+  .amb.l{grid-column:1/9}
+  .amb.r{grid-column:5/13}
+  .amb.s-l{grid-column:1/6;margin-top:6rem}
+  .amb.s-r{grid-column:7/13}
+  .amb.s-r img{aspect-ratio:4/5}
+  .amb-par{grid-template-columns:3fr 2fr;align-items:end}
+}
+.gal{overflow-x:clip}
+.gal-track[hidden]{display:none!important}
