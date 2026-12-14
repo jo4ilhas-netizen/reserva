@@ -892,3 +892,6 @@ footer.ft{background:#E8E0D5;color:var(--muted)}
 .mc small{text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .mnav-lang button.on,.mnav-lang button.on span{color:#fff}
 .mnav-lang button.on{background:var(--ink)}
+.story-side{display:flex;flex-direction:column;gap:2.6rem}
+.nm-pool{margin:0;max-width:none}
+.nm-pool img{aspect-ratio:4/5}
