@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=69">
+<link rel="stylesheet" href="css/site.css?v=70">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa o condomínio?","acceptedAnswer":{"@type":"Answer","text":"O valor muda conforme a unidade e o rateio de cada prédio. O comercial envia o demonstrativo mais recente do Reserva Mariscal e a estimativa do Reserva Araucária junto com a tabela."}},{"@type":"Question","name":"E o IPTU?","acceptedAnswer":{"@type":"Answer","text":"No Reserva Mariscal cada unidade tem matrícula própria, então o IPTU é individual. Informamos o valor do último carnê da unidade que você escolher."}},{"@type":"Question","name":"Posso alugar por temporada?","acceptedAnswer":{"@type":"Answer","text":"As regras de locação estão na convenção de cada condomínio. Enviamos o documento para você ler antes de decidir."}},{"@type":"Question","name":"Os prédios aceitam animais de estimação?","acceptedAnswer":{"@type":"Answer","text":"A convenção define as regras para pets. Pergunte ao comercial e mandamos o trecho que trata do assunto."}},{"@type":"Question","name":"Como funciona o pagamento na planta, no Reserva Araucária?","acceptedAnswer":{"@type":"Answer","text":"A condição é montada para cada compra, com entrada e parcelas ao longo da obra. A tabela é atualizada todo mês pelo CUB, o índice que acompanha o custo da construção em Santa Catarina. O comercial ou o seu corretor faz a simulação para a unidade escolhida."}},{"@type":"Question","name":"Qual o prazo de entrega e onde vejo o acabamento?","acceptedAnswer":{"@type":"Answer","text":"A entrega do Reserva Araucária está prevista para setembro de 2028, com a tolerância de 180 dias que a lei permite. O memorial descritivo, que lista cada acabamento, faz parte do registro da incorporação e enviamos a versão completa."}},{"@type":"Question","name":"Sou estrangeiro. Posso comprar?","acceptedAnswer":{"@type":"Answer","text":"Pode. É preciso ter CPF, que se pede no consulado do Brasil, e o dinheiro entra por remessa bancária registrada. A compra pode ser feita por procuração, sem estar aqui na assinatura. O aeroporto de Navegantes fica a cerca de 1h20 de carro e o de Florianópolis a cerca de 1h40."}},{"@type":"Question","name":"Quais custos tenho além do valor do imóvel?","acceptedAnswer":{"@type":"Answer","text":"O ITBI, imposto pago à prefeitura de Bombinhas, e as taxas de escritura e registro no cartório. Quem financia paga também a avaliação e as tarifas do banco. Na simulação, o comercial mostra esses valores para a sua unidade."}}]}</script>
 </head>
 <body>
@@ -995,27 +995,28 @@ Object.assign(EN,{ae1:"<b>Mariscal Beach</b><span>A seafront with building heigh
   const T=(a,b,c)=>typeof tr==="function"?tr(a,b,c):a;
   const M="Reserva Mariscal";
   const F=[
-    ["img/curadoria/cabeceira.jpg","Cabeceira de linho com moldura de madeira","Cabecera de lino con marco de madera","Linen headboard with wooden trim","Detalhe"],
-    ["img/curadoria/banquetas-couro.jpg","Banquetas de couro junto à bancada","Taburetes de cuero junto a la barra","Leather stools at the counter","Unidade 202"],
-    ["img/curadoria/cadeiras-palhinha.jpg","Cadeiras de palhinha","Sillas de esterilla","Cane dining chairs","Detalhe"],
-    ["img/curadoria/mesa-luz.jpg","Mesa de madeira no fim da tarde","Mesa de madera al atardecer","Wooden table in the late afternoon","Detalhe"],
-    ["img/curadoria/banquetas-madeira.jpg","Banquetas de madeira do salão de jogos","Taburetes de madera del salón de juegos","Wooden stools in the games room","Área comum"],
-    ["img/unidades/mariscal-302-15.jpg","Living e jantar","Living y comedor","Living and dining","Cobertura 302"],
-    ["img/unidades/mariscal-302-04.jpg","Sala de estar","Sala de estar","Living room","Cobertura 302"],
-    ["img/unidades/mariscal-302-10.jpg","Mesa de jantar","Mesa de comedor","Dining table","Cobertura 302"],
-    ["img/unidades/mariscal-302-20.jpg","Escrivaninha junto à escada","Escritorio junto a la escalera","Desk by the stairs","Cobertura 302"],
-    ["img/unidades/mariscal-302-25.jpg","Suíte com cabeceira de palhinha","Suite con cabecera de esterilla","Suite with cane headboard","Cobertura 302"],
-    ["img/unidades/mariscal-302-33.jpg","Quarto com duas camas","Dormitorio con dos camas","Twin bedroom","Cobertura 302"],
-    ["img/unidades/mariscal-302-03.jpg","Lavabo","Toilette","Powder room","Cobertura 302"],
-    ["img/deco/deco-201-01.jpg","Sala de jantar","Comedor","Dining room","Unidade 201"],
-    ["img/deco/deco-202-01.jpg","Sala","Sala","Living room","Unidade 202"],
-    ["img/deco/deco-202-02.jpg","Ambiente decorado","Ambiente decorado","Furnished room","Unidade 202"],
-    ["img/mariscal-cond/05-hall-estar.jpg","Hall com estar","Hall con estar","Lobby lounge","Área comum"],
-    ["img/mariscal-cond/06-gourmet.jpg","Espaço gourmet","Espacio gourmet","Gourmet area","Área comum"],
-    ["img/curadoria/salao-festas-mesa.jpg","Mesa do salão de festas","Mesa del salón de fiestas","Party room table","Área comum"]
+    ["img/curadoria/cabeceira.jpg","Linho cru e madeira natural na cabeceira","Lino crudo y madera natural en la cabecera","Raw linen and natural wood at the headboard","Detalhe"],
+    ["img/curadoria/banquetas-couro.jpg","Couro caramelo junto à bancada de pedra","Cuero caramelo junto a la barra de piedra","Caramel leather at the stone counter","Unidade 202"],
+    ["img/curadoria/cadeiras-palhinha.jpg","A palhinha das cadeiras de jantar","La esterilla de las sillas del comedor","Cane-backed dining chairs","Detalhe"],
+    ["img/curadoria/mesa-luz.jpg","O sol do fim da tarde sobre a mesa de madeira","El sol de la tarde sobre la mesa de madera","Late sun across the wooden table","Detalhe"],
+    ["img/curadoria/banquetas-madeira.jpg","Madeira e pedra no salão de jogos","Madera y piedra en el salón de juegos","Wood and stone in the games room","Área comum"],
+    ["img/unidades/mariscal-302-15.jpg","Living e jantar integrados, abertos para a luz","Living y comedor integrados, abiertos a la luz","Open living and dining, filled with light","Cobertura 302"],
+    ["img/unidades/mariscal-302-04.jpg","Sala de estar em tons de areia","Sala de estar en tonos arena","Living room in sand tones","Cobertura 302"],
+    ["img/unidades/mariscal-302-10.jpg","Mesa redonda de madeira clara para reunir a família","Mesa redonda de madera clara para reunir a la familia","A round pale-wood table for the whole family","Cobertura 302"],
+    ["img/unidades/mariscal-302-20.jpg","Um canto de trabalho junto à escada","Un rincón de trabajo junto a la escalera","A quiet desk by the stairs","Cobertura 302"],
+    ["img/unidades/mariscal-302-25.jpg","A suíte e sua cabeceira de palhinha","La suite y su cabecera de esterilla","The suite, with a cane headboard","Cobertura 302"],
+    ["img/unidades/mariscal-302-33.jpg","Quarto com duas camas para filhos ou hóspedes","Dormitorio con dos camas para hijos o huéspedes","Twin room for children or guests","Cobertura 302"],
+    ["img/unidades/mariscal-302-03.jpg","O lavabo, com o mesmo cuidado do resto da casa","El toilette, con el mismo cuidado que el resto de la casa","The powder room, finished like the rest of the home","Cobertura 302"],
+    ["img/deco/deco-201-01.jpg","Jantar sob a luminária de fibra natural","Comedor bajo la lámpara de fibra natural","Dining beneath a natural-fibre pendant","Unidade 201"],
+    ["img/deco/deco-202-01.jpg","Sala com estante vazada e tons de areia","Sala con estantería calada y tonos arena","Living room with open shelving in sand tones","Unidade 202"],
+    ["img/deco/deco-202-02.jpg","Suíte com cabeceira estofada e estante de madeira","Suite con cabecera tapizada y estantería de madera","Suite with upholstered headboard and wooden shelving","Unidade 202"],
+    ["img/mariscal-cond/05-hall-estar.jpg","Hall com estar para receber quem chega","Hall con estar para recibir a quien llega","A lobby lounge to welcome guests","Área comum"],
+    ["img/mariscal-cond/06-gourmet.jpg","Espaço gourmet aberto para o deck","Espacio gourmet abierto al deck","Gourmet space opening onto the deck","Área comum"],
+    ["img/curadoria/salao-festas-mesa.jpg","Mesa redonda no salão de festas, entre painéis de madeira","Mesa redonda en el salón de fiestas, entre paneles de madera","Round table in the party room, framed by wood panels","Área comum"]
   ];
   let built=false, last=null;
-  const build=()=>{ tk.innerHTML=F.map((f,i)=>`<figure><img ${i>1?'loading="lazy"':''} decoding="async" src="${f[0]}" alt="${T(f[1],f[2],f[3])}"><figcaption><b>${T(f[1],f[2],f[3])}</b><small>${f[4]==="Área comum"?T("Área comum","Área común","Common area"):f[4]} · ${M}</small></figcaption></figure>`).join(""); built=true; };
+  const lbl=s=>s==="Área comum"?T("Área comum","Área común","Common area"):s==="Detalhe"?T("Detalhe","Detalle","Detail"):s.replace(/^Unidade (\d+)/,(m,n)=>T("Unidade ","Unidad ","Unit ")+n).replace(/^Cobertura (\d+)/,(m,n)=>T("Cobertura ","Penthouse ","Penthouse ")+n);
+  const build=()=>{ tk.innerHTML=F.map((f,i)=>`<figure><img ${i>1?'loading="lazy"':''} decoding="async" src="${f[0]}" alt="${T(f[1],f[2],f[3])}"><figcaption><small>${lbl(f[4])}</small><b>${T(f[1],f[2],f[3])}</b></figcaption></figure>`).join(""); built=true; };
   const idx=()=>Math.round(tk.scrollLeft/tk.clientWidth);
   const upd=()=>{ n.textContent=`${idx()+1} / ${F.length}`; };
   const open=()=>{ build(); last=document.activeElement; ov.hidden=false; document.documentElement.style.overflow="hidden"; tk.scrollLeft=0; upd(); requestAnimationFrame(()=>ov.classList.add("on")); document.getElementById("cur4X").focus(); window.rmTrack&&rmTrack("curadoria_4e"); };

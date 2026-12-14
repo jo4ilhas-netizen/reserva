@@ -895,3 +895,8 @@ footer.ft{background:#E8E0D5;color:var(--muted)}
 .story-side{display:flex;flex-direction:column;gap:2.6rem}
 .nm-pool{margin:0;max-width:none}
 .nm-pool img{aspect-ratio:4/5}
+/* legendas da curadoria em estilo editorial */
+.cur4-track figcaption{margin-top:1.3rem;display:flex;flex-direction:column;align-items:center;gap:.55rem;max-width:34rem}
+.cur4-track figcaption small{display:flex;align-items:center;gap:.8rem;font-size:.58rem;letter-spacing:.3em;color:#A35C2A}
+.cur4-track figcaption small::before,.cur4-track figcaption small::after{content:"";width:22px;height:1px;background:currentColor;opacity:.55}
+.cur4-track figcaption b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.35;color:var(--ink)}
