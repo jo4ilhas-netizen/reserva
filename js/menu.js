@@ -1,17 +1,17 @@
 /* Menu ☰ em tela cheia para celular e tablet (no computador o menu do topo continua). */
 (function(){
-  const home = !!document.getElementById("um-dia");
+  const home = /^(index\.html)?$/.test(location.pathname.split("/").pop());
   const L=()=>({es:"es",en:"en"}[(document.documentElement.lang||"pt").slice(0,2)]||"pt");
   const HOME=[
     ["#empreendimentos",{pt:"Empreendimentos",es:"Proyectos",en:"Residences"}],
     ["#decorados",{pt:"Decorados",es:"Decorados",en:"Furnished units"}],
     ["por-que-mariscal.html",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],
     ["#videos",{pt:"Vídeos",es:"Videos",en:"Videos"}],
+    ["#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}],
     ["#localizacao",{pt:"Localização",es:"Ubicación",en:"Location"}],
     ["#historia",{pt:"Nossa história",es:"Nuestra historia",en:"Our story"}],
     ["um-dia-em-bombinhas.html",{pt:"Um dia em Bombinhas",es:"Un día en Bombinhas",en:"A day in Bombinhas"}],
-    ["#depoimentos",{pt:"Depoimentos",es:"Testimonios",en:"Testimonials"}],
-    ["#corretor",{pt:"Para corretores",es:"Para corredores",en:"For brokers"}]
+    ["#depoimentos",{pt:"Depoimentos",es:"Testimonios",en:"Testimonials"}]
   ];
   const PAGES=[["mariscal.html","Reserva Mariscal","img/mariscal-fachada.jpg",{pt:"Entregue · Mariscal",es:"Entregado · Mariscal",en:"Delivered · Mariscal"},{pt:"150 m da areia",es:"A 150 m de la arena",en:"150 m from the sand"}],["araucaria.html","Reserva Araucária","img/araucaria-concretagem.jpg",{pt:"Em obra · Canto Grande",es:"En obra · Canto Grande",en:"Under construction · Canto Grande"},{pt:"Entre dois mares",es:"Entre dos mares",en:"Between two seas"}]];
   const T={pt:["Menu","Fechar","Falar com o comercial","Início","Residências","Atendimento","Explore"],es:["Menú","Cerrar","Hablar con ventas","Inicio","Residencias","Atención","Explore"],en:["Menu","Close","Talk to sales","Home","Residences","Concierge","Explore"]};
@@ -25,7 +25,7 @@
     btn.setAttribute("aria-label",t[0]);
     let items, nPrim=5;
     if(home) items=HOME.map(([h,n])=>[h,n[l]]);
-    else { const pg=[...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]).slice(0,5); nPrim=pg.length; items=pg.concat([["index.html",t[3]],["index.html#historia",{pt:"Nossa história",es:"Nuestra historia",en:"Our story"}[l]]]); }
+    else { const pg=[...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]).slice(0,5); nPrim=pg.length; items=pg.concat([["index.html#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}[l]],["index.html",t[3]],["index.html#historia",{pt:"Nossa história",es:"Nuestra historia",en:"Our story"}[l]]]); }
     const pages=PAGES, aqui={pt:"Você está aqui",es:"Estás aquí",en:"You are here"}[l]||"Você está aqui";
     const all=items.concat(pages.filter(p=>p[0]!==here).map(p=>[p[0],p[1]]));
     ov.innerHTML=`<div class="mnav-top"><button class="mnav-x" aria-label="${t[1]}"><b>×</b></button><img class="mnav-logo" src="img/logo-rm.png" alt="Reserva Mariscal"><span></span></div>
