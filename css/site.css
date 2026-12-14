@@ -838,3 +838,7 @@ footer.ft{background:#E8E0D5;color:var(--muted)}
   .aerial figure{height:auto}
   .aerial img{height:auto}
 }
+/* legenda discreta das fotos da capa também no celular e em telas médias */
+@media (max-width:1100px){
+  .hero .hero-cap{display:block;left:50%;right:auto;transform:translateX(-50%);bottom:86px;width:max-content;max-width:86vw;text-align:center;font-size:9.5px;line-height:1.5;letter-spacing:.14em;color:rgba(255,255,255,.72);text-shadow:0 1px 8px rgba(0,0,0,.5)}
+}
