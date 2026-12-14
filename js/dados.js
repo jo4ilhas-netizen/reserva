@@ -26,7 +26,6 @@ window.EMPREENDIMENTOS = {
     galeria: [
       ["img/mariscal-cond/01-localizacao.jpg", "Rua Andaluzita, a 150 metros da Praia de Mariscal"],
       ["img/mariscal-cond/02-fachada.jpg", "Fachada do Reserva Mariscal"],
-      ["img/mariscal-cond/03-entrada.jpg", "Entrada social com rampa de acesso"],
       ["img/mariscal-cond/04-hall.jpg", "Hall de entrada"],
       ["img/mariscal-cond/05-hall-estar.jpg", "Hall com estar e acesso ao elevador"],
       ["img/mariscal-cond/06-gourmet.jpg", "Espaço gourmet no térreo, aberto para o deck"],
@@ -153,14 +152,14 @@ window.CONTATO = { comercial: "554797326550", corretores: {} };
    ===================================================================== */
 window.VIDEOS = {
   home: [
-    { t: "Conheça o Reserva Araucária", d: "Canto Grande, Bombinhas", drive: "1KBSSZdyuYS20BcFX-YbChh4KfhFp6Vxm", poster: "img/video/v-araucaria.jpg" },
+    { t: "Conheça o Reserva Araucária", d: "Canto Grande, Bombinhas", file: "video/conheca-araucaria.mp4", vertical: true, poster: "img/video/v-araucaria.jpg" },
     { t: "Praias com Bandeira Azul", d: "O que a certificação avalia em Bombinhas", file: "video/bandeira-azul.mp4", poster: "img/video/n-bandeira-azul.jpg", vertical: true },
     { t: "Trilha do Morro do Macaco", d: "A subida até a vista dos dois mares", file: "video/trilha-macaco.mp4", poster: "img/video/n-trilha-macaco.jpg", vertical: true },
     { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", file: "video/pordosol.mp4", poster: "img/video/n-pordosol.jpg", vertical: true },
   ],
   depo: [
     { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", file: "video/paulo-34-anos.mp4", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
-    { t: "Depoimento · Cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" },
+    { t: "Depoimento · Cliente", d: "Quem já mora conta como é", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.jpg" },
     { t: "Depoimento · Jessica Thomazoni", d: "Corretora parceira", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true },
     { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.jpg", vertical: true },
     { t: "Depoimento · Alfredo Martins", d: "VRM Imóveis, imobiliária parceira", file: "video/depo-alfredo.mp4", poster: "img/video/n-depo-alfredo.jpg", vertical: true, tag: "Parceiro" },
@@ -170,30 +169,30 @@ window.VIDEOS = {
     { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", file: "video/apt-302.mp4", poster: "img/video/n-apt-302.jpg", vertical: true },
     { t: "Decorado 202 · antes e depois", d: "Unidade vendida, antes e depois da decoração", file: "video/decorado-202.mp4", poster: "img/video/n-decorado-202.jpg", vertical: true },
     { t: "Cobertura 304", d: "Unidade disponível", file: "video/apt-304.mp4", poster: "img/video/c-c304.jpg", vertical: true },
-    { t: "Tipo 203", d: "Unidade disponível", drive: "1yoapc9g7XnuePxnmyigBpC9xG6-zedVL", poster: "img/video/c-t203.jpg" },
+    { t: "Tipo 203", d: "Unidade disponível", file: "video/tipo-203.mp4", vertical: true, poster: "img/video/c-t203.jpg" },
     { t: "Salão de jogos", d: "Mesa de sinuca, cozinha e mobiliário da 4 Elementos", file: "video/salao-jogos.mp4", poster: "img/video/n-salao-jogos.jpg" },
     { t: "Espaço gourmet", d: "Cozinha completa no térreo", file: "video/salao-gourmet.mp4", poster: "img/video/n-salao-gourmet.jpg", vertical: true },
     { t: "Garden 102", d: "Apresentado por Alfredo, corretor da VRM", file: "video/garden-102.mp4", poster: "img/video/n-garden-102.jpg", vertical: true, tag: "Parceiro" },
     { t: "O que te trouxe a Mariscal?", d: "Perguntamos para quem estava na areia", file: "video/praia-entrevista.mp4", poster: "img/video/n-praia-entrevista.jpg", vertical: true },
-    { t: "Praia de Mariscal vista de drone", d: "150 m da porta até a areia", drive: "16KM3EDgscSR57UkKkCvX-vt9qS71emK5", poster: "img/video/v-drone.jpg" },
-    { t: "Depoimento · Cliente", d: "Quem já mora conta como é", drive: "1Z6iFzOJpEe4DVmcvUFkIO8vqAokQRXEa", poster: "img/video/v-depoimento.jpg" },
+    { t: "Praia de Mariscal vista de drone", d: "150 m da porta até a areia", file: "video/mariscal-drone.mp4", vertical: true, poster: "img/video/v-drone.jpg" },
+    { t: "Depoimento · Cliente", d: "Quem já mora conta como é", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.jpg" },
     { t: "Para corretores", d: "O prédio apresentado em um minuto", file: "video/corretores.mp4", poster: "img/video/n-corretores.jpg", vertical: true }
   ],
   araucaria: [
     { t: "A arquiteta do projeto", d: "Cibeli Spolti fala do Reserva Araucária", file: "video/cibeli-arquiteta.mp4", poster: "img/video/n-cibeli-arquiteta.jpg", vertical: true },
-    { t: "Comentado pelo construtor", d: "O projeto explicado por quem constrói", drive: "15rGJlGOldrWcRQHTy2GPOD8Nl_1JrxVr", poster: "img/video/v-construtor.jpg" },
-    { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", drive: "1KLJcP-lHmnHBBzb2F7qh76HiHYsG4alP", poster: "img/video/v-plantas.jpg" },
+    { t: "Comentado pelo construtor", d: "O projeto explicado por quem constrói", file: "video/construtor-araucaria.mp4", vertical: true, poster: "img/video/v-construtor.jpg" },
+    { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", file: "video/plantas-araucaria.mp4", vertical: true, poster: "img/video/v-plantas.jpg" },
     { t: "O decorado, pela Voo Arquitetura", d: "Como o projeto de interiores foi pensado", file: "video/voo-arq.mp4", poster: "img/video/n-voo-arq.jpg", vertical: true },
     { t: "No escritório da Voo", d: "A escolha dos materiais do decorado", file: "video/escritorio-voo.mp4", poster: "img/video/n-escritorio-voo.jpg", vertical: true },
     { t: "Localização", d: "Entre dois mares, vista de drone em jul/2026", file: "video/localizacao-araucaria.mp4", poster: "img/video/n-localizacao-araucaria.jpg", vertical: true }
   ],
   obra: [
-    { t: "Início da obra · jul/2025", d: "Concreto da hélice", drive: "1nmwC8w5_5GTObkZEdWkc4Rcs68g1DEV-", poster: "img/video/obra-helice.jpg" },
-    { t: "Baldrame · out/2025", d: "Concretagem do baldrame", drive: "1yFmhFtJ4NFglPAU0rVl3DRKahfHryKTQ", poster: "img/video/obra-baldrame.jpg" },
-    { t: "Laje da garagem · dez/2025", d: "Concretagem", drive: "18-w2DJps1wdvhemQM9K0ONBfUbc1DAy9", poster: "img/video/obra-garagem.jpg" },
-    { t: "Rampa e pilares · fev/2026", d: "Concretagem", drive: "18MM9QwaOE5krYv4mRjM07FuPhTU5As8i", poster: "img/video/obra-rampa.jpg" },
-    { t: "Laje tipo 01 · abr/2026", d: "Concretagem", drive: "1zVxh2MzBe1KO5ImwTmJxjylaOqHYB_n3", poster: "img/video/obra-tipo01.jpg" },
-    { t: "Laje tipo 02 · jun/2026", d: "Concretagem", drive: "1H2_i5JKIq918Ny7oPxwDIkhwg6VM7lHo", poster: "img/video/obra-tipo02.jpg" },
+    { t: "Início da obra · jul/2025", d: "Concreto da hélice", file: "video/obra-helice.mp4", vertical: true, poster: "img/video/obra-helice.jpg" },
+    { t: "Baldrame · out/2025", d: "Concretagem do baldrame", file: "video/obra-baldrame.mp4", vertical: true, poster: "img/video/obra-baldrame.jpg" },
+    { t: "Laje da garagem · dez/2025", d: "Concretagem", file: "video/obra-garagem.mp4", vertical: true, poster: "img/video/obra-garagem.jpg" },
+    { t: "Rampa e pilares · fev/2026", d: "Concretagem", file: "video/obra-rampa.mp4", vertical: true, poster: "img/video/obra-rampa.jpg" },
+    { t: "Laje tipo 01 · abr/2026", d: "Concretagem", file: "video/obra-tipo01.mp4", vertical: true, poster: "img/video/obra-tipo01.jpg" },
+    { t: "Laje tipo 02 · jun/2026", d: "Concretagem", file: "video/obra-tipo02.mp4", vertical: true, poster: "img/video/obra-tipo02.jpg" },
     { t: "Laje tipo 03 · ago/2026", d: "Concretagem", file: "video/laje-tipo-03.mp4", poster: "img/video/laje-tipo-03.jpg", vertical: true },
     { t: "Rooftop e piscina · out/2026", d: "Concretagem", file: "video/laje-rooftop.mp4", poster: "img/video/laje-rooftop.jpg", vertical: true },
     { t: "O decorado", d: "O que falta para a entrega", file: "video/decorado-entrega.mp4", poster: "img/video/n-decorado-entrega.jpg", vertical: true }
