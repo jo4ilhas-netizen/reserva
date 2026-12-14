@@ -948,3 +948,36 @@ footer.ft{background:#E8E0D5;color:var(--muted)}
 .mnav-langslot{display:flex}.mnav-langslot .mnav-lang{display:inline-flex;width:auto!important;flex:0 0 auto}
 /* faixa de estilo de vida com a foto da leitura na piscina */
 .sb-bg.sb-pool{object-position:50% 62%;filter:saturate(.95)}
+
+/* ===== Linguagem única (referência FG): botões de contorno fino, rótulos iguais, cartões limpos ===== */
+:root{--lbl-size:.66rem;--lbl-track:.26em}
+/* botões */
+.btn{border-radius:2px;padding:.95rem 1.7rem;font-size:var(--lbl-size);letter-spacing:var(--lbl-track);font-weight:500}
+.btn:hover{transform:none}
+.btn-line{border:1px solid rgba(31,42,60,.55);color:#1F2A3C;background:transparent}
+.btn-line:hover{background:#1F2A3C;border-color:#1F2A3C;color:#fff}
+.btn-ghost{border:1px solid rgba(255,255,255,.75);background:transparent}
+.btn-copper{background:#A35C2A;border:1px solid #A35C2A}
+.btn-copper:hover{background:#8d4e22;border-color:#8d4e22}
+.nav .btn{padding:.7rem 1.2rem;font-size:.62rem}
+.ribbon .btn{border-radius:2px}
+/* rótulos */
+.eyebrow{font-size:var(--lbl-size);letter-spacing:.3em;font-weight:500}
+.badge{border-radius:2px;background:rgba(255,255,255,.94);font-size:.58rem;letter-spacing:var(--lbl-track);padding:.5rem .8rem;color:#1F2A3C}
+.emp-hit span{font-size:var(--lbl-size);letter-spacing:var(--lbl-track)}
+/* cartões dos empreendimentos */
+.emp-grid{gap:clamp(1.6rem,3vw,3rem)}
+.emp{background:transparent;box-shadow:none;border-radius:0;overflow:visible}
+.emp:hover{transform:none}
+.emp-media{border-radius:4px;overflow:hidden}
+.heart{width:38px;height:38px;background:rgba(255,255,255,.82)}
+.emp-body{padding:1.4rem 0 0}
+.emp-body h3{font-size:clamp(1.7rem,2.4vw,2.1rem);font-weight:400}
+.emp-body .where{font-size:.8rem;margin:.3rem 0 1rem}
+.emp-perks{display:block;background:none;padding:0;margin:0 0 1.2rem;border-radius:0;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#A35C2A}
+.specs{border-color:rgba(31,42,60,.12)}
+.specs b{font-weight:400}
+.emp-go{border:0;padding:0;border-radius:0;font-size:var(--lbl-size);letter-spacing:var(--lbl-track);font-weight:500;margin:.4rem 0 1.4rem}
+.emp-go:hover{background:none}
+.price{border-top:1px solid rgba(31,42,60,.12);padding-top:1.2rem}
+.badge.obra{background:rgba(255,255,255,.94);color:#1F2A3C}

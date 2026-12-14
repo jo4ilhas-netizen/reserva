@@ -151,3 +151,4 @@ body[data-emp="araucaria"] .ft nav a small,body[data-emp="araucaria"] .ft-legal,
 .gal-track figcaption small::before{content:"";width:18px;height:1px;background:currentColor;opacity:.8}
 .gal-track figcaption b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.3}
 .gal-track figure{border-radius:6px}
+.e-status{border-radius:2px;font-size:.62rem;letter-spacing:.26em;padding:.6rem 1rem}
