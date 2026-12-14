@@ -832,3 +832,9 @@ footer.ft{background:#E8E0D5;color:var(--muted)}
 .mnav-wa{margin-top:2rem;flex-shrink:0}
 .mnav{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .mnav-ig{flex-shrink:0}
+/* celular: legenda das fotos aéreas embaixo da foto, sem ser coberta pela foto seguinte */
+@media (max-width:700px){
+  .aerial{grid-auto-rows:auto;gap:18px}
+  .aerial figure{height:auto}
+  .aerial img{height:auto}
+}
