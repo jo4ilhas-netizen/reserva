@@ -153,7 +153,7 @@ window.CONTATO = { comercial: "554797326550", corretores: {} };
    ===================================================================== */
 window.VIDEOS = {
   home: [
-    { t: "Institucional", d: "Quem somos e como construímos", drive: "1KBSSZdyuYS20BcFX-YbChh4KfhFp6Vxm", poster: "img/video/v-institucional.jpg" },
+    { t: "Conheça o Reserva Araucária", d: "Canto Grande, Bombinhas", drive: "1KBSSZdyuYS20BcFX-YbChh4KfhFp6Vxm", poster: "img/video/v-araucaria.jpg" },
     { t: "Praias com Bandeira Azul", d: "O que a certificação avalia em Bombinhas", file: "video/bandeira-azul.mp4", poster: "img/video/n-bandeira-azul.jpg", vertical: true },
     { t: "Trilha do Morro do Macaco", d: "A subida até a vista dos dois mares", file: "video/trilha-macaco.mp4", poster: "img/video/n-trilha-macaco.jpg", vertical: true },
     { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", file: "video/pordosol.mp4", poster: "img/video/n-pordosol.jpg", vertical: true },
