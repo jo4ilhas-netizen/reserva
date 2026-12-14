@@ -35,7 +35,11 @@
   const hero=document.querySelector(".hs-hero")||document.querySelector(".hero,header.hero,.e-hero,#top");
   const rib=document.getElementById("ribbon");
   let intro=false;
+  const zoneIn=z=>{ const s=document.querySelector(z); if(!s) return false; const r=s.getBoundingClientRect(); return r.top<innerHeight*.7&&r.bottom>innerHeight*.3; };
   const show=()=>{ const on=scrollY > (hero?hero.offsetHeight*.6:400); dock.classList.toggle("on", on);
+    /* Balão de seção (zone): aparece só com a seção na tela e toma o lugar do último balão fixo, para nunca passar de dois. */
+    const za=bubs.some(o=>o.V.zone&&zoneIn(o.V.zone)); const fixed=bubs.filter(o=>!o.V.zone);
+    bubs.forEach(o=>{ const vis=o.V.zone?zoneIn(o.V.zone):!(za&&o===fixed[fixed.length-1]); o.b.style.display=vis?"":"none"; });
     if(on&&!intro){ intro=true; setTimeout(()=>expand(bubs[0].b,5000),600); }
     const rh=(rib&&rib.classList.contains("show")&&getComputedStyle(rib).display!=="none")?rib.offsetHeight:0;
     dock.style.bottom=(rh+(innerWidth<600?12:18))+"px"; };

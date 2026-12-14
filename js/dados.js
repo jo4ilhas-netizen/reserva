@@ -167,6 +167,7 @@ window.VIDEOS = {
   ],
   mariscal: [
     { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", file: "video/apt-302.mp4", poster: "img/video/n-apt-302.jpg", vertical: true },
+    { t: "O olhar das arquitetas", d: "Como os interiores do Reserva Mariscal foram pensados", file: "video/arquitetas-mariscal.mp4", poster: "img/video/n-arquitetas-mariscal.jpg", vertical: true },
     { t: "Decorado 202 · antes e depois", d: "Unidade vendida, antes e depois da decoração", file: "video/decorado-202.mp4", poster: "img/video/n-decorado-202.jpg", vertical: true },
     { t: "Cobertura 304", d: "Unidade disponível", file: "video/apt-304.mp4", poster: "img/video/c-c304.jpg", vertical: true },
     { t: "Tipo 203", d: "Unidade disponível", file: "video/tipo-203.mp4", vertical: true, poster: "img/video/c-t203.jpg" },
