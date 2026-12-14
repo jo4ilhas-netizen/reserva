@@ -989,6 +989,11 @@ Object.assign(EN,{ae1:"<b>Mariscal Beach</b><span>A seafront with building heigh
   const T=(a,b,c)=>typeof tr==="function"?tr(a,b,c):a;
   const M="Reserva Mariscal";
   const F=[
+    ["img/curadoria/cabeceira.jpg","Cabeceira de linho com moldura de madeira","Cabecera de lino con marco de madera","Linen headboard with wooden trim","Detalhe"],
+    ["img/curadoria/banquetas-couro.jpg","Banquetas de couro junto à bancada","Taburetes de cuero junto a la barra","Leather stools at the counter","Detalhe"],
+    ["img/curadoria/cadeiras-palhinha.jpg","Cadeiras de palhinha","Sillas de esterilla","Cane dining chairs","Detalhe"],
+    ["img/curadoria/mesa-luz.jpg","Mesa de madeira no fim da tarde","Mesa de madera al atardecer","Wooden table in the late afternoon","Detalhe"],
+    ["img/curadoria/banquetas-madeira.jpg","Banquetas de madeira do salão de jogos","Taburetes de madera del salón de juegos","Wooden stools in the games room","Área comum"],
     ["img/unidades/mariscal-302-15.jpg","Living e jantar","Living y comedor","Living and dining","Cobertura 302"],
     ["img/unidades/mariscal-302-04.jpg","Sala de estar","Sala de estar","Living room","Cobertura 302"],
     ["img/unidades/mariscal-302-10.jpg","Mesa de jantar","Mesa de comedor","Dining table","Cobertura 302"],
@@ -1001,7 +1006,7 @@ Object.assign(EN,{ae1:"<b>Mariscal Beach</b><span>A seafront with building heigh
     ["img/deco/deco-202-02.jpg","Ambiente decorado","Ambiente decorado","Furnished room","Unidade 202"],
     ["img/mariscal-cond/05-hall-estar.jpg","Hall com estar","Hall con estar","Lobby lounge","Área comum"],
     ["img/mariscal-cond/06-gourmet.jpg","Espaço gourmet","Espacio gourmet","Gourmet area","Área comum"],
-    ["img/mariscal-cond/16-jogos-bancos.jpg","Banquetas do salão de jogos","Taburetes del salón de juegos","Games room bar stools","Área comum"]
+    ["img/curadoria/salao-festas-mesa.jpg","Mesa do salão de festas","Mesa del salón de fiestas","Party room table","Área comum"]
   ];
   let built=false, last=null;
   const build=()=>{ tk.innerHTML=F.map((f,i)=>`<figure><img ${i>1?'loading="lazy"':''} decoding="async" src="${f[0]}" alt="${T(f[1],f[2],f[3])}"><figcaption><b>${T(f[1],f[2],f[3])}</b><small>${f[4]==="Área comum"?T("Área comum","Área común","Common area"):f[4]} · ${M}</small></figcaption></figure>`).join(""); built=true; };
