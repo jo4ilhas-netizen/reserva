@@ -784,3 +784,18 @@ body.has-ribbon .ft{padding-bottom:96px}
   .aerial figure:hover figcaption{background:none}
 }
 @media (hover:none) and (min-width:701px){.aerial figcaption{-webkit-line-clamp:2}}
+/* final da página em areia, com as cores da logo */
+.map{background:#EFE8DE;color:var(--ink)}
+.map .eyebrow{color:#A35C2C}
+.map .lead{color:var(--muted)}
+.map .tabs button{border-color:rgba(62,56,50,.25);color:var(--ink)}
+.map .tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+footer.ft{background:#E8E0D5;color:var(--muted)}
+.ft-top{border-bottom-color:rgba(62,56,50,.14)}
+.ft-brand img{filter:none;opacity:1}
+.ft-brand p,.ft-wm,.ft nav a{color:var(--ink)}
+.ft h5,.ft-wm small{color:#A35C2C}
+.ft nav a small{color:var(--muted)}
+.ft a:hover{color:#A35C2C}
+.ft-legal{color:var(--muted)}
+.ft-copy{color:var(--muted)!important}
