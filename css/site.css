@@ -1007,3 +1007,6 @@ body.pg main{padding-top:84px}
 @media (max-width:800px){.tz-in{grid-template-columns:1fr}}
 .ribbon{display:none!important}
 .why .story{margin-top:clamp(4rem,10vh,6.5rem)}
+
+/* contato fica só no botão flutuante de baixo */
+header .tools > .btn[data-wa]{display:none!important}
