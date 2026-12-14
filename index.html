@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=79">
+<link rel="stylesheet" href="css/site.css?v=80">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa o condomínio?","acceptedAnswer":{"@type":"Answer","text":"O valor muda conforme a unidade e o rateio de cada prédio. O comercial envia o demonstrativo mais recente do Reserva Mariscal e a estimativa do Reserva Araucária junto com a tabela."}},{"@type":"Question","name":"E o IPTU?","acceptedAnswer":{"@type":"Answer","text":"No Reserva Mariscal cada unidade tem matrícula própria, então o IPTU é individual. Informamos o valor do último carnê da unidade que você escolher."}},{"@type":"Question","name":"Posso alugar por temporada?","acceptedAnswer":{"@type":"Answer","text":"As regras de locação estão na convenção de cada condomínio. Enviamos o documento para você ler antes de decidir."}},{"@type":"Question","name":"Os prédios aceitam animais de estimação?","acceptedAnswer":{"@type":"Answer","text":"A convenção define as regras para pets. Pergunte ao comercial e mandamos o trecho que trata do assunto."}},{"@type":"Question","name":"Como funciona o pagamento na planta, no Reserva Araucária?","acceptedAnswer":{"@type":"Answer","text":"A condição é montada para cada compra, com entrada e parcelas ao longo da obra. A tabela é atualizada todo mês pelo CUB, o índice que acompanha o custo da construção em Santa Catarina. O comercial ou o seu corretor faz a simulação para a unidade escolhida."}},{"@type":"Question","name":"Qual o prazo de entrega e onde vejo o acabamento?","acceptedAnswer":{"@type":"Answer","text":"A entrega do Reserva Araucária está prevista para setembro de 2028, com a tolerância de 180 dias que a lei permite. O memorial descritivo, que lista cada acabamento, faz parte do registro da incorporação e enviamos a versão completa."}},{"@type":"Question","name":"Sou estrangeiro. Posso comprar?","acceptedAnswer":{"@type":"Answer","text":"Pode. É preciso ter CPF, que se pede no consulado do Brasil, e o dinheiro entra por remessa bancária registrada. A compra pode ser feita por procuração, sem estar aqui na assinatura. O aeroporto de Navegantes fica a cerca de 1h20 de carro e o de Florianópolis a cerca de 1h40."}},{"@type":"Question","name":"Quais custos tenho além do valor do imóvel?","acceptedAnswer":{"@type":"Answer","text":"O ITBI, imposto pago à prefeitura de Bombinhas, e as taxas de escritura e registro no cartório. Quem financia paga também a avaliação e as tarifas do banco. Na simulação, o comercial mostra esses valores para a sua unidade."}}]}</script>
 </head>
 <body>
@@ -388,11 +388,11 @@
           <label>Seu nome<input id="blinkNome" required maxlength="40" placeholder="Ex.: Ana Souza"></label>
           <label>Seu WhatsApp com DDD<input id="blinkFone" required inputmode="tel" placeholder="(47) 99999-9999"></label>
           <label>CRECI (opcional)<input id="blinkCreci" maxlength="20" placeholder="Ex.: 12345-F"></label>
+          <div class="blink-pick"><span id="blinkPickL">Link de qual empreendimento</span><div class="blink-emp" id="blinkEmp"><button type="button" class="on" data-e="araucaria">Reserva Araucária</button><button type="button" data-e="mariscal">Reserva Mariscal</button><button type="button" data-e="" id="blinkBoth">Os dois</button></div></div>
           <button class="btn btn-copper" type="submit">Gerar link</button>
         </form>
         <div class="blink-out hidden" id="blinkOut">
           <small>Seu link</small>
-          <div class="blink-emp" id="blinkEmp"><button type="button" class="on" data-e="araucaria">Reserva Araucária</button><button type="button" data-e="mariscal">Reserva Mariscal</button><button type="button" data-e="" id="blinkBoth">Os dois</button></div>
           <input id="blinkUrl" readonly>
           <div class="blink-act"><button class="btn btn-copper" type="button" id="blinkCopy">Copiar link</button><button class="btn btn-line" type="button" id="blinkWa">Mandar para o meu WhatsApp</button></div>
           <p class="blink-note">O link abre a sua página, com o seu nome, as unidades disponíveis, fotos, vídeo e mapa. Todo botão de WhatsApp chama você, inclusive no site completo, que lembra o seu nome nas próximas visitas do mesmo cliente.</p>
@@ -632,16 +632,16 @@ document.getElementById("brokerArea").href = CONFIG.areaCorretor;
 /* ============ Gerador do link do corretor ============ */
 (function(){
   const $=id=>document.getElementById(id), form=$("blinkForm"); if(!form) return;
-  const L={pt:["Gerar meu link agora","Seu nome","Seu WhatsApp com DDD","Gerar link","Seu link","Copiar link","Mandar para o meu WhatsApp","Link copiado","Confira o número com DDD","Os dois"],
-           es:["Generar mi enlace ahora","Tu nombre","Tu WhatsApp con código de área","Generar enlace","Tu enlace","Copiar enlace","Enviarlo a mi WhatsApp","Enlace copiado","Revisa el número con código de área","Los dos"],
-           en:["Create my link now","Your name","Your WhatsApp with area code","Create link","Your link","Copy link","Send it to my WhatsApp","Link copied","Check the number and area code","Both"]};
+  const L={pt:["Gerar meu link agora","Seu nome","Seu WhatsApp com DDD","Gerar link","Seu link","Copiar link","Mandar para o meu WhatsApp","Link copiado","Confira o número com DDD","Os dois","Link de qual empreendimento"],
+           es:["Generar mi enlace ahora","Tu nombre","Tu WhatsApp con código de área","Generar enlace","Tu enlace","Copiar enlace","Enviarlo a mi WhatsApp","Enlace copiado","Revisa el número con código de área","Los dos","Enlace de cuál proyecto"],
+           en:["Create my link now","Your name","Your WhatsApp with area code","Create link","Your link","Copy link","Send it to my WhatsApp","Link copied","Check the number and area code","Both","Which development"]};
   const t=()=>L[lang]||L.pt;
-  function paint(){ const x=t(); $("blinkOpen").textContent=x[0]; const lb=form.querySelectorAll("label"); lb[0].firstChild.textContent=x[1]; lb[1].firstChild.textContent=x[2]; form.querySelector("button").textContent=x[3]; $("blinkOut").querySelector("small").textContent=x[4]; $("blinkCopy").textContent=x[5]; $("blinkWa").textContent=x[6]; }
+  function paint(){ const x=t(); $("blinkOpen").textContent=x[0]; const lb=form.querySelectorAll("label"); lb[0].firstChild.textContent=x[1]; lb[1].firstChild.textContent=x[2]; form.querySelector("button[type=submit]").textContent=x[3]; $("blinkOut").querySelector("small").textContent=x[4]; $("blinkCopy").textContent=x[5]; $("blinkWa").textContent=x[6]; }
   /* Uma página por empreendimento, para o cliente não confundir. "Os dois" mantém a página com as abas. */
   let emp="araucaria", baseUrl="";
   const withEmp=u=>u.replace("/corretor.html?","/"+(emp?"corretor-"+emp+".html":"corretor.html")+"?");
   $("blinkEmp").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; emp=b.dataset.e; $("blinkEmp").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); if(baseUrl) $("blinkUrl").value=withEmp(baseUrl); };
-  const paint0=paint; paint=function(){ paint0(); $("blinkBoth").textContent=t()[9]; };
+  const paint0=paint; paint=function(){ paint0(); $("blinkBoth").textContent=t()[9]; $("blinkPickL").textContent=t()[10]; };
   new MutationObserver(()=>paint()).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]}); paint();
   $("blinkOpen").onclick=()=>{ $("blinkOpen").classList.add("hidden"); form.classList.remove("hidden"); $("blinkNome").focus(); };
   let fone="";
@@ -653,7 +653,7 @@ document.getElementById("brokerArea").href = CONFIG.areaCorretor;
     const slug=nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30);
     const cr=($("blinkCreci").value||"").trim().replace(/[^\w./-]/g,"").slice(0,20); const url="https://reservamariscal.com.br/corretor.html?n="+encodeURIComponent(nome)+"&f="+f+(cr?"&cr="+encodeURIComponent(cr):"")+"&utm_source=corretor&utm_medium=link&utm_campaign="+encodeURIComponent(nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));
     baseUrl=url; $("blinkUrl").value=withEmp(url); $("blinkOut").classList.remove("hidden");
-    window.rmTrack&&rmTrack("link_corretor",{corretor:slug});
+    window.rmTrack&&rmTrack("link_corretor",{corretor:slug,empreendimento:emp||"ambos"});
   };
   $("blinkFone").oninput=()=>$("blinkFone").setCustomValidity("");
   $("blinkCopy").onclick=()=>{ const u=$("blinkUrl"); (navigator.clipboard?navigator.clipboard.writeText(u.value):Promise.reject()).catch(()=>{u.select();document.execCommand("copy");}); $("blinkCopy").textContent=t()[7]; setTimeout(paint,1800); };

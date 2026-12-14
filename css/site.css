@@ -1019,3 +1019,5 @@ header .tools > .btn[data-wa]{display:none!important}
 .blink-emp{display:flex;gap:.4rem;flex-wrap:wrap;margin:.1rem 0 .7rem}
 .blink-emp button{font:inherit;font-size:.74rem;letter-spacing:.06em;border:1px solid #d8cfc3;background:#fbf9f6;border-radius:999px;padding:.5rem 1rem;cursor:pointer;color:var(--ink)}
 .blink-emp button.on{background:#A35C2A;border-color:#A35C2A;color:#fff}
+.blink-pick{grid-column:1/-1;display:flex;flex-direction:column;gap:.45rem;font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
+.blink-pick .blink-emp{margin:0}
