@@ -144,3 +144,10 @@ body[data-emp="araucaria"] .ft-brand img{filter:brightness(0) invert(1)}
 body[data-emp="araucaria"] .ft-brand p,body[data-emp="araucaria"] .ft-wm,body[data-emp="araucaria"] .ft nav a{color:#F5F0EA}
 body[data-emp="araucaria"] .ft h5,body[data-emp="araucaria"] .ft-wm small,body[data-emp="araucaria"] .ft a:hover{color:#C6824B}
 body[data-emp="araucaria"] .ft nav a small,body[data-emp="araucaria"] .ft-legal,body[data-emp="araucaria"] .ft-copy{color:rgba(245,240,234,.6)!important}
+/* legendas da galeria em estilo editorial */
+.gal-track figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,transparent,rgba(12,18,28,.6));pointer-events:none}
+.gal-track figcaption{left:0;right:0;bottom:0;z-index:1;background:none;border-radius:0;padding:0 1.4rem 1.2rem;color:#fff;font-size:inherit}
+.gal-track figcaption small{display:flex;align-items:center;gap:.6rem;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:#F2C9A6;margin-bottom:.3rem}
+.gal-track figcaption small::before{content:"";width:18px;height:1px;background:currentColor;opacity:.8}
+.gal-track figcaption b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.3}
+.gal-track figure{border-radius:6px}

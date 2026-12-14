@@ -84,11 +84,11 @@ const first = U.find(u=>u.status==="decorado") || U.find(u=>u.status==="disponiv
 if(first && innerWidth>900) select(first.un);
 
 /* galeria + lightbox */
-$("#galTrack").innerHTML = E.galeria.map(([src,cap])=>`<figure><img src="${src}" alt="${cap}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join("");
+$("#galTrack").innerHTML = E.galeria.map(([src,lb,cap])=>`<figure><img src="${src}" alt="${cap||lb}" loading="lazy"><figcaption>${cap?`<small>${lb}</small><b>${cap}</b>`:lb}</figcaption></figure>`).join("");
 const lb=$("#lb");
 /* lightbox com navegação: usado pela galeria e pelas fotos da unidade */
 lb.insertAdjacentHTML("beforeend",`<button class="lb-nav prev" aria-label="Anterior">‹</button><button class="lb-nav next" aria-label="Próxima">›</button><p class="lb-cap"></p>`);
-function lbShow(set,i){ lbSet=set; lbI=(i+set.length)%set.length; lb.querySelector("img").src=set[lbI][0]; lb.querySelector(".lb-cap").textContent=set[lbI][1]||""; lb.classList.toggle("multi",set.length>1); lb.classList.add("open"); }
+function lbShow(set,i){ lbSet=set; lbI=(i+set.length)%set.length; lb.querySelector("img").src=set[lbI][0]; lb.querySelector(".lb-cap").textContent=set[lbI][2]||set[lbI][1]||""; lb.classList.toggle("multi",set.length>1); lb.classList.add("open"); }
 $("#galTrack").onclick=e=>{ const f=e.target.closest("figure"); if(!f) return; lbShow(E.galeria,[...f.parentNode.children].indexOf(f)); };
 panel.addEventListener("click",e=>{ const b=e.target.closest("[data-f]"); if(b) lbShow(lbSet,+b.dataset.f); });
 lb.onclick=e=>{ if(e.target.closest(".prev")) return lbShow(lbSet,lbI-1); if(e.target.closest(".next")) return lbShow(lbSet,lbI+1); lb.classList.remove("open"); };
