@@ -27,16 +27,14 @@
     if(home) items=HOME.map(([h,n])=>[h,n[l]]);
     else { const pg=[...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]).slice(0,5); nPrim=pg.length; items=pg.concat([["index.html",t[3]],["index.html#historia",{pt:"Nossa história",es:"Nuestra historia",en:"Our story"}[l]]]); }
     const pages=PAGES, aqui={pt:"Você está aqui",es:"Estás aquí",en:"You are here"}[l]||"Você está aqui";
-    const prim=items.slice(0,nPrim), sec=items.slice(nPrim);
-    ov.innerHTML=`<div class="mnav-top"><span class="mnav-brand">Reserva Mariscal<small>Empreendimentos</small></span><button class="mnav-x" aria-label="${t[1]}">${t[1]} <b>×</b></button></div>
-      <nav class="mnav-list mnav-prim">${prim.map((it,i)=>`<a href="${it[0]}" style="--d:${i*55}ms">${it[1]}</a>`).join("")}</nav>
-      ${sec.length?`<nav class="mnav-list mnav-sec">${sec.map((it,i)=>`<a href="${it[0]}" style="--d:${(i+nPrim)*55}ms">${it[1]}</a>`).join("")}</nav>`:""}
-      <p class="mnav-eye">${t[4]}</p>
-      <div class="mnav-cards">${pages.map(p=>`<a class="mc${p[0]===here?" here":""}" href="${p[0]===here?"#top":p[0]}"><img src="${p[2]}" alt=""><span><small>${p[0]===here?aqui:p[3][l]}</small><b>${p[1]}</b><em>${p[4][l]}</em></span><i></i></a>`).join("")}</div>
-      <div class="mnav-foot"><p class="mnav-eye">${t[5]}</p><p class="mnav-addr">${{pt:"Rua Andaluzita, 439 · Mariscal, Bombinhas",es:"Rua Andaluzita, 439 · Mariscal, Bombinhas",en:"Rua Andaluzita, 439 · Mariscal, Bombinhas"}[l]}</p><button class="btn btn-copper mnav-wa" data-wa>${t[2]}</button>
+    const all=items.concat(pages.filter(p=>p[0]!==here).map(p=>[p[0],p[1]]));
+    ov.innerHTML=`<div class="mnav-top"><button class="mnav-x" aria-label="${t[1]}"><b>×</b></button><img class="mnav-logo" src="img/logo-rm.png" alt="Reserva Mariscal"><span></span></div>
+      <div class="mnav-langslot"></div>
+      <nav class="mnav-list mnav-one">${all.map((it,i)=>`<a href="${it[0]}" style="--d:${i*40}ms">${it[1]}</a>`).join("")}</nav>
+      <div class="mnav-foot"><button class="mnav-wa" data-wa>${t[2]}</button>
       <div class="mnav-social"><a class="mnav-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener">Instagram</a><a class="mnav-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener">YouTube</a></div></div>`;
     const lang=document.querySelector(".nav .lang");
-    if(lang){ const c=lang.cloneNode(true); c.classList.add("mnav-lang"); c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ const o=lang.querySelector(`[data-lang="${b.dataset.lang}"]`); o&&o.click(); })); (ov.querySelector(".mnav-foot")||ov).appendChild(c); }
+    if(lang){ const c=lang.cloneNode(true); c.classList.add("mnav-lang"); c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ const o=lang.querySelector(`[data-lang="${b.dataset.lang}"]`); o&&o.click(); })); (ov.querySelector(".mnav-langslot")||ov).appendChild(c); }
   }
   const open=()=>{ render(); ov.classList.add("open"); ov.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); document.documentElement.style.overflow="hidden"; };
   const close=()=>{ ov.classList.remove("open"); ov.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); document.documentElement.style.overflow=""; };
