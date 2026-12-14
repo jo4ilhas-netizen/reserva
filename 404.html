@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script>if(window.top!==window.self){try{window.top.location=window.self.location}catch(e){document.documentElement.style.display="none"}}</script>
+<title>Página não encontrada | Reserva Mariscal</title>
+<link rel="icon" href="/img/logo-rm.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css?v=56">
+<style>
+.nf{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;background:var(--sand)}
+.nf-img{background:url(/img/mariscal-guarda-sol.jpg) center/cover}
+.nf-txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(2rem,7vw,7rem)}
+.nf-txt .brand{display:flex;align-items:center;gap:.7rem;margin-bottom:auto;font-family:var(--serif);font-size:1.2rem}
+.nf-txt .brand img{height:38px;width:auto}
+.nf-txt h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4.5vw,3.6rem);line-height:1.05;margin:3rem 0 1rem}
+.nf-txt p{color:var(--muted);max-width:42ch;margin-bottom:2rem}
+.nf-go{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:auto}
+.nf-links{display:flex;gap:1.6rem;margin-top:3rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.nf-links a:hover{color:var(--copper)}
+@media (max-width:760px){.nf{grid-template-columns:1fr}.nf-img{min-height:34vh;order:-1}}
+</style>
+</head>
+<body>
+<main class="nf">
+  <div class="nf-txt">
+    <a class="brand" href="/"><img src="/img/logo-rm.png" alt="">Reserva Mariscal</a>
+    <div>
+      <p class="eyebrow">Erro 404</p>
+      <h1>Esta página saiu para a praia.</h1>
+      <p>O endereço que você abriu não existe ou mudou de lugar. Os empreendimentos continuam aqui, a poucos passos.</p>
+      <div class="nf-go"><a class="btn btn-copper" href="/">Voltar ao início</a><button class="btn btn-line" data-wa>Falar com o comercial</button></div>
+    </div>
+    <nav class="nf-links"><a href="/mariscal.html">Reserva Mariscal</a><a href="/araucaria.html">Reserva Araucária</a></nav>
+  </div>
+  <div class="nf-img" role="img" aria-label="Guarda-sol na areia da Praia de Mariscal"></div>
+</main>
+<script src="/js/dados.js?v=27"></script>
+<script>document.addEventListener("click",e=>{const t=e.target.closest("[data-wa]");if(!t)return;e.preventDefault();window.open("https://wa.me/"+window.CONTATO.comercial+"?text="+encodeURIComponent("Olá! Vi o site da Reserva Mariscal e quero mais informações."),"_blank","noopener");});</script>
+<script src="/js/medicao.js?v=8" defer></script>
+</body>
+</html>
