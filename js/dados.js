@@ -34,9 +34,7 @@ window.EMPREENDIMENTOS = {
       ["img/mariscal-cond/08-deck.jpg", "Deck que liga o espaço gourmet à piscina"],
       ["img/mariscal-cond/09-piscina.jpg", "Piscina com deck de madeira no térreo"],
       ["img/mariscal-cond/10-festas.jpg", "Salão de jogos com mesa de sinuca e cozinha"],
-      ["img/mariscal-cond/14-jogos.jpg", "Salão de jogos"],
-      ["img/mariscal-cond/15-jogos-sinuca.jpg", "Mesa de sinuca no salão de jogos"],
-      ["img/mariscal-cond/11-festas-mesa.jpg", "Salão de jogos com mesa de jantar"],
+      ["img/mariscal-cond/11-festas-mesa.jpg", "Mesa de jantar no salão de jogos, com a cozinha ao fundo"],
       ["img/mariscal-cond/12-kids.jpg", "Espaço kids"],
       ["img/mariscal-cond/13-predio-mar.jpg", "O Reserva Mariscal com o mar ao fundo"]
     ],
@@ -182,6 +180,7 @@ window.VIDEOS = {
     { t: "Para corretores", d: "O prédio apresentado em um minuto", file: "video/corretores.mp4", poster: "img/video/n-corretores.jpg", vertical: true }
   ],
   araucaria: [
+    { t: "A arquiteta do projeto", d: "Cibeli Spolti fala do Reserva Araucária", file: "video/cibeli-arquiteta.mp4", poster: "img/video/n-cibeli-arquiteta.jpg", vertical: true },
     { t: "Comentado pelo construtor", d: "O projeto explicado por quem constrói", drive: "15rGJlGOldrWcRQHTy2GPOD8Nl_1JrxVr", poster: "img/video/v-construtor.jpg" },
     { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", drive: "1KLJcP-lHmnHBBzb2F7qh76HiHYsG4alP", poster: "img/video/v-plantas.jpg" },
     { t: "O decorado, pela Voo Arquitetura", d: "Como o projeto de interiores foi pensado", file: "video/voo-arq.mp4", poster: "img/video/n-voo-arq.jpg", vertical: true },
