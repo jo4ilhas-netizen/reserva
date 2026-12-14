@@ -1010,3 +1010,12 @@ body.pg main{padding-top:84px}
 
 /* contato fica só no botão flutuante de baixo */
 header .tools > .btn[data-wa]{display:none!important}
+/* Decorado Araucária: card areia, logos dos parceiros na cor original e um pouco maiores */
+.dcard.next .credits.inv small{color:#A35C2A}
+.dcard.next .credits.inv img{filter:none;opacity:1}
+.dcard.next .credits.sm{gap:1.4rem;margin-top:1rem}
+.dcard.next .credits.sm img{height:22px}
+/* Gerador do link do corretor: escolha do empreendimento */
+.blink-emp{display:flex;gap:.4rem;flex-wrap:wrap;margin:.1rem 0 .7rem}
+.blink-emp button{font:inherit;font-size:.74rem;letter-spacing:.06em;border:1px solid #d8cfc3;background:#fbf9f6;border-radius:999px;padding:.5rem 1rem;cursor:pointer;color:var(--ink)}
+.blink-emp button.on{background:#A35C2A;border-color:#A35C2A;color:#fff}

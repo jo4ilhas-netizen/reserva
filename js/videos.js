@@ -15,7 +15,7 @@
     const cta=v.wa?`<button class="btn vcta" data-wa="${v.wa}">${v.waT||"Falar com o comercial"}</button>`:"";
     /* Vídeo próprio: o cliente escolhe com ou sem som. Começa com som, porque ele clicou para assistir. */
     const lg=(document.documentElement.lang||"pt").slice(0,2), S={pt:["Som ligado","Sem som","Fechar"],es:["Con sonido","Sin sonido","Cerrar"],en:["Sound on","Sound off","Close"]}[lg]||["Som ligado","Sem som","Fechar"];
-    const snd=v.file?`<button class="vsnd" type="button"></button>`:"";
+    const snd=v.file&&v.sound!==false?`<button class="vsnd" type="button"></button>`:"";
     m.innerHTML=`<div class="vframe${v.vertical?" vert":""}"><button class="vx" aria-label="${S[2]}">${S[2]} <b>×</b></button>${player}${snd}<p>${v.t}</p>${cta}</div>`;
     m.classList.add("open"); if(!history.state||!history.state.vmodal) history.pushState({vmodal:1},"");
     const ve=m.querySelector("video"), sb=m.querySelector(".vsnd");

@@ -32,7 +32,7 @@
   function expand(b,ms){ clearTimeout(tm); dock.classList.add("exp"); bubs.forEach(o=>o.b.classList.toggle("mini",o.b!==b)); b.classList.add("big"); bubs.forEach(o=>{ if(o.b!==b) o.b.classList.remove("big"); }); if(ms) tm=setTimeout(shrink,ms); }
   function shrink(){ clearTimeout(tm); dock.classList.remove("exp"); bubs.forEach(o=>{ o.b.classList.add("mini"); o.b.classList.remove("big"); }); }
   setTimeout(()=>bubs.forEach(({vid,V})=>{ if(!V.file) return; vid.src=V.prev||V.file; if(!V.prev) vid.currentTime=V.from; vid.play().catch(()=>{}); }),4000);
-  const hero=document.querySelector(".hero,header.hero,.e-hero,#top");
+  const hero=document.querySelector(".hs-hero")||document.querySelector(".hero,header.hero,.e-hero,#top");
   const rib=document.getElementById("ribbon");
   let intro=false;
   const show=()=>{ const on=scrollY > (hero?hero.offsetHeight*.6:400); dock.classList.toggle("on", on);
