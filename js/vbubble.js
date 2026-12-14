@@ -31,15 +31,17 @@
   let tm;
   function expand(b,ms){ clearTimeout(tm); dock.classList.add("exp"); bubs.forEach(o=>o.b.classList.toggle("mini",o.b!==b)); b.classList.add("big"); bubs.forEach(o=>{ if(o.b!==b) o.b.classList.remove("big"); }); if(ms) tm=setTimeout(shrink,ms); }
   function shrink(){ clearTimeout(tm); dock.classList.remove("exp"); bubs.forEach(o=>{ o.b.classList.add("mini"); o.b.classList.remove("big"); }); }
-  setTimeout(()=>bubs.forEach(({vid,V})=>{ if(!V.file) return; vid.src=V.prev||V.file; if(!V.prev) vid.currentTime=V.from; vid.play().catch(()=>{}); }),4000);
+  let started=false; setTimeout(()=>{ started=true; bubs.forEach(({b,vid,V})=>{ if(!V.file||b.style.display==="none") return; vid.src=V.prev||V.file; if(!V.prev) vid.currentTime=V.from; vid.play().catch(()=>{}); }); },4000);
   const hero=document.querySelector(".hs-hero")||document.querySelector(".hero,header.hero,.e-hero,#top");
   const rib=document.getElementById("ribbon");
   let intro=false;
-  const zoneIn=z=>{ const s=document.querySelector(z); if(!s) return false; const r=s.getBoundingClientRect(); return r.top<innerHeight*.7&&r.bottom>innerHeight*.3; };
+  /* Balão de seção (zone): aparece só com a seção na tela e toma o lugar do último balão fixo, para nunca passar de dois.
+     Usa IntersectionObserver, sem trabalho a cada rolagem. */
+  const zin={}; const fixed=bubs.filter(o=>!o.V.zone);
+  const applyZ=()=>{ const za=bubs.some(o=>o.V.zone&&zin[o.V.id]); bubs.forEach(o=>{ const vis=o.V.zone?!!zin[o.V.id]:!(za&&o===fixed[fixed.length-1]); const d=vis?"":"none"; if(o.b.style.display!==d){ o.b.style.display=d; if(d) o.vid.pause(); else { if(!o.vid.getAttribute("src")&&started&&o.V.file) o.vid.src=o.V.prev||o.V.file; if(o.vid.getAttribute("src")) o.vid.play().catch(()=>{}); } } }); };
+  bubs.forEach(o=>{ if(!o.V.zone) return; const s=document.querySelector(o.V.zone); if(!s||!window.IntersectionObserver){ return; } new IntersectionObserver(e=>{ zin[o.V.id]=e[0].isIntersecting; applyZ(); },{rootMargin:"-30% 0px -30% 0px"}).observe(s); });
+  applyZ();
   const show=()=>{ const on=scrollY > (hero?hero.offsetHeight*.6:400); dock.classList.toggle("on", on);
-    /* Balão de seção (zone): aparece só com a seção na tela e toma o lugar do último balão fixo, para nunca passar de dois. */
-    const za=bubs.some(o=>o.V.zone&&zoneIn(o.V.zone)); const fixed=bubs.filter(o=>!o.V.zone);
-    bubs.forEach(o=>{ const vis=o.V.zone?zoneIn(o.V.zone):!(za&&o===fixed[fixed.length-1]); o.b.style.display=vis?"":"none"; });
     if(on&&!intro){ intro=true; setTimeout(()=>expand(bubs[0].b,5000),600); }
     const rh=(rib&&rib.classList.contains("show")&&getComputedStyle(rib).display!=="none")?rib.offsetHeight:0;
     dock.style.bottom=(rh+(innerWidth<600?12:18))+"px"; };
