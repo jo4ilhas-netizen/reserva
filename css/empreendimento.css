@@ -110,3 +110,8 @@ header.solid-always{background:rgba(251,249,246,.94);backdrop-filter:blur(14px);
 .lightbox .prev{left:2vw}.lightbox .next{right:2vw}
 .lightbox .lb-cap{position:absolute;left:0;right:0;bottom:3vh;text-align:center;color:#F5F0EA;font-size:.95rem}
 @media (max-width:900px){.difs{grid-template-columns:1fr 1fr}}@media (max-width:600px){.difs{grid-template-columns:1fr}}
+/* localização em areia, com as cores da logo */
+.loc{background:#EFE8DE;color:var(--ink)}
+.loc .eyebrow{color:#A35C2C!important}
+.loc .btn-line{border-color:var(--ink)!important;color:var(--ink)!important}
+.loc .btn-line:hover{background:var(--ink);color:#fff!important}
