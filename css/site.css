@@ -773,3 +773,4 @@ body.has-ribbon .wa-fab{bottom:24px}
 .faq-list details p{padding:0 2.2rem 1.4rem 0;color:var(--muted);max-width:60ch}
 @media (max-width:860px){.faq-grid{grid-template-columns:1fr}.faq-list summary{font-size:1.15rem}}
 .cur4-ov[hidden]{display:none}
+body.has-ribbon .ft{padding-bottom:96px}
