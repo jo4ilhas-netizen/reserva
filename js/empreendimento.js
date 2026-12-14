@@ -103,7 +103,7 @@ const modal=$("#waModal"); let subj="";
 const waOpen=(f,t)=>window.open("https://wa.me/"+f+"?text="+encodeURIComponent(t),"_blank","noopener");
 const L=()=>window.RM_LANG||"pt";
 const msg=s=>{
-  if(L()==="es") return `Hola! Vi el sitio de Reserva Mariscal y quiero más información${s?" sobre "+s:""}.`;
+  if(L()==="es") return `¡Hola! Vi el sitio de Reserva Mariscal y quiero más información${s?" sobre "+s:""}.`;
   if(L()==="en") return `Hello! I saw the Reserva Mariscal website and would like more information${s?" about "+s:""}.`;
   return `Olá! Vi o site da Reserva Mariscal e quero mais informações${s?" sobre a "+s:""}.`.replace("sobre a unidades","sobre as unidades").replace("sobre a visita","sobre uma visita");
 };

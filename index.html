@@ -423,7 +423,7 @@
 </section>
 
 <footer></footer>
-<script src="js/rodape.js?v=5"></script>
+<script src="js/rodape.js?v=6"></script>
 
 <!-- WHATSAPP -->
 <button class="wa-fab" data-wa><span id="fabLabel" data-i18n="talk">Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
@@ -446,7 +446,7 @@
     <p class="eyebrow" data-i18n="mdE">Antes de abrir o WhatsApp</p>
     <h3 id="waTitle" data-i18n="mdH">Você já é atendido por um corretor?</h3>
     <div class="choice" id="stepA">
-      <button data-ans="yes"><b data-i18n="mdY">Sim, já tenho corretor</b><span data-i18n="mdYs">Avisamos ele para continuar o atendimento.</span></button>
+      <button data-ans="yes"><b data-i18n="mdY">Sim, já tenho corretor</b><span data-i18n="mdYs">Avisamos o seu corretor para seguir com o atendimento.</span></button>
       <button data-ans="no"><b data-i18n="mdN">Não, quero atendimento</b><span data-i18n="mdNs">Falo direto com o comercial da Reserva.</span></button>
     </div>
     <div id="stepB" class="hidden">
@@ -616,7 +616,7 @@ let pendingSubject = "";
 function waOpen(fone, text){ window.open("https://wa.me/"+fone+"?text="+encodeURIComponent(text), "_blank", "noopener"); }
 function baseMsg(subject){
   const s = subject ? tr(` sobre ${/^(Reserva|flat|decorado|apartamento|vídeo)/i.test(subject)?"o ":""}${subject}`,` sobre ${subject}`,` about ${subject}`) : "";
-  return tr(`Olá! Vi o site da Reserva Mariscal e quero mais informações${s}.`,`Hola! Vi el sitio de Reserva Mariscal y quiero más información${s}.`,`Hello! I saw the Reserva Mariscal website and would like more information${s}.`);
+  return tr(`Olá! Vi o site da Reserva Mariscal e quero mais informações${s}.`,`¡Hola! Vi el sitio de Reserva Mariscal y quiero más información${s}.`,`Hello! I saw the Reserva Mariscal website and would like more information${s}.`);
 }
 document.addEventListener("click", e=>{
   const t = e.target.closest("[data-wa]");
@@ -637,7 +637,7 @@ document.getElementById("sendB").onclick=()=>{
   modal.classList.remove("open");
   waOpen(CONFIG.comercial.fone, baseMsg(pendingSubject) + tr(` Já sou atendido pelo corretor: ${n}.`,` Ya me atiende el corredor: ${n}.`,` I am already working with broker: ${n}.`));
 };
-document.querySelector("[data-wa-partner]").onclick=()=>waOpen(CONFIG.comercial.fone, tr("Olá! Sou corretor e quero ser parceiro da Reserva Mariscal.","Hola! Soy corredor y quiero ser asociado de Reserva Mariscal.","Hello! I am a broker and would like to partner with Reserva Mariscal."));
+document.querySelector("[data-wa-partner]").onclick=()=>waOpen(CONFIG.comercial.fone, tr("Olá! Sou corretor e quero ser parceiro da Reserva Mariscal.","¡Hola! Soy corredor y quiero ser asociado de Reserva Mariscal.","Hello! I am a broker and would like to partner with Reserva Mariscal."));
 document.getElementById("brokerArea").href = CONFIG.areaCorretor;
 
 /* ============ Gerador do link do corretor ============ */
@@ -842,7 +842,7 @@ Object.assign(EN,{manSub:"Every unit at Reserva Mariscal has its own registered 
 Object.assign(ES,{manP:"Un edificio entregado en Mariscal. <span>Otro en obra en Canto Grande.</span>",manSub:"Reserva Mariscal se construyó con capital propio y abrió las ventas recién después de la entrega de llaves. Cada unidad tiene matrícula individual, y quien compró ya está escriturando. Reserva Araucária, en obra en Canto Grande, tiene registro de incorporación R2-46.545 y patrimonio de afectación, que mantiene el dinero de la obra separado de las cuentas de la empresa. Ya se vendieron <span class=\"nArV\"></span> de los <span class=\"nArT\"></span> departamentos.",oppP:"Penthouse dúplex en Reserva Mariscal, entregado decorado y amueblado. El proyecto es del estudio de la arquitecta Fernanda Conssoni y los muebles sueltos son de 4 Elementos. Recibe la llave y disfruta la temporada, para vivir o alquilar.",dc4s:"Tipo 01 · 41,50 m² · 1 cochera. El flat armado tal como va a quedar, para ver el tamaño real antes de comprar en pozo. Abre para visitas el 21 de diciembre.",crP:"Proyecto",crM:"Mobiliario",crMs:"Muebles sueltos"});
 Object.assign(EN,{manP:"One building delivered in Mariscal. <span>Another rising in Canto Grande.</span>",manSub:"Reserva Mariscal was built with the company's own capital and went on sale only after completion. Every unit has its own registered title, and buyers are already signing their deeds. Reserva Araucária, under construction in Canto Grande, holds incorporation registry R2-46.545 and a ring-fenced project fund, which keeps the construction money apart from the company's accounts. <span class=\"nArV\"></span> of the <span class=\"nArT\"></span> apartments are already sold.",oppP:"Duplex penthouse at Reserva Mariscal, delivered decorated and furnished. Interior design by architect Fernanda Conssoni's studio, loose furniture by 4 Elementos. Get the keys and enjoy the season, to live in or to rent out.",dc4s:"Type 01 · 41.50 m² · 1 parking space. The flat set up exactly as it will be, so you can see the real size before buying off-plan. Open for visits on December 21.",crP:"Design",crM:"Furniture",crMs:"Loose furniture"});
 Object.assign(ES,{manSub:"Primero la obra, después la venta. Así nació Reserva Mariscal, levantado con capital propio y entregado con matrícula individual en cada unidad. Reserva Araucária, en Canto Grande, tiene incorporación registrada (R2-46.545) y patrimonio de afectación, que mantiene separado el dinero de la obra."}); Object.assign(EN,{manSub:"First we build, then we sell. That is how Reserva Mariscal began, built with our own capital and delivered with an individual registered title for every unit. Reserva Araucária, in Canto Grande, has a registered incorporation (R2-46.545) and a ring-fenced project fund that keeps the construction money separate."});
-Object.assign(ES,{tl1:"<b>2021</b>Llegamos a Bombinhas y empezamos la obra de Reserva Mariscal, en Rua Andaluzita, a 150 m de la playa.",tl2:"<b>2023</b>Reserva Mariscal entregado y abierto a la venta, con amenities equipados y decorado por 4 Elementos. La unidad 201 fue el primer decorado."});
+Object.assign(ES,{tl1:"<b>2021</b>Llegamos a Bombinhas y empezamos la obra de Reserva Mariscal, en Rua Andaluzita, a 150 m de la playa.",tl2:"<b>2023</b>Reserva Mariscal entregado y abierto a la venta, con amenities equipados y decorados por 4 Elementos. La unidad 201 fue el primer decorado."});
 Object.assign(EN,{tl1:"<b>2021</b>We arrived in Bombinhas and started building Reserva Mariscal, on Rua Andaluzita, 150 m from the beach.",tl2:"<b>2023</b>Reserva Mariscal delivered and opened for sale, with furnished amenities decorated by 4 Elementos. Unit 201 was the first show unit."});
 Object.assign(ES,{nmH:"Quien tiene un Reserva sabe lo que tiene.",nmCap:"La puerta de un departamento del Reserva Mariscal, abierta por Jonatan Veríssimo, gerente comercial.",nm1:"El nombre Reserva nació de las ganas de llevar a Bombinhas algo que todavía no existía, uniendo naturaleza, arte y terminaciones que elegiríamos para nuestra propia casa. Reserva es también lo que se guarda. Bombinhas guarda más del 70% de su territorio como área de preservación, y es en ese lugar donde construimos.",nm2:"Para cada parte del proyecto llamamos a quien es referencia en lo que hace. La arquitectura de Araucária es de Cibeli Spolti. Los decorados llevan la firma de Voo Arquitetura y de la arquitecta Fernanda Conssoni, con muebles de 4 Elementos. Y cada edificio tiene pocas unidades, 14 en Mariscal y 30 en Araucária, a pocos minutos a pie de la playa."});
 Object.assign(EN,{nmH:"Those who own a Reserva know what they have.",nmCap:"The door to a Reserva Mariscal apartment, opened by Jonatan Veríssimo, sales manager.",nm1:"The Reserva name came from wanting to bring Bombinhas something it did not have yet, combining nature, art and finishes we would choose for our own home. A reserve is also something you keep. Bombinhas keeps more than 70% of its land as protected area, and that is where we build.",nm2:"For every part of the project we bring in someone who leads in their field. Araucária\u0027s architecture is by Cibeli Spolti. The show units are signed by Voo Arquitetura and architect Fernanda Conssoni, with furniture by 4 Elementos. And each building has few units, 14 at Mariscal and 30 at Araucária, a short walk from the beach."});
@@ -917,7 +917,7 @@ window.VBUBBLES=[
    cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"vídeo Praias com Bandeira Azul"}
 ];
 </script>
-<script src="js/vbubble.js?v=5"></script>
+<script src="js/vbubble.js?v=6"></script>
 <script src="js/medicao.js?v=7" defer></script>
 </body>
 </html>

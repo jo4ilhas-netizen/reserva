@@ -70,7 +70,7 @@ const D = {
   "Sou corretor":["Soy corredor","I'm a broker"],"Imagens meramente ilustrativas. Disponibilidade sujeita a alteração.":["Imágenes ilustrativas. Disponibilidad sujeta a cambios.","Images for illustration only. Availability subject to change."],
   /* janela do WhatsApp */
   "Antes de abrir o WhatsApp":["Antes de abrir WhatsApp","Before opening WhatsApp"],"Você já é atendido por um corretor?":["¿Ya te atiende un corredor?","Are you already working with a broker?"],
-  "Sim, já tenho corretor":["Sí, ya tengo corredor","Yes, I have a broker"],"Avisamos ele para continuar o atendimento.":["Le avisamos para que siga la atención.","We'll let them know so they can continue."],
+  "Sim, já tenho corretor":["Sí, ya tengo corredor","Yes, I have a broker"],"Avisamos o seu corretor para seguir com o atendimento.":["Le avisamos para que siga la atención.","We'll let them know so they can continue."],
   "Não, quero atendimento":["No, quiero atención","No, I'd like assistance"],"Falo direto com o comercial da Reserva.":["Hablo directo con ventas de Reserva.","Talk directly to Reserva's sales team."],
   "Nome do seu corretor":["Nombre de tu corredor","Your broker's name"],"Abrir WhatsApp":["Abrir WhatsApp","Open WhatsApp"],"Ex.: Ana, imobiliária X":["Ej.: Ana, inmobiliaria X","E.g. Ana, X Realty"],"Fechar":["Cerrar","Close"]
 };
