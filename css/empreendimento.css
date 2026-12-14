@@ -115,3 +115,4 @@ header.solid-always{background:rgba(251,249,246,.94);backdrop-filter:blur(14px);
 .loc .eyebrow{color:#A35C2A!important}
 .loc .btn-line{border-color:var(--ink)!important;color:var(--ink)!important}
 .loc .btn-line:hover{background:var(--ink);color:#fff!important}
+.filters button.on{background:#A35C2A;border-color:#A35C2A;color:#fff}
