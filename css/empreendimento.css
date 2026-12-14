@@ -127,3 +127,20 @@ body[data-emp="araucaria"] .eyebrow{color:#B8723F}
 body[data-emp="araucaria"] .ara-mark{display:block;height:52px;width:auto;margin:0 0 1rem}
 body[data-emp="araucaria"] main h2,body[data-emp="araucaria"] section h2{color:#223024}
 @media (max-width:700px){body[data-emp="araucaria"] .ara-mark{height:40px}}
+/* Araucária: faixas-chave em verde-mata com cobre, como nas artes do empreendimento */
+body[data-emp="araucaria"] .nums{background:#223024;color:#F5F0EA}
+body[data-emp="araucaria"] .num{border-left-color:rgba(245,240,234,.18)}
+body[data-emp="araucaria"] .num b{color:#C6824B}
+body[data-emp="araucaria"] .num i{color:#E0A777}
+body[data-emp="araucaria"] .num span{color:rgba(245,240,234,.85)}
+body[data-emp="araucaria"] .loc{background:#223024;color:#F5F0EA}
+body[data-emp="araucaria"] .loc h2{color:#F5F0EA}
+body[data-emp="araucaria"] .loc .eyebrow{color:#C6824B!important}
+body[data-emp="araucaria"] .loc .btn-line{border-color:#F5F0EA!important;color:#F5F0EA!important}
+body[data-emp="araucaria"] .loc .btn-line:hover{background:#C6824B;border-color:#C6824B!important}
+body[data-emp="araucaria"] footer.ft{background:#223024;color:rgba(245,240,234,.7)}
+body[data-emp="araucaria"] .ft-top{border-bottom-color:rgba(245,240,234,.14)}
+body[data-emp="araucaria"] .ft-brand img{filter:brightness(0) invert(1)}
+body[data-emp="araucaria"] .ft-brand p,body[data-emp="araucaria"] .ft-wm,body[data-emp="araucaria"] .ft nav a{color:#F5F0EA}
+body[data-emp="araucaria"] .ft h5,body[data-emp="araucaria"] .ft-wm small,body[data-emp="araucaria"] .ft a:hover{color:#C6824B}
+body[data-emp="araucaria"] .ft nav a small,body[data-emp="araucaria"] .ft-legal,body[data-emp="araucaria"] .ft-copy{color:rgba(245,240,234,.6)!important}
