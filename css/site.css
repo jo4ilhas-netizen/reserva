@@ -946,3 +946,5 @@ footer.ft{background:#E8E0D5;color:var(--muted)}
 .mnav-social .mnav-ig{font-size:.62rem;letter-spacing:.22em;color:#6B6660}
 @media (min-width:901px){.mnav{width:min(420px,100%)}}
 .mnav-langslot{display:flex}.mnav-langslot .mnav-lang{display:inline-flex;width:auto!important;flex:0 0 auto}
+/* faixa de estilo de vida com a foto da leitura na piscina */
+.sb-bg.sb-pool{object-position:50% 62%;filter:saturate(.95)}
