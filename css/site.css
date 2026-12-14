@@ -1067,3 +1067,7 @@ header .tools > .btn[data-wa]{display:none!important}
 .deco-quote cite{display:flex;flex-direction:column;gap:.3rem;margin-top:1.4rem;font-style:normal;font-family:var(--serif);font-size:1.05rem;letter-spacing:.02em}
 .deco-quote cite small{font-family:var(--sans);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#F2C9A6}
 @media (max-width:899px){.deco-quote{height:72svh}.deco-quote::after{background:linear-gradient(180deg,rgba(10,16,24,.7),rgba(10,16,24,0) 65%)}.deco-quote blockquote{top:2.2rem}}
+/* Abertura com vídeo: segura a foto da capa até o vídeo terminar, para não piscar no celular */
+html.hv .hero{background:#1C2638 url(../img/hero-mariscal-poster.jpg?v=4) center/cover no-repeat}
+html.hv .hero .hero-bg:first-of-type{opacity:0;transition:none}
+@media (max-width:700px){html.hv .hero{background-image:url(../img/hero-mariscal-poster-m.jpg?v=4)}}
