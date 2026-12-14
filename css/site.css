@@ -1021,4 +1021,13 @@ header .tools > .btn[data-wa]{display:none!important}
 .blink-emp button.on{background:#A35C2A;border-color:#A35C2A;color:#fff}
 .blink-pick{grid-column:1/-1;display:flex;flex-direction:column;gap:.45rem;font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
 .blink-pick .blink-emp{margin:0}
-@media (min-width:760px){.sb-bg.sb-pool{object-position:50% 100%;filter:none}}
+/* Faixa 150 metros no computador: foto vertical do livro na metade direita, sem ampliar, e frase em areia ao lado */
+@media (min-width:900px){
+  .sb{background:var(--sand);color:var(--ink);grid-template-columns:1fr 1fr;place-items:center start;padding-bottom:0;min-height:min(86svh,820px)}
+  .sb::after{display:none}
+  .sb-bg.sb-pool{left:50%;right:0;width:50%;object-position:50% 50%;filter:none}
+  .sb-in{grid-column:1;text-align:left;padding:0 3.5rem 0 max(6vw,2rem)}
+  .sb-h{text-shadow:none;font-size:clamp(2.2rem,3.6vw,3.6rem)}
+  .sb-h em{color:var(--copper)}
+  .sb-s{opacity:.7}
+}
