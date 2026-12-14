@@ -33,7 +33,7 @@
       ${sec.length?`<nav class="mnav-list mnav-sec">${sec.map((it,i)=>`<a href="${it[0]}" style="--d:${(i+nPrim)*55}ms">${it[1]}</a>`).join("")}</nav>`:""}
       <p class="mnav-eye">${t[4]}</p>
       <div class="mnav-cards">${pages.map(p=>`<a class="mc${p[0]===here?" here":""}" href="${p[0]===here?"#top":p[0]}"><img src="${p[2]}" alt=""><span><small>${p[0]===here?aqui:p[3][l]}</small><b>${p[1]}</b><em>${p[4][l]}</em></span><i></i></a>`).join("")}</div>
-      <div class="mnav-foot"><p class="mnav-eye">${t[5]}</p><button class="btn btn-copper mnav-wa" data-wa>${t[2]}</button>
+      <div class="mnav-foot"><p class="mnav-eye">${t[5]}</p><p class="mnav-addr">${{pt:"Rua Andaluzita, 439 · Mariscal, Bombinhas",es:"Rua Andaluzita, 439 · Mariscal, Bombinhas",en:"Rua Andaluzita, 439 · Mariscal, Bombinhas"}[l]}</p><button class="btn btn-copper mnav-wa" data-wa>${t[2]}</button>
       <div class="mnav-social"><a class="mnav-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener">Instagram</a><a class="mnav-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener">YouTube</a></div></div>`;
     const lang=document.querySelector(".nav .lang");
     if(lang){ const c=lang.cloneNode(true); c.classList.add("mnav-lang"); c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ const o=lang.querySelector(`[data-lang="${b.dataset.lang}"]`); o&&o.click(); })); (ov.querySelector(".mnav-foot")||ov).appendChild(c); }
