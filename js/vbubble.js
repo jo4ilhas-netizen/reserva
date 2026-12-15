@@ -31,9 +31,10 @@
   let tm;
   function expand(b,ms){ clearTimeout(tm); dock.classList.add("exp"); bubs.forEach(o=>o.b.classList.toggle("mini",o.b!==b)); b.classList.add("big"); bubs.forEach(o=>{ if(o.b!==b) o.b.classList.remove("big"); }); if(ms) tm=setTimeout(shrink,ms); }
   function shrink(){ clearTimeout(tm); dock.classList.remove("exp"); bubs.forEach(o=>{ o.b.classList.add("mini"); o.b.classList.remove("big"); }); }
-  /* Capas e prévias esperam o vídeo de abertura da página inicial (rmAfterHero vem de videos.js). */
-  const afterHero=window.rmAfterHero||(f=>f());
-  let started=false; afterHero(()=>{ bubs.forEach(({vid,V})=>{ if(V.poster) vid.poster=V.poster; }); setTimeout(()=>{ started=true; bubs.forEach(({b,vid,V})=>{ if(!V.file||b.style.display==="none") return; vid.src=V.prev||V.file; if(!V.prev) vid.currentTime=V.from; vid.play().catch(()=>{}); }); },4000); });
+  /* Capas e prévias só baixam quando os balões aparecem (primeira rolagem para fora da capa).
+     Quem não rola não baixa nada dos balões, e a abertura fica só para o vídeo e a capa. */
+  let started=false, booted=false;
+  const boot=()=>{ if(booted) return; booted=true; bubs.forEach(({vid,V})=>{ if(V.poster) vid.poster=V.poster; }); setTimeout(()=>{ started=true; bubs.forEach(({b,vid,V})=>{ if(!V.file||b.style.display==="none") return; vid.src=V.prev||V.file; if(!V.prev) vid.currentTime=V.from; vid.play().catch(()=>{}); }); },400); };
   const hero=document.querySelector(".hs-hero")||document.querySelector(".hero,header.hero,.e-hero,#top");
   const rib=document.getElementById("ribbon");
   let intro=false;
@@ -44,6 +45,7 @@
   bubs.forEach(o=>{ if(!o.V.zone) return; const s=document.querySelector(o.V.zone); if(!s||!window.IntersectionObserver){ return; } new IntersectionObserver(e=>{ zin[o.V.id]=e[0].isIntersecting; applyZ(); },{rootMargin:"-30% 0px -30% 0px"}).observe(s); });
   applyZ();
   const show=()=>{ const on=scrollY > (hero?hero.offsetHeight*.6:400); dock.classList.toggle("on", on);
+    if(on) boot();
     if(on&&!intro){ intro=true; setTimeout(()=>expand(bubs[0].b,5000),600); }
     const rh=(rib&&rib.classList.contains("show")&&getComputedStyle(rib).display!=="none")?rib.offsetHeight:0;
     dock.style.bottom=(rh+(innerWidth<600?12:18))+"px"; };

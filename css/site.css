@@ -1068,9 +1068,10 @@ header .tools > .btn[data-wa]{display:none!important}
 .deco-quote cite small{font-family:var(--sans);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:#F2C9A6}
 @media (max-width:899px){.deco-quote{height:72svh}.deco-quote::after{background:linear-gradient(180deg,rgba(10,16,24,.7),rgba(10,16,24,0) 65%)}.deco-quote blockquote{top:2.2rem}}
 /* Abertura com vídeo: segura a foto da capa até o vídeo terminar, para não piscar no celular */
-html.hv .hero{background:#1C2638 url(../img/hero-mariscal-poster.jpg?v=4) center/cover no-repeat}
+html.hv .hero{background:#1C2638 url(../img/hero-mariscal-poster.jpg?v=5) center/cover no-repeat}
 html.hv .hero .hero-bg:first-of-type{opacity:0;transition:none}
-@media (max-width:700px){html.hv .hero{background-image:url(../img/hero-mariscal-poster-m.jpg?v=4)}}
+html.hv .hero .hero-bg{background-image:none}
+@media (max-width:700px){html.hv .hero{background-image:url(../img/hero-mariscal-poster-m.jpg?v=5)}}
 .opp-more{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1.1rem}
 .opp-more button{background:none;border:0;padding:0;font:inherit;font-size:.86rem;color:var(--navy);text-decoration:underline;text-decoration-color:rgba(166,106,63,.55);text-underline-offset:.3em;cursor:pointer}
 .opp-more button:hover{color:#A66A3F}

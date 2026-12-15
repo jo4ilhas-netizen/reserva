@@ -32,11 +32,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=95">
+<link rel="stylesheet" href="css/site.css?v=96">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa o condomínio?","acceptedAnswer":{"@type":"Answer","text":"O valor muda conforme a unidade e o rateio de cada prédio. O comercial envia o demonstrativo mais recente do Reserva Mariscal e a estimativa do Reserva Araucária junto com a tabela."}},{"@type":"Question","name":"E o IPTU?","acceptedAnswer":{"@type":"Answer","text":"No Reserva Mariscal cada unidade tem matrícula própria, então o IPTU é individual. Informamos o valor do último carnê da unidade que você escolher."}},{"@type":"Question","name":"Posso alugar por temporada?","acceptedAnswer":{"@type":"Answer","text":"As regras de locação estão na convenção de cada condomínio. Enviamos o documento para você ler antes de decidir."}},{"@type":"Question","name":"Os prédios aceitam animais de estimação?","acceptedAnswer":{"@type":"Answer","text":"A convenção define as regras para pets. Pergunte ao comercial e mandamos o trecho que trata do assunto."}},{"@type":"Question","name":"Como funciona o pagamento na planta, no Reserva Araucária?","acceptedAnswer":{"@type":"Answer","text":"A condição é montada para cada compra, com entrada e parcelas ao longo da obra. A tabela é atualizada todo mês pelo CUB, o índice que acompanha o custo da construção em Santa Catarina. O comercial ou o seu corretor faz a simulação para a unidade escolhida."}},{"@type":"Question","name":"Qual o prazo de entrega e onde vejo o acabamento?","acceptedAnswer":{"@type":"Answer","text":"A entrega do Reserva Araucária está prevista para setembro de 2028, com a tolerância de 180 dias que a lei permite. O memorial descritivo, que lista cada acabamento, faz parte do registro da incorporação e enviamos a versão completa."}},{"@type":"Question","name":"Sou estrangeiro. Posso comprar?","acceptedAnswer":{"@type":"Answer","text":"Pode. É preciso ter CPF, que se pede no consulado do Brasil, e o dinheiro entra por remessa bancária registrada. A compra pode ser feita por procuração, sem estar aqui na assinatura. O aeroporto de Navegantes fica a cerca de 1h20 de carro e o de Florianópolis a cerca de 1h40."}},{"@type":"Question","name":"Quais custos tenho além do valor do imóvel?","acceptedAnswer":{"@type":"Answer","text":"O ITBI, imposto pago à prefeitura de Bombinhas, e as taxas de escritura e registro no cartório. Quem financia paga também a avaliação e as tarifas do banco. Na simulação, o comercial mostra esses valores para a sua unidade."}}]}</script>
 <script>(function(){var c=navigator.connection||{};if(!c.saveData&&!/(^|-)(2g|3g)$/.test(c.effectiveType||"")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("hv")})()</script>
-<link rel="preload" as="image" href="img/hero-mariscal-poster-m.jpg?v=4" media="(max-width:700px)">
-<link rel="preload" as="image" href="img/hero-mariscal-poster.jpg?v=4" media="(min-width:701px)">
+<link rel="preload" as="image" href="img/hero-mariscal-poster-m.jpg?v=5" media="(max-width:700px)">
+<link rel="preload" as="image" href="img/hero-mariscal-poster.jpg?v=5" media="(min-width:701px)">
 </head>
 <body>
 
@@ -912,8 +912,11 @@ Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Ma
   const after=()=>{ dispatchEvent(new Event("rm-hero-done")); cap.dataset.i18n=slides[0].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",ES[cap.dataset.i18n]||"",EN[cap.dataset.i18n]||""); document.documentElement.classList.remove("hv"); if(!hv) return; hv.classList.remove("on"); hv.parentNode.classList.remove("vid-on"); load(slides[1]); start(); };
   if(useVid){
     hv.classList.add("on"); hv.parentNode.classList.add("vid-on");
-    hv.poster=mob?"img/hero-mariscal-poster-m.jpg?v=4":"img/hero-mariscal-poster.jpg?v=4"; hv.src=mob?"video/hero-mariscal-m.mp4?v=5":"video/hero-mariscal.mp4?v=5";
+    hv.poster=mob?"img/hero-mariscal-poster-m.jpg?v=5":"img/hero-mariscal-poster.jpg?v=5"; hv.src=mob?"video/hero-mariscal-m.mp4?v=5":"video/hero-mariscal.mp4?v=5";
     hv.addEventListener("playing",()=>{ hv.classList.add("on"); hv.parentNode.classList.add("vid-on"); cap.dataset.i18n="heroC3"; cap.textContent=tr(PT.heroC3,ES.heroC3,EN.heroC3); },{once:true});
+    /* A foto da capa fica fora enquanto o vídeo baixa; começa a vir 3 s antes do fim, para entrar pronta. */
+    const pre=()=>{ if(hv.duration && hv.currentTime>hv.duration-3){ hv.removeEventListener("timeupdate",pre); new Image().src=mob?"img/peninsula-dois-mares-mobile.jpg":"img/peninsula-dois-mares.jpg"; } };
+    hv.addEventListener("timeupdate",pre);
     hv.addEventListener("ended",after,{once:true}); hv.addEventListener("error",after,{once:true});
     hv.play().catch(after);
   } else addEventListener("load",()=>{ load(slides[1]); start(); });
@@ -972,7 +975,7 @@ Object.assign(PT,{ae1:"<b>Praia de Mariscal</b><span>Orla com altura limitada pe
 Object.assign(ES,{ae1:"<b>Playa de Mariscal</b><span>Costa con altura limitada por el plan director</span>",ae2:"<b>Canto Grande</b><span>Mar calmo y el sol poniéndose en el agua</span>",ae3:"<b>Verano en Mariscal</b><span>Bandera Azul por la calidad del agua</span>",ae4:"<b>Mata Atlántica</b><span>Una ciudad rodeada de cerros preservados</span>",ae5:"<b>Restinga</b><span>El camino de madera hasta el mar</span>",ae6:"<b>Reserva Mariscal</b><span>150 metros de la puerta a la arena</span>"});
 Object.assign(EN,{ae1:"<b>Mariscal Beach</b><span>A seafront with building heights capped by zoning</span>",ae2:"<b>Canto Grande</b><span>Calm water and the sun setting into the sea</span>",ae3:"<b>Summer in Mariscal</b><span>Blue Flag for water quality</span>",ae4:"<b>Atlantic Forest</b><span>A town ringed by protected hills</span>",ae5:"<b>Restinga</b><span>A boardwalk through the dunes to the sea</span>",ae6:"<b>Reserva Mariscal</b><span>150 metres from the door to the sand</span>"});
 </script>
-<script src="js/vbubble.js?v=10"></script>
+<script src="js/vbubble.js?v=11"></script>
 <script src="js/medicao.js?v=10" defer></script>
 <script>
 /* Curadoria 4 Elementos: vídeo em loop e painel de fotos */
