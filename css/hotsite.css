@@ -151,3 +151,9 @@
 @media (max-width:700px){
   .hs-hero-araucaria::after{background:linear-gradient(180deg,rgba(12,18,28,.45) 0,rgba(12,18,28,0) 12%,rgba(12,18,28,0) calc(var(--vh) * .5),rgba(28,38,56,.85) calc(var(--vh) * .8),rgba(28,38,56,1) var(--vh),rgba(28,38,56,1) 100%)}
 }
+/* Seletor de idioma no topo do hotsite */
+.hs-top .hs-lang{margin-left:auto;color:inherit;opacity:.9}
+.hs-top .hs-lang button{padding:.3rem .55rem;color:inherit}
+.hs-top .hs-lang button.on span{color:var(--navy-deep)}
+.hs-top.solid .hs-lang button.on span{color:#fff}
+@media (max-width:700px){.hs-top .hs-lang{font-size:.62rem}.hs-top .hs-lang button{padding:.3rem .45rem}}

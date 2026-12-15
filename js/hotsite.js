@@ -1,9 +1,13 @@
-/* Página do corretor parceiro. Lê o corretor do link (?n=&f=&cr=) e mostra um empreendimento (window.HS_E) ou os dois. */
+/* Página do corretor parceiro. Lê o corretor do link (?n=&f=&cr=) e mostra um empreendimento (window.HS_E) ou os dois.
+   Idiomas: português, espanhol e inglês. O idioma vem de ?lang=es|en|pt, da escolha salva (rm-lang) ou do navegador (js/i18n-emp.js).
+   Textos desta página usam T(pt, es, en); textos dos empreendimentos (dados.js) são traduzidos pelo i18n-emp.js. */
 (function(){
   const E = window.EMPREENDIMENTOS, q = new URLSearchParams(location.search);
+  const LG = window.RM_LANG || "pt";
+  const T = (p, e, n) => LG === "es" ? e : LG === "en" ? n : p;
   const store = { get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}} };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const COMERCIAL = { nome: "Comercial Reserva Mariscal", fone: (window.CONTATO && CONTATO.comercial) || "554797326550" };
+  const COMERCIAL = { nome: T("Comercial Reserva Mariscal", "Ventas Reserva Mariscal", "Reserva Mariscal Sales"), fone: (window.CONTATO && CONTATO.comercial) || "554797326550" };
 
   /* Corretor vem do link (?n=Nome&f=55DDDNUMERO&cr=CRECI). Sem link válido, usa o último salvo; sem nada, o comercial. */
   let b = null; const n = (q.get("n")||"").trim(), f = (q.get("f")||"").replace(/\D/g,""), cr = (q.get("cr")||"").trim().slice(0,20);
@@ -16,35 +20,55 @@
   const ONE = (pick === "mariscal" || pick === "araucaria") ? pick : "";
   const NOME = ONE ? E[ONE].nome : "Reserva Mariscal e Reserva Araucária";
   document.title = (isB ? b.nome + " · " : "") + NOME;
-  const MSG0 = "vi a sua página " + (ONE ? "do " + E[ONE].nome : "da Reserva Mariscal") + " e quero mais informações.";
+  const DO = nm => T("do " + nm, "del " + nm, "at " + nm);
+  const MSG0 = T("vi a sua página " + (ONE ? "do " + E[ONE].nome : "da Reserva Mariscal") + " e quero mais informações.",
+                 "vi tu página " + (ONE ? "del " + E[ONE].nome : "de Reserva Mariscal") + " y quiero más información.",
+                 "I saw your page " + (ONE ? "about " + E[ONE].nome : "about Reserva Mariscal") + " and would like more information.");
 
   const siteUrl = (ONE ? ONE + ".html" : "index.html") + (isB ? "?n=" + encodeURIComponent(b.nome) + "&f=" + b.fone : "");
   document.getElementById("toSite").href = siteUrl; document.getElementById("ftSite").href = siteUrl;
 
   const wa = txt => window.open("https://wa.me/" + b.fone + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
-  const hi = isB ? "Olá " + first + ", " : "Olá, ";
+  const hi = isB ? T("Olá ", "Hola ", "Hi ") + first + ", " : T("Olá, ", "Hola, ", "Hi, ");
   document.querySelectorAll("[data-wa]").forEach(x => x.onclick = () => wa(hi + MSG0));
-  if (isB) document.getElementById("topWa").textContent = "Falar com " + first;
+  const topWa = document.getElementById("topWa");
+  if (topWa) topWa.textContent = isB ? T("Falar com ", "Hablar con ", "Talk to ") + first : T("Falar com o corretor", "Hablar con el agente", "Talk to the agent");
 
   /* Quais empreendimentos mostrar: ?e=mariscal, ?e=araucaria ou os dois */
   const keys = ONE ? [ONE] : ["araucaria", "mariscal"];
   const mob = matchMedia("(max-width:700px)").matches;
-  const numFmt = v => String(v).replace(".", ",");
+  const numFmt = v => LG === "en" ? String(v) : String(v).replace(".", ",");
   const livres = k => E[k].unidades.filter(u => u.status === "disponivel" || u.status === "decorado");
 
   const HERO = {
-    "": { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4", alt: "Praia de Mariscal vista do alto",
-          eye: "Mariscal e Canto Grande · Bombinhas · SC", h1: "Dois endereços perto do mar, <em>com quem conhece cada um.</em>" },
-    mariscal: { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4", alt: "Praia de Mariscal vista do alto",
-          eye: "Reserva Mariscal · Praia de Mariscal · Bombinhas", h1: "Pronto para morar, <em>a 150 metros do mar.</em>" },
-    araucaria: { pm: "img/hero-araucaria-poster-m.jpg?v=2", pd: "img/hero-araucaria-poster.jpg?v=1", vm: "video/hero-araucaria-m.mp4?v=2", vd: "video/hero-araucaria.mp4?v=1", alt: "Península do Canto Grande vista do alto, entre dois mares",
-          eye: "Reserva Araucária · Canto Grande · Bombinhas", h1: "No Canto Grande, <em>entre dois mares.</em>" }
+    "": { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4",
+          alt: T("Praia de Mariscal vista do alto", "Playa de Mariscal vista desde lo alto", "Mariscal Beach from above"),
+          eye: T("Mariscal e Canto Grande", "Mariscal y Canto Grande", "Mariscal and Canto Grande") + " · Bombinhas · SC",
+          h1: T("Dois endereços perto do mar, <em>com quem conhece cada um.</em>", "Dos direcciones junto al mar, <em>con quien conoce cada una.</em>", "Two addresses by the sea, <em>with someone who knows both.</em>") },
+    mariscal: { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4",
+          alt: T("Praia de Mariscal vista do alto", "Playa de Mariscal vista desde lo alto", "Mariscal Beach from above"),
+          eye: T("Reserva Mariscal · Praia de Mariscal · Bombinhas", "Reserva Mariscal · Playa de Mariscal · Bombinhas", "Reserva Mariscal · Mariscal Beach · Bombinhas"),
+          h1: T("Pronto para morar, <em>a 150 metros do mar.</em>", "Listo para vivir, <em>a 150 metros del mar.</em>", "Ready to move in, <em>150 metres from the sea.</em>") },
+    araucaria: { pm: "img/hero-araucaria-poster-m.jpg?v=2", pd: "img/hero-araucaria-poster.jpg?v=1", vm: "video/hero-araucaria-m.mp4?v=2", vd: "video/hero-araucaria.mp4?v=1",
+          alt: T("Península do Canto Grande vista do alto, entre dois mares", "Península de Canto Grande vista desde lo alto, entre dos mares", "The Canto Grande peninsula from above, between two seas"),
+          eye: "Reserva Araucária · Canto Grande · Bombinhas",
+          h1: T("No Canto Grande, <em>entre dois mares.</em>", "En Canto Grande, <em>entre dos mares.</em>", "In Canto Grande, <em>between two seas.</em>") }
   }[ONE];
   const SEC = {
-    "": ["Primeiro a obra, <em>depois a venda.</em>", "O Reserva Mariscal foi erguido com capital próprio e entregue com matrícula individual em cada unidade. O Reserva Araucária, no Canto Grande, tem incorporação registrada (R2-46.545) e patrimônio de afetação, que mantém o dinheiro da obra separado."],
-    mariscal: ["Primeiro a obra, <em>depois a venda.</em>", "O Reserva Mariscal foi erguido com capital próprio e entregue com matrícula individual em cada unidade, a 150 metros da Praia de Mariscal."],
-    araucaria: ["Obra registrada, <em>dinheiro protegido.</em>", "O Reserva Araucária tem incorporação registrada (R2-46.545) e patrimônio de afetação, que mantém o dinheiro da obra separado das outras contas da construtora."]
+    "": [T("Primeiro a obra, <em>depois a venda.</em>", "Primero la obra, <em>después la venta.</em>", "We build first, <em>then we sell.</em>"),
+         T("O Reserva Mariscal foi erguido com capital próprio e entregue com matrícula individual em cada unidade. O Reserva Araucária, no Canto Grande, tem incorporação registrada (R2-46.545) e patrimônio de afetação, que mantém o dinheiro da obra separado.",
+           "El Reserva Mariscal se construyó con capital propio y se entregó con escritura individual para cada unidad. El Reserva Araucária, en Canto Grande, tiene el emprendimiento registrado (R2-46.545) y patrimonio de afectación, que mantiene el dinero de la obra separado.",
+           "Reserva Mariscal was built with our own capital and delivered with an individual title deed for every unit. Reserva Araucária, in Canto Grande, is a registered development (R2-46.545) with a ring-fenced trust, which keeps the construction money separate.")],
+    mariscal: [T("Primeiro a obra, <em>depois a venda.</em>", "Primero la obra, <em>después la venta.</em>", "We build first, <em>then we sell.</em>"),
+         T("O Reserva Mariscal foi erguido com capital próprio e entregue com matrícula individual em cada unidade, a 150 metros da Praia de Mariscal.",
+           "El Reserva Mariscal se construyó con capital propio y se entregó con escritura individual para cada unidad, a 150 metros de la Playa de Mariscal.",
+           "Reserva Mariscal was built with our own capital and delivered with an individual title deed for every unit, 150 metres from Mariscal Beach.")],
+    araucaria: [T("Obra registrada, <em>dinheiro protegido.</em>", "Obra registrada, <em>dinero protegido.</em>", "A registered build, <em>your money protected.</em>"),
+         T("O Reserva Araucária tem incorporação registrada (R2-46.545) e patrimônio de afetação, que mantém o dinheiro da obra separado das outras contas da construtora.",
+           "El Reserva Araucária tiene el emprendimiento registrado (R2-46.545) y patrimonio de afectación, que mantiene el dinero de la obra separado de las demás cuentas de la constructora.",
+           "Reserva Araucária is a registered development (R2-46.545) with a ring-fenced trust, which keeps the construction money apart from the developer's other accounts.")]
   }[ONE];
+  const EQ = isB ? first : T("a equipe", "el equipo", "our team");
 
   let h = "";
   /* Abertura */
@@ -57,13 +81,13 @@
         <h1>${HERO.h1}</h1>
       </div>
       <div class="hs-card">
-        <small>${isB ? "Seu corretor" : "Atendimento"}</small>
+        <small>${isB ? T("Seu corretor", "Tu agente inmobiliario", "Your real estate agent") : T("Atendimento", "Atención", "Contact")}</small>
         <p class="nm">${esc(b.nome)}</p>
         <p class="cr">${b.creci ? "CRECI " + esc(b.creci) + " · " : ""}+${b.fone.slice(0,2)} (${b.fone.slice(2,4)}) ${b.fone.slice(4,-4)}-${b.fone.slice(-4)}</p>
         <div class="acts">
-          <button class="hs-wa" type="button" id="cWa">Conversar no WhatsApp</button>
-          <a class="hs-btn2" href="tel:+${b.fone}">Ligar</a>
-          <button class="hs-btn2" type="button" id="vcf">Salvar contato</button>
+          <button class="hs-wa" type="button" id="cWa">${T("Conversar no WhatsApp", "Escribir por WhatsApp", "Chat on WhatsApp")}</button>
+          <a class="hs-btn2" href="tel:+${b.fone}">${T("Ligar", "Llamar", "Call")}</a>
+          <button class="hs-btn2" type="button" id="vcf">${T("Salvar contato", "Guardar contacto", "Save contact")}</button>
         </div>
       </div>
     </div>
@@ -71,7 +95,7 @@
 
   /* Empreendimentos */
   h += `<section class="hs-sec"><div class="hs-in">
-    <p class="hs-eye" style="color:var(--copper)">${ONE ? "O empreendimento" : "Os empreendimentos"}</p>
+    <p class="hs-eye" style="color:var(--copper)">${ONE ? T("O empreendimento", "El emprendimiento", "The building") : T("Os empreendimentos", "Los emprendimientos", "The buildings")}</p>
     <h2>${SEC[0]}</h2>
     <p class="hs-lead">${SEC[1]}</p>
     ${keys.length > 1 ? `<div class="hs-tabs" role="tablist">${keys.map((k,i) => `<button type="button" data-k="${k}" class="${i?"":"on"}">${E[k].nome}</button>`).join("")}</div>` : ""}
@@ -80,44 +104,54 @@
 
   /* Unidades disponíveis */
   h += `<section class="hs-sec alt" id="unidades"><div class="hs-in">
-    <p class="hs-eye" style="color:var(--copper)">Unidades disponíveis</p>
-    <h2>Escolha a sua <em>e peça o valor.</em></h2>
-    <p class="hs-lead">A lista é atualizada pela incorporadora. Valores e condições mudam ao longo da obra, por isso ${isB ? first : "a equipe"} manda a tabela do dia direto no seu WhatsApp.</p>
+    <p class="hs-eye" style="color:var(--copper)">${T("Unidades disponíveis", "Unidades disponibles", "Available units")}</p>
+    <h2>${T("Escolha a sua <em>e peça o valor.</em>", "Elige la tuya <em>y pide el precio.</em>", "Choose yours <em>and ask for the price.</em>")}</h2>
+    <p class="hs-lead">${ONE === "mariscal"
+      ? T("A lista é atualizada pela incorporadora. Valores e condições podem mudar, por isso " + EQ + " manda a tabela do dia direto no seu WhatsApp.",
+          "La lista la actualiza la desarrolladora. Precios y condiciones pueden cambiar, por eso " + EQ + " te envía la tabla del día directo a tu WhatsApp.",
+          "The developer keeps this list up to date. Prices and terms may change, so " + EQ + " sends today's price list straight to your WhatsApp.")
+      : T("A lista é atualizada pela incorporadora. Valores e condições mudam ao longo da obra, por isso " + EQ + " manda a tabela do dia direto no seu WhatsApp.",
+      "La lista la actualiza la desarrolladora. Precios y condiciones cambian durante la obra, por eso " + EQ + " te envía la tabla del día directo a tu WhatsApp.",
+      "The developer keeps this list up to date. Prices and terms change as the build progresses, so " + EQ + " sends today's price list straight to your WhatsApp.")}</p>
     <div id="unBox"></div>
-    <div class="hs-tabela"><p>Quer a tabela completa, com todas as unidades, valores e formas de pagamento?</p><button class="hs-wa" type="button" id="tabWa">Pedir a tabela atualizada</button></div>
+    <div class="hs-tabela"><p>${T("Quer a tabela completa, com todas as unidades, valores e formas de pagamento?", "¿Quieres la tabla completa, con todas las unidades, precios y formas de pago?", "Would you like the full price list, with every unit, price and payment option?")}</p><button class="hs-wa" type="button" id="tabWa">${T("Pedir a tabela atualizada", "Pedir la tabla actualizada", "Request the current price list")}</button></div>
   </div></section>`;
 
   /* Galeria */
   h += `<section class="hs-sec"><div class="hs-in">
-    <p class="hs-eye" style="color:var(--copper)">Galeria</p>
-    <h2>Como é <em>por dentro.</em></h2>
+    <p class="hs-eye" style="color:var(--copper)">${T("Galeria", "Galería", "Gallery")}</p>
+    <h2>${T("Como é <em>por dentro.</em>", "Cómo es <em>por dentro.</em>", "What it's like <em>inside.</em>")}</h2>
     <div id="galBox"></div>
   </div></section>`;
 
   /* Vídeos escolhidos do empreendimento */
   h += `<section class="hs-sec alt" id="hsVid"><div class="hs-in">
-    <p class="hs-eye" style="color:var(--copper)">Em vídeo</p>
-    <h2>Veja antes <em>de vir.</em></h2>
+    <p class="hs-eye" style="color:var(--copper)">${T("Em vídeo", "En video", "On video")}</p>
+    <h2>${T("Veja antes <em>de vir.</em>", "Míralo antes <em>de venir.</em>", "See it before <em>you come.</em>")}</h2>
     <div class="vgrid" id="vidBox"></div>
   </div></section>`;
 
   /* Andamento da obra (só Araucária) */
   h += `<section class="hs-sec" id="hsObra" hidden><div class="hs-in">
-    <p class="hs-eye" style="color:var(--copper)">Andamento da obra</p>
-    <h2>A obra, <em>etapa por etapa.</em></h2>
+    <p class="hs-eye" style="color:var(--copper)">${T("Andamento da obra", "Avance de la obra", "Construction progress")}</p>
+    <h2>${T("A obra, <em>etapa por etapa.</em>", "La obra, <em>etapa por etapa.</em>", "The build, <em>stage by stage.</em>")}</h2>
     <div class="hs-obra" id="obraBox"></div>
     <div class="vgrid" id="obraVid"></div>
   </div></section>`;
 
   /* Depoimento de comprador */
   h += `<section class="hs-sec alt"><div class="hs-in">
-    <p class="hs-eye" style="color:var(--copper)">Quem comprou conta</p>
+    <p class="hs-eye" style="color:var(--copper)">${T("Quem comprou conta", "Lo cuenta quien compró", "In a buyer's words")}</p>
     <div class="dq" style="border-bottom:0;margin-bottom:0">
-      <blockquote class="dq-main"><p>“Visitamos muitos apartamentos, mas me apaixonei por este. O que mais gostei no Reserva foi a qualidade, diferente dos outros lugares que vimos.”</p></blockquote>
+      <blockquote class="dq-main"><p>${T("“Visitamos muitos apartamentos, mas me apaixonei por este. O que mais gostei no Reserva foi a qualidade, diferente dos outros lugares que vimos.”",
+        "“Visitamos muchos departamentos, pero me enamoré de este. Lo que más me gustó de Reserva fue la calidad, distinta de los otros lugares que vimos.”",
+        "“We visited a lot of apartments, but I fell in love with this one. What I liked most about Reserva was the quality, unlike the other places we saw.”")}</p></blockquote>
       <div class="dq-side">
-        <blockquote><p>“A atenção foi espetacular. Fazer o negócio foi fácil, como se estivéssemos comprando na Argentina.”</p></blockquote>
-        <p class="dq-who"><b>Elvis Damian Bubans</b><span>Comprador, de Misiones, Argentina</span></p>
-        <button type="button" class="dq-play" id="dqPlay">Ver o depoimento em vídeo</button>
+        <blockquote><p>${T("“A atenção foi espetacular. Fazer o negócio foi fácil, como se estivéssemos comprando na Argentina.”",
+          "“La atención fue espectacular. Hacer el negocio fue fácil, como si estuviéramos comprando en Argentina.”",
+          "“The service was outstanding. Closing the deal was easy, as if we were buying in Argentina.”")}</p></blockquote>
+        <p class="dq-who"><b>Elvis Damian Bubans</b><span>${T("Comprador, de Misiones, Argentina", "Comprador, de Misiones, Argentina", "Buyer from Misiones, Argentina")}</span></p>
+        <button type="button" class="dq-play" id="dqPlay">${T("Ver o depoimento em vídeo", "Ver el testimonio en video", "Watch the video testimonial")}</button>
       </div>
     </div>
   </div></section>`;
@@ -125,20 +159,22 @@
   /* Localização */
   h += `<section class="hs-sec alt"><div class="hs-in hs-map">
     <div>
-      <p class="hs-eye" style="color:var(--copper)">Localização</p>
+      <p class="hs-eye" style="color:var(--copper)">${T("Localização", "Ubicación", "Location")}</p>
       <h2 id="mapH"></h2>
       <p class="hs-lead" id="mapP" style="margin-bottom:0"></p>
-      <a class="hs-wa go" id="mapGo" target="_blank" rel="noopener">Abrir no mapa</a>
+      <a class="hs-wa go" id="mapGo" target="_blank" rel="noopener">${T("Abrir no mapa", "Abrir en el mapa", "Open in Maps")}</a>
     </div>
-    <iframe id="mapF" loading="lazy" title="Mapa" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <iframe id="mapF" loading="lazy" title="${T("Mapa", "Mapa", "Map")}" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div></section>`;
 
   document.getElementById("hs").innerHTML = h;
 
   /* Catálogos em PDF. O do Mariscal entra quando houver versão sem o mapa de vagas e sem a página de condições. */
   const CAT = { araucaria: { pt: "docs/catalogo-reserva-araucaria.pdf", es: "docs/catalogo-reserva-araucaria-es.pdf" } };
-  const prazo = { mariscal: "Pronto para morar · entregue em 2023", araucaria: "Em obras · entrega prevista para setembro de 2028" };
-  const perto = { mariscal: "A 150 metros da Praia de Mariscal, cerca de 2 minutos a pé.", araucaria: "No Canto Grande, a 3 minutos a pé das praias dos dois lados da península." };
+  const prazo = { mariscal: T("Pronto para morar · entregue em 2023", "Listo para vivir · entregado en 2023", "Ready to move in · completed in 2023"),
+                  araucaria: T("Em obras · entrega prevista para setembro de 2028", "En obra · entrega prevista para septiembre de 2028", "Under construction · completion expected September 2028") };
+  const perto = { mariscal: T("A 150 metros da Praia de Mariscal, cerca de 2 minutos a pé.", "A 150 metros de la Playa de Mariscal, unos 2 minutos a pie.", "150 metres from Mariscal Beach, about a 2-minute walk."),
+                  araucaria: T("No Canto Grande, a 3 minutos a pé das praias dos dois lados da península.", "En Canto Grande, a 3 minutos a pie de las playas de los dos lados de la península.", "In Canto Grande, a 3-minute walk from the beaches on both sides of the peninsula.") };
 
   const fotosDe = (D, u) => (D.fotos && D.fotos[u.un]) || (D.fotosTipo && D.fotosTipo[u.tipo]) || [];
   const lbx = document.getElementById("lbx"), lbS = document.getElementById("lbxS");
@@ -150,14 +186,55 @@
     lbx.hidden = false; document.body.style.overflow = "hidden"; lbS.scrollLeft = 0; cnt();
     window.rmTrack && rmTrack("ver_unidade", { unidade: u.un, empreendimento: D.nome, origem: "pagina_corretor" });
   }
-  const cnt = () => { const n = lbS.children.length, i = Math.round(lbS.scrollLeft / (lbS.clientWidth || 1)); document.getElementById("lbxN").textContent = (i + 1) + " de " + n; };
+  const cnt = () => { const n = lbS.children.length, i = Math.round(lbS.scrollLeft / (lbS.clientWidth || 1)); document.getElementById("lbxN").textContent = (i + 1) + T(" de ", " de ", " of ") + n; };
   const fechar = () => { lbx.hidden = true; document.body.style.overflow = ""; };
   lbS.addEventListener("scroll", cnt, { passive: true });
   document.getElementById("lbxX").onclick = fechar;
   addEventListener("keydown", e => { if (lbx.hidden) return; if (e.key === "Escape") fechar(); if (e.key === "ArrowRight") lbS.scrollBy({ left: lbS.clientWidth, behavior: "smooth" }); if (e.key === "ArrowLeft") lbS.scrollBy({ left: -lbS.clientWidth, behavior: "smooth" }); });
   document.getElementById("lbxP").onclick = () => lbS.scrollBy({ left: -lbS.clientWidth, behavior: "smooth" });
   document.getElementById("lbxNx").onclick = () => lbS.scrollBy({ left: lbS.clientWidth, behavior: "smooth" });
-  document.getElementById("lbxWa").onclick = () => wa(hi + "vi as fotos da unidade " + lbUn.un + " do " + lbD.nome + " na sua página. Pode me mandar o valor e as condições?");
+  document.getElementById("lbxWa").onclick = () => wa(hi + T("vi as fotos da unidade " + lbUn.un + " do " + lbD.nome + " na sua página. Pode me mandar o valor e as condições?",
+    "vi las fotos de la unidad " + lbUn.un + " del " + lbD.nome + " en tu página. ¿Me puedes enviar el precio y las condiciones?",
+    "I saw the photos of unit " + lbUn.un + " at " + lbD.nome + " on your page. Could you send me the price and terms?"));
+
+  /* Pisos, tipos e status no idioma escolhido */
+  const ANDAR = { "Garden": T("Garden", "Garden", "Garden"), "Tipo": T("Tipo", "Planta tipo", "Standard floor"), "Duplex": T("Duplex", "Dúplex", "Duplex") };
+  const andarTr = s => ANDAR[s] || (LG === "pt" ? s : s.replace(/^(\d+)º andar$/, T("", "$1º piso", "Floor $1")).replace(/^(\d+)º · coberturas e rooftop$/, T("", "$1º · penthouses y rooftop", "Floor $1 · penthouses and rooftop")));
+  const TIPO = { "duplex": T("duplex", "dúplex", "duplex"), "Flat": "Flat", "Cobertura": T("Cobertura", "Penthouse", "Penthouse"), "Garden": "Garden", "Tipo": T("Tipo", "Planta tipo", "Standard"), "Duplex": T("Duplex", "Dúplex", "Duplex") };
+  const tipoTr = s => LG === "pt" ? s : s.split(" ").map(w => TIPO[w] || w).join(" ").replace(/suítes?/, T("", "suites", "suites")).replace(/cobertura/i, T("", "penthouse", "penthouse"));
+  const pl = (nr, one, many) => nr + " " + (nr > 1 ? many : one);
+
+  /* Andamento da obra (dados.js muda todo mês): frases conhecidas traduzidas aqui; meses sempre traduzidos.
+     Ao trocar o "destaque" ou a nota de uma etapa em dados.js, acrescente a tradução em OBT. Sem tradução, fica em português. */
+  const OBT = {
+    "O tipo 02 está com a alvenaria concluída e o tipo 01 já tem as instalações feitas. A laje reduzida da cobertura será concretada em 18/12/2026, e em janeiro começa a estrutura da caixa d’água.":
+      ["El piso tipo 02 tiene la mampostería terminada y el tipo 01 ya tiene las instalaciones hechas. La losa reducida de la cubierta se hormigona el 18/12/2026, y en enero empieza la estructura del tanque de agua.",
+       "Masonry on standard floor 02 is finished and floor 01 already has its installations in place. The reduced roof slab will be poured on 18 Dec 2026, and work on the water tank structure starts in January."],
+    "Canteiro, terraplanagem e fundações": ["Obrador, movimiento de suelos y fundaciones", "Site setup, earthworks and foundations"],
+    "Estrutura": ["Estructura", "Structure"], "Alvenaria": ["Mampostería", "Masonry"],
+    "Instalações e reboco interno": ["Instalaciones y revoque interior", "Installations and interior plaster"],
+    "Impermeabilização e contrapiso": ["Impermeabilización y contrapiso", "Waterproofing and screed"],
+    "Revestimentos, gesso e pintura interna": ["Revestimientos, yeso y pintura interior", "Finishes, plaster and interior paint"],
+    "Fachadas, esquadrias e telhado": ["Fachadas, aberturas y techo", "Façades, windows and roof"],
+    "Portas e vasos sanitários": ["Puertas e inodoros", "Doors and toilets"],
+    "Paisagismo, mobiliário da área social e limpeza final": ["Paisajismo, mobiliario de las áreas comunes y limpieza final", "Landscaping, common-area furniture and final cleaning"],
+    "Entrega das chaves": ["Entrega de llaves", "Key handover"],
+    "laje reduzida em 18/12": ["losa reducida el 18/12", "reduced slab on 18 Dec"],
+    "tipo 02 concluído": ["tipo 02 terminado", "floor 02 finished"],
+    "instalações do tipo 01 concluídas": ["instalaciones del tipo 01 terminadas", "floor 01 installations finished"],
+    "Início da obra": ["Inicio de la obra", "Construction start"], "Baldrame": ["Viga de fundación", "Ground beam"],
+    "Laje da garagem": ["Losa del garaje", "Garage slab"], "Rampa e pilares": ["Rampa y columnas", "Ramp and columns"],
+    "Laje tipo 01": ["Losa tipo 01", "Floor 01 slab"], "Laje tipo 02": ["Losa tipo 02", "Floor 02 slab"], "Laje tipo 03": ["Losa tipo 03", "Floor 03 slab"],
+    "Rooftop e piscina": ["Rooftop y piscina", "Rooftop and pool"], "O decorado": ["El decorado", "The show unit"],
+    "Concreto da hélice": ["Hormigón de los pilotes", "Pile concrete"], "Concretagem do baldrame": ["Hormigonado de la viga de fundación", "Ground beam pour"],
+    "Concretagem": ["Hormigonado", "Concrete pour"], "O decorado, pela Voo Arquitetura": ["El decorado, por Voo Arquitetura", "The show unit, by Voo Arquitetura"], "Como o projeto de interiores foi pensado": ["Cómo se pensó el proyecto de interiores", "How the interior design was conceived"], "O que falta para a entrega": ["Lo que falta para la entrega", "What's left before handover"],
+    "unidades no prédio": ["unidades en el edificio", "units in the building"], "O olhar das arquitetas": ["La mirada de las arquitectas", "The architects' view"], "Como os interiores do Reserva Mariscal foram pensados": ["Cómo se pensaron los interiores del Reserva Mariscal", "How the Reserva Mariscal interiors were conceived"], "Praia de Mariscal vista de drone": ["Playa de Mariscal desde el drone", "Mariscal Beach by drone"]
+  };
+  const MES = { jan: ["ene", "Jan"], fev: ["feb", "Feb"], mar: ["mar", "Mar"], abr: ["abr", "Apr"], mai: ["may", "May"], jun: ["jun", "Jun"], jul: ["jul", "Jul"], ago: ["ago", "Aug"], set: ["sep", "Sep"], out: ["oct", "Oct"], nov: ["nov", "Nov"], dez: ["dic", "Dec"] };
+  const ki = LG === "es" ? 0 : 1;
+  const MM = "jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez";
+  const mes = s => s.replace(new RegExp(" a (?=(" + MM + ")\\b)", "g"), LG === "en" ? " to " : " a ").replace(new RegExp("\\b(" + MM + ")(?=\\/|\\b)", "g"), m => MES[m][ki]);
+  const trO = s => { if (LG === "pt" || !s) return s; return s.split(" · ").map(p => OBT[p] ? OBT[p][ki] : mes(p)).join(" · "); };
 
   function show(k) {
     const D = E[k];
@@ -168,32 +245,36 @@
         <span class="hs-st">${prazo[k]}</span>
         <h3>${esc(D.nome)}</h3>
         <p class="hs-addr">${esc(D.endereco)}</p>
-        <div class="hs-nums">${D.numeros.map(x => `<div><b>${x[0]}${x[1] ? "<small style='font-size:.5em'> " + x[1] + "</small>" : ""}</b><span>${esc(x[2])}</span></div>`).join("")}</div>
+        <div class="hs-nums">${D.numeros.map(x => `<div><b>${x[0]}${x[1] ? "<small style='font-size:.5em'> " + x[1] + "</small>" : ""}</b><span>${esc(trO(x[2]))}</span></div>`).join("")}</div>
         <ul class="hs-dif">${D.diferenciais.slice(0,6).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-        ${CAT[k] ? `<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem"><a class="hs-wa" href="${CAT[k].pt}" target="_blank" rel="noopener" data-cat="${k}">Baixar o catálogo (PDF)</a>${CAT[k].es ? `<a class="hs-btn2" style="padding:.6rem 1.1rem" href="${CAT[k].es}" target="_blank" rel="noopener" data-cat="${k}-es">Catálogo en español</a>` : ""}</div>` : ""}
+        ${CAT[k] ? `<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem">${LG === "es" && CAT[k].es
+            ? `<a class="hs-wa" href="${CAT[k].es}" target="_blank" rel="noopener" data-cat="${k}-es">Descargar el catálogo (PDF)</a>`
+            : `<a class="hs-wa" href="${CAT[k].pt}" target="_blank" rel="noopener" data-cat="${k}">${T("Baixar o catálogo (PDF)", "Descargar el catálogo (PDF)", "Download the brochure (PDF, Portuguese)")}</a>${CAT[k].es ? `<a class="hs-btn2" style="padding:.6rem 1.1rem" href="${CAT[k].es}" target="_blank" rel="noopener" data-cat="${k}-es">${T("Catálogo en español", "Catálogo en español", "Brochure in Spanish")}</a>` : ""}`}</div>` : ""}
       </div></div>`;
 
     /* Espelho do prédio, como na página do empreendimento: toque numa unidade livre para ver o cartão dela */
     const L = livres(k);
-    const andarNome = a => (D.andares && D.andares[a]) || (a == 1 ? "Térreo · garden" : a + "º andar");
-    const cardU = u => `<div class="hs-u"><div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">Decorado</i>` : `<i>Disponível</i>`}</div>
-      <p>${/\d/.test(andarNome(u.andar)) ? esc(andarNome(u.andar)) + " · " : ""}${esc(u.tipo)}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + u.suites + (u.suites > 1 ? " suítes" : " suíte")} · ${numFmt(u.priv.toFixed(2))} m² privativos${u.vagas ? " · " + u.vagas + (u.vagas > 1 ? " vagas" : " vaga") : ""}</p>
-      <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">Ver fotos e planta</button>` : ""}<button type="button" data-un="${u.un}">Pedir valor desta unidade</button></div></div>`;
+    const andarNome = a => andarTr((D.andares && D.andares[a]) || (a == 1 ? "Térreo · garden" : a + "º andar"));
+    const cardU = u => `<div class="hs-u"><div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">${T("Decorado", "Decorado", "Show unit")}</i>` : `<i>${T("Disponível", "Disponible", "Available")}</i>`}</div>
+      <p>${/\d/.test(andarNome(u.andar)) ? esc(andarNome(u.andar)) + " · " : ""}${esc(tipoTr(u.tipo))}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + pl(u.suites, T("suíte", "suite", "suite"), T("suítes", "suites", "suites"))} · ${numFmt(u.priv.toFixed(2))} ${T("m² privativos", "m² privados", "m² private area")}${u.vagas ? " · " + pl(u.vagas, T("vaga", "cochera", "parking space"), T("vagas", "cocheras", "parking spaces")) : ""}</p>
+      <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">${T("Ver fotos e planta", "Ver fotos y planta", "See photos and floor plan")}</button>` : ""}<button type="button" data-un="${u.un}">${T("Pedir valor desta unidade", "Pedir el precio de esta unidad", "Ask for this unit's price")}</button></div></div>`;
     const andares = [...new Set(D.unidades.map(u => u.andar))].sort((a, b) => b - a);
-    const ST2 = { disponivel: "Disponível", decorado: "Decorado à venda", vendido: "Vendida", reservado: "Reservada" };
-    document.getElementById("unBox").innerHTML = L.length ? `<p class="hs-cnt"><b>${L.length}</b> de ${D.unidades.length} unidades disponíveis. Toque numa unidade clara para ver os detalhes.</p>
-      <div class="hs-esp"><div class="building">${andares.map(a => `<div class="floor"><div class="floor-label">${esc(andarNome(a))}</div><div class="units">${D.unidades.filter(u => u.andar === a).map(u => `<button type="button" class="unit ${u.status}" data-pick="${u.un}" ${u.status === "vendido" ? "disabled" : ""} aria-label="Unidade ${u.un}, ${ST2[u.status] || u.status}">${u.un}<small>${esc(/^\d/.test(u.tipo) ? u.tipo : u.tipo.split(" ")[0])}</small></button>`).join("")}</div></div>`).join("")}</div>
-      <div class="legend"><span><i style="background:#fff;border:1px solid var(--navy)"></i>Disponível</span><span><i style="background:var(--copper)"></i>Decorado à venda</span><span><i style="background:#d9d4cc"></i>Vendida</span></div>
+    const ST2 = { disponivel: T("Disponível", "Disponible", "Available"), decorado: T("Decorado à venda", "Decorado en venta", "Show unit for sale"), vendido: T("Vendida", "Vendida", "Sold"), reservado: T("Reservada", "Reservada", "Reserved") };
+    document.getElementById("unBox").innerHTML = L.length ? `<p class="hs-cnt"><b>${L.length}</b> ${T("de " + D.unidades.length + " unidades disponíveis. Toque numa unidade clara para ver os detalhes.", "de " + D.unidades.length + " unidades disponibles. Toca una unidad clara para ver los detalles.", "of " + D.unidades.length + " units available. Tap a light-coloured unit to see the details.")}</p>
+      <div class="hs-esp"><div class="building">${andares.map(a => `<div class="floor"><div class="floor-label">${esc(andarNome(a))}</div><div class="units">${D.unidades.filter(u => u.andar === a).map(u => `<button type="button" class="unit ${u.status}" data-pick="${u.un}" ${u.status === "vendido" ? "disabled" : ""} aria-label="${T("Unidade", "Unidad", "Unit")} ${u.un}, ${ST2[u.status] || u.status}">${u.un}<small>${esc(tipoTr(/^\d/.test(u.tipo) ? u.tipo : u.tipo.split(" ")[0]))}</small></button>`).join("")}</div></div>`).join("")}</div>
+      <div class="legend"><span><i style="background:#fff;border:1px solid var(--navy)"></i>${ST2.disponivel}</span><span><i style="background:var(--copper)"></i>${ST2.decorado}</span><span><i style="background:#d9d4cc"></i>${ST2.vendido}</span></div>
       <div id="unSel"></div></div>`
-      : `<p class="hs-lead">No momento todas as unidades deste empreendimento estão vendidas. Fale com ${isB ? first : "a equipe"} para entrar na lista de revenda.</p>`;
+      : `<p class="hs-lead">${T("No momento todas as unidades deste empreendimento estão vendidas. Fale com " + EQ + " para entrar na lista de revenda.", "En este momento todas las unidades de este emprendimiento están vendidas. Habla con " + EQ + " para entrar en la lista de reventa.", "All units in this building are currently sold. Talk to " + EQ + " to join the resale list.")}</p>`;
     const pick = un => { const u = D.unidades.find(x => x.un === un); if (!u || u.status === "vendido") return;
       document.querySelectorAll("#unBox .unit").forEach(x => x.classList.toggle("sel", x.dataset.pick === un));
       const s = document.getElementById("unSel"); s.innerHTML = cardU(u);
-      s.querySelector("[data-un]").onclick = () => wa(hi + "vi na sua página a unidade " + u.un + " do " + D.nome + ". Pode me mandar o valor e as condições?");
+      s.querySelector("[data-un]").onclick = () => wa(hi + T("vi na sua página a unidade " + u.un + " do " + D.nome + ". Pode me mandar o valor e as condições?",
+        "vi en tu página la unidad " + u.un + " del " + D.nome + ". ¿Me puedes enviar el precio y las condiciones?",
+        "I saw unit " + u.un + " at " + D.nome + " on your page. Could you send me the price and terms?"));
       const f = s.querySelector("[data-ft]"); if (f) f.onclick = () => abrir(D, u); };
     document.querySelectorAll("#unBox .unit").forEach(x => x.onclick = () => { pick(x.dataset.pick); if (mob) document.getElementById("unSel").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
     if (L.length) pick((L.find(u => u.status === "decorado") || L[0]).un);
-    document.getElementById("tabWa").onclick = () => wa(hi + "pode me mandar a tabela atualizada do " + D.nome + "?");
+    document.getElementById("tabWa").onclick = () => wa(hi + T("pode me mandar a tabela atualizada do " + D.nome + "?", "¿me puedes enviar la tabla actualizada del " + D.nome + "?", "could you send me the current price list for " + D.nome + "?"));
 
     document.getElementById("galBox").innerHTML = `<div class="hs-gal">${D.galeria.map(g => `<figure><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`;
 
@@ -202,35 +283,38 @@
     const pega = f => todos.find(v => v.file === "video/" + f + ".mp4");
     const SEL = { mariscal: ["apt-302", "arquitetas-mariscal", "salao-gourmet", "mariscal-drone"],
                   araucaria: ["cibeli-arquiteta", "plantas-araucaria", "voo-arq", "construtor-araucaria"] };
+    const FALAR = T("Falar com ", "Hablar con ", "Talk to ") + (isB ? first : T("o comercial", "ventas", "our sales team"));
     const cards = (box, L) => { box.innerHTML = L.map((v, i) => `<button class="vcard" data-i="${i}"><span class="vthumb"${v.poster ? ` style="background-image:url(${v.poster})"` : ""}><i></i></span><b>${esc(v.t)}</b><small>${esc(v.d || "")}</small></button>`).join("");
-      box.onclick = e => { const c = e.target.closest(".vcard"); if (!c) return; const v = L[c.dataset.i]; window.openVideo && openVideo(Object.assign({}, v, { wa: v.t, waT: "Falar com " + (isB ? first : "o comercial") })); }; };
-    cards(document.getElementById("vidBox"), SEL[k].map(pega).filter(Boolean));
+      box.onclick = e => { const c = e.target.closest(".vcard"); if (!c) return; const v = L[c.dataset.i]; window.openVideo && openVideo(Object.assign({}, v, { wa: v.t, waT: FALAR })); }; };
+    cards(document.getElementById("vidBox"), SEL[k].map(pega).filter(Boolean).map(v => Object.assign({}, v, { t: trO(v.t), d: trO(v.d) })));
 
     /* Andamento da obra do Araucária, com o percentual do cronograma e os vídeos das concretagens */
     const ob = document.getElementById("hsObra"), O = window.OBRA;
     ob.hidden = !(k === "araucaria" && O);
     if (!ob.hidden) {
       const pct = (O.curva.find(c => c[0] === O.atual) || [0, 0])[1];
-      document.getElementById("obraBox").innerHTML = `<div class="hs-obra-n"><b>${numFmt(pct)}%</b><span>da obra concluída em ${esc(O.atual)}, segundo o cronograma físico. Entrega das chaves prevista para ${esc(O.chaves)}.</span></div>
-        <p class="hs-lead">${esc(O.destaque)}</p>
-        <ul class="hs-etapas">${O.etapas.map(e => `<li><span>${esc(e[0])}</span><i style="--p:${e[1] == null ? 50 : e[1]}%" class="${e[1] == null ? "and" : ""}"></i><small>${e[1] == null ? "em andamento" : e[1] + "%"} · ${esc(e[2])}</small></li>`).join("")}</ul>`;
-      cards(document.getElementById("obraVid"), V.obra || []);
+      document.getElementById("obraBox").innerHTML = `<div class="hs-obra-n"><b>${numFmt(pct)}%</b><span>${T("da obra concluída em " + esc(O.atual) + ", segundo o cronograma físico. Entrega das chaves prevista para " + esc(O.chaves) + ".",
+          "de la obra concluida en " + esc(mes(O.atual)) + ", según el cronograma físico. Entrega de llaves prevista para " + esc(mes(O.chaves)) + ".",
+          "of the build completed as of " + esc(mes(O.atual)) + ", according to the construction schedule. Key handover expected " + esc(mes(O.chaves)) + ".")}</span></div>
+        <p class="hs-lead">${esc(trO(O.destaque))}</p>
+        <ul class="hs-etapas">${O.etapas.map(e => `<li><span>${esc(trO(e[0]))}</span><i style="--p:${e[1] == null ? 50 : e[1]}%" class="${e[1] == null ? "and" : ""}"></i><small>${e[1] == null ? T("em andamento", "en curso", "in progress") : e[1] + "%"} · ${esc(trO(e[2]))}</small></li>`).join("")}</ul>`;
+      cards(document.getElementById("obraVid"), (V.obra || []).map(v => Object.assign({}, v, { t: trO(v.t), d: trO(v.d) })));
     }
 
     document.getElementById("mapH").innerHTML = esc(D.endereco.split("·")[0].trim()) + ` <em>${esc(k === "mariscal" ? "Mariscal" : "Canto Grande")}</em>`;
     document.getElementById("mapP").textContent = perto[k];
     document.getElementById("mapGo").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(D.mapa);
-    document.getElementById("mapF").src = "https://www.google.com/maps?q=" + encodeURIComponent(D.mapa) + "&output=embed";
+    document.getElementById("mapF").src = "https://www.google.com/maps?q=" + encodeURIComponent(D.mapa) + "&output=embed&hl=" + (LG === "pt" ? "pt-BR" : LG);
   }
   document.querySelectorAll(".hs-tabs button").forEach(x => x.onclick = () => show(x.dataset.k));
   show(keys[0]);
 
   document.getElementById("cWa").onclick = () => wa(hi + MSG0);
-  document.getElementById("dqPlay").onclick = () => window.openVideo && openVideo({ file: "video/depoimento-cliente.mp4", t: "Depoimento · Elvis Bubans", vertical: true, wa: "o depoimento do Elvis", waT: "Falar com " + (isB ? first : "o comercial") });
+  document.getElementById("dqPlay").onclick = () => window.openVideo && openVideo({ file: "video/depoimento-cliente.mp4", t: T("Depoimento · Elvis Bubans", "Testimonio · Elvis Bubans", "Testimonial · Elvis Bubans"), vertical: true, wa: T("o depoimento do Elvis", "el testimonio de Elvis", "Elvis's testimonial"), waT: T("Falar com ", "Hablar con ", "Talk to ") + (isB ? first : T("o comercial", "ventas", "our sales team")) });
 
   /* Salvar contato (vCard) */
   document.getElementById("vcf").onclick = () => {
-    const v = ["BEGIN:VCARD","VERSION:3.0","FN:" + b.nome, "ORG:" + (isB ? "Corretor parceiro · Reserva Mariscal" : "Reserva Mariscal Empreendimentos"), "TEL;TYPE=CELL:+" + b.fone, b.creci ? "NOTE:CRECI " + b.creci : "", "URL:" + location.href, "END:VCARD"].filter(Boolean).join("\r\n");
+    const v = ["BEGIN:VCARD","VERSION:3.0","FN:" + b.nome, "ORG:" + (isB ? T("Corretor parceiro", "Agente asociado", "Partner agent") + " · Reserva Mariscal" : "Reserva Mariscal Empreendimentos"), "TEL;TYPE=CELL:+" + b.fone, b.creci ? "NOTE:CRECI " + b.creci : "", "URL:" + location.href, "END:VCARD"].filter(Boolean).join("\r\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = b.nome.replace(/[^\wÀ-ú ]/g,"") + ".vcf"; a.click();
   };
 
@@ -240,17 +324,30 @@
     hv.src = mob ? HERO.vm : HERO.vd; hv.play().catch(() => {});
   }
 
-  /* Rodapé de acordo com a página */
-  if (ONE) {
-    document.getElementById("ftSite").textContent = "Ver a página completa do " + E[ONE].nome;
-    if (ONE === "mariscal") document.querySelectorAll(".legal2 p").forEach(p => { p.innerHTML = p.innerHTML.replace(/ Reserva Araucária com incorporação registrada[^<]*/, ""); });
+  /* Rodapé no idioma escolhido e de acordo com a página */
+  const setT = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+  if (LG !== "pt") {
+    setT("#ftBig", ONE === "araucaria" ? T("", "¿Quieres visitar la obra o recibir la tabla?", "Would you like to visit the site or get the price list?") : T("", "¿Quieres visitar el decorado o recibir la tabla?", "Would you like to see the show unit or get the price list?"));
+    setT("#ftWa", T("", "Escribir por WhatsApp", "Message on WhatsApp"));
+    const lg = document.querySelectorAll(".legal2 p");
+    if (lg[0]) lg[0].textContent = T("", "Página del agente asociado, hecha a partir del sitio de Reserva Mariscal Empreendimentos (CNPJ 40.059.576/0001-49). La atención la brinda el agente indicado arriba.",
+      "Partner agent page, built from the Reserva Mariscal Empreendimentos website (CNPJ 40.059.576/0001-49). You will be served by the agent shown above.");
+    if (lg[1]) lg[1].textContent = T("", "Imágenes, perspectivas y decorados son ilustrativos. Muebles y objetos de decoración no forman parte de la unidad, salvo cuando lo prevé el contrato. Disponibilidad y condiciones sujetas a cambios sin aviso." + (ONE === "mariscal" ? "" : " Reserva Araucária con el emprendimiento registrado bajo el R2-46.545 y patrimonio de afectación."),
+      "Images, renderings and show units are for illustration only. Furniture and decor are not part of the unit unless stated in the contract. Availability and terms may change without notice." + (ONE === "mariscal" ? "" : " Reserva Araucária is a registered development under R2-46.545 with a ring-fenced trust."));
+    if (lg[2]) { const a = lg[2].querySelectorAll("a"); if (a[0]) a[0].textContent = T("", "Política de privacidad", "Privacy policy"); if (a[1]) a[1].textContent = T("", "Preferencias de cookies", "Cookie preferences"); }
   }
+  if (ONE) {
+    document.getElementById("ftSite").textContent = T("Ver a página completa do ", "Ver la página completa del ", "See the full page for ") + E[ONE].nome;
+    if (ONE === "mariscal" && LG === "pt") document.querySelectorAll(".legal2 p").forEach(p => { p.innerHTML = p.innerHTML.replace(/ Reserva Araucária com incorporação registrada[^<]*/, ""); });
+  } else if (LG !== "pt") setT("#ftSite", T("", "Ver el sitio completo de Reserva Mariscal", "See the full Reserva Mariscal website"));
 
   /* Botão do vídeo aberto pelo balão: a conversa vai para o corretor desta página */
   document.addEventListener("click", e => {
     const c = e.target.closest(".vcta"); if (!c) return;
     e.preventDefault(); e.stopPropagation();
-    wa(hi + "assisti ao vídeo " + (c.dataset.wa ? "sobre " + c.dataset.wa + " " : "") + "na sua página e quero mais informações.");
+    wa(hi + T("assisti ao vídeo " + (c.dataset.wa ? "sobre " + c.dataset.wa + " " : "") + "na sua página e quero mais informações.",
+              "vi el video " + (c.dataset.wa ? "sobre " + c.dataset.wa + " " : "") + "en tu página y quiero más información.",
+              "I watched the video " + (c.dataset.wa ? "about " + c.dataset.wa + " " : "") + "on your page and would like more information."));
   }, true);
 
   const top = document.getElementById("top");

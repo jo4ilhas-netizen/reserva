@@ -8,6 +8,7 @@
 const D = {
   /* ensaio por ambiente, galeria do Reserva Mariscal */
   "Seis ambientes do Reserva Mariscal fotografados como estão hoje, da cobertura 302 às áreas comuns. A cobertura foi decorada pelo escritório da arquiteta Fernanda Consoni e está à venda.":["Seis ambientes del Reserva Mariscal fotografiados tal como están hoy, del penthouse 302 a las áreas comunes. El penthouse fue decorado por el estudio de la arquitecta Fernanda Consoni y está a la venta.","Six spaces at Reserva Mariscal photographed as they are today, from penthouse 302 to the common areas. The penthouse was decorated by architect Fernanda Consoni's studio and is for sale."],
+  "unidades no prédio":["unidades en el edificio","units in the building"],
   "Rua Andaluzita, 439":["Rua Andaluzita, 439","Rua Andaluzita, 439"],"A chegada":["La llegada","Arrival"],
   "Porta de madeira, revestimento claro e rampa de acesso na entrada do prédio.":["Puerta de madera, revestimiento claro y rampa de acceso en la entrada del edificio.","Wooden door, light cladding and an access ramp at the building entrance."],
   "Cobertura 302":["Penthouse 302","Penthouse 302"],"A mesa diante da mata":["La mesa frente al bosque","A table facing the forest"],"Pronto, decorado e com curadoria 4 Elementos.":["Listo, decorado y con curaduría de 4 Elementos.","Ready, decorated and curated by 4 Elementos."],
@@ -111,6 +112,8 @@ const R = [
 ];
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const nl=(navigator.language||"").toLowerCase();
+const qlang=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
+if(/^(pt|es|en)$/.test(qlang)) store.set("rm-lang",qlang);
 const lang = store.get("rm-lang") || (nl.startsWith("es")?"es":nl.startsWith("pt")?"pt":nl?"en":"pt");
 window.RM_LANG = lang;
 const k = lang==="es"?0:lang==="en"?1:-1;
@@ -134,11 +137,11 @@ function run(root){
 }
 /* seletor de idioma no topo */
 function addSwitch(){
-  const tools=document.querySelector("header .tools"); if(!tools || tools.querySelector(".lang")) return;
+  const hs=document.querySelector(".hs-top"); const tools=hs||document.querySelector("header .tools"); if(!tools || tools.querySelector(".lang")) return;
   const box=document.createElement("div"); box.className="lang";
   box.innerHTML=["pt","es","en"].map(l=>`<button data-lang="${l}"${l===lang?' class="on"':""}><span>${l.toUpperCase()}</span></button>`).join("");
-  box.onclick=e=>{ const b=e.target.closest("button"); if(!b||b.dataset.lang===lang) return; store.set("rm-lang",b.dataset.lang); location.reload(); };
-  tools.prepend(box);
+  box.onclick=e=>{ const b=e.target.closest("button"); if(!b||b.dataset.lang===lang) return; store.set("rm-lang",b.dataset.lang); const u=new URL(location.href); if(u.searchParams.has("lang")){ u.searchParams.set("lang",b.dataset.lang); location.href=u.href; } else location.reload(); };
+  if(hs){ box.classList.add("hs-lang"); const w=hs.querySelector(".hs-wa"); hs.insertBefore(box,w); } else tools.prepend(box);
 }
 document.addEventListener("DOMContentLoaded",()=>{
   addSwitch();
