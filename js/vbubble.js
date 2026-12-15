@@ -45,7 +45,7 @@
   bubs.forEach(o=>{ if(!o.V.zone) return; const s=document.querySelector(o.V.zone); if(!s||!window.IntersectionObserver){ return; } new IntersectionObserver(e=>{ zin[o.V.id]=e[0].isIntersecting; applyZ(); },{rootMargin:"-30% 0px -30% 0px"}).observe(s); });
   applyZ();
   const show=()=>{ const on=scrollY > (hero?hero.offsetHeight*.6:400); dock.classList.toggle("on", on);
-    if(on) boot();
+    if(on||scrollY>40) boot(); /* já no primeiro toque de rolagem, para chegarem prontos */
     if(on&&!intro){ intro=true; setTimeout(()=>expand(bubs[0].b,5000),600); }
     const rh=(rib&&rib.classList.contains("show")&&getComputedStyle(rib).display!=="none")?rib.offsetHeight:0;
     dock.style.bottom=(rh+(innerWidth<600?12:18))+"px"; };

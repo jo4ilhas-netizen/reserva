@@ -27,11 +27,11 @@
   function close(fromBack){ const m=document.getElementById("vModal"); if(!m||!m.classList.contains("open")) return; m.classList.remove("open"); m.innerHTML=""; if(!fromBack&&history.state&&history.state.vmodal) history.back(); }
   window.openVideo=open;
   /* Na página inicial o vídeo de abertura baixa sozinho primeiro; as capas esperam ele terminar
-     (ou a pessoa rolar a página, ou 15 s, o que vier antes). Nas outras páginas carregam na hora. */
+     (ou o primeiro toque de rolagem, ou 15 s, o que vier antes). Nas outras páginas carregam na hora. */
   window.rmAfterHero=window.rmAfterHero||(f=>{
     if(!document.documentElement.classList.contains("hv")) return f();
     let d=0; const g=()=>{ if(d) return; d=1; removeEventListener("scroll",sc); f(); };
-    const sc=()=>{ if(scrollY>innerHeight*.5) g(); };
+    const sc=()=>{ if(scrollY>40) g(); };
     addEventListener("rm-hero-done",g,{once:true}); addEventListener("scroll",sc,{passive:true}); setTimeout(g,15000);
   });
   document.querySelectorAll("[data-videos]").forEach(box=>{
