@@ -37,7 +37,7 @@
           eye: "Mariscal e Canto Grande · Bombinhas · SC", h1: "Dois endereços perto do mar, <em>com quem conhece cada um.</em>" },
     mariscal: { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4", alt: "Praia de Mariscal vista do alto",
           eye: "Reserva Mariscal · Praia de Mariscal · Bombinhas", h1: "Pronto para morar, <em>a 150 metros do mar.</em>" },
-    araucaria: { pm: "img/hero-araucaria-poster-m.jpg", pd: "img/hero-araucaria-poster-m.jpg", vm: "video/hero-araucaria-m.mp4", vd: "video/hero-araucaria-m.mp4", alt: "Canto Grande visto de drone, com o Reserva Araucária em obra entre a baía e o mar aberto",
+    araucaria: { pm: "img/araucaria/fachada-frontal.jpg", pd: "img/araucaria/fachada-frontal.jpg", alt: "Fachada do Reserva Araucária, imagem ilustrativa",
           eye: "Reserva Araucária · Canto Grande · Bombinhas", h1: "No Canto Grande, <em>entre dois mares.</em>" }
   }[ONE];
   const SEC = {
