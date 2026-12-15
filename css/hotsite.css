@@ -88,3 +88,16 @@
   .hs-gal figure:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:4/3}
   .hs-top .hs-wa span{display:none}
 }
+/* Vídeos, obra e depoimento */
+#hsVid .vgrid,#obraVid{margin-top:1.6rem}
+.hs-obra-n{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap;margin:1rem 0 1.4rem}
+.hs-obra-n b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(3.4rem,8vw,5.4rem);line-height:1;color:var(--navy)}
+.hs-obra-n span{max-width:34ch;color:#5d5650;font-size:.95rem;line-height:1.5}
+.hs-etapas{list-style:none;padding:0;margin:1.6rem 0 2rem;display:grid;gap:1rem}
+.hs-etapas li{display:grid;grid-template-columns:1fr;gap:.35rem}
+.hs-etapas span{font-size:.92rem;color:var(--navy)}
+.hs-etapas i{display:block;height:3px;background:rgba(31,42,60,.12);position:relative;border-radius:2px;overflow:hidden}
+.hs-etapas i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:#A66A3F}
+.hs-etapas i.and::after{background:repeating-linear-gradient(90deg,#A66A3F 0 8px,rgba(166,106,63,.35) 8px 14px)}
+.hs-etapas small{font-size:.76rem;color:#7a716a}
+@media (min-width:900px){.hs-etapas{grid-template-columns:1fr 1fr;column-gap:3rem}}

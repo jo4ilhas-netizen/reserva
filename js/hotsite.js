@@ -37,7 +37,7 @@
           eye: "Mariscal e Canto Grande · Bombinhas · SC", h1: "Dois endereços perto do mar, <em>com quem conhece cada um.</em>" },
     mariscal: { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4", alt: "Praia de Mariscal vista do alto",
           eye: "Reserva Mariscal · Praia de Mariscal · Bombinhas", h1: "Pronto para morar, <em>a 150 metros do mar.</em>" },
-    araucaria: { pm: "img/araucaria/fachada-frontal.jpg", pd: "img/araucaria/fachada-frontal.jpg", alt: "Fachada do Reserva Araucária, imagem ilustrativa",
+    araucaria: { pm: "img/hero-araucaria-poster-m.jpg", pd: "img/hero-araucaria-poster-m.jpg", vm: "video/hero-araucaria-m.mp4", vd: "video/hero-araucaria-m.mp4", alt: "Canto Grande visto de drone, com o Reserva Araucária em obra entre a baía e o mar aberto",
           eye: "Reserva Araucária · Canto Grande · Bombinhas", h1: "No Canto Grande, <em>entre dois mares.</em>" }
   }[ONE];
   const SEC = {
@@ -92,6 +92,34 @@
     <p class="hs-eye" style="color:var(--copper)">Galeria</p>
     <h2>Como é <em>por dentro.</em></h2>
     <div id="galBox"></div>
+  </div></section>`;
+
+  /* Vídeos escolhidos do empreendimento */
+  h += `<section class="hs-sec alt" id="hsVid"><div class="hs-in">
+    <p class="hs-eye" style="color:var(--copper)">Em vídeo</p>
+    <h2>Veja antes <em>de vir.</em></h2>
+    <div class="vgrid" id="vidBox"></div>
+  </div></section>`;
+
+  /* Andamento da obra (só Araucária) */
+  h += `<section class="hs-sec" id="hsObra" hidden><div class="hs-in">
+    <p class="hs-eye" style="color:var(--copper)">Andamento da obra</p>
+    <h2>A obra, <em>etapa por etapa.</em></h2>
+    <div class="hs-obra" id="obraBox"></div>
+    <div class="vgrid" id="obraVid"></div>
+  </div></section>`;
+
+  /* Depoimento de comprador */
+  h += `<section class="hs-sec alt"><div class="hs-in">
+    <p class="hs-eye" style="color:var(--copper)">Quem comprou conta</p>
+    <div class="dq" style="border-bottom:0;margin-bottom:0">
+      <blockquote class="dq-main"><p>“Visitamos muitos apartamentos, mas me apaixonei por este. O que mais gostei no Reserva foi a qualidade, diferente dos outros lugares que vimos.”</p></blockquote>
+      <div class="dq-side">
+        <blockquote><p>“A atenção foi espetacular. Fazer o negócio foi fácil, como se estivéssemos comprando na Argentina.”</p></blockquote>
+        <p class="dq-who"><b>Elvis Damian Bubans</b><span>Comprador, de Misiones, Argentina</span></p>
+        <button type="button" class="dq-play" id="dqPlay">Ver o depoimento em vídeo</button>
+      </div>
+    </div>
   </div></section>`;
 
   /* Localização */
@@ -159,6 +187,26 @@
 
     document.getElementById("galBox").innerHTML = `<div class="hs-gal">${D.galeria.map(g => `<figure><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`;
 
+    /* Vídeos: o botão depois do vídeo leva ao WhatsApp do corretor desta página */
+    const V = window.VIDEOS || {}, todos = [].concat(V.mariscal || [], V.araucaria || [], V.obra || [], V.depo || []);
+    const pega = f => todos.find(v => v.file === "video/" + f + ".mp4");
+    const SEL = { mariscal: ["apt-302", "arquitetas-mariscal", "salao-gourmet", "mariscal-drone"],
+                  araucaria: ["cibeli-arquiteta", "plantas-araucaria", "voo-arq", "construtor-araucaria"] };
+    const cards = (box, L) => { box.innerHTML = L.map((v, i) => `<button class="vcard" data-i="${i}"><span class="vthumb"${v.poster ? ` style="background-image:url(${v.poster})"` : ""}><i></i></span><b>${esc(v.t)}</b><small>${esc(v.d || "")}</small></button>`).join("");
+      box.onclick = e => { const c = e.target.closest(".vcard"); if (!c) return; const v = L[c.dataset.i]; window.openVideo && openVideo(Object.assign({}, v, { wa: v.t, waT: "Falar com " + (isB ? first : "o comercial") })); }; };
+    cards(document.getElementById("vidBox"), SEL[k].map(pega).filter(Boolean));
+
+    /* Andamento da obra do Araucária, com o percentual do cronograma e os vídeos das concretagens */
+    const ob = document.getElementById("hsObra"), O = window.OBRA;
+    ob.hidden = !(k === "araucaria" && O);
+    if (!ob.hidden) {
+      const pct = (O.curva.find(c => c[0] === O.atual) || [0, 0])[1];
+      document.getElementById("obraBox").innerHTML = `<div class="hs-obra-n"><b>${numFmt(pct)}%</b><span>da obra concluída em ${esc(O.atual)}, segundo o cronograma físico. Entrega das chaves prevista para ${esc(O.chaves)}.</span></div>
+        <p class="hs-lead">${esc(O.destaque)}</p>
+        <ul class="hs-etapas">${O.etapas.map(e => `<li><span>${esc(e[0])}</span><i style="--p:${e[1] == null ? 50 : e[1]}%" class="${e[1] == null ? "and" : ""}"></i><small>${e[1] == null ? "em andamento" : e[1] + "%"} · ${esc(e[2])}</small></li>`).join("")}</ul>`;
+      cards(document.getElementById("obraVid"), V.obra || []);
+    }
+
     document.getElementById("mapH").innerHTML = esc(D.endereco.split("·")[0].trim()) + ` <em>${esc(k === "mariscal" ? "Mariscal" : "Canto Grande")}</em>`;
     document.getElementById("mapP").textContent = perto[k];
     document.getElementById("mapGo").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(D.mapa);
@@ -168,6 +216,7 @@
   show(keys[0]);
 
   document.getElementById("cWa").onclick = () => wa(hi + MSG0);
+  document.getElementById("dqPlay").onclick = () => window.openVideo && openVideo({ file: "video/depoimento-cliente.mp4", t: "Depoimento · Elvis Bubans", vertical: true, wa: "o depoimento do Elvis", waT: "Falar com " + (isB ? first : "o comercial") });
 
   /* Salvar contato (vCard) */
   document.getElementById("vcf").onclick = () => {
