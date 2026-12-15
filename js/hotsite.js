@@ -41,15 +41,15 @@
   const livres = k => E[k].unidades.filter(u => u.status === "disponivel" || u.status === "decorado");
 
   const HERO = {
-    "": { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.webp?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4",
+    "": { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4",
           alt: T("Praia de Mariscal vista do alto", "Playa de Mariscal vista desde lo alto", "Mariscal Beach from above"),
           eye: T("Mariscal e Canto Grande", "Mariscal y Canto Grande", "Mariscal and Canto Grande") + " · Bombinhas · SC",
           h1: T("Dois endereços perto do mar, <em>com quem conhece cada um.</em>", "Dos direcciones junto al mar, <em>con quien conoce cada una.</em>", "Two addresses by the sea, <em>with someone who knows both.</em>") },
-    mariscal: { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.webp?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4",
+    mariscal: { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4",
           alt: T("Praia de Mariscal vista do alto", "Playa de Mariscal vista desde lo alto", "Mariscal Beach from above"),
           eye: T("Reserva Mariscal · Praia de Mariscal · Bombinhas", "Reserva Mariscal · Playa de Mariscal · Bombinhas", "Reserva Mariscal · Mariscal Beach · Bombinhas"),
           h1: T("Pronto para morar, <em>a 150 metros do mar.</em>", "Listo para vivir, <em>a 150 metros del mar.</em>", "Ready to move in, <em>150 metres from the sea.</em>") },
-    araucaria: { pm: "img/hero-araucaria-poster-m.webp?v=2", pd: "img/hero-araucaria-poster.webp?v=1", vm: "video/hero-araucaria-m.mp4?v=2", vd: "video/hero-araucaria.mp4?v=1",
+    araucaria: { pm: "img/hero-araucaria-poster-m.jpg?v=2", pd: "img/hero-araucaria-poster.jpg?v=1", vm: "video/hero-araucaria-m.mp4?v=2", vd: "video/hero-araucaria.mp4?v=1",
           alt: T("Península do Canto Grande vista do alto, entre dois mares", "Península de Canto Grande vista desde lo alto, entre dos mares", "The Canto Grande peninsula from above, between two seas"),
           eye: "Reserva Araucária · Canto Grande · Bombinhas",
           h1: T("No Canto Grande, <em>entre dois mares.</em>", "En Canto Grande, <em>entre dos mares.</em>", "In Canto Grande, <em>between two seas.</em>") }

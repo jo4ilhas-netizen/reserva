@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/site.css?v=99">
 <style>
 .nf{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;background:var(--sand)}
-.nf-img{background:url(/img/mariscal-guarda-sol.webp) center/cover}
+.nf-img{background:url(/img/mariscal-guarda-sol.jpg) center/cover}
 .nf-txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(2rem,7vw,7rem)}
 .nf-txt .brand{display:flex;align-items:center;gap:.7rem;margin-bottom:auto;font-family:var(--serif);font-size:1.2rem}
 .nf-txt .brand img{height:38px;width:auto}
@@ -25,7 +25,6 @@
 .nf-links a:hover{color:var(--copper)}
 @media (max-width:760px){.nf{grid-template-columns:1fr}.nf-img{min-height:34vh;order:-1}}
 </style>
-<script>/* Navegador sem WebP (muito antigo): volta para as fotos .jpg */(function(){function fix(){[].forEach.call(document.querySelectorAll("img"),function(i){if(i.hasAttribute("srcset")&&/\.webp/.test(i.getAttribute("srcset")))i.removeAttribute("srcset");i.removeAttribute("data-hsrcset");["src","data-hsrc"].forEach(function(a){var v=i.getAttribute(a);if(v&&/\.webp/.test(v))i.setAttribute(a,v.replace(/-800\.webp/,".webp").replace(/\.webp/,".jpg"))})})}var t=new Image();t.onload=function(){if(t.width!==1){fix();document.addEventListener("DOMContentLoaded",fix)}};t.onerror=function(){fix();document.addEventListener("DOMContentLoaded",fix)};t.src="data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAwA0JaQAA3AA/vuUAAA="})()</script>
 </head>
 <body>
 <main class="nf">
@@ -41,7 +40,7 @@
   </div>
   <div class="nf-img" role="img" aria-label="Guarda-sol na areia da Praia de Mariscal"></div>
 </main>
-<script src="/js/dados.js?v=43"></script>
+<script src="/js/dados.js?v=44"></script>
 <script>document.addEventListener("click",e=>{const t=e.target.closest("[data-wa]");if(!t)return;e.preventDefault();window.open("https://wa.me/"+window.CONTATO.comercial+"?text="+encodeURIComponent("Olá! Vi o site da Reserva Mariscal e quero mais informações."),"_blank","noopener");});</script>
 <script src="/js/medicao.js?v=10" defer></script>
 </body>

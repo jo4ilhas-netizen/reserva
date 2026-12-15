@@ -37,7 +37,6 @@
 <script>(function(){var c=navigator.connection||{};if(!c.saveData&&!/(^|-)(2g|3g)$/.test(c.effectiveType||"")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("hv")})()</script>
 <link rel="preload" as="image" href="img/hero-mariscal-poster-m.jpg?v=5" media="(max-width:700px)">
 <link rel="preload" as="image" href="img/hero-mariscal-poster.jpg?v=5" media="(min-width:701px)">
-<script>/* Navegador sem WebP (muito antigo): volta para as fotos .jpg */(function(){function fix(){[].forEach.call(document.querySelectorAll("img"),function(i){if(i.hasAttribute("srcset")&&/\.webp/.test(i.getAttribute("srcset")))i.removeAttribute("srcset");i.removeAttribute("data-hsrcset");["src","data-hsrc"].forEach(function(a){var v=i.getAttribute(a);if(v&&/\.webp/.test(v))i.setAttribute(a,v.replace(/-800\.webp/,".webp").replace(/\.webp/,".jpg"))})})}var t=new Image();t.onload=function(){if(t.width!==1){fix();document.addEventListener("DOMContentLoaded",fix)}};t.onerror=function(){fix();document.addEventListener("DOMContentLoaded",fix)};t.src="data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAwA0JaQAA3AA/vuUAAA="})()</script>
 </head>
 <body>
 
@@ -88,8 +87,8 @@
     <p class="eyebrow" data-i18n="manEye">Reserva Mariscal Empreendimentos</p>
     <p class="big" data-i18n-html="manP">Um prédio entregue em Mariscal. <span>Outro subindo no Canto Grande.</span></p>
     <div class="duo-b">
-      <a class="db" href="mariscal.html"><img data-hsrc="img/mariscal-fachada.webp" alt="Fachada do Reserva Mariscal, na Praia de Mariscal em Bombinhas" loading="lazy" data-hsrcset="img/mariscal-fachada-800.webp 800w, img/mariscal-fachada.webp 1179w" sizes="(max-width:700px) 46vw, 100vw" width="1179" height="2083"><span class="db-tag" data-i18n="dbT1">Pronto para morar</span><span class="db-cap"><b>Reserva Mariscal</b><small data-i18n="dbS1">Mariscal · 150 m da praia</small><i></i></span></a>
-      <a class="db" href="araucaria.html"><img data-hsrc="img/araucaria-concretagem.webp" alt="Obra do Reserva Araucária no Canto Grande" loading="lazy" data-hsrcset="img/araucaria-concretagem-800.webp 800w, img/araucaria-concretagem.webp 1200w" sizes="(max-width:700px) 46vw, 100vw" width="1200" height="1500"><span class="db-tag live" data-i18n="dbT2">Em obra · entrega set/2028</span><span class="db-cap"><b>Reserva Araucária</b><small data-i18n="dbS2">Canto Grande · 3 min a pé do mar</small><i></i></span></a>
+      <a class="db" href="mariscal.html"><img data-hsrc="img/mariscal-fachada.jpg" alt="Fachada do Reserva Mariscal, na Praia de Mariscal em Bombinhas" loading="lazy" width="1179" height="2083"><span class="db-tag" data-i18n="dbT1">Pronto para morar</span><span class="db-cap"><b>Reserva Mariscal</b><small data-i18n="dbS1">Mariscal · 150 m da praia</small><i></i></span></a>
+      <a class="db" href="araucaria.html"><img data-hsrc="img/araucaria-concretagem.jpg" alt="Obra do Reserva Araucária no Canto Grande" loading="lazy" width="1200" height="1500"><span class="db-tag live" data-i18n="dbT2">Em obra · entrega set/2028</span><span class="db-cap"><b>Reserva Araucária</b><small data-i18n="dbS2">Canto Grande · 3 min a pé do mar</small><i></i></span></a>
     </div>
     <p class="man-sub" data-i18n-html="manSub">Primeiro a obra, depois a venda. Assim nasceu o Reserva Mariscal, erguido com capital próprio e entregue com matrícula individual em cada unidade. O Reserva Araucária, no Canto Grande, tem incorporação registrada (R2-46.545) e patrimônio de afetação, que mantém o dinheiro da obra separado.</p>
     <div class="stats">
@@ -104,9 +103,9 @@
 <section class="opp" id="cobertura-302">
   <div class="wrap opp-grid">
     <div class="opp-gal rv">
-      <figure><img loading="lazy" decoding="async" data-hsrc="img/cob302-spa.webp" alt="Terraço da cobertura 302 com hidromassagem, deck de madeira e vista para o morro" data-hsrcset="img/cob302-spa-800.webp 800w, img/cob302-spa.webp 1800w" sizes="(max-width:700px) 100vw, 100vw" width="1800" height="1200"></figure>
-      <figure><img loading="lazy" decoding="async" data-hsrc="img/cob302-suite.webp" alt="Suíte da cobertura 302 com cabeceira de palhinha e janela para o morro" data-hsrcset="img/cob302-suite-800.webp 800w, img/cob302-suite.webp 1800w" sizes="(max-width:700px) 30vw, 100vw" width="1800" height="1201"></figure>
-      <figure><img loading="lazy" decoding="async" data-hsrc="img/cob302-porta.webp" alt="Hall de entrada da cobertura 302" data-hsrcset="img/cob302-porta-800.webp 800w, img/cob302-porta.webp 1800w" sizes="(max-width:700px) 30vw, 100vw" width="1800" height="1200"></figure>
+      <figure><img loading="lazy" decoding="async" data-hsrc="img/cob302-spa.jpg" alt="Terraço da cobertura 302 com hidromassagem, deck de madeira e vista para o morro" width="1800" height="1200"></figure>
+      <figure><img loading="lazy" decoding="async" data-hsrc="img/cob302-suite.jpg" alt="Suíte da cobertura 302 com cabeceira de palhinha e janela para o morro" width="1800" height="1201"></figure>
+      <figure><img loading="lazy" decoding="async" data-hsrc="img/cob302-porta.jpg" alt="Hall de entrada da cobertura 302" width="1800" height="1200"></figure>
     </div>
     <div class="rv">
       <span class="tag" data-i18n="oppTag">Oportunidade · decorado</span>
@@ -135,7 +134,7 @@
       <article class="emp rv" data-id="mariscal">
         <div class="emp-media">
           <a class="emp-hit" href="mariscal.html" aria-label="Ver o empreendimento"><span data-i18n="goSee">Ver o empreendimento</span></a>
-          <img loading="lazy" decoding="async" src="img/mariscal-card.webp" alt="Fachada do Reserva Mariscal, na Praia de Mariscal em Bombinhas" width="900" height="1125">
+          <img loading="lazy" decoding="async" src="img/mariscal-card.jpg" alt="Fachada do Reserva Mariscal, na Praia de Mariscal em Bombinhas" width="900" height="1125">
           <span class="badge" data-i18n="ready">Pronto para morar</span>
           <button class="heart" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
         </div>
@@ -158,7 +157,7 @@
       <article class="emp rv" data-id="araucaria" style="transition-delay:.12s">
         <div class="emp-media">
           <a class="emp-hit" href="araucaria.html" aria-label="Ver o empreendimento"><span data-i18n="goSee">Ver o empreendimento</span></a>
-          <img loading="lazy" decoding="async" src="img/araucaria-fachada-card.webp" alt="Fachada do Reserva Araucária" srcset="img/araucaria-fachada-card-800.webp 800w, img/araucaria-fachada-card.webp 1040w" sizes="(max-width:700px) 100vw, 100vw" width="1040" height="1330"><img loading="lazy" decoding="async" class="emp-logo" src="img/logos/araucaria-branco.png" alt="Reserva Araucária">
+          <img loading="lazy" decoding="async" src="img/araucaria-fachada-card.jpg" alt="Fachada do Reserva Araucária" width="1040" height="1330"><img loading="lazy" decoding="async" class="emp-logo" src="img/logos/araucaria-branco.png" alt="Reserva Araucária">
           <span class="badge obra" data-i18n="building">Em obras</span>
           <button class="heart" aria-label="Salvar nos favoritos"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
         </div>
@@ -185,7 +184,7 @@
 <!-- NOSSA HISTÓRIA -->
 <section class="hist" id="historia">
   <div class="wrap hist-in">
-    <figure class="hist-ph rv"><img loading="lazy" decoding="async" src="img/paulo-campilongo.webp" alt="Paulo Henrique Campilongo, CEO da Reserva Mariscal Empreendimentos" width="1000" height="1250"><figcaption data-i18n="hiCap">Paulo Henrique Campilongo · CEO</figcaption></figure>
+    <figure class="hist-ph rv"><img loading="lazy" decoding="async" src="img/paulo-campilongo.jpg" alt="Paulo Henrique Campilongo, CEO da Reserva Mariscal Empreendimentos" width="1000" height="1250"><figcaption data-i18n="hiCap">Paulo Henrique Campilongo · CEO</figcaption></figure>
     <div class="hist-tx rv">
       <p class="eyebrow" data-i18n="hiEye">Nossa história</p>
       <h2 data-i18n-html="hiH">Escolhemos Bombinhas <em>para construir.</em></h2>
@@ -204,15 +203,15 @@
       <div><p class="eyebrow" data-i18n="decoEye">Decorados Reserva</p><h2 data-i18n="decoH">Receba pronto para viver.</h2></div>
       <p class="lead" data-i18n="decoP">Do hall de entrada à sala de estar, cada peça é escolhida por quem vive de design. Desde 2023, o mobiliário dos nossos decorados e áreas comuns é assinado pela 4 Elementos, a curadoria que há mais de vinte anos traz a Santa Catarina nomes como Sergio Rodrigues e Ricardo Fasanello. Quem compra um Reserva pode receber o apartamento com o mesmo cuidado, mobiliado e pronto para o primeiro dia.</p>
     </div>
-    <figure class="deco-quote rv"><picture><source media="(max-width:760px)" srcset="img/deco/gourmet-mobile.webp"><img loading="lazy" decoding="async" src="img/deco/gourmet-alta.webp" alt="Salão gourmet do Reserva Mariscal, com cozinha integrada, ilha em madeira e mesa de jantar" srcset="img/deco/gourmet-alta-800.webp 800w, img/deco/gourmet-alta.webp 2560w" sizes="(max-width:700px) 100vw, 100vw" width="2560" height="1707"></picture><blockquote><p data-i18n="dqP">“O mar foi protagonista no nosso projeto de interiores aqui na Praia de Mariscal.”</p><cite><small data-i18n="dqC">Arquiteta</small>Fernanda Consoni</cite></blockquote></figure>
+    <figure class="deco-quote rv"><picture><source media="(max-width:760px)" srcset="img/deco/gourmet-mobile.jpg"><img loading="lazy" decoding="async" src="img/deco/gourmet-alta.jpg" alt="Salão gourmet do Reserva Mariscal, com cozinha integrada, ilha em madeira e mesa de jantar" width="2560" height="1707"></picture><blockquote><p data-i18n="dqP">“O mar foi protagonista no nosso projeto de interiores aqui na Praia de Mariscal.”</p><cite><small data-i18n="dqC">Arquiteta</small>Fernanda Consoni</cite></blockquote></figure>
     <div class="deco-cards">
-      <a class="dcard photo rv" href="#cobertura-302"><img loading="lazy" decoding="async" src="img/unidades/mariscal-302-52.webp" alt="Living integrado da cobertura 302 decorada, com vista para o terraço e o morro" srcset="img/unidades/mariscal-302-52-800.webp 800w, img/unidades/mariscal-302-52.webp 1600w" sizes="(max-width:700px) 100vw, 100vw" width="1600" height="1067"><div class="dc-b"><small>Reserva Mariscal</small><b data-i18n="dc3">Cobertura 302 decorada</b><div class="credits sm"><span><small data-i18n="crP">Projeto</small><em class="wm">Arq. Fernanda Consoni</em></span><span><small data-i18n="crMs">Curadoria</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div><span class="dc-l" data-i18n="dc3a">Disponível para venda →</span></div></a>
-      <div class="dcard photo rv" style="transition-delay:.08s"><img loading="lazy" decoding="async" src="img/deco/deco-202-01.webp" alt="Sala do apartamento 202 decorado" srcset="img/deco/deco-202-01-800.webp 800w, img/deco/deco-202-01.webp 1600w" sizes="(max-width:700px) 100vw, 100vw" width="1600" height="1200"><div class="dc-b"><small>Reserva Mariscal</small><b data-i18n="dc2">Unidade 202 decorada</b><div class="credits sm"><span><small data-i18n="crP">Projeto</small><em class="wm">Arq. Fernanda Consoni</em></span><span><small data-i18n="crM">Curadoria</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div><span class="dc-s" data-i18n="dc2s">Entregue em 2024</span></div></div>
-      <div class="dcard photo rv" style="transition-delay:.16s"><button class="dc-play" data-vfile="video/decorado-201.mp4" data-vt="Unidade 201 decorada · Reserva Mariscal" aria-label="Ver o vídeo do 201"><img loading="lazy" decoding="async" src="img/deco/deco-201-01.webp" alt="Sala de jantar do apartamento 201 decorado" width="720" height="1280"><i></i><span data-i18n="dcVid">Ver o vídeo</span></button><div class="dc-b"><small>Reserva Mariscal</small><b data-i18n="dc1">Unidade 201 decorada</b><div class="credits sm"><span><small data-i18n="crP">Projeto</small><em class="wm">Arq. Fernanda Consoni</em></span><span><small data-i18n="crMs">Curadoria</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div><span class="dc-s" data-i18n="dc1s">82 m² · 2 suítes · vista para o mar. Unidade já vendida, mostrada aqui como referência do nosso padrão de entrega</span></div></div>
-      <div class="dcard next photo rv" style="transition-delay:.24s"><div class="dc-img"><img loading="lazy" decoding="async" src="img/deco/flat302-render.webp" alt="Living do flat 302 decorado, imagem ilustrativa do projeto" srcset="img/deco/flat302-render-800.webp 800w, img/deco/flat302-render.webp 1600w" sizes="(max-width:700px) 100vw, 100vw" width="1600" height="900"><em data-i18n="dcIlu">Imagem ilustrativa do projeto</em></div><div class="dc-b"><small>Reserva Araucária · 21/12</small><b data-i18n="dc4">Flat 302 decorado</b><span class="dc-s" data-i18n="dc4s">Tipo 01 · 41,50 m² · 1 vaga. Entre, sente no sofá e confira cada metro quadrado do flat antes de escolher o seu. Visitas a partir de 21 de dezembro.</span><div class="credits sm inv"><span><small data-i18n="crP">Projeto</small><img loading="lazy" decoding="async" src="img/logos/voo.png" alt="Voo Arquitetura e Engenharia"></span><span><small data-i18n="crM">Curadoria</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div></div></div>
+      <a class="dcard photo rv" href="#cobertura-302"><img loading="lazy" decoding="async" src="img/unidades/mariscal-302-52.jpg" alt="Living integrado da cobertura 302 decorada, com vista para o terraço e o morro" width="1600" height="1067"><div class="dc-b"><small>Reserva Mariscal</small><b data-i18n="dc3">Cobertura 302 decorada</b><div class="credits sm"><span><small data-i18n="crP">Projeto</small><em class="wm">Arq. Fernanda Consoni</em></span><span><small data-i18n="crMs">Curadoria</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div><span class="dc-l" data-i18n="dc3a">Disponível para venda →</span></div></a>
+      <div class="dcard photo rv" style="transition-delay:.08s"><img loading="lazy" decoding="async" src="img/deco/deco-202-01.jpg" alt="Sala do apartamento 202 decorado" width="1600" height="1200"><div class="dc-b"><small>Reserva Mariscal</small><b data-i18n="dc2">Unidade 202 decorada</b><div class="credits sm"><span><small data-i18n="crP">Projeto</small><em class="wm">Arq. Fernanda Consoni</em></span><span><small data-i18n="crM">Curadoria</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div><span class="dc-s" data-i18n="dc2s">Entregue em 2024</span></div></div>
+      <div class="dcard photo rv" style="transition-delay:.16s"><button class="dc-play" data-vfile="video/decorado-201.mp4" data-vt="Unidade 201 decorada · Reserva Mariscal" aria-label="Ver o vídeo do 201"><img loading="lazy" decoding="async" src="img/deco/deco-201-01.jpg" alt="Sala de jantar do apartamento 201 decorado" width="720" height="1280"><i></i><span data-i18n="dcVid">Ver o vídeo</span></button><div class="dc-b"><small>Reserva Mariscal</small><b data-i18n="dc1">Unidade 201 decorada</b><div class="credits sm"><span><small data-i18n="crP">Projeto</small><em class="wm">Arq. Fernanda Consoni</em></span><span><small data-i18n="crMs">Curadoria</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div><span class="dc-s" data-i18n="dc1s">82 m² · 2 suítes · vista para o mar. Unidade já vendida, mostrada aqui como referência do nosso padrão de entrega</span></div></div>
+      <div class="dcard next photo rv" style="transition-delay:.24s"><div class="dc-img"><img loading="lazy" decoding="async" src="img/deco/flat302-render.jpg" alt="Living do flat 302 decorado, imagem ilustrativa do projeto" width="1600" height="900"><em data-i18n="dcIlu">Imagem ilustrativa do projeto</em></div><div class="dc-b"><small>Reserva Araucária · 21/12</small><b data-i18n="dc4">Flat 302 decorado</b><span class="dc-s" data-i18n="dc4s">Tipo 01 · 41,50 m² · 1 vaga. Entre, sente no sofá e confira cada metro quadrado do flat antes de escolher o seu. Visitas a partir de 21 de dezembro.</span><div class="credits sm inv"><span><small data-i18n="crP">Projeto</small><img loading="lazy" decoding="async" src="img/logos/voo.png" alt="Voo Arquitetura e Engenharia"></span><span><small data-i18n="crM">Curadoria</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div></div></div>
     </div>
     <div class="cur4 rv">
-      <div class="cur4-vid"><video id="cur4Vid" muted loop playsinline preload="none" poster="img/video/curadoria-loop.webp" aria-hidden="true" data-src="video/curadoria-loop.mp4"></video></div>
+      <div class="cur4-vid"><video id="cur4Vid" muted loop playsinline preload="none" poster="img/video/curadoria-loop.jpg" aria-hidden="true" data-src="video/curadoria-loop.mp4"></video></div>
       <div class="cur4-txt">
         <a class="logo4" href="https://www.instagram.com/4elementosoficial" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"><small data-i18n="p4s">Mobiliário selecionado desde 2004 · Balneário Camboriú</small></a>
         <h3 data-i18n="c4H">Peça por peça, ambiente por ambiente.</h3>
@@ -228,7 +227,7 @@
 <!-- POR QUE MARISCAL -->
 <section class="why" id="por-que">
   <figure class="why-hero">
-    <picture><source media="(max-width:700px)" srcset="img/peninsula-mobile.webp"><img loading="lazy" decoding="async" src="img/peninsula-dia.webp" alt="Península do Canto Grande entre o mar aberto do Mariscal e a baía" srcset="img/peninsula-dia-800.webp 800w, img/peninsula-dia.webp 2400w" sizes="(max-width:700px) 100vw, 100vw" width="2400" height="1350"></picture>
+    <picture><source media="(max-width:700px)" srcset="img/peninsula-mobile.jpg"><img loading="lazy" decoding="async" src="img/peninsula-dia.jpg" alt="Península do Canto Grande entre o mar aberto do Mariscal e a baía" width="2400" height="1350"></picture>
     <figcaption class="wrap">
       <p class="eyebrow" data-i18n="wyE">Por que Mariscal e Canto Grande</p>
       <h2 data-i18n="wyH">Entre dois mares.</h2>
@@ -243,7 +242,7 @@
       <div class="name rv">
         <p class="eyebrow" data-i18n="nmE">Por que Reserva</p>
         <h3 data-i18n="nmH">Quem tem um Reserva sabe o que tem.</h3>
-        <figure class="nm-ph"><img loading="lazy" decoding="async" src="img/jonatan-porta.webp" alt="Jonatan Veríssimo, gestor comercial, abre a porta de um apartamento do Reserva Mariscal" width="900" height="1125"><figcaption data-i18n="nmCap">A porta de um apartamento do Reserva Mariscal, aberta por Jonatan Veríssimo, gestor comercial.</figcaption></figure>
+        <figure class="nm-ph"><img loading="lazy" decoding="async" src="img/jonatan-porta.jpg" alt="Jonatan Veríssimo, gestor comercial, abre a porta de um apartamento do Reserva Mariscal" width="900" height="1125"><figcaption data-i18n="nmCap">A porta de um apartamento do Reserva Mariscal, aberta por Jonatan Veríssimo, gestor comercial.</figcaption></figure>
         <p data-i18n="nm1">O nome Reserva nasceu da vontade de entregar em Bombinhas algo que ainda não existia, juntando natureza, arte e um acabamento que a gente escolheria para a própria casa. Reserva é também o que se guarda. Bombinhas guarda mais de 70% do território como área de preservação, e é nesse lugar que a gente constrói.</p><p data-i18n="nm2">Cada projeto reúne nomes que admiramos. No Mariscal, os decorados levam a assinatura da arquiteta Fernanda Consoni. No Araucária, a arquitetura é de Cibeli Spolti e os interiores são da Voo Arquitetura. Nos dois, o mobiliário vem da curadoria da 4 Elementos. São edifícios de poucas unidades, 14 no Mariscal e 30 no Araucária, a poucos minutos a pé da praia.</p>
       </div>
       <ol class="timeline rv">
@@ -259,7 +258,7 @@
 
 <!-- VIDEOS -->
 <section class="sb" aria-label="Reserva Mariscal">
-  <img class="sb-bg sb-pool" src="img/institucional/piscina-leitura.webp" alt="" loading="lazy" srcset="img/institucional/piscina-leitura-800.webp 800w, img/institucional/piscina-leitura.webp 1200w" sizes="(max-width:700px) 100vw, 100vw" width="1200" height="1600">
+  <img class="sb-bg sb-pool" src="img/institucional/piscina-leitura.jpg" alt="" loading="lazy" width="1200" height="1600">
   <div class="sb-in rv">
     <p class="sb-h" data-i18n-html="sbH">A vida que você quer ter, <em>a 150 metros do mar de Mariscal.</em></p>
     <p class="sb-s">Reserva Mariscal Empreendimentos</p>
@@ -291,7 +290,7 @@
 <!-- UM DIA EM BOMBINHAS -->
 <section class="tz-day" id="um-dia">
   <div class="wrap tz-in">
-    <figure class="tz-ph rv"><img loading="lazy" decoding="async" src="img/canto-grande-trapiche.webp" alt="Trapiche e barcos na baía do Canto Grande ao fim da tarde" srcset="img/canto-grande-trapiche-800.webp 800w, img/canto-grande-trapiche.webp 2400w" sizes="(max-width:700px) 100vw, 100vw" width="2400" height="1600"></figure>
+    <figure class="tz-ph rv"><img loading="lazy" decoding="async" src="img/canto-grande-trapiche.jpg" alt="Trapiche e barcos na baía do Canto Grande ao fim da tarde" width="2400" height="1600"></figure>
     <div class="tz-tx rv">
       <p class="eyebrow" data-i18n="tzDayE">Um dia em Bombinhas</p>
       <h2 data-i18n="tzDayH">Do amanhecer à noite, a pé.</h2>
@@ -316,7 +315,7 @@
       </ul>
     </div>
     <div class="hot-img rv">
-      <img loading="lazy" decoding="async" src="img/mariscal-praia-2min.webp" alt="Vista aérea do Reserva Mariscal até a Praia de Mariscal" srcset="img/mariscal-praia-2min-800.webp 800w, img/mariscal-praia-2min.webp 1280w" sizes="(max-width:700px) 100vw, 100vw" width="1280" height="720">
+      <img loading="lazy" decoding="async" src="img/mariscal-praia-2min.jpg" alt="Vista aérea do Reserva Mariscal até a Praia de Mariscal" width="1280" height="720">
       <div class="hs" style="left:52.4%;top:81%"><button aria-label="Reserva Mariscal"></button><div class="tip"><b>Reserva Mariscal</b><span data-i18n="hs1">Rua Andaluzita, 439. Pronto para morar.</span></div></div>
       <div class="hs" style="left:53%;top:24%"><button aria-label="Praia de Mariscal"></button><div class="tip"><b data-i18n="w1">Praia de Mariscal</b><span data-i18n="hs2">Faixa larga de areia, mar aberto e restinga preservada.</span></div></div>
     </div>
@@ -372,7 +371,7 @@
       <p class="lead" data-i18n="cP">A equipe comercial da incorporadora e os corretores parceiros trabalham com as mesmas plantas, tabelas e condições. Se você já tem um corretor, ele segue com você em todo o atendimento.</p>
     </div>
     <article class="consultant rv">
-      <img src="img/jonatan.webp" alt="Jonatan Veríssimo, gestor comercial da Reserva Mariscal Empreendimentos" loading="lazy" width="600" height="600">
+      <img src="img/jonatan.jpg" alt="Jonatan Veríssimo, gestor comercial da Reserva Mariscal Empreendimentos" loading="lazy" width="600" height="600">
       <div>
         <h3>Jonatan Veríssimo</h3>
         <p class="c-role" data-i18n="cRole">Gestor comercial</p>
@@ -381,7 +380,7 @@
       </div>
     </article>
     <article class="consultant rv">
-      <img src="img/paulo.webp" alt="Paulo Henrique Campilongo, CEO da Reserva Mariscal Empreendimentos" loading="lazy" width="600" height="600">
+      <img src="img/paulo.jpg" alt="Paulo Henrique Campilongo, CEO da Reserva Mariscal Empreendimentos" loading="lazy" width="600" height="600">
       <div>
         <h3>Paulo Henrique Campilongo</h3>
         <p class="c-role">CEO</p>
@@ -958,19 +957,19 @@ Object.assign(EN,{ae1:"Mariscal Beach, between the sea and the forest. Land near
 Object.assign(ES,{c4H:"Pieza por pieza, ambiente por ambiente.",c4P:"Abre la curaduría y recorre los decorados y las áreas comunes que 4 Elementos amuebló en Reserva Mariscal, del comedor a la terraza del penthouse.",c4B:"Ver la curaduría",c4T:"Curaduría en los emprendimientos Reserva",c4X:"Cerrar"});
 Object.assign(EN,{c4H:"Piece by piece, room by room.",c4P:"Open the collection and walk through the show units and common areas that 4 Elementos furnished at Reserva Mariscal, from the dining room to the penthouse terrace.",c4B:"See the collection",c4T:"Curated for Reserva developments",c4X:"Close"});
 </script>
-<script src="js/dados.js?v=43"></script>
+<script src="js/dados.js?v=44"></script>
 <script src="js/videos.js?v=8"></script>
-<script src="js/menu.js?v=10"></script>
+<script src="js/menu.js?v=11"></script>
 <script>
 /* Balões de vídeo da página inicial (institucional) */
 window.VBUBBLES=[
-  {id:"elisa",file:"video/elisa-mariscal.mp4",prev:"video/prev/elisa-mariscal.mp4",poster:"img/video/n-elisa-mariscal.webp",sound:true,
+  {id:"elisa",file:"video/elisa-mariscal.mp4",prev:"video/prev/elisa-mariscal.mp4",poster:"img/video/n-elisa-mariscal.jpg",sound:true,
    T:{pt:["Morar ou investir no Mariscal","Com a Elisa"],es:["Vivir o invertir en Mariscal","Con Elisa"],en:["Live or invest in Mariscal","With Elisa"]},
    cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"vídeo da Elisa no Reserva Mariscal"},
-  {id:"bandeira",file:"video/bandeira-azul.mp4",prev:"video/prev/bandeira-azul.mp4",poster:"img/video/n-bandeira-azul.webp",sound:true,
+  {id:"bandeira",file:"video/bandeira-azul.mp4",prev:"video/prev/bandeira-azul.mp4",poster:"img/video/n-bandeira-azul.jpg",sound:true,
    T:{pt:["Praias com Bandeira Azul","O que a certificação avalia"],es:["Playas con Bandera Azul","Qué evalúa la certificación"],en:["Blue Flag beaches","What the certification checks"]},
    cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"vídeo Praias com Bandeira Azul"},
-  {id:"arq",zone:"#decorados",file:"video/arquitetas-mariscal.mp4",prev:"video/prev/arquitetas-mariscal.mp4",poster:"img/video/n-arquitetas-mariscal.webp",sound:true,
+  {id:"arq",zone:"#decorados",file:"video/arquitetas-mariscal.mp4",prev:"video/prev/arquitetas-mariscal.mp4",poster:"img/video/n-arquitetas-mariscal.jpg",sound:true,
    T:{pt:["O olhar das arquitetas","Interiores do Reserva Mariscal"],es:["La mirada de las arquitectas","Interiores del Reserva Mariscal"],en:["Through the architects' eyes","Reserva Mariscal interiors"]},
    cta:{pt:"Quero o meu assim",es:"Quiero el mío así",en:"I want mine like this"},wa:"vídeo das arquitetas sobre os interiores do Reserva Mariscal"}
 ];
@@ -978,7 +977,7 @@ Object.assign(PT,{ae1:"<b>Praia de Mariscal</b><span>Orla com altura limitada pe
 Object.assign(ES,{ae1:"<b>Playa de Mariscal</b><span>Costa con altura limitada por el plan director</span>",ae2:"<b>Canto Grande</b><span>Mar calmo y el sol poniéndose en el agua</span>",ae3:"<b>Verano en Mariscal</b><span>Bandera Azul por la calidad del agua</span>",ae4:"<b>Mata Atlántica</b><span>Una ciudad rodeada de cerros preservados</span>",ae5:"<b>Restinga</b><span>El camino de madera hasta el mar</span>",ae6:"<b>Reserva Mariscal</b><span>150 metros de la puerta a la arena</span>"});
 Object.assign(EN,{ae1:"<b>Mariscal Beach</b><span>A seafront with building heights capped by zoning</span>",ae2:"<b>Canto Grande</b><span>Calm water and the sun setting into the sea</span>",ae3:"<b>Summer in Mariscal</b><span>Blue Flag for water quality</span>",ae4:"<b>Atlantic Forest</b><span>A town ringed by protected hills</span>",ae5:"<b>Restinga</b><span>A boardwalk through the dunes to the sea</span>",ae6:"<b>Reserva Mariscal</b><span>150 metres from the door to the sand</span>"});
 </script>
-<script src="js/vbubble.js?v=13"></script>
+<script src="js/vbubble.js?v=14"></script>
 <script src="js/medicao.js?v=10" defer></script>
 <script>
 /* Curadoria 4 Elementos: vídeo em loop e painel de fotos */
@@ -988,23 +987,23 @@ Object.assign(EN,{ae1:"<b>Mariscal Beach</b><span>A seafront with building heigh
   const T=(a,b,c)=>typeof tr==="function"?tr(a,b,c):a;
   const M="Reserva Mariscal";
   const F=[
-    ["img/curadoria/cabeceira.webp","Linho cru e madeira natural na cabeceira","Lino crudo y madera natural en la cabecera","Raw linen and natural wood at the headboard","Detalhe"],
-    ["img/curadoria/banquetas-couro.webp","Couro caramelo junto à bancada de pedra","Cuero caramelo junto a la barra de piedra","Caramel leather at the stone counter","Unidade 202"],
-    ["img/curadoria/cadeiras-palhinha.webp","A palhinha das cadeiras de jantar","La esterilla de las sillas del comedor","Cane-backed dining chairs","Detalhe"],
-    ["img/curadoria/mesa-luz.webp","O sol do fim da tarde sobre a mesa de madeira","El sol de la tarde sobre la mesa de madera","Late sun across the wooden table","Detalhe"],
-    ["img/curadoria/banquetas-madeira.webp","Madeira e pedra no salão de jogos","Madera y piedra en el salón de juegos","Wood and stone in the games room","Área comum"],
-    ["img/unidades/mariscal-302-04.webp","Sala de estar em tons de areia","Sala de estar en tonos arena","Living room in sand tones","Cobertura 302"],
-    ["img/unidades/mariscal-302-10.webp","Mesa redonda de madeira clara para reunir a família","Mesa redonda de madera clara para reunir a la familia","A round pale-wood table for the whole family","Cobertura 302"],
-    ["img/unidades/mariscal-302-20.webp","Um canto de trabalho junto à escada","Un rincón de trabajo junto a la escalera","A quiet desk by the stairs","Cobertura 302"],
-    ["img/unidades/mariscal-302-25.webp","A suíte e sua cabeceira de palhinha","La suite y su cabecera de esterilla","The suite, with a cane headboard","Cobertura 302"],
-    ["img/unidades/mariscal-302-33.webp","Quarto com duas camas para filhos ou hóspedes","Dormitorio con dos camas para hijos o huéspedes","Twin room for children or guests","Cobertura 302"],
-    ["img/unidades/mariscal-302-03.webp","O lavabo, com o mesmo cuidado do resto da casa","El toilette, con el mismo cuidado que el resto de la casa","The powder room, finished like the rest of the home","Cobertura 302"],
-    ["img/deco/deco-201-01.webp","Jantar sob a luminária de fibra natural","Comedor bajo la lámpara de fibra natural","Dining beneath a natural-fibre pendant","Unidade 201"],
-    ["img/deco/deco-202-01.webp","Sala com estante vazada e tons de areia","Sala con estantería calada y tonos arena","Living room with open shelving in sand tones","Unidade 202"],
-    ["img/deco/deco-202-02.webp","Suíte com cabeceira estofada e estante de madeira","Suite con cabecera tapizada y estantería de madera","Suite with upholstered headboard and wooden shelving","Unidade 202"],
-    ["img/mariscal-cond/05-hall-estar.webp","Hall com estar para receber quem chega","Hall con estar para recibir a quien llega","A lobby lounge to welcome guests","Área comum"],
-    ["img/mariscal-cond/06-gourmet.webp","Espaço gourmet aberto para o deck","Espacio gourmet abierto al deck","Gourmet space opening onto the deck","Área comum"],
-    ["img/curadoria/salao-festas-mesa.webp","Mesa redonda no salão de festas, entre painéis de madeira","Mesa redonda en el salón de fiestas, entre paneles de madera","Round table in the party room, framed by wood panels","Área comum"]
+    ["img/curadoria/cabeceira.jpg","Linho cru e madeira natural na cabeceira","Lino crudo y madera natural en la cabecera","Raw linen and natural wood at the headboard","Detalhe"],
+    ["img/curadoria/banquetas-couro.jpg","Couro caramelo junto à bancada de pedra","Cuero caramelo junto a la barra de piedra","Caramel leather at the stone counter","Unidade 202"],
+    ["img/curadoria/cadeiras-palhinha.jpg","A palhinha das cadeiras de jantar","La esterilla de las sillas del comedor","Cane-backed dining chairs","Detalhe"],
+    ["img/curadoria/mesa-luz.jpg","O sol do fim da tarde sobre a mesa de madeira","El sol de la tarde sobre la mesa de madera","Late sun across the wooden table","Detalhe"],
+    ["img/curadoria/banquetas-madeira.jpg","Madeira e pedra no salão de jogos","Madera y piedra en el salón de juegos","Wood and stone in the games room","Área comum"],
+    ["img/unidades/mariscal-302-04.jpg","Sala de estar em tons de areia","Sala de estar en tonos arena","Living room in sand tones","Cobertura 302"],
+    ["img/unidades/mariscal-302-10.jpg","Mesa redonda de madeira clara para reunir a família","Mesa redonda de madera clara para reunir a la familia","A round pale-wood table for the whole family","Cobertura 302"],
+    ["img/unidades/mariscal-302-20.jpg","Um canto de trabalho junto à escada","Un rincón de trabajo junto a la escalera","A quiet desk by the stairs","Cobertura 302"],
+    ["img/unidades/mariscal-302-25.jpg","A suíte e sua cabeceira de palhinha","La suite y su cabecera de esterilla","The suite, with a cane headboard","Cobertura 302"],
+    ["img/unidades/mariscal-302-33.jpg","Quarto com duas camas para filhos ou hóspedes","Dormitorio con dos camas para hijos o huéspedes","Twin room for children or guests","Cobertura 302"],
+    ["img/unidades/mariscal-302-03.jpg","O lavabo, com o mesmo cuidado do resto da casa","El toilette, con el mismo cuidado que el resto de la casa","The powder room, finished like the rest of the home","Cobertura 302"],
+    ["img/deco/deco-201-01.jpg","Jantar sob a luminária de fibra natural","Comedor bajo la lámpara de fibra natural","Dining beneath a natural-fibre pendant","Unidade 201"],
+    ["img/deco/deco-202-01.jpg","Sala com estante vazada e tons de areia","Sala con estantería calada y tonos arena","Living room with open shelving in sand tones","Unidade 202"],
+    ["img/deco/deco-202-02.jpg","Suíte com cabeceira estofada e estante de madeira","Suite con cabecera tapizada y estantería de madera","Suite with upholstered headboard and wooden shelving","Unidade 202"],
+    ["img/mariscal-cond/05-hall-estar.jpg","Hall com estar para receber quem chega","Hall con estar para recibir a quien llega","A lobby lounge to welcome guests","Área comum"],
+    ["img/mariscal-cond/06-gourmet.jpg","Espaço gourmet aberto para o deck","Espacio gourmet abierto al deck","Gourmet space opening onto the deck","Área comum"],
+    ["img/curadoria/salao-festas-mesa.jpg","Mesa redonda no salão de festas, entre painéis de madeira","Mesa redonda en el salón de fiestas, entre paneles de madera","Round table in the party room, framed by wood panels","Área comum"]
   ];
   let built=false, last=null;
   const lbl=s=>s==="Área comum"?T("Área comum","Área común","Common area"):s==="Detalhe"?T("Detalhe","Detalle","Detail"):s.replace(/^Unidade (\d+)/,(m,n)=>T("Unidade ","Unidad ","Unit ")+n).replace(/^Cobertura (\d+)/,(m,n)=>T("Cobertura ","Penthouse ","Penthouse ")+n);
