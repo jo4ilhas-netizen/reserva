@@ -14,7 +14,7 @@
   const dock=document.createElement("div"); dock.className="vdock"; document.body.appendChild(dock);
   const bubs=LIST.map(V=>{
     const b=document.createElement("div"); b.className="vbub mini"; b.dataset.id=V.id;
-    b.innerHTML=`<button class="vb-open" aria-label="Abrir vídeo"><video muted playsinline loop preload="none" poster="${V.poster}"></video><span class="vb-play"></span>${V.sound?'<span class="vb-snd" aria-hidden="true"></span>':""}<span class="vb-t"><b></b><small></small></span></button>`;
+    b.innerHTML=`<button class="vb-open" aria-label="Abrir vídeo"><video muted playsinline loop preload="none"></video><span class="vb-play"></span>${V.sound?'<span class="vb-snd" aria-hidden="true"></span>':""}<span class="vb-t"><b></b><small></small></span></button>`;
     dock.appendChild(b);
     const vid=b.querySelector("video");
     vid.addEventListener("timeupdate",()=>{ if(!V.prev&&vid.currentTime>V.to) vid.currentTime=V.from; });
@@ -31,7 +31,9 @@
   let tm;
   function expand(b,ms){ clearTimeout(tm); dock.classList.add("exp"); bubs.forEach(o=>o.b.classList.toggle("mini",o.b!==b)); b.classList.add("big"); bubs.forEach(o=>{ if(o.b!==b) o.b.classList.remove("big"); }); if(ms) tm=setTimeout(shrink,ms); }
   function shrink(){ clearTimeout(tm); dock.classList.remove("exp"); bubs.forEach(o=>{ o.b.classList.add("mini"); o.b.classList.remove("big"); }); }
-  let started=false; setTimeout(()=>{ started=true; bubs.forEach(({b,vid,V})=>{ if(!V.file||b.style.display==="none") return; vid.src=V.prev||V.file; if(!V.prev) vid.currentTime=V.from; vid.play().catch(()=>{}); }); },4000);
+  /* Capas e prévias esperam o vídeo de abertura da página inicial (rmAfterHero vem de videos.js). */
+  const afterHero=window.rmAfterHero||(f=>f());
+  let started=false; afterHero(()=>{ bubs.forEach(({vid,V})=>{ if(V.poster) vid.poster=V.poster; }); setTimeout(()=>{ started=true; bubs.forEach(({b,vid,V})=>{ if(!V.file||b.style.display==="none") return; vid.src=V.prev||V.file; if(!V.prev) vid.currentTime=V.from; vid.play().catch(()=>{}); }); },4000); });
   const hero=document.querySelector(".hs-hero")||document.querySelector(".hero,header.hero,.e-hero,#top");
   const rib=document.getElementById("ribbon");
   let intro=false;

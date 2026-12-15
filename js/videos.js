@@ -26,13 +26,22 @@
   /* Fecha e volta para onde a pessoa estava. O botão voltar do celular também fecha. */
   function close(fromBack){ const m=document.getElementById("vModal"); if(!m||!m.classList.contains("open")) return; m.classList.remove("open"); m.innerHTML=""; if(!fromBack&&history.state&&history.state.vmodal) history.back(); }
   window.openVideo=open;
+  /* Na página inicial o vídeo de abertura baixa sozinho primeiro; as capas esperam ele terminar
+     (ou a pessoa rolar a página, ou 15 s, o que vier antes). Nas outras páginas carregam na hora. */
+  window.rmAfterHero=window.rmAfterHero||(f=>{
+    if(!document.documentElement.classList.contains("hv")) return f();
+    let d=0; const g=()=>{ if(d) return; d=1; removeEventListener("scroll",sc); f(); };
+    const sc=()=>{ if(scrollY>innerHeight*.5) g(); };
+    addEventListener("rm-hero-done",g,{once:true}); addEventListener("scroll",sc,{passive:true}); setTimeout(g,15000);
+  });
   document.querySelectorAll("[data-videos]").forEach(box=>{
     const L=(window.VIDEOS||{})[box.dataset.videos]||[];
     box.innerHTML=L.map((v,i)=>`<button class="vcard${box.dataset.videos==="obra"?" obra":""}" data-i="${i}">
-      <span class="vthumb"${v.poster?` style="background-image:url(${v.poster})"`:""}>${v.tag?`<em class="vtag">${v.tag}</em>`:""}<i></i></span>
+      <span class="vthumb"${v.poster?` data-bg="${v.poster}"`:""}>${v.tag?`<em class="vtag">${v.tag}</em>`:""}<i></i></span>
       <b>${v.t}</b><small>${v.d||""}</small></button>`).join("");
     box.onclick=e=>{ const b=e.target.closest(".vcard"); if(b) open(L[b.dataset.i]); };
   });
+  window.rmAfterHero(()=>document.querySelectorAll(".vthumb[data-bg]").forEach(t=>{ t.style.backgroundImage=`url(${t.dataset.bg})`; t.removeAttribute("data-bg"); }));
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-vfile]"); if(!b) return;
     e.preventDefault(); open({file:b.dataset.vfile,t:b.dataset.vt||"",vertical:true});
