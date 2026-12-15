@@ -912,7 +912,7 @@ Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Ma
   const after=()=>{ cap.dataset.i18n=slides[0].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",ES[cap.dataset.i18n]||"",EN[cap.dataset.i18n]||""); document.documentElement.classList.remove("hv"); if(!hv) return; hv.classList.remove("on"); hv.parentNode.classList.remove("vid-on"); load(slides[1]); start(); };
   if(useVid){
     hv.classList.add("on"); hv.parentNode.classList.add("vid-on");
-    hv.poster=mob?"img/hero-mariscal-poster-m.jpg?v=4":"img/hero-mariscal-poster.jpg?v=4"; hv.src=mob?"video/hero-mariscal-m.mp4?v=4":"video/hero-mariscal.mp4?v=4";
+    hv.poster=mob?"img/hero-mariscal-poster-m.jpg?v=4":"img/hero-mariscal-poster.jpg?v=4"; hv.src=mob?"video/hero-mariscal-m.mp4?v=5":"video/hero-mariscal.mp4?v=5";
     hv.addEventListener("playing",()=>{ hv.classList.add("on"); hv.parentNode.classList.add("vid-on"); cap.dataset.i18n="heroC3"; cap.textContent=tr(PT.heroC3,ES.heroC3,EN.heroC3); },{once:true});
     hv.addEventListener("ended",after,{once:true}); hv.addEventListener("error",after,{once:true});
     hv.play().catch(after);
