@@ -44,7 +44,7 @@
   window.rmAfterHero(()=>{
     document.querySelectorAll(".vthumb[data-bg]").forEach(t=>{ t.style.backgroundImage=`url(${t.dataset.bg})`; t.removeAttribute("data-bg"); });
     /* Fotos logo abaixo da capa (empreendimentos, cobertura 302) também esperam: img data-hsrc="..." */
-    document.querySelectorAll("img[data-hsrc]").forEach(i=>{ i.src=i.dataset.hsrc; i.removeAttribute("data-hsrc"); });
+    document.querySelectorAll("img[data-hsrc]").forEach(i=>{ if(i.dataset.hsrcset){ i.srcset=i.dataset.hsrcset; i.removeAttribute("data-hsrcset"); } i.src=i.dataset.hsrc; i.removeAttribute("data-hsrc"); });
   });
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-vfile]"); if(!b) return;

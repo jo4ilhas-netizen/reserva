@@ -22,20 +22,20 @@ window.EMPREENDIMENTOS = {
       ["Matrículas", "individualizadas"]
     ],
     diferenciais: ["Piscina, 2 salões de festas e espaço kids", "Elevador inteligente integrado à Alexa", "Vagas com ponto para carro elétrico", "Box de praia espaçoso", "Persiana integrada", "Piso vinílico nas áreas íntimas"],
-    hero: "img/mariscal-fachada.jpg",
+    hero: "img/mariscal-fachada.webp",
     galeria: [
-      ["img/mariscal-cond/01-localizacao.jpg", "Rua Andaluzita", "A 150 metros da Praia de Mariscal"],
-      ["img/mariscal-cond/02-fachada.jpg", "Fachada", "Tijolo aparente, vidro e jardim vertical"],
-      ["img/mariscal-cond/04-hall.jpg", "Hall de entrada", "A chegada ao Reserva Mariscal"],
-      ["img/mariscal-cond/05-hall-estar.jpg", "Hall", "Um estar para receber quem chega"],
-      ["img/mariscal-cond/06-gourmet.jpg", "Espaço gourmet", "Aberto para o deck, no térreo"],
-      ["img/mariscal-cond/07-gourmet-cozinha.jpg", "Espaço gourmet", "Cozinha equipada com churrasqueira"],
-      ["img/mariscal-cond/08-deck.jpg", "Deck", "Do espaço gourmet até a piscina"],
-      ["img/mariscal-cond/09-piscina.jpg", "Piscina", "Deck de madeira e parede de pedra"],
-      ["img/mariscal-cond/10-festas.jpg", "Salão de jogos", "Mesa de sinuca e cozinha integrada"],
-      ["img/mariscal-cond/11-festas-mesa.jpg", "Salão de jogos", "Mesa de jantar com a cozinha ao fundo"],
-      ["img/mariscal-cond/12-kids.jpg", "Espaço kids", "Um canto só das crianças"],
-      ["img/mariscal-cond/13-predio-mar.jpg", "Reserva Mariscal", "O prédio com o mar ao fundo"]
+      ["img/mariscal-cond/01-localizacao.webp", "Rua Andaluzita", "A 150 metros da Praia de Mariscal"],
+      ["img/mariscal-cond/02-fachada.webp", "Fachada", "Tijolo aparente, vidro e jardim vertical"],
+      ["img/mariscal-cond/04-hall.webp", "Hall de entrada", "A chegada ao Reserva Mariscal"],
+      ["img/mariscal-cond/05-hall-estar.webp", "Hall", "Um estar para receber quem chega"],
+      ["img/mariscal-cond/06-gourmet.webp", "Espaço gourmet", "Aberto para o deck, no térreo"],
+      ["img/mariscal-cond/07-gourmet-cozinha.webp", "Espaço gourmet", "Cozinha equipada com churrasqueira"],
+      ["img/mariscal-cond/08-deck.webp", "Deck", "Do espaço gourmet até a piscina"],
+      ["img/mariscal-cond/09-piscina.webp", "Piscina", "Deck de madeira e parede de pedra"],
+      ["img/mariscal-cond/10-festas.webp", "Salão de jogos", "Mesa de sinuca e cozinha integrada"],
+      ["img/mariscal-cond/11-festas-mesa.webp", "Salão de jogos", "Mesa de jantar com a cozinha ao fundo"],
+      ["img/mariscal-cond/12-kids.webp", "Espaço kids", "Um canto só das crianças"],
+      ["img/mariscal-cond/13-predio-mar.webp", "Reserva Mariscal", "O prédio com o mar ao fundo"]
     ],
     andares: { 1: "Garden", 2: "Tipo", 3: "Duplex" },
     unidades: [
@@ -78,18 +78,18 @@ window.EMPREENDIMENTOS = {
       ["Incorporação", "R2-46.545 · patrimônio de afetação"]
     ],
     diferenciais: ["Rooftop com piscina climatizada panorâmica", "Prainha infantil e SPA", "Salão gourmet mobiliado pela 4 Elementos", "Churrasqueira a carvão e terraço com vista do pôr do sol", "Mini market 24 h só para moradores", "Elevador inteligente integrado à Alexa", "Todas as vagas preparadas para carro elétrico", "Reaproveitamento da água da chuva", "Box de praia e banheiro no hall"],
-    hero: "img/araucaria/fachada-frontal.jpg",
+    hero: "img/araucaria/fachada-frontal.webp",
     galeria: [
-      ["img/araucaria/fachada-frontal.jpg", "Fachada", "Na Avenida Araucária, no Canto Grande"],
-      ["img/araucaria-piscina.jpg", "Rooftop", "Piscina com vista para o mar"],
-      ["img/araucaria-salao.jpg", "Rooftop", "Salão gourmet mobiliado pela 4 Elementos"],
-      ["img/araucaria/terraco.jpg", "Cobertura", "O terraço no fim da tarde"],
-      ["img/araucaria/fachada-noturna.jpg", "Entrada", "O prédio iluminado à noite"],
-      ["img/araucaria/flat-living.jpg", "Flat", "Living e cozinha integrados"],
-      ["img/araucaria/2s-living.jpg", "2 suítes", "O living do apartamento"],
-      ["img/araucaria/cob-living.jpg", "Cobertura", "O living no último andar"],
-      ["img/araucaria/rooftop-planta.jpg", "Rooftop", "Planta do último andar"],
-      ["img/araucaria/fachada-rua.jpg", "Avenida Araucária", "O prédio visto da rua"]
+      ["img/araucaria/fachada-frontal.webp", "Fachada", "Na Avenida Araucária, no Canto Grande"],
+      ["img/araucaria-piscina.webp", "Rooftop", "Piscina com vista para o mar"],
+      ["img/araucaria-salao.webp", "Rooftop", "Salão gourmet mobiliado pela 4 Elementos"],
+      ["img/araucaria/terraco.webp", "Cobertura", "O terraço no fim da tarde"],
+      ["img/araucaria/fachada-noturna.webp", "Entrada", "O prédio iluminado à noite"],
+      ["img/araucaria/flat-living.webp", "Flat", "Living e cozinha integrados"],
+      ["img/araucaria/2s-living.webp", "2 suítes", "O living do apartamento"],
+      ["img/araucaria/cob-living.webp", "Cobertura", "O living no último andar"],
+      ["img/araucaria/rooftop-planta.webp", "Rooftop", "Planta do último andar"],
+      ["img/araucaria/fachada-rua.webp", "Avenida Araucária", "O prédio visto da rua"]
     ],
     andares: { 3: "3º andar", 4: "4º andar", 5: "5º andar", 6: "6º · coberturas e rooftop" },
     unidades: [
@@ -152,51 +152,51 @@ window.CONTATO = { comercial: "554797326550", corretores: {} };
    ===================================================================== */
 window.VIDEOS = {
   home: [
-    { t: "Conheça o Reserva Araucária", d: "Canto Grande, Bombinhas", file: "video/conheca-araucaria.mp4", vertical: true, poster: "img/video/v-araucaria.jpg" },
-    { t: "Praias com Bandeira Azul", d: "O que a certificação avalia em Bombinhas", file: "video/bandeira-azul.mp4", poster: "img/video/n-bandeira-azul.jpg", vertical: true },
-    { t: "Trilha do Morro do Macaco", d: "A subida até a vista dos dois mares", file: "video/trilha-macaco.mp4", poster: "img/video/n-trilha-macaco.jpg", vertical: true },
-    { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", file: "video/pordosol.mp4", poster: "img/video/n-pordosol.jpg", vertical: true },
+    { t: "Conheça o Reserva Araucária", d: "Canto Grande, Bombinhas", file: "video/conheca-araucaria.mp4", vertical: true, poster: "img/video/v-araucaria.webp" },
+    { t: "Praias com Bandeira Azul", d: "O que a certificação avalia em Bombinhas", file: "video/bandeira-azul.mp4", poster: "img/video/n-bandeira-azul.webp", vertical: true },
+    { t: "Trilha do Morro do Macaco", d: "A subida até a vista dos dois mares", file: "video/trilha-macaco.mp4", poster: "img/video/n-trilha-macaco.webp", vertical: true },
+    { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", file: "video/pordosol.mp4", poster: "img/video/n-pordosol.webp", vertical: true },
   ],
   depo: [
-    { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", file: "video/paulo-34-anos.mp4", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
-    { t: "Depoimento · Elvis Bubans", d: "Comprador, de Misiones, Argentina", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.jpg" },
-    { t: "Depoimento · Jessica Thomazoni", d: "Corretora parceira", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true },
-    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.jpg", vertical: true },
-    { t: "Depoimento · Alfredo Martins", d: "VRM Imóveis, imobiliária parceira", file: "video/depo-alfredo.mp4", poster: "img/video/n-depo-alfredo.jpg", vertical: true, tag: "Parceiro" },
-    { t: "Depoimento · Gedan Rocco", d: "Rocco Imob, imobiliária parceira", file: "video/depo-gedan.mp4", poster: "img/video/n-depo-gedan.jpg", vertical: true, tag: "Parceiro" }
+    { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", file: "video/paulo-34-anos.mp4", poster: "img/video/n-paulo-34-anos.webp", vertical: true },
+    { t: "Depoimento · Elvis Bubans", d: "Comprador, de Misiones, Argentina", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.webp" },
+    { t: "Depoimento · Jessica Thomazoni", d: "Corretora parceira", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.webp", vertical: true },
+    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.webp", vertical: true },
+    { t: "Depoimento · Alfredo Martins", d: "VRM Imóveis, imobiliária parceira", file: "video/depo-alfredo.mp4", poster: "img/video/n-depo-alfredo.webp", vertical: true, tag: "Parceiro" },
+    { t: "Depoimento · Gedan Rocco", d: "Rocco Imob, imobiliária parceira", file: "video/depo-gedan.mp4", poster: "img/video/n-depo-gedan.webp", vertical: true, tag: "Parceiro" }
   ],
   mariscal: [
-    { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", file: "video/apt-302.mp4", poster: "img/video/n-apt-302.jpg", vertical: true },
-    { t: "O olhar das arquitetas", d: "Como os interiores do Reserva Mariscal foram pensados", file: "video/arquitetas-mariscal.mp4", poster: "img/video/n-arquitetas-mariscal.jpg", vertical: true },
-    { t: "Decorado 202 · antes e depois", d: "Unidade vendida, antes e depois da decoração", file: "video/decorado-202.mp4", poster: "img/video/n-decorado-202.jpg", vertical: true },
-    { t: "Cobertura 304", d: "Unidade disponível", file: "video/apt-304.mp4", poster: "img/video/c-c304.jpg", vertical: true },
-    { t: "Tipo 203", d: "Unidade disponível", file: "video/tipo-203.mp4", vertical: true, poster: "img/video/c-t203.jpg" },
-    { t: "Salão de jogos", d: "Mesa de sinuca, cozinha e mobiliário da 4 Elementos", file: "video/salao-jogos.mp4", poster: "img/video/n-salao-jogos.jpg" },
-    { t: "Espaço gourmet", d: "Cozinha completa no térreo", file: "video/salao-gourmet.mp4", poster: "img/video/n-salao-gourmet.jpg", vertical: true },
-    { t: "Garden 102", d: "Apresentado por Alfredo, corretor da VRM", file: "video/garden-102.mp4", poster: "img/video/n-garden-102.jpg", vertical: true, tag: "Parceiro" },
-    { t: "O que te trouxe a Mariscal?", d: "Perguntamos para quem estava na areia", file: "video/praia-entrevista.mp4", poster: "img/video/n-praia-entrevista.jpg", vertical: true },
-    { t: "Praia de Mariscal vista de drone", d: "150 m da porta até a areia", file: "video/mariscal-drone.mp4", vertical: true, poster: "img/video/v-drone.jpg" },
-    { t: "Depoimento · Elvis Bubans", d: "Comprador, de Misiones, Argentina", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.jpg" },
-    { t: "Para corretores", d: "O prédio apresentado em um minuto", file: "video/corretores.mp4", poster: "img/video/n-corretores.jpg", vertical: true }
+    { t: "Cobertura 302 decorada", d: "Tour pela cobertura à venda", file: "video/apt-302.mp4", poster: "img/video/n-apt-302.webp", vertical: true },
+    { t: "O olhar das arquitetas", d: "Como os interiores do Reserva Mariscal foram pensados", file: "video/arquitetas-mariscal.mp4", poster: "img/video/n-arquitetas-mariscal.webp", vertical: true },
+    { t: "Decorado 202 · antes e depois", d: "Unidade vendida, antes e depois da decoração", file: "video/decorado-202.mp4", poster: "img/video/n-decorado-202.webp", vertical: true },
+    { t: "Cobertura 304", d: "Unidade disponível", file: "video/apt-304.mp4", poster: "img/video/c-c304.webp", vertical: true },
+    { t: "Tipo 203", d: "Unidade disponível", file: "video/tipo-203.mp4", vertical: true, poster: "img/video/c-t203.webp" },
+    { t: "Salão de jogos", d: "Mesa de sinuca, cozinha e mobiliário da 4 Elementos", file: "video/salao-jogos.mp4", poster: "img/video/n-salao-jogos.webp" },
+    { t: "Espaço gourmet", d: "Cozinha completa no térreo", file: "video/salao-gourmet.mp4", poster: "img/video/n-salao-gourmet.webp", vertical: true },
+    { t: "Garden 102", d: "Apresentado por Alfredo, corretor da VRM", file: "video/garden-102.mp4", poster: "img/video/n-garden-102.webp", vertical: true, tag: "Parceiro" },
+    { t: "O que te trouxe a Mariscal?", d: "Perguntamos para quem estava na areia", file: "video/praia-entrevista.mp4", poster: "img/video/n-praia-entrevista.webp", vertical: true },
+    { t: "Praia de Mariscal vista de drone", d: "150 m da porta até a areia", file: "video/mariscal-drone.mp4", vertical: true, poster: "img/video/v-drone.webp" },
+    { t: "Depoimento · Elvis Bubans", d: "Comprador, de Misiones, Argentina", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.webp" },
+    { t: "Para corretores", d: "O prédio apresentado em um minuto", file: "video/corretores.mp4", poster: "img/video/n-corretores.webp", vertical: true }
   ],
   araucaria: [
-    { t: "A arquiteta do projeto", d: "Cibeli Spolti fala do Reserva Araucária", file: "video/cibeli-arquiteta.mp4", poster: "img/video/n-cibeli-arquiteta.jpg", vertical: true },
-    { t: "Comentado pelo construtor", d: "O projeto explicado por quem constrói", file: "video/construtor-araucaria.mp4", vertical: true, poster: "img/video/v-construtor.jpg" },
-    { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", file: "video/plantas-araucaria.mp4", vertical: true, poster: "img/video/v-plantas.jpg" },
-    { t: "O decorado, pela Voo Arquitetura", d: "Como o projeto de interiores foi pensado", file: "video/voo-arq.mp4", poster: "img/video/n-voo-arq.jpg", vertical: true },
-    { t: "No escritório da Voo", d: "A escolha dos materiais do decorado", file: "video/escritorio-voo.mp4", poster: "img/video/n-escritorio-voo.jpg", vertical: true },
-    { t: "Localização", d: "Entre dois mares, vista de drone em jul/2026", file: "video/localizacao-araucaria.mp4", poster: "img/video/n-localizacao-araucaria.jpg", vertical: true }
+    { t: "A arquiteta do projeto", d: "Cibeli Spolti fala do Reserva Araucária", file: "video/cibeli-arquiteta.mp4", poster: "img/video/n-cibeli-arquiteta.webp", vertical: true },
+    { t: "Comentado pelo construtor", d: "O projeto explicado por quem constrói", file: "video/construtor-araucaria.mp4", vertical: true, poster: "img/video/v-construtor.webp" },
+    { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", file: "video/plantas-araucaria.mp4", vertical: true, poster: "img/video/v-plantas.webp" },
+    { t: "O decorado, pela Voo Arquitetura", d: "Como o projeto de interiores foi pensado", file: "video/voo-arq.mp4", poster: "img/video/n-voo-arq.webp", vertical: true },
+    { t: "No escritório da Voo", d: "A escolha dos materiais do decorado", file: "video/escritorio-voo.mp4", poster: "img/video/n-escritorio-voo.webp", vertical: true },
+    { t: "Localização", d: "Entre dois mares, vista de drone em jul/2026", file: "video/localizacao-araucaria.mp4", poster: "img/video/n-localizacao-araucaria.webp", vertical: true }
   ],
   obra: [
-    { t: "Início da obra · jul/2025", d: "Concreto da hélice", file: "video/obra-helice.mp4", vertical: true, poster: "img/video/obra-helice.jpg" },
-    { t: "Baldrame · out/2025", d: "Concretagem do baldrame", file: "video/obra-baldrame.mp4", vertical: true, poster: "img/video/obra-baldrame.jpg" },
-    { t: "Laje da garagem · dez/2025", d: "Concretagem", file: "video/obra-garagem.mp4", vertical: true, poster: "img/video/obra-garagem.jpg" },
-    { t: "Rampa e pilares · fev/2026", d: "Concretagem", file: "video/obra-rampa.mp4", vertical: true, poster: "img/video/obra-rampa.jpg" },
-    { t: "Laje tipo 01 · abr/2026", d: "Concretagem", file: "video/obra-tipo01.mp4", vertical: true, poster: "img/video/obra-tipo01.jpg" },
-    { t: "Laje tipo 02 · jun/2026", d: "Concretagem", file: "video/obra-tipo02.mp4", vertical: true, poster: "img/video/obra-tipo02.jpg" },
-    { t: "Laje tipo 03 · ago/2026", d: "Concretagem", file: "video/laje-tipo-03.mp4", poster: "img/video/laje-tipo-03.jpg", vertical: true },
-    { t: "Rooftop e piscina · out/2026", d: "Concretagem", file: "video/laje-rooftop.mp4", poster: "img/video/laje-rooftop.jpg", vertical: true },
-    { t: "O decorado", d: "O que falta para a entrega", file: "video/decorado-entrega.mp4", poster: "img/video/n-decorado-entrega.jpg", vertical: true }
+    { t: "Início da obra · jul/2025", d: "Concreto da hélice", file: "video/obra-helice.mp4", vertical: true, poster: "img/video/obra-helice.webp" },
+    { t: "Baldrame · out/2025", d: "Concretagem do baldrame", file: "video/obra-baldrame.mp4", vertical: true, poster: "img/video/obra-baldrame.webp" },
+    { t: "Laje da garagem · dez/2025", d: "Concretagem", file: "video/obra-garagem.mp4", vertical: true, poster: "img/video/obra-garagem.webp" },
+    { t: "Rampa e pilares · fev/2026", d: "Concretagem", file: "video/obra-rampa.mp4", vertical: true, poster: "img/video/obra-rampa.webp" },
+    { t: "Laje tipo 01 · abr/2026", d: "Concretagem", file: "video/obra-tipo01.mp4", vertical: true, poster: "img/video/obra-tipo01.webp" },
+    { t: "Laje tipo 02 · jun/2026", d: "Concretagem", file: "video/obra-tipo02.mp4", vertical: true, poster: "img/video/obra-tipo02.webp" },
+    { t: "Laje tipo 03 · ago/2026", d: "Concretagem", file: "video/laje-tipo-03.mp4", poster: "img/video/laje-tipo-03.webp", vertical: true },
+    { t: "Rooftop e piscina · out/2026", d: "Concretagem", file: "video/laje-rooftop.mp4", poster: "img/video/laje-rooftop.webp", vertical: true },
+    { t: "O decorado", d: "O que falta para a entrega", file: "video/decorado-entrega.mp4", poster: "img/video/n-decorado-entrega.webp", vertical: true }
   ]
 };
 

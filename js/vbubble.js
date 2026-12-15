@@ -4,10 +4,10 @@
   try{ if(localStorage.getItem("rm-vb-off2")) return; }catch(e){}
   const L=()=>({es:"es",en:"en"}[(document.documentElement.lang||"pt").slice(0,2)]||"pt");
   const LIST=window.VBUBBLES||[
-    {id:"casa",file:"video/sua-casa.mp4",poster:"img/video/sua-casa.jpg",from:1,to:9,sound:true,
+    {id:"casa",file:"video/sua-casa.mp4",poster:"img/video/sua-casa.webp",from:1,to:9,sound:true,
      T:{pt:["Sua casa no Canto Grande","Com som"],es:["Tu casa en Canto Grande","Con sonido"],en:["Your home in Canto Grande","With sound"]},
      cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"vídeo Sua casa no Canto Grande"},
-    {id:"d201",file:"video/decorado-201.mp4",poster:"img/deco/deco-201-01.jpg",from:2.4,to:9,sound:true,
+    {id:"d201",file:"video/decorado-201.mp4",poster:"img/deco/deco-201-01.webp",from:2.4,to:9,sound:true,
      T:{pt:["Um Reserva decorado","Unidade 201 · vendida"],es:["Un Reserva decorado","Unidad 201 · vendida"],en:["A furnished Reserva","Unit 201 · sold"]},
      cta:{pt:"Quero o meu assim",es:"Quiero el mío así",en:"I want mine like this"},wa:"apartamento decorado como o 201 do Reserva Mariscal"}
   ];

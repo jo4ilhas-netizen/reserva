@@ -13,7 +13,7 @@
     ["um-dia-em-bombinhas.html",{pt:"Um dia em Bombinhas",es:"Un día en Bombinhas",en:"A day in Bombinhas"}],
     ["#depoimentos",{pt:"Depoimentos",es:"Testimonios",en:"Testimonials"}]
   ];
-  const PAGES=[["mariscal.html","Reserva Mariscal","img/mariscal-fachada.jpg",{pt:"Entregue · Mariscal",es:"Entregado · Mariscal",en:"Delivered · Mariscal"},{pt:"150 m da areia",es:"A 150 m de la arena",en:"150 m from the sand"}],["araucaria.html","Reserva Araucária","img/araucaria-concretagem.jpg",{pt:"Em obra · Canto Grande",es:"En obra · Canto Grande",en:"Under construction · Canto Grande"},{pt:"Entre dois mares",es:"Entre dos mares",en:"Between two seas"}]];
+  const PAGES=[["mariscal.html","Reserva Mariscal","img/mariscal-fachada.webp",{pt:"Entregue · Mariscal",es:"Entregado · Mariscal",en:"Delivered · Mariscal"},{pt:"150 m da areia",es:"A 150 m de la arena",en:"150 m from the sand"}],["araucaria.html","Reserva Araucária","img/araucaria-concretagem.webp",{pt:"Em obra · Canto Grande",es:"En obra · Canto Grande",en:"Under construction · Canto Grande"},{pt:"Entre dois mares",es:"Entre dos mares",en:"Between two seas"}]];
   const T={pt:["Menu","Fechar","Falar com o comercial","Início","Residências","Atendimento","Explore"],es:["Menú","Cerrar","Hablar con ventas","Inicio","Residencias","Atención","Explore"],en:["Menu","Close","Talk to sales","Home","Residences","Concierge","Explore"]};
   const here=location.pathname.split("/").pop()||"index.html";
   const tools=document.querySelector(".nav .tools, header .tools"); if(!tools) return;
