@@ -1082,3 +1082,4 @@ html.hv .hero .hero-bg:first-of-type{opacity:0;transition:none}
 .dq-who{margin:0 0 1rem;font-size:.85rem;color:#6b6259}.dq-who b{display:block;font-weight:500;color:var(--navy);letter-spacing:.02em}
 .dq-play{background:none;border:0;padding:0;font:inherit;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#A66A3F;cursor:pointer;text-decoration:underline;text-underline-offset:.4em}
 @media (min-width:900px){.dq{grid-template-columns:7fr 4fr;gap:4rem;align-items:end}}
+html.hv .hero .hero-content,html.hv .hero .hero-cap,html.hv .hero .hero-dots{opacity:0;pointer-events:none}
