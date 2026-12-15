@@ -1084,3 +1084,5 @@ html.hv .hero .hero-bg{background-image:none}
 .dq-play{background:none;border:0;padding:0;font:inherit;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#A66A3F;cursor:pointer;text-decoration:underline;text-underline-offset:.4em}
 @media (min-width:900px){.dq{grid-template-columns:7fr 4fr;gap:4rem;align-items:end}}
 html.hv .hero .hero-content,html.hv .hero .hero-cap,html.hv .hero .hero-dots{opacity:0;pointer-events:none}
+/* Fundo da capa: na troca entre vídeo e fotos nunca aparece o claro da página */
+.hero{background-color:#1C2638}

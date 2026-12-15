@@ -41,7 +41,11 @@
       <b>${v.t}</b><small>${v.d||""}</small></button>`).join("");
     box.onclick=e=>{ const b=e.target.closest(".vcard"); if(b) open(L[b.dataset.i]); };
   });
-  window.rmAfterHero(()=>document.querySelectorAll(".vthumb[data-bg]").forEach(t=>{ t.style.backgroundImage=`url(${t.dataset.bg})`; t.removeAttribute("data-bg"); }));
+  window.rmAfterHero(()=>{
+    document.querySelectorAll(".vthumb[data-bg]").forEach(t=>{ t.style.backgroundImage=`url(${t.dataset.bg})`; t.removeAttribute("data-bg"); });
+    /* Fotos logo abaixo da capa (empreendimentos, cobertura 302) também esperam: img data-hsrc="..." */
+    document.querySelectorAll("img[data-hsrc]").forEach(i=>{ i.src=i.dataset.hsrc; i.removeAttribute("data-hsrc"); });
+  });
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-vfile]"); if(!b) return;
     e.preventDefault(); open({file:b.dataset.vfile,t:b.dataset.vt||"",vertical:true});
