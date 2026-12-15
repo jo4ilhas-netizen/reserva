@@ -37,7 +37,7 @@
           eye: "Mariscal e Canto Grande · Bombinhas · SC", h1: "Dois endereços perto do mar, <em>com quem conhece cada um.</em>" },
     mariscal: { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4", alt: "Praia de Mariscal vista do alto",
           eye: "Reserva Mariscal · Praia de Mariscal · Bombinhas", h1: "Pronto para morar, <em>a 150 metros do mar.</em>" },
-    araucaria: { pm: "img/araucaria/fachada-frontal.jpg", pd: "img/araucaria/fachada-frontal.jpg", alt: "Fachada do Reserva Araucária, imagem ilustrativa",
+    araucaria: { pm: "img/hero-araucaria-poster-m.jpg?v=2", pd: "img/hero-araucaria-poster.jpg?v=1", vm: "video/hero-araucaria-m.mp4?v=2", vd: "video/hero-araucaria.mp4?v=1", alt: "Península do Canto Grande vista do alto, entre dois mares",
           eye: "Reserva Araucária · Canto Grande · Bombinhas", h1: "No Canto Grande, <em>entre dois mares.</em>" }
   }[ONE];
   const SEC = {
@@ -48,7 +48,7 @@
 
   let h = "";
   /* Abertura */
-  h += `<section class="hs-hero">
+  h += `<section class="hs-hero hs-hero-${ONE || "geral"}">
     <img class="poster" src="${mob ? HERO.pm : HERO.pd}" alt="${HERO.alt}">
     ${HERO.vd ? `<video id="hv" muted playsinline loop preload="none" poster="${mob ? HERO.pm : HERO.pd}" aria-hidden="true"></video>` : ""}
     <div class="hs-in">
