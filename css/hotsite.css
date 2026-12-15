@@ -101,3 +101,9 @@
 .hs-etapas i.and::after{background:repeating-linear-gradient(90deg,#A66A3F 0 8px,rgba(166,106,63,.35) 8px 14px)}
 .hs-etapas small{font-size:.76rem;color:#7a716a}
 @media (min-width:900px){.hs-etapas{grid-template-columns:1fr 1fr;column-gap:3rem}}
+/* Cartão de unidade só com tipografia */
+.hs-u{padding:1.4rem 1.4rem 1.2rem;border:1px solid rgba(31,42,60,.08);box-shadow:none;gap:.5rem}
+.hs-u .n{align-items:flex-start}
+.hs-u .n b{font-weight:500;font-size:2.8rem;line-height:.9;color:var(--navy);letter-spacing:.01em}
+.hs-u p{font-size:.86rem;line-height:1.5;padding-top:.6rem;border-top:1px solid rgba(31,42,60,.08)}
+.hs-u .bt{gap:.2rem 1.4rem;margin-top:.2rem}

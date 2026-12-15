@@ -177,7 +177,7 @@
     L.forEach(u => (by[u.andar] = by[u.andar] || []).push(u));
     const andarNome = a => (D.andares && D.andares[a]) || (a == 1 ? "Térreo · garden" : a + "º andar");
     document.getElementById("unBox").innerHTML = L.length ? Object.keys(by).sort((a,b) => a-b).map(a => `<div class="hs-floor"><h4>${andarNome(a)}</h4><div class="hs-units">${by[a].map(u => `
-      <div class="hs-u">${fotosDe(D,u).length ? `<button type="button" class="th" data-ft="${u.un}"><img src="${fotosDe(D,u)[0][0]}" alt="" loading="lazy"><span>${fotosDe(D,u).length} ${fotosDe(D,u).length > 1 ? "imagens" : "imagem"}</span></button>` : ""}<div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">Decorado</i>` : `<i>Disponível</i>`}</div>
+      <div class="hs-u"><div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">Decorado</i>` : `<i>Disponível</i>`}</div>
       <p>${esc(u.tipo)}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + u.suites + (u.suites > 1 ? " suítes" : " suíte")} · ${numFmt(u.priv.toFixed(2))} m² privativos${u.vagas ? " · " + u.vagas + (u.vagas > 1 ? " vagas" : " vaga") : ""}</p>
       <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">Ver fotos e planta</button>` : ""}<button type="button" data-un="${u.un}">Pedir valor desta unidade</button></div></div>`).join("")}</div></div>`).join("")
       : `<p class="hs-lead">No momento todas as unidades deste empreendimento estão vendidas. Fale com ${isB ? first : "a equipe"} para entrar na lista de revenda.</p>`;
