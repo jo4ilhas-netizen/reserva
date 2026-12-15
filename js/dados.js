@@ -159,7 +159,7 @@ window.VIDEOS = {
   ],
   depo: [
     { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", file: "video/paulo-34-anos.mp4", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
-    { t: "Depoimento · Cliente", d: "Quem já mora conta como é", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.jpg" },
+    { t: "Depoimento · Elvis Bubans", d: "Comprador, de Misiones, Argentina", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.jpg" },
     { t: "Depoimento · Jessica Thomazoni", d: "Corretora parceira", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true },
     { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.jpg", vertical: true },
     { t: "Depoimento · Alfredo Martins", d: "VRM Imóveis, imobiliária parceira", file: "video/depo-alfredo.mp4", poster: "img/video/n-depo-alfredo.jpg", vertical: true, tag: "Parceiro" },
@@ -176,7 +176,7 @@ window.VIDEOS = {
     { t: "Garden 102", d: "Apresentado por Alfredo, corretor da VRM", file: "video/garden-102.mp4", poster: "img/video/n-garden-102.jpg", vertical: true, tag: "Parceiro" },
     { t: "O que te trouxe a Mariscal?", d: "Perguntamos para quem estava na areia", file: "video/praia-entrevista.mp4", poster: "img/video/n-praia-entrevista.jpg", vertical: true },
     { t: "Praia de Mariscal vista de drone", d: "150 m da porta até a areia", file: "video/mariscal-drone.mp4", vertical: true, poster: "img/video/v-drone.jpg" },
-    { t: "Depoimento · Cliente", d: "Quem já mora conta como é", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.jpg" },
+    { t: "Depoimento · Elvis Bubans", d: "Comprador, de Misiones, Argentina", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.jpg" },
     { t: "Para corretores", d: "O prédio apresentado em um minuto", file: "video/corretores.mp4", poster: "img/video/n-corretores.jpg", vertical: true }
   ],
   araucaria: [
