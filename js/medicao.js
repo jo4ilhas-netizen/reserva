@@ -45,13 +45,15 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1", meta: "2244777206
     }
   }
 
-  /* Eventos que importam para o comercial */
+  /* Eventos que importam para o comercial. Nos links de corretor (?n=Nome) o nome vai junto, para saber quem gera contato. */
+  const CORR = ((new URLSearchParams(location.search).get("n")) || "").trim().slice(0, 40) || "direto";
   window.rmTrack = function (name, data) {
     try {
+      data = Object.assign({ corretor: CORR }, data || {});
       if (window.gtag) gtag("event", name, data || {});
       if (window.clarity) clarity("event", name);
       if (window.fbq) {
-        if (name === "whatsapp") fbq("track", "Contact", { content_name: (data && data.pagina) || "" });
+        if (name === "whatsapp") fbq("track", "Contact", { content_name: data.pagina || "", content_category: data.corretor });
         else if (name === "ver_unidade") fbq("track", "ViewContent", { content_name: (data.empreendimento || "") + " " + (data.unidade || "") });
         else fbq("trackCustom", name, data || {});
       }
@@ -72,6 +74,10 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1", meta: "2244777206
     if (a) rmTrack("escolher_unidade", { destino: a.getAttribute("href") });
     const u = t.closest("[data-un]");
     if (u) rmTrack("ver_unidade", { unidade: u.dataset.un, empreendimento: pag() });
+    const tel = t.closest("a[href^='tel:']");
+    if (tel) rmTrack("ligar", { pagina: pag() });
+    const vc = t.closest("button");
+    if (vc && /contato|contacto|contact/i.test(vc.textContent) && /salvar|guardar|save/i.test(vc.textContent)) rmTrack("salvar_contato", { pagina: pag() });
     const yt = t.closest("a[href*='youtube.com/@']");
     if (yt) rmTrack("youtube", { canal: "ReservaMariscal" });
     const ig = t.closest("a[href*='instagram.com']");
