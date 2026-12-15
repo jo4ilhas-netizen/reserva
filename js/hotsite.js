@@ -173,16 +173,26 @@
         ${CAT[k] ? `<div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem"><a class="hs-wa" href="${CAT[k].pt}" target="_blank" rel="noopener" data-cat="${k}">Baixar o catálogo (PDF)</a>${CAT[k].es ? `<a class="hs-btn2" style="padding:.6rem 1.1rem" href="${CAT[k].es}" target="_blank" rel="noopener" data-cat="${k}-es">Catálogo en español</a>` : ""}</div>` : ""}
       </div></div>`;
 
-    const L = livres(k), by = {};
-    L.forEach(u => (by[u.andar] = by[u.andar] || []).push(u));
+    /* Espelho do prédio, como na página do empreendimento: toque numa unidade livre para ver o cartão dela */
+    const L = livres(k);
     const andarNome = a => (D.andares && D.andares[a]) || (a == 1 ? "Térreo · garden" : a + "º andar");
-    document.getElementById("unBox").innerHTML = L.length ? Object.keys(by).sort((a,b) => a-b).map(a => `<div class="hs-floor"><h4>${andarNome(a)}</h4><div class="hs-units">${by[a].map(u => `
-      <div class="hs-u"><div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">Decorado</i>` : `<i>Disponível</i>`}</div>
-      <p>${esc(u.tipo)}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + u.suites + (u.suites > 1 ? " suítes" : " suíte")} · ${numFmt(u.priv.toFixed(2))} m² privativos${u.vagas ? " · " + u.vagas + (u.vagas > 1 ? " vagas" : " vaga") : ""}</p>
-      <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">Ver fotos e planta</button>` : ""}<button type="button" data-un="${u.un}">Pedir valor desta unidade</button></div></div>`).join("")}</div></div>`).join("")
+    const cardU = u => `<div class="hs-u"><div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">Decorado</i>` : `<i>Disponível</i>`}</div>
+      <p>${/\d/.test(andarNome(u.andar)) ? esc(andarNome(u.andar)) + " · " : ""}${esc(u.tipo)}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + u.suites + (u.suites > 1 ? " suítes" : " suíte")} · ${numFmt(u.priv.toFixed(2))} m² privativos${u.vagas ? " · " + u.vagas + (u.vagas > 1 ? " vagas" : " vaga") : ""}</p>
+      <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">Ver fotos e planta</button>` : ""}<button type="button" data-un="${u.un}">Pedir valor desta unidade</button></div></div>`;
+    const andares = [...new Set(D.unidades.map(u => u.andar))].sort((a, b) => b - a);
+    const ST2 = { disponivel: "Disponível", decorado: "Decorado à venda", vendido: "Vendida", reservado: "Reservada" };
+    document.getElementById("unBox").innerHTML = L.length ? `<p class="hs-cnt"><b>${L.length}</b> de ${D.unidades.length} unidades disponíveis. Toque numa unidade clara para ver os detalhes.</p>
+      <div class="hs-esp"><div class="building">${andares.map(a => `<div class="floor"><div class="floor-label">${esc(andarNome(a))}</div><div class="units">${D.unidades.filter(u => u.andar === a).map(u => `<button type="button" class="unit ${u.status}" data-pick="${u.un}" ${u.status === "vendido" ? "disabled" : ""} aria-label="Unidade ${u.un}, ${ST2[u.status] || u.status}">${u.un}<small>${esc(/^\d/.test(u.tipo) ? u.tipo : u.tipo.split(" ")[0])}</small></button>`).join("")}</div></div>`).join("")}</div>
+      <div class="legend"><span><i style="background:#fff;border:1px solid var(--navy)"></i>Disponível</span><span><i style="background:var(--copper)"></i>Decorado à venda</span><span><i style="background:#d9d4cc"></i>Vendida</span></div>
+      <div id="unSel"></div></div>`
       : `<p class="hs-lead">No momento todas as unidades deste empreendimento estão vendidas. Fale com ${isB ? first : "a equipe"} para entrar na lista de revenda.</p>`;
-    document.querySelectorAll("#unBox [data-un]").forEach(x => x.onclick = () => wa(hi + "vi na sua página a unidade " + x.dataset.un + " do " + D.nome + ". Pode me mandar o valor e as condições?"));
-    document.querySelectorAll("#unBox [data-ft]").forEach(x => x.onclick = () => abrir(D, D.unidades.find(u => u.un === x.dataset.ft)));
+    const pick = un => { const u = D.unidades.find(x => x.un === un); if (!u || u.status === "vendido") return;
+      document.querySelectorAll("#unBox .unit").forEach(x => x.classList.toggle("sel", x.dataset.pick === un));
+      const s = document.getElementById("unSel"); s.innerHTML = cardU(u);
+      s.querySelector("[data-un]").onclick = () => wa(hi + "vi na sua página a unidade " + u.un + " do " + D.nome + ". Pode me mandar o valor e as condições?");
+      const f = s.querySelector("[data-ft]"); if (f) f.onclick = () => abrir(D, u); };
+    document.querySelectorAll("#unBox .unit").forEach(x => x.onclick = () => { pick(x.dataset.pick); if (mob) document.getElementById("unSel").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+    if (L.length) pick((L.find(u => u.status === "decorado") || L[0]).un);
     document.getElementById("tabWa").onclick = () => wa(hi + "pode me mandar a tabela atualizada do " + D.nome + "?");
 
     document.getElementById("galBox").innerHTML = `<div class="hs-gal">${D.galeria.map(g => `<figure><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`;
