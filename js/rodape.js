@@ -41,7 +41,7 @@
     <div class="wrap ft-legal">
       <p>${t.empresa} · ${t.cnpj} 40.059.576/0001-49</p>
       <p class="ft-aviso">${t.aviso}</p>
-      <p class="ft-copy">© ${new Date().getFullYear()} ${t.empresa}. ${t.dir} · <a href="politica-de-privacidade.html">${{pt:"Política de privacidade",es:"Política de privacidad",en:"Privacy policy"}[L()]}</a> · <a href="#" onclick="try{localStorage.removeItem('rm-consent')}catch(e){};location.reload();return false">${{pt:"Preferências de cookies",es:"Preferencias de cookies",en:"Cookie settings"}[L()]}</a></p>
+      <p class="ft-copy">© ${new Date().getFullYear()} ${t.empresa}. ${t.dir} · <a href="politica-de-privacidade.html">${{pt:"Política de privacidade",es:"Política de privacidad",en:"Privacy policy"}[L()]}</a> · <a href="#" onclick="try{localStorage.removeItem('rm-consent2')}catch(e){};location.reload();return false">${{pt:"Preferências de cookies",es:"Preferencias de cookies",en:"Cookie settings"}[L()]}</a></p>
     </div>`;
   }
   render();
