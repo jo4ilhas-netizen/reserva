@@ -26,6 +26,7 @@ window.EMPREENDIMENTOS = {
     galeria: [
       ["img/mariscal-cond/01-localizacao.jpg", "Rua Andaluzita", "A 150 metros da Praia de Mariscal"],
       ["img/mariscal-cond/02-fachada.jpg", "Fachada", "Tijolo aparente, vidro e jardim vertical"],
+      ["img/mariscal-cond/03-porta.jpg", "Porta de entrada", "Madeira e pedra na chegada"],
       ["img/mariscal-cond/04-hall.jpg", "Hall de entrada", "A chegada ao Reserva Mariscal"],
       ["img/mariscal-cond/05-hall-estar.jpg", "Hall", "Um estar para receber quem chega"],
       ["img/mariscal-cond/06-gourmet.jpg", "Espaço gourmet", "Aberto para o deck, no térreo"],
