@@ -157,3 +157,15 @@
 .hs-top .hs-lang button.on span{color:var(--navy-deep)}
 .hs-top.solid .hs-lang button.on span{color:#fff}
 @media (max-width:700px){.hs-top .hs-lang{font-size:.62rem}.hs-top .hs-lang button{padding:.3rem .45rem}}
+/* Página do corretor do Araucária: abertura sem bloco escuro, a foto se desfaz em areia */
+.hs-hero-araucaria{--vh:72svh;background:#EFE8DE;color:#364868}
+.hs-hero-araucaria video,.hs-hero-araucaria .poster{bottom:auto;height:var(--vh)}
+.hs-hero-araucaria::after{background:linear-gradient(180deg,rgba(12,18,28,.35) 0,rgba(12,18,28,0) 14%,rgba(239,232,222,0) calc(var(--vh) * .55),rgba(239,232,222,.88) calc(var(--vh) * .86),#EFE8DE var(--vh),#EFE8DE 100%)}
+.hs-hero-araucaria h1,.hs-hero-araucaria .hs-eye{text-shadow:none;color:#364868}
+.hs-hero-araucaria .hs-eye{color:#A35C2C}
+.hs-hero-araucaria h1 em{color:#A35C2C;text-shadow:none}
+.hs-hero-araucaria .hs-card{background:#F5F0EA;border-top:3px solid #A35C2C;border-radius:6px;box-shadow:0 30px 60px -34px rgba(54,72,104,.45)}
+@media (max-width:700px){
+  .hs-hero-araucaria{--vh:min(125vw,62svh)}
+  .hs-hero-araucaria::after{background:linear-gradient(180deg,rgba(12,18,28,.35) 0,rgba(12,18,28,0) 12%,rgba(239,232,222,0) calc(var(--vh) * .42),rgba(239,232,222,.92) calc(var(--vh) * .7),#EFE8DE var(--vh),#EFE8DE 100%)}
+}

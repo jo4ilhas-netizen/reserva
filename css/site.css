@@ -1141,3 +1141,7 @@ html.hv .hero .hero-content,html.hv .hero .hero-cap,html.hv .hero .hero-dots{opa
 .pt-cartao i{font-size:.78rem;margin-top:.35rem;padding-top:.35rem}
 .pt-vis{padding-bottom:2.4rem}
 @media (max-width:700px){.pt-cartao{width:58%;right:-.3rem}}
+/* Corretor: texto de apoio mais leve, como o corpo de texto das referências (sem serifa, menor, com mais ar) */
+.pt-lead{font-family:var(--sans);font-size:1rem;line-height:1.8;color:#6B6763;opacity:1;max-width:46ch;margin:0 0 2.4rem}
+.pt-list dd{font-size:.95rem;line-height:1.7;color:#4A5568}
+.pt-list div{padding:1.15rem 0}
