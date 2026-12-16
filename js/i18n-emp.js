@@ -18,7 +18,7 @@ const D = {
   "Térreo":["Planta baja","Ground floor"],"O salão gourmet":["El salón gourmet","The gourmet room"],
   "Mesa longa com banco estofado, ilha de madeira e cozinha com churrasqueira, aberta para o deck.":["Mesa larga con banco tapizado, isla de madera y cocina con parrilla, abierta al deck.","Long table with an upholstered bench, wooden island and a kitchen with barbecue, open to the deck."],
   "Deck e piscina":["Deck y piscina","Deck and pool"],"Do salão gourmet até a piscina, deck de madeira e parede de pedra.":["Del salón gourmet a la piscina, deck de madera y pared de piedra.","From the gourmet room to the pool, a wooden deck and a stone wall."],
-  "Áreas comuns":["Áreas comunes","Common areas"],"O salão de jogos":["La sala de juegos","The games room"],
+  "Áreas comuns":["Áreas comunes","Common areas"],"Decorado":["Decorado","Show unit"],"Os detalhes":["Los detalles","The details"],"Remos de madeira na parede da sala de jantar.":["Remos de madera en la pared del comedor.","Wooden oars on the dining room wall."],"Remos de madeira pendurados na parede da sala de jantar de um apartamento decorado":["Remos de madera colgados en la pared del comedor de un apartamento decorado","Wooden oars hanging on the dining room wall of a decorated apartment"],"O salão de jogos":["La sala de juegos","The games room"],
   "Mesa de sinuca e cozinha integrada, com mobiliário da 4 Elementos.":["Mesa de pool y cocina integrada, con mobiliario de 4 Elementos.","Pool table and open kitchen, furnished by 4 Elementos."],
   /* topo e menu */
   "Disponibilidade":["Disponibilidad","Availability"],"Fotos":["Fotos","Photos"],"Vídeos":["Videos","Videos"],"Localização":["Ubicación","Location"],
