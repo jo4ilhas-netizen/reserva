@@ -1145,3 +1145,7 @@ html.hv .hero .hero-content,html.hv .hero .hero-cap,html.hv .hero .hero-dots{opa
 .pt-lead{font-family:var(--sans);font-size:1rem;line-height:1.8;color:#6B6763;opacity:1;max-width:46ch;margin:0 0 2.4rem}
 .pt-list dd{font-size:.95rem;line-height:1.7;color:#4A5568}
 .pt-list div{padding:1.15rem 0}
+/* Corretor: convite para quem ainda não tem conta no DWV */
+.pt-novo{margin:.9rem 0 0;font-size:.85rem;color:#6B6763}
+.pt-novo a{color:#A35C2C;border-bottom:1px solid rgba(163,92,44,.35);padding-bottom:1px}
+@media (max-width:700px){.pt-links span{display:none}}
