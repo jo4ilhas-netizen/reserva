@@ -6,6 +6,20 @@
    ===================================================================== */
 (function(){
 const D = {
+  /* identidade do Reserva Mariscal e blocos Conheça também */
+  "Praia de Mariscal · Bombinhas":["Playa de Mariscal · Bombinhas","Mariscal Beach · Bombinhas"],
+  "Seu refúgio para chamar de lar, perto do mar.":["Tu refugio para llamar hogar, cerca del mar.","A place to call home, close to the sea."],
+  "Quatorze apartamentos a 150 metros do mar.":["Catorce apartamentos a 150 metros del mar.","Fourteen apartments 150 metres from the sea."],
+  "Da porta do prédio à areia, 2 minutos a pé.":["De la puerta del edificio a la arena, 2 minutos a pie.","From the front door to the sand, a 2-minute walk."],
+  "Entregue em 2023. Pronto para morar.":["Entregado en 2023. Listo para vivir.","Delivered in 2023. Ready to move in."],
+  "Conheça também":["Conozca también","Also discover"],
+  "O segundo prédio da Reserva Mariscal Empreendimentos, na Avenida Araucária, no Canto Grande. Em obra, com entrega em 2028.":["El segundo edificio de Reserva Mariscal Empreendimentos, en la Avenida Araucária, en Canto Grande. En obra, con entrega en 2028.","The second building by Reserva Mariscal Empreendimentos, on Avenida Araucária in Canto Grande. Under construction, delivery in 2028."],
+  "Ver o Reserva Araucária":["Ver el Reserva Araucária","See Reserva Araucária"],
+  "O primeiro prédio da Reserva Mariscal Empreendimentos, na Rua Andaluzita, a 150 metros da Praia de Mariscal. Entregue em 2023, pronto para morar.":["El primer edificio de Reserva Mariscal Empreendimentos, en la Rua Andaluzita, a 150 metros de la Playa de Mariscal. Entregado en 2023, listo para vivir.","The first building by Reserva Mariscal Empreendimentos, on Rua Andaluzita, 150 metres from Mariscal Beach. Delivered in 2023, ready to move in."],
+  "Ver o Reserva Mariscal":["Ver el Reserva Mariscal","See Reserva Mariscal"],
+  "Praia de Mariscal vista do alto":["Playa de Mariscal vista desde lo alto","Mariscal Beach from above"],
+  "Fachada do Reserva Araucária, no Canto Grande":["Fachada del Reserva Araucária, en Canto Grande","Reserva Araucária facade, in Canto Grande"],
+  "Fachada do Reserva Mariscal, na Praia de Mariscal":["Fachada del Reserva Mariscal, en la Playa de Mariscal","Reserva Mariscal facade, at Mariscal Beach"],
   /* ensaio por ambiente, galeria do Reserva Mariscal */
   "Seis ambientes do Reserva Mariscal fotografados como estão hoje, da cobertura 302 às áreas comuns. A cobertura foi decorada pelo escritório da arquiteta Fernanda Consoni e está à venda.":["Seis ambientes del Reserva Mariscal fotografiados tal como están hoy, del penthouse 302 a las áreas comunes. El penthouse fue decorado por el estudio de la arquitecta Fernanda Consoni y está a la venta.","Six spaces at Reserva Mariscal photographed as they are today, from penthouse 302 to the common areas. The penthouse was decorated by architect Fernanda Consoni's studio and is for sale."],
   "unidades no prédio":["unidades en el edificio","units in the building"],

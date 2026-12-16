@@ -1,0 +1,49 @@
+/* Reserva Mariscal com a identidade do guia de marca (George Varela, 2023).
+   Areia, marinho #364868, cobre #A35C2C e taupe #B0A6A2. Mesmo desenho da página do Araucária. */
+body[data-emp="mariscal"]{background:#F5F0EA}
+body[data-emp="mariscal"] main h2,body[data-emp="mariscal"] section h2{color:#364868}
+body[data-emp="mariscal"] .eyebrow{color:#A35C2C}
+body[data-emp="mariscal"] .loc{background:#E8E0D5;color:#364868}
+body[data-emp="mariscal"] .loc .eyebrow{color:#A35C2C!important}
+
+.rm-abre{position:relative;height:100svh;min-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#F5F0EA 0%,#EFE8DE 55%,#E6DDD0 100%);text-align:center;color:#364868}
+.rm-abre::before{content:"";position:absolute;inset:0;background:url(../img/logo-rm-simbolo.png) no-repeat 112% 120%/min(70vw,820px);opacity:.035;animation:rmBrisa 18s ease-in-out infinite alternate}
+@keyframes rmBrisa{from{transform:scale(1) translate(0,0)}to{transform:scale(1.04) translate(-1%,-.6%)}}
+.rm-abre-in{position:relative;z-index:1;padding:5rem 1.5rem 3rem;opacity:0;transform:translateY(14px);animation:rmSobe 1.6s .2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rmSobe{to{opacity:1;transform:none}}
+.rm-abre .crumb{font-size:.68rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#6B6763;margin-bottom:2.6rem}
+.rm-abre .crumb a{border-bottom:1px solid rgba(54,72,104,.25)}
+.rm-simb{width:84px;height:auto;display:block;margin:0 auto}
+.rm-abre h1{font-family:var(--serif);font-weight:500;color:#364868;font-size:clamp(2.8rem,6vw,4.6rem);line-height:1;margin:1.8rem 0 0;letter-spacing:.01em}
+.rm-lugar{font-size:.68rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#A35C2C;margin:1.1rem 0 0}
+.rm-frase{font-family:var(--serif);font-style:italic;font-weight:500;color:#6B6763;font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.35;max-width:24ch;margin:2.4rem auto 0}
+.rm-desce{position:absolute;left:50%;bottom:2.2rem;transform:translateX(-50%);z-index:1;width:1px;height:56px;background:rgba(54,72,104,.2);overflow:hidden}
+.rm-desce i{position:absolute;left:0;top:-30%;width:1px;height:30%;background:#A35C2C;animation:rmGota 2.4s ease-in-out infinite}
+@keyframes rmGota{to{top:100%}}
+
+.rm-mar{position:relative;min-height:86svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#E8E0D5}
+.rm-mar>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rm-mar-in{position:relative;z-index:1;background:rgba(245,240,234,.92);padding:3.2rem 2.6rem 2.8rem;max-width:520px;margin:0 1.2rem;text-align:center;box-shadow:0 40px 80px -50px rgba(54,72,104,.35)}
+.rm-mar .rm-simb,.rm-pausa .rm-simb{width:46px}
+.rm-mar .rm-frase{margin-top:1.6rem;max-width:none;color:#364868;font-size:clamp(1.45rem,2.4vw,1.95rem)}
+.rm-nota{font-size:.92rem;color:#6B6763;line-height:1.6;margin:1.4rem auto 0;max-width:36ch}
+
+.rm-pausa{padding:14vh 1.5rem;text-align:center;background:#F5F0EA}
+.rm-pausa .rm-frase{margin-top:1.6rem;max-width:30ch;color:#364868}
+
+@media (max-width:700px){.rm-abre{min-height:620px}.rm-simb{width:68px}.rm-mar{min-height:78svh}.rm-mar>img{object-position:30% 50%}.rm-mar-in{padding:2.6rem 1.6rem 2.2rem}}
+.ara-tag{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2;margin:0 0 .5rem}
+.rm-mar .rm-frase{max-width:20ch;margin-left:auto;margin-right:auto}
+/* faixa da praia: legenda menor, no canto de baixo, sem cobrir a foto */
+.rm-mar{align-items:flex-end;justify-content:flex-start}
+.rm-mar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,rgba(12,18,28,0),rgba(12,18,28,.55));pointer-events:none}
+.rm-mar-in{background:none;box-shadow:none;text-align:left;max-width:440px;margin:0 0 0 max(1.4rem,calc((100vw - 1200px)/2));padding:0 0 3.2rem}
+.rm-mar .rm-simb{display:none}
+.rm-mar .rm-frase{color:#fff;margin:0;max-width:22ch;font-size:clamp(1.3rem,2vw,1.7rem);text-shadow:0 1px 12px rgba(8,12,20,.35)}
+.rm-mar .rm-nota{color:rgba(255,255,255,.88);margin:.7rem 0 0;font-size:.86rem;max-width:42ch}
+.rm-mar-in{z-index:2}
+@media (max-width:700px){.rm-mar-in{padding:0 1.2rem 2.2rem 0}.rm-mar .rm-nota{font-size:.8rem}}
+.rm-mar{justify-content:flex-end}
+.rm-mar-in{text-align:right;margin:0 max(1.4rem,calc((100vw - 1200px)/2)) 0 0;padding:0 0 3rem}
+.rm-mar .rm-frase{margin-left:auto}
+@media (max-width:700px){.rm-mar-in{padding:0 0 2.2rem}}
