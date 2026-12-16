@@ -1149,3 +1149,15 @@ html.hv .hero .hero-content,html.hv .hero .hero-cap,html.hv .hero .hero-dots{opa
 .pt-novo{margin:.9rem 0 0;font-size:.85rem;color:#6B6763}
 .pt-novo a{color:#A35C2C;border-bottom:1px solid rgba(163,92,44,.35);padding-bottom:1px}
 @media (max-width:700px){.pt-links span{display:none}}
+/* Corretor: ações num bloco só, mesmo alinhamento e mesma linha fina entre elas */
+.blink{margin:.4rem 0 2rem}
+.blink-open.btn{text-decoration:none;color:#fff}
+.pt-acoes{display:flex;flex-direction:column;border-top:1px solid rgba(54,72,104,.16);max-width:30rem}
+.pt-acao{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.05rem 0;border:0;border-bottom:1px solid rgba(54,72,104,.16);background:none;font:inherit;text-align:left;color:#364868;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.pt-acao i{font-style:normal;color:#A35C2C;font-size:1rem;letter-spacing:0;transition:transform .3s}
+.pt-acao:hover i{transform:translateX(4px)}
+.pt-acao-novo span{display:flex;flex-direction:column;gap:.3rem}
+.pt-acao-novo small{font-size:.8rem;letter-spacing:0;text-transform:none;color:#6B6763}
+.pt-acao-novo b{font-weight:400;color:#A35C2C}
+@media (max-width:700px){.blink-open.btn{width:100%;justify-content:center}.pt-acoes{max-width:none}}
+.pt-acoes{max-width:none}

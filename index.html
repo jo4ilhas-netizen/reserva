@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=111">
+<link rel="stylesheet" href="css/site.css?v=112">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa o condomínio?","acceptedAnswer":{"@type":"Answer","text":"O valor muda conforme a unidade e o rateio de cada prédio. O comercial envia o demonstrativo mais recente do Reserva Mariscal e a estimativa do Reserva Araucária junto com a tabela."}},{"@type":"Question","name":"E o IPTU?","acceptedAnswer":{"@type":"Answer","text":"No Reserva Mariscal cada unidade tem matrícula própria, então o IPTU é individual. Informamos o valor do último carnê da unidade que você escolher."}},{"@type":"Question","name":"Posso alugar por temporada?","acceptedAnswer":{"@type":"Answer","text":"As regras de locação estão na convenção de cada condomínio. Enviamos o documento para você ler antes de decidir."}},{"@type":"Question","name":"Os prédios aceitam animais de estimação?","acceptedAnswer":{"@type":"Answer","text":"A convenção define as regras para pets. Pergunte ao comercial e mandamos o trecho que trata do assunto."}},{"@type":"Question","name":"Como funciona o pagamento na planta, no Reserva Araucária?","acceptedAnswer":{"@type":"Answer","text":"A condição é montada para cada compra, com entrada e parcelas ao longo da obra. A tabela é atualizada todo mês pelo CUB, o índice que acompanha o custo da construção em Santa Catarina. O comercial ou o seu corretor faz a simulação para a unidade escolhida."}},{"@type":"Question","name":"Qual o prazo de entrega e onde vejo o acabamento?","acceptedAnswer":{"@type":"Answer","text":"A entrega do Reserva Araucária está prevista para setembro de 2028, com a tolerância de 180 dias que a lei permite. O memorial descritivo, que lista cada acabamento, faz parte do registro da incorporação e enviamos a versão completa."}},{"@type":"Question","name":"Sou estrangeiro. Posso comprar?","acceptedAnswer":{"@type":"Answer","text":"Pode. É preciso ter CPF, que se pede no consulado do Brasil, e o dinheiro entra por remessa bancária registrada. A compra pode ser feita por procuração, sem estar aqui na assinatura. O aeroporto de Navegantes fica a cerca de 1h20 de carro e o de Florianópolis a cerca de 1h40."}},{"@type":"Question","name":"Quais custos tenho além do valor do imóvel?","acceptedAnswer":{"@type":"Answer","text":"O ITBI, imposto pago à prefeitura de Bombinhas, e as taxas de escritura e registro no cartório. Quem financia paga também a avaliação e as tarifas do banco. Na simulação, o comercial mostra esses valores para a sua unidade."}}]}</script>
 <script>(function(){var c=navigator.connection||{};if(!c.saveData&&!/(^|-)(2g|3g)$/.test(c.effectiveType||"")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("hv")})()</script>
 <link rel="preload" as="image" href="img/hero-mariscal-poster-m.jpg?v=5" media="(max-width:700px)">
@@ -413,7 +413,7 @@
         <div><dt data-i18n="pt3t">Visita com hora marcada</dt><dd data-i18n="pt3">Ao decorado no Mariscal e à obra do Araucária.</dd></div>
       </dl>
       <div class="blink" id="blink">
-        <button class="blink-open" type="button" id="blinkOpen">Gerar meu link agora</button>
+        <button class="blink-open btn btn-copper" type="button" id="blinkOpen">Gerar meu link agora</button>
         <form class="blink-form hidden" id="blinkForm" autocomplete="off">
           <label>Seu nome<input id="blinkNome" required maxlength="40" placeholder="Ex.: Ana Souza"></label>
           <label>Seu WhatsApp com DDD<input id="blinkFone" required inputmode="tel" placeholder="(47) 99999-9999"></label>
@@ -428,8 +428,11 @@
           <p class="blink-note">O link abre a sua página, com o seu nome, as unidades disponíveis, fotos, vídeo e mapa. Todo botão de WhatsApp da página chama você.</p>
         </div>
       </div>
-      <p class="pt-links"><button type="button" data-wa-partner data-i18n="ptB1">Quero ser parceiro</button><span aria-hidden="true">·</span><a href="https://app.dwvapp.com.br/developer-home?developerId=bf1626b4-1d78-496d-a52d-9e28dbf96567" target="_blank" rel="noopener" id="brokerArea" data-i18n="ptB2">Entrar na área do corretor</a></p>
-      <p class="pt-novo"><span data-i18n="ptB3a">Ainda não usa o DWV?</span> <a href="https://onelink.to/kszhn9" target="_blank" rel="noopener" data-i18n="ptB3">Crie sua conta grátis no aplicativo</a></p>
+      <nav class="pt-acoes" aria-label="Corretor parceiro">
+        <button type="button" class="pt-acao" data-wa-partner><span data-i18n="ptB1">Quero ser parceiro</span><i aria-hidden="true">→</i></button>
+        <a class="pt-acao" href="https://app.dwvapp.com.br/developer-home?developerId=bf1626b4-1d78-496d-a52d-9e28dbf96567" target="_blank" rel="noopener" id="brokerArea"><span data-i18n="ptB2">Entrar na área do corretor</span><i aria-hidden="true">→</i></a>
+        <a class="pt-acao pt-acao-novo" href="https://onelink.to/kszhn9" target="_blank" rel="noopener"><span><small data-i18n="ptB3a">Ainda não usa o DWV?</small><b data-i18n="ptB3">Crie sua conta grátis no aplicativo</b></span><i aria-hidden="true">→</i></a>
+      </nav>
     </div>
   </div>
 </section>
