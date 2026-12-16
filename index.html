@@ -485,7 +485,7 @@ const CONFIG = {
   // Faixa "a partir de" por empreendimento (em R$). null = "Sob consulta".
   // Depois isso vem da planilha pública do Google.
   aPartirDe: { mariscal: null, araucaria: null },
-  areaCorretor: "#" // link da pasta/planilha do Drive compartilhada com corretores
+  areaCorretor: "https://app.dwvapp.com.br/developer-home?developerId=bf1626b4-1d78-496d-a52d-9e28dbf96567" // portal do corretor no DWV (login e senha do próprio DWV)
 };
 
 /* ============ i18n ============ */
@@ -657,7 +657,7 @@ document.getElementById("sendB").onclick=()=>{
 };
 document.querySelector("[data-wa-partner]").onclick=()=>waOpen(CONFIG.comercial.fone, tr("Olá! Sou corretor e quero ser parceiro da Reserva Mariscal.","¡Hola! Soy corredor y quiero ser asociado de Reserva Mariscal.","Hello! I am a broker and would like to partner with Reserva Mariscal."));
 document.getElementById("brokerArea").onclick=e=>{ if(CONFIG.areaCorretor && CONFIG.areaCorretor!=="#") return; e.preventDefault(); waOpen(CONFIG.comercial.fone, tr("Olá! Sou corretor e quero acessar a área do corretor da Reserva Mariscal.","¡Hola! Soy corredor y quiero acceder al área del corredor de Reserva Mariscal.","Hello! I am a broker and would like access to the Reserva Mariscal broker area.")); };
-if(CONFIG.areaCorretor && CONFIG.areaCorretor!=="#") document.getElementById("brokerArea").href = CONFIG.areaCorretor;
+if(CONFIG.areaCorretor && CONFIG.areaCorretor!=="#") { const b=document.getElementById("brokerArea"); b.href = CONFIG.areaCorretor; b.target="_blank"; b.rel="noopener"; }
 
 /* ============ Gerador do link do corretor ============ */
 (function(){
