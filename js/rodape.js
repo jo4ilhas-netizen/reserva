@@ -47,3 +47,12 @@
   render();
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
+
+/* Fotos: começa a baixar cerca de duas telas antes de a pessoa chegar nelas, sem mexer na qualidade */
+(function(){
+  if(!("IntersectionObserver" in window)) return;
+  var imgs=[].slice.call(document.querySelectorAll('img[loading="lazy"]'));
+  if(!imgs.length) return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.loading="eager"; io.unobserve(e.target); } });},{rootMargin:"200% 0px 200% 0px"});
+  imgs.forEach(function(i){io.observe(i)});
+})();
