@@ -152,10 +152,16 @@ body[data-emp="araucaria"] .ft nav a small,body[data-emp="araucaria"] .ft-legal,
 .gal-track figcaption b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.3}
 .gal-track figure{border-radius:6px}
 .e-status{border-radius:2px;font-size:.62rem;letter-spacing:.26em;padding:.6rem 1rem}
-/* Localização: foto da descida para a praia ao lado do mapa */
-.loc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.2rem;align-items:stretch;margin-top:2rem}
-.loc-grid iframe{margin-top:0;aspect-ratio:auto;height:100%;min-height:420px}
-.loc-foto{margin:0;display:flex;flex-direction:column}
-.loc-foto img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;cursor:zoom-in}
-.loc-foto figcaption{font-size:.82rem;opacity:.8;margin-top:.7rem;line-height:1.5}
-@media (max-width:900px){.loc-grid{grid-template-columns:1fr}.loc-grid iframe{aspect-ratio:4/3;height:auto;min-height:0}}
+/* Localização: foto da descida para a praia ao lado do mapa, mesma altura e mesmos cantos */
+.loc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.2rem;margin-top:2rem;height:clamp(420px,38vw,560px)}
+.loc-grid>*{height:100%;min-height:0}
+.loc-grid iframe{margin-top:0;aspect-ratio:auto;width:100%;border-radius:6px}
+.loc-foto{position:relative;margin:0;border-radius:6px;overflow:hidden}
+.loc-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;cursor:zoom-in}
+.loc-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;background:linear-gradient(180deg,rgba(12,18,28,0),rgba(12,18,28,.6));color:#fff;font-family:var(--serif);font-style:italic;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.35;pointer-events:none}
+@media (max-width:900px){
+  .loc-grid{grid-template-columns:1fr;height:auto}
+  .loc-grid>*{height:auto}
+  .loc-foto img{aspect-ratio:4/5;height:auto}
+  .loc-grid iframe{aspect-ratio:4/3;height:auto}
+}
