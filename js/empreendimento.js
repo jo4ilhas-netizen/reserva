@@ -94,6 +94,7 @@ panel.addEventListener("click",e=>{ const b=e.target.closest("[data-f]"); if(b) 
 lb.onclick=e=>{ if(e.target.closest(".prev")) return lbShow(lbSet,lbI-1); if(e.target.closest(".next")) return lbShow(lbSet,lbI+1); lb.classList.remove("open"); };
 document.addEventListener("keydown",e=>{ if(!lb.classList.contains("open")) return; if(e.key==="ArrowLeft") lbShow(lbSet,lbI-1); if(e.key==="ArrowRight") lbShow(lbSet,lbI+1); });
 $("#mapFrame").src = "https://maps.google.com/maps?q="+encodeURIComponent(E.mapa)+"&z=16&output=embed";
+document.querySelectorAll(".loc-foto img").forEach(i=>i.onclick=()=>lbShow([[i.currentSrc||i.src,"",i.closest("figure").querySelector("figcaption").textContent]],0));
 
 /* WhatsApp (mesma regra da página inicial) */
 const C = window.CONTATO;

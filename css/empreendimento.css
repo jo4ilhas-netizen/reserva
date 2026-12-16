@@ -152,3 +152,10 @@ body[data-emp="araucaria"] .ft nav a small,body[data-emp="araucaria"] .ft-legal,
 .gal-track figcaption b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.3}
 .gal-track figure{border-radius:6px}
 .e-status{border-radius:2px;font-size:.62rem;letter-spacing:.26em;padding:.6rem 1rem}
+/* Localização: foto da descida para a praia ao lado do mapa */
+.loc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.2rem;align-items:stretch;margin-top:2rem}
+.loc-grid iframe{margin-top:0;aspect-ratio:auto;height:100%;min-height:420px}
+.loc-foto{margin:0;display:flex;flex-direction:column}
+.loc-foto img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;cursor:zoom-in}
+.loc-foto figcaption{font-size:.82rem;opacity:.8;margin-top:.7rem;line-height:1.5}
+@media (max-width:900px){.loc-grid{grid-template-columns:1fr}.loc-grid iframe{aspect-ratio:4/3;height:auto;min-height:0}}
