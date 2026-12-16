@@ -1132,3 +1132,12 @@ html.hv .hero .hero-content,html.hv .hero .hero-cap,html.hv .hero .hero-dots{opa
 .pt-links span{color:#B0A6A2}
 @media (min-width:900px){.pt-grid{grid-template-columns:5fr 6fr;column-gap:5.5rem}}
 @media (max-width:700px){.pt-cartao{right:-.4rem;width:78%}.pt-links{flex-wrap:wrap}}
+/* cartão do corretor menor, no tamanho de um cartão de visita */
+.pt-cartao{width:min(236px,60%);aspect-ratio:1.75/1;padding:.9rem 1rem;right:-.8rem}
+.pt-cartao img{top:.8rem;right:.9rem;width:22px}
+.pt-cartao small{font-size:.5rem}
+.pt-cartao b{font-size:1.15rem;margin:.25rem 0 .1rem}
+.pt-cartao span{font-size:.62rem}
+.pt-cartao i{font-size:.78rem;margin-top:.35rem;padding-top:.35rem}
+.pt-vis{padding-bottom:2.4rem}
+@media (max-width:700px){.pt-cartao{width:58%;right:-.3rem}}
