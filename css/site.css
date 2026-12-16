@@ -1100,3 +1100,6 @@ html.hv .hero .hero-content,html.hv .hero .hero-cap,html.hv .hero .hero-dots{opa
 /* Capa: foto da família (3a da abertura) */
 .hero .hero-bg.hb-fam{background-position:50% 45%}
 @media (max-width:700px){.hero .hero-bg.hb-fam{background-position:58% 62%}}
+
+/* Celular: "Conhecer os empreendimentos" menor, para não cobrir rostos na foto da capa */
+@media (max-width:700px){.hero .hero-go{font-size:.56rem;letter-spacing:.2em;margin-top:1.4rem;padding-bottom:.45rem}}
