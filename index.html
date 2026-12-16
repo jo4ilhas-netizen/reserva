@@ -656,7 +656,8 @@ document.getElementById("sendB").onclick=()=>{
   waOpen(CONFIG.comercial.fone, baseMsg(pendingSubject) + tr(` Já sou atendido pelo corretor: ${n}.`,` Ya me atiende el corredor: ${n}.`,` I am already working with broker: ${n}.`));
 };
 document.querySelector("[data-wa-partner]").onclick=()=>waOpen(CONFIG.comercial.fone, tr("Olá! Sou corretor e quero ser parceiro da Reserva Mariscal.","¡Hola! Soy corredor y quiero ser asociado de Reserva Mariscal.","Hello! I am a broker and would like to partner with Reserva Mariscal."));
-document.getElementById("brokerArea").href = CONFIG.areaCorretor;
+document.getElementById("brokerArea").onclick=e=>{ if(CONFIG.areaCorretor && CONFIG.areaCorretor!=="#") return; e.preventDefault(); waOpen(CONFIG.comercial.fone, tr("Olá! Sou corretor e quero acessar a área do corretor da Reserva Mariscal.","¡Hola! Soy corredor y quiero acceder al área del corredor de Reserva Mariscal.","Hello! I am a broker and would like access to the Reserva Mariscal broker area.")); };
+if(CONFIG.areaCorretor && CONFIG.areaCorretor!=="#") document.getElementById("brokerArea").href = CONFIG.areaCorretor;
 
 /* ============ Gerador do link do corretor ============ */
 (function(){
