@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=114">
+<link rel="stylesheet" href="css/site.css?v=115">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa o condomínio?","acceptedAnswer":{"@type":"Answer","text":"O valor muda conforme a unidade e o rateio de cada prédio. O comercial envia o demonstrativo mais recente do Reserva Mariscal e a estimativa do Reserva Araucária junto com a tabela."}},{"@type":"Question","name":"E o IPTU?","acceptedAnswer":{"@type":"Answer","text":"No Reserva Mariscal cada unidade tem matrícula própria, então o IPTU é individual. Informamos o valor do último carnê da unidade que você escolher."}},{"@type":"Question","name":"Posso alugar por temporada?","acceptedAnswer":{"@type":"Answer","text":"As regras de locação estão na convenção de cada condomínio. Enviamos o documento para você ler antes de decidir."}},{"@type":"Question","name":"Os prédios aceitam animais de estimação?","acceptedAnswer":{"@type":"Answer","text":"A convenção define as regras para pets. Pergunte ao comercial e mandamos o trecho que trata do assunto."}},{"@type":"Question","name":"Como funciona o pagamento na planta, no Reserva Araucária?","acceptedAnswer":{"@type":"Answer","text":"A condição é montada para cada compra, com entrada e parcelas ao longo da obra. A tabela é atualizada todo mês pelo CUB, o índice que acompanha o custo da construção em Santa Catarina. O comercial ou o seu corretor faz a simulação para a unidade escolhida."}},{"@type":"Question","name":"Qual o prazo de entrega e onde vejo o acabamento?","acceptedAnswer":{"@type":"Answer","text":"A entrega do Reserva Araucária está prevista para setembro de 2028, com a tolerância de 180 dias que a lei permite. O memorial descritivo, que lista cada acabamento, faz parte do registro da incorporação e enviamos a versão completa."}},{"@type":"Question","name":"Sou estrangeiro. Posso comprar?","acceptedAnswer":{"@type":"Answer","text":"Pode. É preciso ter CPF, que se pede no consulado do Brasil, e o dinheiro entra por remessa bancária registrada. A compra pode ser feita por procuração, sem estar aqui na assinatura. O aeroporto de Navegantes fica a cerca de 1h20 de carro e o de Florianópolis a cerca de 1h40."}},{"@type":"Question","name":"Quais custos tenho além do valor do imóvel?","acceptedAnswer":{"@type":"Answer","text":"O ITBI, imposto pago à prefeitura de Bombinhas, e as taxas de escritura e registro no cartório. Quem financia paga também a avaliação e as tarifas do banco. Na simulação, o comercial mostra esses valores para a sua unidade."}}]}</script>
 <script>(function(){var c=navigator.connection||{};if(!c.saveData&&!/(^|-)(2g|3g)$/.test(c.effectiveType||"")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("hv")})()</script>
 <link rel="preload" as="image" href="img/hero-mariscal-poster-m.jpg?v=5" media="(max-width:700px)">
@@ -60,8 +60,8 @@
 
 <!-- HERO -->
 <section class="hero" id="top">
-  <div class="hero-bg on" role="img" aria-label="Península do Canto Grande ao pôr do sol, entre a baía e o mar aberto" data-cap="heroC1"><span class="sea sea-in" data-i18n="seaIn">Mar de Dentro</span><span class="sea sea-out" data-i18n="seaOut">Mar de Fora</span></div>
-  <div class="hero-bg hb-fam" role="img" aria-label="Paulo, Keline e Maria Vitória na borda da piscina do Reserva Mariscal" data-cap="heroC4" data-d="img/abertura-familia.jpg?v=2" data-m="img/abertura-familia-m.jpg?v=1"></div>
+  <div class="hero-bg hb-fam on" role="img" aria-label="Paulo, Keline e Maria Vitória na borda da piscina do Reserva Mariscal" data-cap="heroC4"></div>
+  <div class="hero-bg hb-pen" role="img" aria-label="Península do Canto Grande ao pôr do sol, entre a baía e o mar aberto" data-cap="heroC1" data-d="img/abertura-peninsula.jpg?v=4" data-m="img/abertura-peninsula-m.jpg?v=4"><span class="sea sea-in" data-i18n="seaIn">Mar de Dentro</span><span class="sea sea-out" data-i18n="seaOut">Mar de Fora</span></div>
   <video class="hero-vid" id="heroVid" muted playsinline preload="none" aria-hidden="true"></video>
   <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i></div>
   <p class="hero-cap" id="heroCap" data-i18n="heroC1"></p>
@@ -937,7 +937,7 @@ Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Ma
     hv.poster=mob?"img/hero-mariscal-poster-m.jpg?v=5":"img/hero-mariscal-poster.jpg?v=5"; hv.src=mob?"video/hero-mariscal-m.mp4?v=6":"video/hero-mariscal.mp4?v=6";
     hv.addEventListener("playing",()=>{ hv.classList.add("on"); hv.parentNode.classList.add("vid-on"); cap.dataset.i18n="heroC3"; cap.textContent=tr(PT.heroC3,ES.heroC3,EN.heroC3); },{once:true});
     /* A foto da capa fica fora enquanto o vídeo baixa; começa a vir 3 s antes do fim, para entrar pronta. */
-    const pre=()=>{ if(hv.duration && hv.currentTime>hv.duration-3){ hv.removeEventListener("timeupdate",pre); new Image().src=mob?"img/abertura-peninsula-m.jpg?v=4":"img/abertura-peninsula.jpg?v=4"; } };
+    const pre=()=>{ if(hv.duration && hv.currentTime>hv.duration-3){ hv.removeEventListener("timeupdate",pre); new Image().src=mob?"img/abertura-familia-m.jpg?v=1":"img/abertura-familia.jpg?v=2"; } };
     hv.addEventListener("timeupdate",pre);
     hv.addEventListener("ended",after,{once:true}); hv.addEventListener("error",after,{once:true});
     hv.play().catch(after);

@@ -1177,3 +1177,7 @@ html.hv .hero .hero-content,html.hv .hero .hero-cap,html.hv .hero .hero-dots{opa
 .pt-assin small{font-size:.85rem;color:#6B6763;margin-top:.15rem}
 .pt-limpo .pt-list{border-top:0}
 .pt-limpo .pt-list div:first-child{border-top:1px solid rgba(54,72,104,.12)}
+/* Abertura: depois do vídeo entra a família, depois a península */
+.hero .hero-bg.hb-fam:first-of-type{background-image:url(../img/abertura-familia.jpg?v=2);background-position:50% 45%}
+@media (max-width:700px){.hero .hero-bg.hb-fam:first-of-type{background-image:url(../img/abertura-familia-m.jpg?v=1);background-position:50% 45%}}
+html.hv .hero .hero-bg.hb-fam:first-of-type{background-image:none}
