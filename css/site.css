@@ -1096,3 +1096,7 @@ html.hv .hero .hero-content,html.hv .hero .hero-cap,html.hv .hero .hero-dots{opa
 :where(img[width][height]){height:auto}
 .hero .hero-cap:empty{display:none!important}
 @media (max-width:700px){.hero .hero-cap{max-width:86vw;width:max-content;font-size:8px;letter-spacing:.16em}}
+
+/* Capa: foto da família (3a da abertura) */
+.hero .hero-bg.hb-fam{background-position:50% 45%}
+@media (max-width:700px){.hero .hero-bg.hb-fam{background-position:58% 62%}}
