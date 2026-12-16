@@ -25,6 +25,11 @@ const D = {
   "Falar com o comercial":["Hablar con ventas","Talk to sales"],"Início":["Inicio","Home"],"Empreendimentos":["Emprendimientos","Residences"],
   "Pronto para morar":["Listo para vivir","Ready to move in"],"Em obras · entrega set/2028":["En obra · entrega sep/2028","Under construction · delivery Sep/2028"],
   "Entre dois mares, a três minutos da praia.":["Entre dos mares, a tres minutos de la playa.","Between two seas, three minutes from the beach."],
+  /* frases da marca Reserva Araucária */
+  "Eu sou o tempo vivo nas coisas quietas.":["Soy el tiempo vivo en las cosas quietas.","I am the time alive in quiet things."],
+  "Tenho raízes que não se veem, mas sustentam tudo o que virá.":["Tengo raíces que no se ven, pero sostienen todo lo que vendrá.","My roots are out of sight, yet they hold all that is to come."],
+  "Cresço em direção à luz, mesmo quando ela parece distante.":["Crezco hacia la luz, aun cuando parece lejana.","I grow toward the light, even when it seems far away."],
+  "A araucária dá nome ao prédio e à avenida. Árvore do sul do Brasil, cresce devagar e vive séculos.":["La araucaria da nombre al edificio y a la avenida. Árbol del sur de Brasil, crece despacio y vive siglos.","The araucaria gives its name to the building and the avenue. A tree of southern Brazil, it grows slowly and lives for centuries."],
   /* números */
   "até a areia":["hasta la arena","to the sand"],"unidades, apenas":["unidades, solamente","units only"],"apartamentos decorados":["departamentos decorados","decorated apartments"],"entregue":["entregado","delivered"],
   "mares, um de cada lado":["mares, uno a cada lado","seas, one on each side"],"a pé da praia":["a pie de la playa","walk to the beach"],"pavimentos, edifício boutique":["pisos, edificio boutique","floors, boutique building"],"entrega prevista":["entrega prevista","expected delivery"],
