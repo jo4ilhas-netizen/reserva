@@ -1187,3 +1187,5 @@ html.hv .hero .hero-bg.hb-fam:first-of-type{background-image:none}
 @media (max-width:700px){.why-hero .why-vid{inset:0 0 auto 0;height:auto;aspect-ratio:1200/1411}}
 /* Assinatura do mobiliário abaixo do nome da arquiteta, na frase dos decorados */
 .deco-quote cite .dq-m{margin-top:.5rem;color:rgba(255,255,255,.82)}
+/* Foto do salão gourmet no computador: alinhada pelo alto, a frase fica sobre a parede lisa e a planta logo abaixo da assinatura */
+@media (min-width:761px){.deco-quote img{object-position:50% 0%}}
