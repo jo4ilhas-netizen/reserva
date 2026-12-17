@@ -937,14 +937,14 @@ Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Ma
   if(useVid){
     hv.classList.add("on"); hv.parentNode.classList.add("vid-on");
     hv.poster=mob?"img/hero-mariscal-poster-m.jpg?v=5":"img/hero-mariscal-poster.jpg?v=5"; hv.src=mob?"video/hero-mariscal-m.mp4?v=6":"video/hero-mariscal.mp4?v=6";
-    hv.addEventListener("playing",()=>{ hv.classList.add("on"); hv.parentNode.classList.add("vid-on"); cap.dataset.i18n="heroC3"; cap.textContent=tr(PT.heroC3,ES.heroC3,EN.heroC3); },{once:true});
+    hv.addEventListener("playing",()=>{ if(heroDone){ hv.pause(); return; } hv.classList.add("on"); hv.parentNode.classList.add("vid-on"); cap.dataset.i18n="heroC3"; cap.textContent=tr(PT.heroC3,ES.heroC3,EN.heroC3); },{once:true});
     /* A foto da capa fica fora enquanto o vídeo baixa; começa a vir 3 s antes do fim, para entrar pronta. */
     const pre=()=>{ if(hv.duration && hv.currentTime>hv.duration-3){ hv.removeEventListener("timeupdate",pre); new Image().src=mob?"img/abertura-familia-m.jpg?v=1":"img/abertura-familia.jpg?v=2"; } };
     hv.addEventListener("timeupdate",pre);
     hv.addEventListener("ended",after,{once:true}); hv.addEventListener("error",after,{once:true});
     /* Se o vídeo não começa em 5 s ou para de carregar por mais de 2,5 s no meio, as fotos entram. A tela nunca fica parada num quadro. */
     const arm=ms=>{ clearTimeout(wd); wd=setTimeout(after,ms); };
-    hv.addEventListener("playing",()=>arm(((hv.duration||12)-hv.currentTime)*1000+4000));
+    hv.addEventListener("playing",()=>{ if(heroDone){ hv.pause(); return; } arm(((hv.duration||12)-hv.currentTime)*1000+4000); });
     hv.addEventListener("waiting",()=>{ if(hv.currentTime>0) arm(2500); }); hv.addEventListener("stalled",()=>{ if(hv.currentTime>0 && hv.readyState<3) arm(2500); });
     addEventListener("pageshow",e=>{ if(e.persisted && !heroDone && hv.paused) after(); });
     arm(5000);
