@@ -1185,3 +1185,5 @@ html.hv .hero .hero-bg.hb-fam:first-of-type{background-image:none}
 .why-hero .why-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
 .why-hero .why-vid.on{opacity:1}
 @media (max-width:700px){.why-hero .why-vid{inset:0 0 auto 0;height:auto;aspect-ratio:1200/1411}}
+/* Assinatura do mobiliário abaixo do nome da arquiteta, na frase dos decorados */
+.deco-quote cite .dq-m{margin-top:.5rem;color:rgba(255,255,255,.82)}
