@@ -930,7 +930,8 @@ Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Ma
   /* Vídeo de abertura (Mariscal de drone). Toca uma vez e depois as fotos seguem. Pula em conexão lenta ou economia de dados. */
   const hv=document.getElementById("heroVid"), cn=navigator.connection||{};
   const useVid=hv && !cn.saveData && !/(^|-)(2g|3g)$/.test(cn.effectiveType||"");
-  const after=()=>{ dispatchEvent(new Event("rm-hero-done")); cap.dataset.i18n=slides[0].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",ES[cap.dataset.i18n]||"",EN[cap.dataset.i18n]||"");
+  let heroDone=false, wd=null;
+  const after=()=>{ if(heroDone) return; heroDone=true; clearTimeout(wd); if(hv) try{hv.pause()}catch(e){} dispatchEvent(new Event("rm-hero-done")); cap.dataset.i18n=slides[0].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",ES[cap.dataset.i18n]||"",EN[cap.dataset.i18n]||"");
     /* A foto entra inteira por baixo, sem fade, e só o vídeo some por cima. Assim o fundo claro da página nunca aparece na troca. */
     slides[0].style.transition="none"; document.documentElement.classList.remove("hv"); void slides[0].offsetWidth; setTimeout(()=>{ slides[0].style.transition=""; },100); if(!hv) return; hv.classList.remove("on"); hv.parentNode.classList.remove("vid-on"); load(slides[1]); start(); };
   if(useVid){
@@ -941,6 +942,12 @@ Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Ma
     const pre=()=>{ if(hv.duration && hv.currentTime>hv.duration-3){ hv.removeEventListener("timeupdate",pre); new Image().src=mob?"img/abertura-familia-m.jpg?v=1":"img/abertura-familia.jpg?v=2"; } };
     hv.addEventListener("timeupdate",pre);
     hv.addEventListener("ended",after,{once:true}); hv.addEventListener("error",after,{once:true});
+    /* Se o vídeo não começa em 5 s ou para de carregar por mais de 2,5 s no meio, as fotos entram. A tela nunca fica parada num quadro. */
+    const arm=ms=>{ clearTimeout(wd); wd=setTimeout(after,ms); };
+    hv.addEventListener("playing",()=>arm(((hv.duration||12)-hv.currentTime)*1000+4000));
+    hv.addEventListener("waiting",()=>{ if(hv.currentTime>0) arm(2500); }); hv.addEventListener("stalled",()=>{ if(hv.currentTime>0 && hv.readyState<3) arm(2500); });
+    addEventListener("pageshow",e=>{ if(e.persisted && !heroDone && hv.paused) after(); });
+    arm(5000);
     hv.play().catch(after);
   } else addEventListener("load",()=>{ load(slides[1]); start(); });
   document.addEventListener("visibilitychange",()=>document.hidden?stop():start());
