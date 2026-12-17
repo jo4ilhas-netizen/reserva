@@ -74,7 +74,7 @@
   /* Abertura */
   h += `<section class="hs-hero hs-hero-${ONE || "geral"}">
     <img class="poster" src="${mob ? HERO.pm : HERO.pd}" alt="${HERO.alt}">
-    ${HERO.vd ? `<video id="hv" muted playsinline loop preload="none" poster="${mob ? HERO.pm : HERO.pd}" aria-hidden="true"></video>` : ""}
+    ${HERO.vd ? `<video id="hv" muted playsinline preload="none" poster="${mob ? HERO.pm : HERO.pd}" aria-hidden="true"></video>` : ""}
     <div class="hs-in">
       <div>
         <p class="hs-eye">${HERO.eye}</p>
@@ -321,6 +321,11 @@
   /* Vídeo de abertura em loop, só se a conexão permitir */
   const hv = document.getElementById("hv"), cn = navigator.connection || {};
   if (hv && !cn.saveData && !/(^|-)(2g|3g)$/.test(cn.effectiveType || "") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    /* Loop com emenda suave: no último segundo (carros descendo a estrada, península ao fundo) o vídeo some devagar e revela a foto da copa da árvore, que é o primeiro quadro. Ele recomeça por baixo dela, sem pulo. */
+    hv.style.transition = "opacity .9s ease";
+    hv.addEventListener("timeupdate", () => { if (hv.duration && hv.duration - hv.currentTime < 1) hv.style.opacity = 0; });
+    hv.addEventListener("ended", () => { hv.style.transition = "none"; hv.currentTime = 0; hv.play().catch(() => {}); });
+    hv.addEventListener("seeked", () => { if (hv.currentTime < 1) { hv.style.opacity = 1; requestAnimationFrame(() => requestAnimationFrame(() => { hv.style.transition = "opacity .9s ease"; })); } });
     hv.src = mob ? HERO.vm : HERO.vd; hv.play().catch(() => {});
   }
 
