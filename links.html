@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/img/icone-corretor-180.png"><link rel="manifest" href="/links.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Corretor">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/img/abertura-peninsula-m.jpg" media="(max-width:700px)">
+<link rel="preload" as="image" href="/img/links-peninsula-m.jpg" media="(max-width:700px)">
 <link rel="preload" as="image" href="/img/abertura-peninsula.jpg" media="(min-width:701px)">
 <style>
 :root{--navy:#34496A;--copper:#A35C2A;--taupe:#B1A8A3;--sand:#F5F0EA;--paper:#FBF9F6;--ink:#1A1E26;--muted:#6B6763;--line:rgba(31,42,60,.14);--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
@@ -27,17 +27,18 @@ header{position:absolute;inset:0 0 auto;z-index:3;padding:1.4rem 0;color:#fff}
 .brand img{width:38px;height:38px;background:#fff;border-radius:50%;padding:5px}
 .brand span{font-family:var(--serif);font-size:1.35rem;letter-spacing:.04em;line-height:1.1}
 .brand small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;opacity:.8;margin-top:2px}
-.hero{position:relative;height:min(78svh,720px);min-height:480px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 18% 88%,rgba(14,20,32,.5) 0%,rgba(14,20,32,0) 62%),linear-gradient(180deg,rgba(14,20,32,.42) 0%,rgba(14,20,32,0) 22%,rgba(14,20,32,.12) 40%,rgba(14,20,32,.8) 100%)}
-.hero .wrap{position:relative;z-index:2;padding-bottom:3.2rem}
+.hero{position:relative;overflow:hidden;background:var(--sand)}
+.hero img{width:100%;height:auto;aspect-ratio:2560/1494;max-height:88svh;object-fit:cover;object-position:50% 64%}
+.hero::after{content:"";position:absolute;inset:0 0 auto;height:9rem;background:linear-gradient(180deg,rgba(14,20,32,.38),rgba(14,20,32,0));pointer-events:none}
+.mar{position:absolute;z-index:2;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.86);text-shadow:0 0 14px rgba(10,20,35,.6),0 1px 3px rgba(10,20,35,.5);white-space:nowrap;pointer-events:none}
+.mar-in{left:6%;top:66%}.mar-out{right:5%;top:56%}
+.intro{background:var(--sand);padding:3rem 0 3.4rem}
+
 .eyebrow{font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--copper)}
-.hero .eyebrow{color:#F6D3B4}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.015em;margin-top:.8rem;max-width:13ch;text-shadow:0 2px 26px rgba(0,0,0,.5),0 0 2px rgba(0,0,0,.25)}
-h1 em{font-style:italic;color:#F2C9A6}
-.hero p.lead{margin-top:1.1rem;max-width:30rem;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.3rem,2.2vw,1.55rem);line-height:1.38;opacity:.96;text-shadow:0 1px 12px rgba(0,0,0,.35)}
-.cap{position:absolute;z-index:2;right:max(1.5rem,calc((100% - 1080px)/2));bottom:3.4rem;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.72);text-shadow:0 1px 8px rgba(0,0,0,.4)}
-.cap::before{content:"";display:inline-block;width:28px;height:1px;background:rgba(255,255,255,.55);vertical-align:middle;margin-right:.8rem}
+
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.015em;margin-top:.7rem;color:var(--navy)}
+h1 em{font-style:italic;color:var(--copper)}
+.intro p.lead{margin-top:1rem;max-width:34rem;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.3rem,2.2vw,1.55rem);line-height:1.4;color:#3d4250}
 section{padding:4.2rem 0 1rem}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
 h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4vw,2.9rem);line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-top:.5rem}
@@ -48,7 +49,7 @@ h2 em{font-style:italic;color:var(--copper)}
 .tab img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .tab:hover img{transform:scale(1.04)}
 .tab::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,32,0) 30%,rgba(14,20,32,.55) 58%,rgba(14,20,32,.86) 100%)}
-.tab small,.hero .eyebrow{text-shadow:0 1px 10px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.35)}
+.tab small{text-shadow:0 1px 10px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.35)}
 .tab div{position:absolute;z-index:2;left:1.5rem;right:1.5rem;bottom:1.5rem}
 .tab small{display:block;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:#F2C9A6;font-weight:500}
 .tab b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.05;margin-top:.45rem}
@@ -84,11 +85,24 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .how-g ol{margin:.8rem 0 0 1.1rem;font-size:.92rem;line-height:1.55;color:#3d4250}
 .how-g li+li{margin-top:.45rem}
 .how-g li::marker{color:var(--copper);font-family:var(--serif);font-weight:600}
+.save{padding-top:4.6rem}
+.sw{display:inline-flex;gap:.3rem;padding:.3rem;background:var(--sand);border-radius:999px;margin-bottom:1.8rem}
+.sw button{font:500 .66rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--navy);background:none;border:0;border-radius:999px;padding:.95rem 1.4rem;cursor:pointer;transition:background .4s var(--ease),color .4s var(--ease)}
+.sw button[aria-selected=true]{background:var(--navy);color:var(--sand)}
+.sw button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.save .sign{margin:0 0 1.6rem;padding:0;border:0}
+.save .how-g{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:0}
+.note{margin-top:1.4rem;font-size:.92rem;line-height:1.6;color:var(--muted);max-width:40rem}
+.note a{display:block;margin-top:.6rem;color:var(--copper);font-weight:500}
+.save .img-how{margin-top:1.6rem}
 @media (max-width:700px){
   .how-g{grid-template-columns:1fr;gap:.8rem}
   .wrap{width:calc(100% - 2.6rem)}
-  .hero{height:82svh;min-height:520px}
-  .cap{display:none}
+  .hero img{aspect-ratio:1440/1560;max-height:none;object-position:50% 50%}
+  .mar{display:none}
+  .intro{padding:2.2rem 0 2.6rem}
+  .sw{display:flex}.sw button{flex:1;padding:.95rem .6rem;letter-spacing:.18em}
+
   section{padding-top:3.2rem}
   .tabs{gap:.8rem}
   .tab{aspect-ratio:3/4.4}
@@ -111,8 +125,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <header><div class="wrap"><a class="brand" href="/"><img src="/img/logo-rm.png" alt=""><span>Reserva Mariscal<small>Empreendimentos</small></span></a></div></header>
 
 <div class="hero">
-  <picture><source media="(max-width:700px)" srcset="/img/abertura-peninsula-m.jpg"><img src="/img/abertura-peninsula.jpg" alt="Península de Bombinhas vista do alto, entre o mar de dentro e o mar de fora" width="2560" height="1494" fetchpriority="high"></picture>
-  <span class="cap">Bombinhas · Santa Catarina</span>
+  <picture><source media="(max-width:700px)" srcset="/img/links-peninsula-m.jpg" width="1440" height="1560"><img src="/img/abertura-peninsula.jpg" alt="Península de Bombinhas vista do alto, entre o mar de dentro e o mar de fora" width="2560" height="1494" fetchpriority="high"></picture>
+  <span class="mar mar-in">Mar de Dentro</span><span class="mar mar-out">Mar de Fora</span>
+</div>
+<div class="intro">
   <div class="wrap">
     <p class="eyebrow">Corretores parceiros</p>
     <h1>Canal do <em>corretor</em></h1>
@@ -124,7 +140,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
   <section aria-labelledby="t-tab">
     <div class="head">
-      <div><p class="eyebrow">Tabelas do mês</p><h2 id="t-tab">Disponibilidade <em>e valores</em></h2></div>
+      <div><p class="eyebrow">Disponibilidade e valores</p><h2 id="t-tab">A tabela <em>do mês</em></h2></div>
       <p class="note">Corrigidas pelo CUB/SC e atualizadas todo dia 10. O link é sempre o mesmo.</p>
     </div>
     <div class="tabs">
@@ -140,7 +156,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   </section>
 
   <section aria-labelledby="t-can">
-    <div class="head"><div><p class="eyebrow">Canais oficiais</p><h2 id="t-can">Fale <em>com a Reserva</em></h2></div></div>
+    <div class="head"><div><p class="eyebrow">Canais oficiais</p><h2 id="t-can">Fale com a <em>Reserva</em></h2></div></div>
     <nav class="links">
       <a href="https://wa.me/554797326550?text=Ol%C3%A1!%20Sou%20corretor%20parceiro%20da%20Reserva." target="_blank" rel="noopener">
         <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 11.7a8.3 8.3 0 0 1-12.3 7.3l-4.1 1.2 1.3-3.9a8.3 8.3 0 1 1 15.1-4.6Z"/><path d="M9.2 8.1c.3-.4.6-.5.9-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6a6 6 0 0 0 2.8 2.8l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3-.2.6-.5.9-.6.4-1.3.5-2 .3-2.3-.7-4.5-2.9-5.2-5.2-.2-.7-.1-1.4.3-2Z"/></svg></i>
@@ -161,12 +177,40 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </nav>
   </section>
 
-  <div class="sign"><img src="/img/icone-corretor-180.png" alt=""><div><p>Salve na tela do celular esta página e também o seu <em>hotsite</em>, a página com o seu nome no botão de WhatsApp que você envia aos clientes.</p><p class="sm">Esta página fica com o ícone marinho e abre as tabelas sempre na versão do mês. O hotsite fica com o ícone areia, como no site.</p>
-  <details class="how"><summary>Ver como salvar</summary><div class="how-g" id="howG">
-    <div data-os="ios"><b>iPhone, no Safari</b><ol><li>Toque em Compartilhar. Se não aparecer, toque nos três pontinhos ao lado do endereço</li><li>Toque em Adicionar à Tela de Início</li><li>Confira o nome e toque em Adicionar</li></ol></div>
-    <div data-os="android"><b>Android, no Chrome</b><ol><li>Toque nos três pontinhos no canto de cima</li><li>Toque em Adicionar à tela inicial. Em alguns aparelhos aparece como Instalar app</li><li>Toque em Adicionar</li></ol></div>
-  </div><a class="img-how" href="/img/passo-a-passo-salvar-celular.png" target="_blank" rel="noopener">Abrir o passo a passo em imagem →</a></details></div></div>
-  <script>(function(){var g=document.getElementById("howG"),a=g.querySelector("[data-os=android]");if(/Android/i.test(navigator.userAgent))g.insertBefore(a,g.firstChild)})()</script>
+  <section class="save" aria-labelledby="t-save">
+    <div class="head"><div><p class="eyebrow">Atalhos no celular</p><h2 id="t-save">Salve na <em>tela inicial</em></h2></div></div>
+    <div class="sw" role="tablist" aria-label="O que salvar">
+      <button role="tab" id="b-pag" aria-controls="p-pag" aria-selected="true">Esta página</button>
+      <button role="tab" id="b-hot" aria-controls="p-hot" aria-selected="false" tabindex="-1">Seu hotsite</button>
+    </div>
+
+    <div class="pane" id="p-pag" role="tabpanel" aria-labelledby="b-pag">
+      <div class="sign"><img src="/img/icone-corretor-180.png" alt=""><div><p>O Canal do corretor fica na tela com o <em>ícone marinho</em>.</p><p class="sm">Um toque e você tem as tabelas na versão do mês e o WhatsApp do comercial. Abra esta página no celular e siga os passos.</p></div></div>
+      <div class="how-g">
+        <div data-os="ios"><b>iPhone, no Safari</b><ol><li>Toque em Compartilhar. Se não aparecer, toque nos três pontinhos ao lado do endereço</li><li>Toque em Adicionar à Tela de Início</li><li>Confira o nome Reserva Corretor e toque em Adicionar</li></ol></div>
+        <div data-os="android"><b>Android, no Chrome</b><ol><li>Toque nos três pontinhos no canto de cima</li><li>Toque em Adicionar à tela inicial. Em alguns aparelhos aparece como Instalar app</li><li>Toque em Adicionar</li></ol></div>
+      </div>
+    </div>
+
+    <div class="pane" id="p-hot" role="tabpanel" aria-labelledby="b-hot" hidden>
+      <div class="sign"><img src="/img/icone-180.png" alt=""><div><p>O hotsite é o site da Reserva com o <em>seu nome</em> no botão de WhatsApp.</p><p class="sm">Você envia o link ao cliente e o contato chega direto em você. Salvo na tela, ele fica com o ícone areia, igual ao do site, e você abre e compartilha em segundos.</p></div></div>
+      <div class="how-g">
+        <div><b>Abra o seu link</b><ol><li>Abra o link do hotsite que o comercial enviou, o que tem o seu nome</li><li>Confira se o botão de WhatsApp mostra o seu nome</li></ol></div>
+        <div data-os="ios"><b>Salve no iPhone</b><ol><li>Com o hotsite aberto no Safari, toque em Compartilhar</li><li>Toque em Adicionar à Tela de Início e depois em Adicionar</li></ol></div>
+        <div data-os="android"><b>Salve no Android</b><ol><li>Com o hotsite aberto no Chrome, toque nos três pontinhos</li><li>Toque em Adicionar à tela inicial e depois em Adicionar</li></ol></div>
+        <div><b>Envie ao cliente</b><ol><li>Abra pelo ícone da tela</li><li>Toque em Compartilhar e escolha a conversa do cliente no WhatsApp</li></ol></div>
+      </div>
+      <p class="note">Salve sempre a partir do link com o seu nome. Aberto de outro jeito, o site mostra o WhatsApp do comercial. <a href="https://wa.me/554797326550?text=Ol%C3%A1%2C%20quero%20o%20link%20do%20meu%20hotsite%20da%20Reserva" target="_blank" rel="noopener">Ainda não tem o seu link? Peça ao comercial →</a></p>
+    </div>
+    <a class="img-how" href="/img/passo-a-passo-salvar-celular.png" target="_blank" rel="noopener">Ver o passo a passo em imagem →</a>
+  </section>
+  <script>(function(){
+    if(/Android/i.test(navigator.userAgent))document.querySelectorAll(".how-g").forEach(function(g){var a=g.querySelector("[data-os=android]"),i=g.querySelector("[data-os=ios]");if(a&&i)g.insertBefore(a,i)});
+    var bs=[].slice.call(document.querySelectorAll(".sw button"));
+    function pick(b){bs.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on})}
+    bs.forEach(function(b,k){b.addEventListener("click",function(){pick(b)});b.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=bs[(k+(e.key==="ArrowRight"?1:bs.length-1))%bs.length];pick(n);n.focus()}})});
+    if(location.hash==="#hotsite")pick(bs[1]);
+  })()</script>
 
 </main>
 
