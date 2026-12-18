@@ -1,0 +1,12 @@
+{
+  "name": "Reserva Mariscal Empreendimentos",
+  "short_name": "Reserva Mariscal",
+  "icons": [
+    { "src": "/img/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "background_color": "#F5F0EA",
+  "theme_color": "#F5F0EA",
+  "display": "browser"
+}
