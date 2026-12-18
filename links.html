@@ -11,7 +11,7 @@
 <link rel="icon" href="/img/icone-corretor-192.png">
 <link rel="apple-touch-icon" href="/img/icone-corretor-180.png"><link rel="manifest" href="/links.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Corretor">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/img/links-peninsula-m.jpg" media="(max-width:700px)">
 <link rel="preload" as="image" href="/img/abertura-peninsula.jpg" media="(min-width:701px)">
 <style>
@@ -118,6 +118,55 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .xtra em{grid-column:1;font-style:normal;font-size:.84rem;color:var(--muted);margin-top:.1rem}
 .xtra .arr{grid-column:2;grid-row:1/4;color:var(--copper);font-size:1.1rem;transition:transform .4s var(--ease)}
 .xtra a:hover .arr{transform:translateX(4px)}
+.cub{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 1.6rem;border-top:1px solid rgba(163,92,42,.45);border-bottom:1px solid var(--line)}
+.cub p{padding:1rem 1.2rem 1.05rem}
+.cub p+p{border-left:1px solid var(--line)}
+.cub small{display:block;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--copper)}
+.cub b{display:block;font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.15;color:var(--navy);margin-top:.2rem}
+.cub b:first-letter{text-transform:uppercase}
+.cub b span{font-size:.95rem;color:var(--muted)}
+.cub em{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:.1rem}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
+.mini a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.9rem;padding:.6rem .8rem;border:1px solid rgba(163,92,42,.4);border-radius:999px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--navy);text-align:center;line-height:1.3;transition:background .4s var(--ease)}
+.mini a:hover{background:var(--sand)}
+.mini svg{width:15px;height:15px;flex:none;color:var(--copper)}
+.esp{border:0;padding:0;margin:auto;width:min(760px,100%);max-height:min(92svh,900px);background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 30px 80px rgba(14,20,32,.28)}
+.esp::backdrop{background:rgba(14,20,32,.5)}
+.esp-in{padding:1.8rem 1.8rem 1.6rem;--ac:var(--copper);--tx:var(--navy);--bg:var(--sand);--hd:var(--serif)}
+.esp.ara{background:#F1EEE9}.esp.ara .esp-in{--ac:#A8683C;--tx:#4F5243;--bg:#E1DDD8;--hd:Lato,system-ui,sans-serif;font-family:Lato,system-ui,sans-serif}
+.esp-top{display:flex;align-items:center;gap:1rem}
+.esp-top img{width:46px;height:46px;object-fit:contain}
+.esp-top div{flex:1}
+.esp-top small,.esp-leg,.esp-fl{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--ac)}
+.esp-top h3{font-family:var(--hd);font-weight:500;font-size:1.9rem;line-height:1.1;color:var(--tx)}
+.esp.ara .esp-top h3{font-weight:400;letter-spacing:.04em;font-size:1.6rem}
+.esp-x{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:none;font-size:1.3rem;line-height:1;color:var(--tx);cursor:pointer}
+.esp-n{margin-top:1rem;font-size:.92rem;color:var(--muted)}
+.esp-n b{color:var(--tx);font-weight:600}
+.esp-leg{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:.9rem;letter-spacing:.18em}
+.esp-leg i{display:inline-block;border:1px solid transparent;width:.85rem;height:.85rem;border-radius:2px;vertical-align:-1px;margin-right:.45rem}
+.esp-g{display:grid;gap:.35rem;margin-top:1.3rem}
+.esp-r{display:grid;grid-template-columns:2.1rem repeat(var(--c),1fr);gap:.35rem;align-items:stretch}
+.esp-fl{display:grid;place-items:center;letter-spacing:.08em;color:var(--tx)}
+.esp-u{position:relative;min-height:2.9rem;border-radius:3px;font:600 .82rem/1 var(--sans);cursor:pointer;padding:0;border:1px solid transparent}
+.esp.ara .esp-u{font-family:Lato,system-ui,sans-serif;font-weight:700}
+.esp-u.D,.esp-u.DC,.k-d{background:#fff;border-color:var(--ac)!important;color:var(--tx)}
+.esp-u.V,.k-v{background:var(--bg);color:rgba(60,60,60,.42)}
+.k-dc{background:#fff;border-color:var(--ac)!important;box-shadow:inset 0 -3px 0 var(--tx)}
+.esp-u.DC{box-shadow:inset 0 -4px 0 var(--tx)}
+.esp-u.ce::after,.k-ce{content:"";position:absolute;top:.3rem;right:.3rem;width:.42rem;height:.42rem;border-radius:50%;background:var(--ac)}
+.esp-leg i.k-ce{position:static;width:.6rem;height:.6rem;border-radius:50%;border:0}
+.esp-u[aria-pressed=true]{outline:2px solid var(--tx);outline-offset:1px}
+.esp-u:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.esp-d{margin-top:1.2rem;min-height:5.6rem;background:var(--bg);border-radius:4px;padding:1rem 1.2rem}
+.esp-d p{font-size:.92rem;color:var(--muted)}
+.esp-d b{display:block;font-family:var(--hd);font-weight:500;font-size:1.35rem;color:var(--tx)}
+.esp.ara .esp-d b{font-weight:700;font-size:1.15rem}
+.esp-d .bt{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.esp-d .bt a{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;padding:.85rem 1.2rem;border-radius:999px;border:1px solid var(--ac);color:var(--tx)}
+.esp-d .bt a:first-child{background:var(--tx);border-color:var(--tx);color:#fff}
+.esp-f{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.1rem;font-size:.86rem}
+.esp-f a{color:var(--tx);border-bottom:1px solid var(--line);padding-bottom:.1rem}
 .tab .fact{display:block;font-style:normal;margin-top:.55rem;font-size:.78rem;line-height:1.45;color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.55)}
 @media (max-width:700px){
   .how-g{grid-template-columns:1fr;gap:.8rem}
@@ -135,6 +184,13 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .tab::after{background:linear-gradient(180deg,rgba(14,20,32,0) 8%,rgba(14,20,32,.62) 36%,rgba(14,20,32,.92) 100%)}
   .tab .fact{font-size:.68rem;margin-top:.4rem}
   .xtra a{padding:.8rem .8rem;column-gap:.4rem}.xtra b{font-size:1.1rem}.xtra em{display:none}.xtra small{font-size:.52rem;letter-spacing:.16em}
+  .cub p{padding:.8rem .6rem .85rem}.cub small{font-size:.5rem;letter-spacing:.16em}.cub b{font-size:1.12rem}.cub b span{font-size:.75rem}.cub em{font-size:.68rem}
+  .mini{grid-template-columns:1fr;gap:.45rem}.mini a{min-height:2.6rem;font-size:.52rem;letter-spacing:.14em;padding:.5rem}
+  .esp{max-height:100svh;height:100svh;max-width:100%;border-radius:0}
+  .esp-in{padding:1.2rem 1rem calc(1.4rem + env(safe-area-inset-bottom))}
+  .esp-top h3{font-size:1.5rem}.esp.ara .esp-top h3{font-size:1.3rem}
+  .esp-r{grid-template-columns:1.6rem repeat(var(--c),1fr);gap:.22rem}.esp-g{gap:.22rem}
+  .esp-u{min-height:2.7rem;font-size:.7rem}
   .tab{aspect-ratio:3/4.4}
   .tab div{left:1rem;right:1rem;bottom:1.1rem}
   .tab small{font-size:.54rem;letter-spacing:.2em}
@@ -171,20 +227,27 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   <section aria-labelledby="t-tab">
     <div class="head">
       <div><p class="eyebrow">Disponibilidade e valores</p><h2 id="t-tab">A tabela <em>do mês</em></h2></div>
-      <p class="note">Corrigidas pelo CUB/SC e atualizadas todo dia 10. O link é sempre o mesmo.</p>
+      <p class="note">Corrigidas pelo CUB/SC e atualizadas todo dia 3. O link é sempre o mesmo.</p>
+    </div>
+    <div class="cub" id="cub" hidden>
+      <p><small>Tabela de</small><b id="cMes"></b></p>
+      <p><small>CUB/SC do mês</small><b>R$ <span id="cCub" style="font-size:inherit;color:inherit"></span><span>/m²</span></b><em id="cVar"></em></p>
+      <p><small>Atualizada em</small><b id="cAt"></b><em id="cProx"></em></p>
     </div>
     <div class="tabs">
       <div class="col"><a class="tab" href="https://drive.google.com/file/d/1djjOVfCUfvSmbClYKSiKhiQajZ3pENbQ/view" target="_blank" rel="noopener">
         <img src="/img/mariscal-card.jpg" alt="Fachada do Reserva Mariscal" width="900" height="1125" loading="lazy">
         <div><small>Praia de Mariscal</small><b>Reserva Mariscal</b><em class="fact">Matrícula individualizada<br>Aceita financiamento bancário e consórcio</em><span>Abrir tabela <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
-        <nav class="xtra"><a href="https://drive.google.com/uc?export=download&amp;id=1dLytUh4PMiLIGlHsniEZ-gxkADZmWJcG" rel="noopener"><small>Apresentação</small><b>Baixar o PDF</b><span class="arr">↓</span></a><a href="https://drive.google.com/drive/folders/1grqfpUlERdaEhRQa8XatTUUTTcYH6iFL" target="_blank" rel="noopener"><small>Drive do corretor</small><b>Fotos, vídeos e plantas</b><span class="arr">→</span></a><a href="https://drive.google.com/file/d/19xhflcXl_PgAQ121W7lYjQizfxRzR-m_/view" target="_blank" rel="noopener"><small>Condição especial</small><b>Apartamento 203</b><span class="arr">→</span></a></nav>
+        <nav class="xtra"><a href="https://drive.google.com/uc?export=download&amp;id=1dLytUh4PMiLIGlHsniEZ-gxkADZmWJcG" rel="noopener"><small>Apresentação</small><b>Baixar o PDF</b><span class="arr">→</span></a><a href="#espelho" data-esp="mariscal"><small>Espelho de vendas</small><b>Unidades à venda</b><span class="arr">→</span></a><a href="https://drive.google.com/drive/folders/1grqfpUlERdaEhRQa8XatTUUTTcYH6iFL" target="_blank" rel="noopener"><small>Drive do corretor</small><b>Fotos, vídeos e plantas</b><span class="arr">→</span></a><a href="https://drive.google.com/file/d/19xhflcXl_PgAQ121W7lYjQizfxRzR-m_/view" target="_blank" rel="noopener"><small>Condição especial</small><b>Apartamento 203</b><span class="arr">→</span></a></nav>
+        <div class="mini"><a href="/video/condominio.mp4" download="Reserva Mariscal - Tour pelo condominio.mp4" data-share="Tour pelo Reserva Mariscal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.4 9.4v5.2l4.3-2.6Z"/></svg><span>Vídeo para WhatsApp</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Andaluzita%2C%20439%2C%20Mariscal%2C%20Bombinhas%20-%20SC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Como chegar</span></a></div>
       </div>
       <div class="col"><a class="tab" href="https://drive.google.com/file/d/1gbnuY4CfRJB6JFLbzMv8Nq6BqnkHK7I1/view" target="_blank" rel="noopener">
         <img src="/img/araucaria-fachada-card.jpg" alt="Perspectiva da fachada do Reserva Araucária" width="1040" height="1330" loading="lazy">
         <div><small>Canto Grande</small><b>Reserva Araucária</b><em class="fact">Incorporação registrada <span style="white-space:nowrap">R2-46.545</span><br>Patrimônio de afetação</em><span>Abrir tabela <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
-        <nav class="xtra"><a href="/docs/catalogo-reserva-araucaria.pdf" download="Reserva Araucaria - Apresentacao.pdf"><small>Apresentação atualizada</small><b>Baixar o PDF</b><span class="arr">↓</span></a><a href="https://drive.google.com/uc?export=download&amp;id=1koT3l7LXTEsfKTulgmMOVCrOIOcqhhr5" rel="noopener"><small>Book de lançamento</small><b>O conceito do projeto</b><span class="arr">↓</span></a><a href="https://drive.google.com/drive/folders/1FjLqk_CVjmSfQRXMAlpyUM8KDbW7yL_N" target="_blank" rel="noopener"><small>Drive do corretor</small><b>Imagens, plantas e obra</b><span class="arr">→</span></a><a href="https://drive.google.com/file/d/16395MJIMDw1-29-c4WOnCJ1r6uc27g44/view" target="_blank" rel="noopener"><small>Condição especial</small><b>Apartamento 301</b><span class="arr">→</span></a><a href="https://drive.google.com/file/d/1VsFuFdlFo7gZEw78lGGH6e8hyQrq6fgR/view" target="_blank" rel="noopener"><small>Espelho de vendas</small><b>Unidades e vagas</b><span class="arr">→</span></a></nav>
+        <nav class="xtra"><a href="/docs/catalogo-reserva-araucaria.pdf" download="Reserva Araucaria - Apresentacao.pdf"><small>Apresentação atualizada</small><b>Baixar o PDF</b><span class="arr">→</span></a><a href="https://drive.google.com/uc?export=download&amp;id=1koT3l7LXTEsfKTulgmMOVCrOIOcqhhr5" rel="noopener"><small>Book de lançamento</small><b>O conceito do projeto</b><span class="arr">→</span></a><a href="#espelho" data-esp="araucaria"><small>Espelho de vendas</small><b>Unidades à venda</b><span class="arr">→</span></a><a href="https://drive.google.com/drive/folders/1FjLqk_CVjmSfQRXMAlpyUM8KDbW7yL_N" target="_blank" rel="noopener"><small>Drive do corretor</small><b>Imagens, plantas e obra</b><span class="arr">→</span></a><a href="https://drive.google.com/file/d/16395MJIMDw1-29-c4WOnCJ1r6uc27g44/view" target="_blank" rel="noopener"><small>Condição especial</small><b>Apartamento 301</b><span class="arr">→</span></a></nav>
+        <div class="mini"><a href="/video/conheca-araucaria.mp4" download="Reserva Araucaria - Conheca.mp4" data-share="Conheça o Reserva Araucária"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.4 9.4v5.2l4.3-2.6Z"/></svg><span>Vídeo para WhatsApp</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Arauc%C3%A1ria%2C%20192%2C%20Canto%20Grande%2C%20Bombinhas%20-%20SC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Como chegar</span></a></div>
       </div>
     </div>
   </section>
@@ -258,8 +321,79 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 </main>
 
+<dialog class="esp" id="esp" aria-labelledby="espT">
+  <div class="esp-in">
+    <div class="esp-top"><img id="espL" src="" alt=""><div><small>Espelho de vendas</small><h3 id="espT"></h3></div><button class="esp-x" type="button" aria-label="Fechar">×</button></div>
+    <p class="esp-n" id="espN"></p>
+    <p class="esp-leg"><span><i class="k-d"></i>À venda</span><span><i class="k-v"></i>Vendido</span><span id="espLdc"><i class="k-dc"></i>Decorado à venda</span><span><i class="k-ce"></i>Condição especial</span></p>
+    <div class="esp-g" id="espG"></div>
+    <div class="esp-d" id="espD"><p>Toque em uma unidade para ver os detalhes.</p></div>
+    <p class="esp-f" id="espF"></p>
+  </div>
+</dialog>
+
+<script src="/js/corretor-mes.js"></script>
+<script>(function(){
+  var C=window.CORRETOR;if(!C)return;
+  var $=function(i){return document.getElementById(i)};
+  $("cMes").textContent=C.mes;$("cCub").textContent=C.cub;$("cVar").textContent=C.variacao?C.variacao+" no mês":"";$("cAt").textContent=C.atualizada;$("cProx").textContent="Próxima em "+C.proxima;$("cub").hidden=false;
+  var WA="554797326550";
+  var P={
+    mariscal:{nome:"Reserva Mariscal",logo:"/img/logo-rm-simbolo.png",ce:{"203":"https://drive.google.com/file/d/19xhflcXl_PgAQ121W7lYjQizfxRzR-m_/view"},
+      tab:"https://drive.google.com/file/d/1djjOVfCUfvSmbClYKSiKhiQajZ3pENbQ/view",
+      un:C.mariscal.map(function(u){return{n:u[0],t:u[1]+" · "+u[3].replace(/ Decorado$/,""),a:u[2],s:u[4]}})},
+    araucaria:{nome:"Reserva Araucária",logo:"/img/logos/araucaria-simbolo-cobre.png",ara:1,ce:{"301":"https://drive.google.com/file/d/16395MJIMDw1-29-c4WOnCJ1r6uc27g44/view"},
+      tab:"https://drive.google.com/file/d/1gbnuY4CfRJB6JFLbzMv8Nq6BqnkHK7I1/view",pdf:"https://drive.google.com/file/d/1VsFuFdlFo7gZEw78lGGH6e8hyQrq6fgR/view",
+      un:C.araucaria.map(function(u){return{n:u[0],t:["1 dormitório · flat","2 suítes","Cobertura"][u[1]],a:u[2],s:u[3]}})}
+  };
+  var dlg=$("esp"),cur;
+  function st(s){return s==="V"?"Vendido":s==="DC"?"Decorado, à venda":"À venda"}
+  function show(p,u,b){
+    [].forEach.call($("espG").querySelectorAll(".esp-u"),function(x){x.setAttribute("aria-pressed",x===b)});
+    var h="<b>Apto "+u.n+"</b><p>"+u.t+" · "+u.a+" m² privativos · "+st(u.s)+"</p>";
+    if(u.s!=="V"){h+="<div class='bt'><a target='_blank' rel='noopener' href='https://wa.me/"+WA+"?text="+encodeURIComponent("Olá! Sou corretor parceiro e quero consultar o apto "+u.n+" do "+p.nome+".")+"'>Consultar no WhatsApp</a>"+(p.ce[u.n]?"<a target='_blank' rel='noopener' href='"+p.ce[u.n]+"'>Condição especial</a>":"")+"</div>"}
+    $("espD").innerHTML=h;
+  }
+  function open(k){
+    var p=P[k];cur=p;dlg.className="esp"+(p.ara?" ara":"");
+    $("espT").textContent=p.nome;$("espL").src=p.logo;
+    var fl={},max=0,disp=0;
+    p.un.forEach(function(u){var f=u.n.slice(0,-2),c=+u.n.slice(-2);(fl[f]=fl[f]||[]).push(u);if(c>max)max=c;if(u.s!=="V")disp++});
+    $("espN").innerHTML="<b>"+disp+" à venda</b> de "+p.un.length+" unidades";
+    $("espLdc").hidden=!p.un.some(function(u){return u.s==="DC"});
+    var g=$("espG");g.innerHTML="";
+    Object.keys(fl).sort(function(a,b){return b-a}).forEach(function(f){
+      var r=document.createElement("div");r.className="esp-r";r.style.setProperty("--c",max);
+      r.innerHTML="<span class='esp-fl'>"+f+"º</span>";
+      fl[f].sort(function(a,b){return a.n-b.n}).forEach(function(u){
+        var b=document.createElement("button");b.type="button";b.className="esp-u "+u.s+(p.ce[u.n]?" ce":"");b.textContent=u.n;
+        b.style.gridColumn=(+u.n.slice(-2)+1);b.setAttribute("aria-label","Apto "+u.n+", "+st(u.s));b.setAttribute("aria-pressed","false");
+        b.addEventListener("click",function(){show(p,u,b)});r.appendChild(b)});
+      g.appendChild(r)});
+    $("espD").innerHTML="<p>Toque em uma unidade para ver os detalhes.</p>";
+    $("espF").innerHTML="<a target='_blank' rel='noopener' href='"+p.tab+"'>Valores na tabela de "+C.mesCurto+" →</a>"+(p.pdf?"<a target='_blank' rel='noopener' href='"+p.pdf+"'>Espelho com vagas em PDF →</a>":"");
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+  }
+  [].forEach.call(document.querySelectorAll("[data-esp]"),function(a){a.addEventListener("click",function(e){e.preventDefault();open(a.getAttribute("data-esp"))})});
+  dlg.querySelector(".esp-x").addEventListener("click",function(){dlg.close?dlg.close():dlg.removeAttribute("open")});
+  dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+  // Video: no celular abre o compartilhar direto (WhatsApp); sem isso, baixa o arquivo.
+  [].forEach.call(document.querySelectorAll("[data-share]"),function(a){
+    var file,lbl=a.querySelector("span"),orig=lbl.textContent;
+    if(!(navigator.canShare&&window.File))return;
+    try{if(!navigator.canShare({files:[new File([""],"v.mp4",{type:"video/mp4"})]}))return}catch(e){return}
+    a.addEventListener("click",function(e){
+      e.preventDefault();
+      if(file){navigator.share({files:[file],title:a.getAttribute("data-share")}).catch(function(){});return}
+      if(a.dataset.busy)return;a.dataset.busy=1;lbl.textContent="Preparando o vídeo…";
+      fetch(a.getAttribute("href")).then(function(r){return r.blob()}).then(function(b){file=new File([b],a.getAttribute("download"),{type:"video/mp4"});lbl.textContent="Toque para enviar"}).catch(function(){lbl.textContent=orig;location.href=a.getAttribute("href")}).then(function(){delete a.dataset.busy});
+    });
+  });
+})()</script>
+
 <footer><div class="wrap">
-  <p>Página dos corretores parceiros da Reserva Mariscal Empreendimentos, CNPJ 40.059.576/0001-49. Valores e disponibilidade sujeitos a alteração sem aviso. Imagens e perspectivas ilustrativas.</p>
+  <p>Página dos corretores parceiros da Reserva Mariscal Empreendimentos, CNPJ 40.059.576/0001-49. Imagens e perspectivas ilustrativas.</p>
+  <p>Tabelas, condições e espelho de vendas são para consulta do corretor parceiro e não devem ser repassados ao cliente final sem confirmar com o comercial. Valores e disponibilidade podem mudar sem aviso. A negociação só vale com proposta aprovada pela Reserva Mariscal Empreendimentos.</p>
   <p>Reserva Araucária com incorporação registrada sob o R2-46.545 e patrimônio de afetação. <a href="/politica-de-privacidade.html">Política de privacidade</a></p>
 </div></footer>
 
