@@ -122,9 +122,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .cub p{padding:1rem 1.2rem 1.05rem}
 .cub p+p{border-left:1px solid var(--line)}
 .cub small{display:block;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--copper)}
-.cub b{display:block;font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.15;color:var(--navy);margin-top:.2rem}
+.cub b{display:block;font-family:var(--sans);font-weight:500;font-size:1.2rem;line-height:1.25;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums;color:var(--navy);margin-top:.2rem}
 .cub b:first-letter{text-transform:uppercase}
-.cub b span{font-size:.95rem;color:var(--muted)}
+.cub b span{font-size:.8rem;color:var(--muted)}
 .cub em{display:block;font-style:normal;font-size:.8rem;color:var(--muted);margin-top:.1rem}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
 .mini a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.9rem;padding:.6rem .8rem;border:1px solid rgba(163,92,42,.4);border-radius:999px;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--navy);text-align:center;line-height:1.3;transition:background .4s var(--ease)}
@@ -160,7 +160,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .esp-u:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 .esp-d{margin-top:1.2rem;min-height:5.6rem;background:var(--bg);border-radius:4px;padding:1rem 1.2rem}
 .esp-d p{font-size:.92rem;color:var(--muted)}
-.esp-d b{display:block;font-family:var(--hd);font-weight:500;font-size:1.35rem;color:var(--tx)}
+.esp-d b{display:block;font-family:var(--sans);font-weight:500;font-size:1.15rem;color:var(--tx)}
 .esp.ara .esp-d b{font-weight:700;font-size:1.15rem}
 .esp-d .bt{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
 .esp-d .bt a{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;padding:.85rem 1.2rem;border-radius:999px;border:1px solid var(--ac);color:var(--tx)}
@@ -184,7 +184,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .tab::after{background:linear-gradient(180deg,rgba(14,20,32,0) 8%,rgba(14,20,32,.62) 36%,rgba(14,20,32,.92) 100%)}
   .tab .fact{font-size:.68rem;margin-top:.4rem}
   .xtra a{padding:.8rem .8rem;column-gap:.4rem}.xtra b{font-size:1.1rem}.xtra em{display:none}.xtra small{font-size:.52rem;letter-spacing:.16em}
-  .cub p{padding:.8rem .6rem .85rem}.cub small{font-size:.5rem;letter-spacing:.16em}.cub b{font-size:1.12rem}.cub b span{font-size:.75rem}.cub em{font-size:.68rem}
+  .cub p{padding:.8rem .6rem .85rem}.cub small{font-size:.5rem;letter-spacing:.16em}.cub b{font-size:.98rem}.cub b span{font-size:.7rem}.cub em{font-size:.68rem}
   .mini{grid-template-columns:1fr;gap:.45rem}.mini a{min-height:2.6rem;font-size:.52rem;letter-spacing:.14em;padding:.5rem}
   .esp{max-height:100svh;height:100svh;max-width:100%;border-radius:0}
   .esp-in{padding:1.2rem 1rem calc(1.4rem + env(safe-area-inset-bottom))}
@@ -231,7 +231,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="cub" id="cub" hidden>
       <p><small>Tabela de</small><b id="cMes"></b></p>
-      <p><small>CUB/SC do mês</small><b>R$ <span id="cCub" style="font-size:inherit;color:inherit"></span><span>/m²</span></b><em id="cVar"></em></p>
+      <p><small>CUB/SC do mês</small><b style="white-space:nowrap">R$ <span id="cCub" style="font-size:inherit;color:inherit"></span></b><em id="cVar"></em></p>
       <p><small>Atualizada em</small><b id="cAt"></b><em id="cProx"></em></p>
     </div>
     <div class="tabs">
@@ -240,14 +240,14 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         <div><small>Praia de Mariscal</small><b>Reserva Mariscal</b><em class="fact">Matrícula individualizada<br>Aceita financiamento bancário e consórcio</em><span>Abrir tabela <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
         <nav class="xtra"><a href="https://drive.google.com/uc?export=download&amp;id=1dLytUh4PMiLIGlHsniEZ-gxkADZmWJcG" rel="noopener"><small>Apresentação</small><b>Baixar o PDF</b><span class="arr">→</span></a><a href="#espelho" data-esp="mariscal"><small>Espelho de vendas</small><b>Unidades à venda</b><span class="arr">→</span></a><a href="https://drive.google.com/drive/folders/1grqfpUlERdaEhRQa8XatTUUTTcYH6iFL" target="_blank" rel="noopener"><small>Drive do corretor</small><b>Fotos, vídeos e plantas</b><span class="arr">→</span></a><a href="https://drive.google.com/file/d/19xhflcXl_PgAQ121W7lYjQizfxRzR-m_/view" target="_blank" rel="noopener"><small>Condição especial</small><b>Apartamento 203</b><span class="arr">→</span></a></nav>
-        <div class="mini"><a href="/video/condominio.mp4" download="Reserva Mariscal - Tour pelo condominio.mp4" data-share="Tour pelo Reserva Mariscal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.4 9.4v5.2l4.3-2.6Z"/></svg><span>Vídeo para WhatsApp</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Andaluzita%2C%20439%2C%20Mariscal%2C%20Bombinhas%20-%20SC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Como chegar</span></a></div>
+        <div class="mini"><a href="/video/mariscal-whatsapp.mp4" download="Reserva Mariscal.mp4" data-share="Reserva Mariscal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.4 9.4v5.2l4.3-2.6Z"/></svg><span>Vídeo para WhatsApp</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Andaluzita%2C%20439%2C%20Mariscal%2C%20Bombinhas%20-%20SC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Como chegar</span></a></div>
       </div>
       <div class="col"><a class="tab" href="https://drive.google.com/file/d/1gbnuY4CfRJB6JFLbzMv8Nq6BqnkHK7I1/view" target="_blank" rel="noopener">
         <img src="/img/araucaria-fachada-card.jpg" alt="Perspectiva da fachada do Reserva Araucária" width="1040" height="1330" loading="lazy">
         <div><small>Canto Grande</small><b>Reserva Araucária</b><em class="fact">Incorporação registrada <span style="white-space:nowrap">R2-46.545</span><br>Patrimônio de afetação</em><span>Abrir tabela <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
         <nav class="xtra"><a href="/docs/catalogo-reserva-araucaria.pdf" download="Reserva Araucaria - Apresentacao.pdf"><small>Apresentação atualizada</small><b>Baixar o PDF</b><span class="arr">→</span></a><a href="https://drive.google.com/uc?export=download&amp;id=1koT3l7LXTEsfKTulgmMOVCrOIOcqhhr5" rel="noopener"><small>Book de lançamento</small><b>O conceito do projeto</b><span class="arr">→</span></a><a href="#espelho" data-esp="araucaria"><small>Espelho de vendas</small><b>Unidades à venda</b><span class="arr">→</span></a><a href="https://drive.google.com/drive/folders/1FjLqk_CVjmSfQRXMAlpyUM8KDbW7yL_N" target="_blank" rel="noopener"><small>Drive do corretor</small><b>Imagens, plantas e obra</b><span class="arr">→</span></a><a href="https://drive.google.com/file/d/16395MJIMDw1-29-c4WOnCJ1r6uc27g44/view" target="_blank" rel="noopener"><small>Condição especial</small><b>Apartamento 301</b><span class="arr">→</span></a></nav>
-        <div class="mini"><a href="/video/conheca-araucaria.mp4" download="Reserva Araucaria - Conheca.mp4" data-share="Conheça o Reserva Araucária"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.4 9.4v5.2l4.3-2.6Z"/></svg><span>Vídeo para WhatsApp</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Arauc%C3%A1ria%2C%20192%2C%20Canto%20Grande%2C%20Bombinhas%20-%20SC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Como chegar</span></a></div>
+        <div class="mini"><a href="/video/araucaria-whatsapp.mp4" download="Reserva Araucaria.mp4" data-share="Reserva Araucária"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.4 9.4v5.2l4.3-2.6Z"/></svg><span>Vídeo para WhatsApp</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Arauc%C3%A1ria%2C%20192%2C%20Canto%20Grande%2C%20Bombinhas%20-%20SC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Como chegar</span></a></div>
       </div>
     </div>
   </section>
@@ -336,7 +336,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 <script>(function(){
   var C=window.CORRETOR;if(!C)return;
   var $=function(i){return document.getElementById(i)};
-  $("cMes").textContent=C.mes;$("cCub").textContent=C.cub;$("cVar").textContent=C.variacao?C.variacao+" no mês":"";$("cAt").textContent=C.atualizada;$("cProx").textContent="Próxima em "+C.proxima;$("cub").hidden=false;
+  $("cMes").textContent=C.mes;$("cCub").textContent=C.cub;$("cVar").textContent="por m²"+(C.variacao?", "+C.variacao+" no mês":"");$("cAt").textContent=C.atualizada;$("cProx").textContent="Próxima em "+C.proxima;$("cub").hidden=false;
   var WA="554797326550";
   var P={
     mariscal:{nome:"Reserva Mariscal",logo:"/img/logo-rm-simbolo.png",ce:{"203":"https://drive.google.com/file/d/19xhflcXl_PgAQ121W7lYjQizfxRzR-m_/view"},
