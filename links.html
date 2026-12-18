@@ -30,7 +30,7 @@ header{position:absolute;inset:0 0 auto;z-index:3;padding:1.4rem 0;color:#fff}
 .hero{position:relative;overflow:hidden;background:var(--sand)}
 .hero img{width:100%;height:auto;aspect-ratio:2560/1494;max-height:88svh;object-fit:cover;object-position:50% 64%}
 .hero::after{content:"";position:absolute;inset:0 0 auto;height:9rem;background:linear-gradient(180deg,rgba(14,20,32,.38),rgba(14,20,32,0));pointer-events:none}
-.mar{position:absolute;z-index:2;padding:.9rem 1.4rem;margin:-.9rem -1.4rem;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#fff;background:radial-gradient(closest-side,rgba(14,20,32,.34),rgba(14,20,32,.14) 60%,rgba(14,20,32,0));text-shadow:0 0 8px rgba(10,20,35,.75),0 1px 2px rgba(10,20,35,.6);white-space:nowrap;pointer-events:none}
+.mar{position:absolute;z-index:2;padding:.9rem 1.4rem;margin:-.9rem -1.4rem;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,240,232,.66);background:radial-gradient(closest-side,rgba(14,20,32,.2),rgba(14,20,32,.07) 60%,rgba(14,20,32,0));text-shadow:0 0 8px rgba(10,20,35,.5),0 1px 2px rgba(10,20,35,.35);white-space:nowrap;pointer-events:none}
 .mar-in,.mar-out{top:62%}.mar-in{left:7%}.mar-out{right:7%}
 .intro{background:var(--sand);padding:3rem 0 3.4rem}
 
@@ -94,12 +94,27 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .save .how-g{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:0}
 .note{margin-top:1.4rem;font-size:.92rem;line-height:1.6;color:var(--muted);max-width:40rem}
 .note a{display:block;margin-top:.6rem;color:var(--copper);font-weight:500}
-.save .img-how{margin-top:1.6rem}
+.save .img-how{margin-top:1.4rem}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem;background:var(--sand);border-radius:4px;padding:1.6rem}
+.mk label span{display:block;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--navy);margin-bottom:.45rem}
+.mk input,.mk select{width:100%;font:400 1rem/1.3 var(--sans);color:var(--ink);background:var(--paper);border:1px solid rgba(52,73,106,.22);border-radius:3px;padding:.85rem .9rem;-webkit-appearance:none;appearance:none}
+.mk select{background-image:linear-gradient(45deg,transparent 50%,#A35C2A 50%),linear-gradient(135deg,#A35C2A 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.mk input:focus,.mk select:focus{outline:none;border-color:var(--copper)}
+.mk button,.mk-bt button,.mk-bt a{font:500 .66rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;border-radius:999px;padding:1.05rem 1.6rem;cursor:pointer;text-align:center}
+.mk button{grid-column:1/-1;justify-self:start;background:var(--navy);color:var(--sand);border:0}
+.mk-err{grid-column:1/-1;font-size:.88rem;color:var(--copper)}
+.mk-out{margin-top:1.2rem;border:1px solid rgba(163,92,42,.4);border-radius:4px;padding:1.4rem 1.6rem}
+.mk-url{margin-top:.6rem;font-size:.92rem;color:var(--navy);word-break:break-all}
+.mk-bt{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.mk-bt button{background:var(--navy);color:var(--sand);border:0}
+.mk-bt a{border:1px solid rgba(52,73,106,.35);color:var(--navy)}
+.tab .fact{display:block;font-style:normal;margin-top:.55rem;font-size:.78rem;line-height:1.45;color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.55)}
 @media (max-width:700px){
   .how-g{grid-template-columns:1fr;gap:.8rem}
   .wrap{width:calc(100% - 2.6rem)}
   .hero img{aspect-ratio:1440/1560;max-height:none;object-position:50% 50%}
   .mar{display:none}
+  .mk{grid-template-columns:1fr;padding:1.2rem}
   .intro{padding:2.2rem 0 2.6rem}
   .sw{display:flex}.sw button{flex:1;padding:.95rem .6rem;letter-spacing:.18em}
 
@@ -146,11 +161,11 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <div class="tabs">
       <a class="tab" href="https://drive.google.com/file/d/1djjOVfCUfvSmbClYKSiKhiQajZ3pENbQ/view" target="_blank" rel="noopener">
         <img src="/img/mariscal-card.jpg" alt="Fachada do Reserva Mariscal" width="900" height="1125" loading="lazy">
-        <div><small>Praia de Mariscal</small><b>Reserva Mariscal</b><span>Abrir tabela <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div><small>Praia de Mariscal</small><b>Reserva Mariscal</b><em class="fact">Matrícula individualizada<br>Aceita financiamento bancário e consórcio</em><span>Abrir tabela <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
       <a class="tab" href="https://drive.google.com/file/d/1gbnuY4CfRJB6JFLbzMv8Nq6BqnkHK7I1/view" target="_blank" rel="noopener">
         <img src="/img/araucaria-fachada-card.jpg" alt="Perspectiva da fachada do Reserva Araucária" width="1040" height="1330" loading="lazy">
-        <div><small>Canto Grande</small><b>Reserva Araucária</b><span>Abrir tabela <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        <div><small>Canto Grande</small><b>Reserva Araucária</b><em class="fact">Incorporação registrada R2-46.545<br>Patrimônio de afetação</em><span>Abrir tabela <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
     </div>
   </section>
@@ -190,19 +205,26 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         <div data-os="ios"><b>iPhone, no Safari</b><ol><li>Toque em Compartilhar. Se não aparecer, toque nos três pontinhos ao lado do endereço</li><li>Toque em Adicionar à Tela de Início</li><li>Confira o nome Reserva Corretor e toque em Adicionar</li></ol></div>
         <div data-os="android"><b>Android, no Chrome</b><ol><li>Toque nos três pontinhos no canto de cima</li><li>Toque em Adicionar à tela inicial. Em alguns aparelhos aparece como Instalar app</li><li>Toque em Adicionar</li></ol></div>
       </div>
+      <a class="img-how" href="/img/passo-a-passo-salvar-celular.png" target="_blank" rel="noopener">Ver o passo a passo em imagem →</a>
     </div>
 
     <div class="pane" id="p-hot" role="tabpanel" aria-labelledby="b-hot" hidden>
-      <div class="sign"><img src="/img/icone-180.png" alt=""><div><p>O hotsite é o site da Reserva com o <em>seu nome</em> no botão de WhatsApp.</p><p class="sm">Você envia o link ao cliente e o contato chega direto em você. Salvo na tela, ele fica com o ícone areia, igual ao do site, e você abre e compartilha em segundos.</p></div></div>
-      <div class="how-g">
-        <div><b>Abra o seu link</b><ol><li>Abra o link do hotsite que o comercial enviou, o que tem o seu nome</li><li>Confira se o botão de WhatsApp mostra o seu nome</li></ol></div>
-        <div data-os="ios"><b>Salve no iPhone</b><ol><li>Com o hotsite aberto no Safari, toque em Compartilhar</li><li>Toque em Adicionar à Tela de Início e depois em Adicionar</li></ol></div>
-        <div data-os="android"><b>Salve no Android</b><ol><li>Com o hotsite aberto no Chrome, toque nos três pontinhos</li><li>Toque em Adicionar à tela inicial e depois em Adicionar</li></ol></div>
-        <div><b>Envie ao cliente</b><ol><li>Abra pelo ícone da tela</li><li>Toque em Compartilhar e escolha a conversa do cliente no WhatsApp</li></ol></div>
+      <div class="sign"><img src="/img/icone-180.png" alt=""><div><p>Crie o seu hotsite, o site da Reserva com o <em>seu nome</em> no botão de WhatsApp.</p><p class="sm">Preencha os campos e toque em Criar. O link fica pronto na hora para você enviar ao cliente, e o contato dele chega direto no seu WhatsApp.</p></div></div>
+      <form class="mk" id="mk" novalidate>
+        <label><span>Seu nome, como o cliente vai ver</span><input id="mkN" autocomplete="name" maxlength="40" placeholder="Nome e sobrenome" required></label>
+        <label><span>Seu WhatsApp com DDD</span><input id="mkF" inputmode="tel" autocomplete="tel-national" placeholder="47 99999 9999" required></label>
+        <label><span>CRECI</span><input id="mkC" maxlength="20" placeholder="Número do CRECI"></label>
+        <label><span>Empreendimento</span><select id="mkE"><option value="corretor">Os dois</option><option value="corretor-mariscal">Reserva Mariscal</option><option value="corretor-araucaria">Reserva Araucária</option></select></label>
+        <button type="submit">Criar meu hotsite</button>
+        <p class="mk-err" id="mkErr" role="alert" hidden>Confira o nome e o WhatsApp com DDD.</p>
+      </form>
+      <div class="mk-out" id="mkOut" hidden>
+        <p class="eyebrow">Seu hotsite</p>
+        <p class="mk-url" id="mkUrl"></p>
+        <div class="mk-bt"><button type="button" id="mkCopy">Copiar link</button><a id="mkOpen" href="#" target="_blank" rel="noopener">Abrir e conferir</a></div>
+        <p class="note">Envie esse link ao cliente pelo WhatsApp. Guarde ele com você, porque a página não grava os seus dados.</p>
       </div>
-      <p class="note">Salve sempre a partir do link com o seu nome. Aberto de outro jeito, o site mostra o WhatsApp do comercial. <a href="https://wa.me/554797326550?text=Ol%C3%A1%2C%20quero%20o%20link%20do%20meu%20hotsite%20da%20Reserva" target="_blank" rel="noopener">Ainda não tem o seu link? Peça ao comercial →</a></p>
     </div>
-    <a class="img-how" href="/img/passo-a-passo-salvar-celular.png" target="_blank" rel="noopener">Ver o passo a passo em imagem →</a>
   </section>
   <script>(function(){
     if(/Android/i.test(navigator.userAgent))document.querySelectorAll(".how-g").forEach(function(g){var a=g.querySelector("[data-os=android]"),i=g.querySelector("[data-os=ios]");if(a&&i)g.insertBefore(a,i)});
@@ -210,6 +232,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     function pick(b){bs.forEach(function(x){var on=x===b;x.setAttribute("aria-selected",on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute("aria-controls")).hidden=!on})}
     bs.forEach(function(b,k){b.addEventListener("click",function(){pick(b)});b.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=bs[(k+(e.key==="ArrowRight"?1:bs.length-1))%bs.length];pick(n);n.focus()}})});
     if(location.hash==="#hotsite")pick(bs[1]);
+    var mk=document.getElementById("mk"),out=document.getElementById("mkOut"),err=document.getElementById("mkErr"),url="";
+    mk.addEventListener("submit",function(e){e.preventDefault();var n=document.getElementById("mkN").value.trim().replace(/\s+/g," "),f=document.getElementById("mkF").value.replace(/\D/g,""),c=document.getElementById("mkC").value.trim(),p=document.getElementById("mkE").value;if(f.length===12||f.length===13){if(f.indexOf("55")!==0)f="55"+f}else if(f.length===10||f.length===11){f="55"+f}if(n.length<2||f.length<12||f.length>13){err.hidden=false;out.hidden=true;return}err.hidden=true;url="https://reservamariscal.com.br/"+p+"?n="+encodeURIComponent(n)+"&f="+f+(c?"&cr="+encodeURIComponent(c):"");document.getElementById("mkUrl").textContent=url;document.getElementById("mkOpen").href=url;out.hidden=false;out.scrollIntoView({behavior:"smooth",block:"nearest"})});
+    document.getElementById("mkCopy").addEventListener("click",function(){var b=this;function ok(){b.textContent="Link copiado";setTimeout(function(){b.textContent="Copiar link"},2200)}if(navigator.clipboard)navigator.clipboard.writeText(url).then(ok,function(){prompt("Copie o link",url)});else prompt("Copie o link",url)});
   })()</script>
 
 </main>
