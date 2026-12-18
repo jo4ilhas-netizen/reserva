@@ -1,0 +1,14 @@
+{
+  "name": "Reserva Mariscal · Corretores parceiros",
+  "short_name": "Reserva Corretor",
+  "start_url": "/links",
+  "scope": "/links",
+  "icons": [
+    { "src": "/img/icone-corretor-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icone-corretor-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/icone-corretor-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "background_color": "#FBF9F6",
+  "theme_color": "#FBF9F6",
+  "display": "browser"
+}
