@@ -10,7 +10,7 @@
       addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
       addEventListener("popstate",()=>{ if(m.classList.contains("open")) close(true); }); }
     const player=v.file
-      ?`<video src="${v.file}" controls autoplay playsinline></video>`
+      ?`<video src="${v.file}"${v.poster?` poster="${v.poster}"`:""} controls autoplay playsinline></video>`
       :`<iframe src="${src(v)}" allow="autoplay; fullscreen" allowfullscreen title="${v.t}"></iframe>`;
     const cta=v.wa?`<button class="btn vcta" data-wa="${v.wa}">${v.waT||"Falar com o comercial"}</button>`:"";
     /* Vídeo próprio: o cliente escolhe com ou sem som. Começa com som, porque ele clicou para assistir. */
