@@ -106,3 +106,40 @@
 }
 @media (prefers-reduced-motion:reduce){.u-strip img,.u-card img,.u-play i{transition:none}}
 .u-vendida .u-fim{display:none}
+
+/* Planta da unidade (Araucária): a imagem inteira, sem corte, sobre papel claro */
+.u-planta{padding:clamp(4.5rem,10vh,7rem) 0}
+.u-pl{margin:0;background:#FBF9F6;border-radius:6px;padding:clamp(1rem,3vw,2.6rem);text-align:center;cursor:zoom-in;box-shadow:0 30px 70px -60px rgba(54,72,104,.5)}
+.u-pl img{display:block;width:auto;max-width:100%;max-height:78svh;height:auto;margin:0 auto}
+.u-pl figcaption{font-size:.8rem;color:#6B6763;margin-top:1.1rem}
+
+/* Muitas unidades à venda: um cartão por tipologia, com o número de cada unidade */
+.u-grupos .u-card span{margin-bottom:.4rem}
+.u-nums{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 0}
+.u-nums a{display:inline-flex;align-items:center;justify-content:center;min-width:3.4rem;min-height:44px;padding:0 .8rem;border:1px solid rgba(54,72,104,.35);border-radius:99px;font-size:.9rem;letter-spacing:.04em;color:#364868;transition:background .3s,color .3s}
+.u-nums a:hover{background:#364868;color:#fff}
+
+/* Reserva Araucária: a identidade do próprio prédio (oliva, linho, cobre e Lato). Sem blocos escuros. */
+body[data-emp="araucaria"] .u-abre{background:radial-gradient(120% 90% at 20% 30%,#F4F1EC 0%,#EEEAE4 60%,#E7E2DB 100%);color:#4F5243}
+body[data-emp="araucaria"] .u-abre h1{color:#4F5243;font-weight:400;letter-spacing:-.01em;line-height:1.08;font-size:clamp(2.3rem,4.2vw,3.6rem)}
+body[data-emp="araucaria"] .u-abre h1 em{color:#6E705F}
+body[data-emp="araucaria"] .u-lugar{color:#86512D;font-weight:700}
+body[data-emp="araucaria"] .u-assina{font-family:"Lato","Jost Fallback Segoe",system-ui,sans-serif;font-size:1.05rem;color:#4F5243}
+body[data-emp="araucaria"] .u-texto,body[data-emp="araucaria"] .u-compra p,body[data-emp="araucaria"] .u-video p,body[data-emp="araucaria"] .u-fim p,body[data-emp="araucaria"] .u-card span{color:#5F6054}
+body[data-emp="araucaria"] .u-specs{border-color:rgba(79,82,67,.16)}
+body[data-emp="araucaria"] .u-specs b,body[data-emp="araucaria"] .u-dl dd,body[data-emp="araucaria"] .u-compra b,body[data-emp="araucaria"] .u-card b{font-family:"Lato","Jost Fallback Segoe",system-ui,sans-serif;color:#4F5243}
+body[data-emp="araucaria"] .u-specs b{font-size:1.45rem}
+body[data-emp="araucaria"] .u-dl dd{font-size:1.12rem}
+body[data-emp="araucaria"] .u-dl div{border-color:rgba(79,82,67,.16)}
+body[data-emp="araucaria"] .u-mais button,body[data-emp="araucaria"] .u-crumb a{color:#4F5243}
+body[data-emp="araucaria"] .u-st.disponivel{background:#E6EADB;color:#4F5243}
+body[data-emp="araucaria"] .u-ficha,body[data-emp="araucaria"] .u-outras{background:#E9E5DF}
+body[data-emp="araucaria"] .u-ficha h2,body[data-emp="araucaria"] .u-outras h2{font-style:normal}
+body[data-emp="araucaria"] .u-card small{color:#86512D}
+body[data-emp="araucaria"] .u-nums a{border-color:rgba(79,82,67,.35);color:#4F5243}
+body[data-emp="araucaria"] .u-nums a:hover{background:#4F5243;color:#fff}
+body[data-emp="araucaria"] .u-fim{color:#4F5243}
+body[data-emp="araucaria"] .u-fim .ara-simb{width:40px}
+body[data-emp="araucaria"] .u-pl{box-shadow:0 30px 70px -60px rgba(79,82,67,.5)}
+body[data-emp="araucaria"] .u-play i::after{border-left-color:#A5653A}
+body[data-emp="araucaria"] .ens-head h2,body[data-emp="araucaria"] .u-todas-h h2,body[data-emp="araucaria"] .u-video h2,body[data-emp="araucaria"] .u-fim h2{font-style:normal}

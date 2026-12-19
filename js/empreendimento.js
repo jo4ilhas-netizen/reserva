@@ -37,7 +37,7 @@ const andares = Object.keys(E.andares).map(Number).sort((a,b)=>b-a);
 $("#building").innerHTML = andares.map(a=>`<div class="floor"><div class="floor-label">${E.andares[a]}</div><div class="units">${
   U.filter(u=>u.andar===a).map(u=>`<button class="unit ${u.status}" data-un="${u.un}" aria-label="Unidade ${u.un}, ${ST[u.status]}">${u.un}<small>${u.tipo.split(" ")[0]}</small></button>`).join("")
 }</div></div>`).join("");
-$("#list tbody").innerHTML = U.map(u=>`<tr class="${u.status}" data-un="${u.un}"><td><b>${u.un}</b></td><td>${u.tipo}</td><td class="hide-m">${u.suites?u.suites+" suítes":"—"}</td><td>${fmt(u.priv)} m²</td><td class="hide-m">${u.vagas??"—"}</td><td><span class="st ${u.status}">${ST[u.status]}</span></td></tr>`).join("");
+$("#list tbody").innerHTML = U.map(u=>`<tr class="${u.status}" data-un="${u.un}"><td><b>${u.un}</b></td><td>${u.tipo}</td><td class="hide-m">${u.suites?u.suites+(u.suites>1?" suítes":" suíte"):"—"}</td><td>${fmt(u.priv)} m²</td><td class="hide-m">${u.vagas??"—"}</td><td><span class="st ${u.status}">${ST[u.status]}</span></td></tr>`).join("");
 
 let filtro="*";
 function applyFilter(){
@@ -69,7 +69,7 @@ function select(un){
     <h3>Unidade ${u.un}</h3><span class="st ${u.status}">${ST[u.status]}</span>
     <dl><div><dt>Privativa</dt><dd>${fmt(u.priv)} m²</dd></div><div><dt>Total</dt><dd>${fmt(u.total)} m²</dd></div>
     <div><dt>Suítes</dt><dd>${u.suites||"—"}</dd></div><div><dt>Vagas</dt><dd>${u.vagas??"—"}</dd></div></dl>
-    ${livre&&(E.paginas||{})[u.un]&&/^pt/.test(document.documentElement.lang)?`<a class="p-pg" href="${E.paginas[u.un]}">Ver a página completa da unidade</a>`:""}
+    ${livre&&(E.paginas||{})[u.un]?`<a class="p-pg" href="${E.paginas[u.un].replace(/\.html$/,{es:"-es.html",en:"-en.html"}[(document.documentElement.getAttribute("data-lang-force")||"")]||".html")}">Ver a página completa da unidade</a>`:""}
     ${livre ? `<button class="btn btn-copper" data-wa="unidade ${u.un} do ${E.nome}">Receber valor e condições</button>
                <button class="btn btn-line" data-wa="visita à unidade ${u.un} do ${E.nome}">Agendar visita</button>
                <p class="note">Valores e condições são enviados pelo WhatsApp, pelo comercial ou pelo seu corretor.</p>`

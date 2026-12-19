@@ -40,7 +40,7 @@ window.EMPREENDIMENTOS = {
     ],
     andares: { 1: "Garden", 2: "Tipo", 3: "Duplex" },
     // unidades com página própria (o painel do espelho mostra o link)
-    paginas: { "302": "cobertura-302-reserva-mariscal.html" },
+    paginas: { "302": "cobertura-302-reserva-mariscal.html", "304": "cobertura-304-reserva-mariscal.html", "203": "apartamento-203-reserva-mariscal.html", "102": "garden-102-reserva-mariscal.html" },
     unidades: [
       { un: "101", andar: 1, tipo: "Garden", suites: 3, priv: 140.00, total: 203.61, vagas: null, status: "vendido" },
       { un: "102", andar: 1, tipo: "Garden", suites: 3, priv: 151.00, total: 216.97, vagas: null, status: "disponivel" },
@@ -52,7 +52,7 @@ window.EMPREENDIMENTOS = {
       { un: "301", andar: 3, tipo: "Duplex", suites: 3, priv: 142.49, total: 206.12, vagas: 2, status: "vendido" },
       { un: "302", andar: 3, tipo: "Cobertura duplex", suites: 3, priv: 138.69, total: 216.69, vagas: 3, status: "decorado" },
       { un: "303", andar: 3, tipo: "Duplex", suites: 3, priv: 134.14, total: 211.16, vagas: 3, status: "vendido" },
-      { un: "304", andar: 3, tipo: "Duplex", suites: 2, priv: 87.62, total: 139.99, vagas: 2, status: "disponivel" },
+      { un: "304", andar: 3, tipo: "Cobertura duplex", suites: 2, priv: 87.62, total: 139.99, vagas: 2, status: "disponivel" },
       { un: "305", andar: 3, tipo: "Duplex", suites: 3, priv: 136.98, total: 199.43, vagas: 2, status: "vendido" },
       { un: "306", andar: 3, tipo: "Duplex", suites: 2, priv: 99.50, total: 154.09, vagas: 2, status: "vendido" },
       { un: "307", andar: 3, tipo: "Duplex", suites: 2, priv: 84.63, total: 136.36, vagas: 2, status: "vendido" }
@@ -95,6 +95,8 @@ window.EMPREENDIMENTOS = {
       ["img/araucaria/fachada-rua.jpg", "Avenida Araucária", "O prédio visto da rua"]
     ],
     andares: { 3: "3º andar", 4: "4º andar", 5: "5º andar", 6: "6º · coberturas e rooftop" },
+    // unidades com página própria (o painel do espelho mostra o link)
+    paginas: { "301": "apartamento-301-reserva-araucaria.html", "401": "apartamento-401-reserva-araucaria.html", "501": "apartamento-501-reserva-araucaria.html", "306": "apartamento-306-reserva-araucaria.html", "308": "flat-308-reserva-araucaria.html", "309": "flat-309-reserva-araucaria.html", "408": "flat-408-reserva-araucaria.html", "409": "flat-409-reserva-araucaria.html", "601": "cobertura-601-reserva-araucaria.html", "603": "cobertura-603-reserva-araucaria.html" },
     unidades: [
       { un: "301", andar: 3, tipo: "2 suítes", suites: 2, priv: 74.10, total: 119.20, vagas: 2, status: "disponivel" },
       { un: "302", andar: 3, tipo: "Flat", suites: 0, priv: 41.33, total: 41.33, vagas: 1, status: "vendido" },
@@ -123,9 +125,9 @@ window.EMPREENDIMENTOS = {
       { un: "507", andar: 5, tipo: "Flat", suites: 0, priv: 42.49, total: 42.49, vagas: 1, status: "vendido" },
       { un: "508", andar: 5, tipo: "Flat", suites: 0, priv: 42.55, total: 42.55, vagas: 1, status: "vendido" },
       { un: "509", andar: 5, tipo: "Flat", suites: 0, priv: 42.65, total: 42.65, vagas: 1, status: "vendido" },
-      { un: "601", andar: 6, tipo: "Cobertura", suites: null, priv: 107.89, total: 158.40, vagas: 2, status: "disponivel" },
+      { un: "601", andar: 6, tipo: "Cobertura", suites: 2, priv: 107.89, total: 158.40, vagas: 2, status: "disponivel" },
       { un: "602", andar: 6, tipo: "Cobertura", suites: null, priv: 51.58, total: 51.58, vagas: 1, status: "vendido" },
-      { un: "603", andar: 6, tipo: "Cobertura", suites: null, priv: 79.86, total: 79.90, vagas: 2, status: "disponivel" }
+      { un: "603", andar: 6, tipo: "Cobertura", suites: 1, priv: 79.86, total: 79.90, vagas: 2, status: "disponivel" }
     ],
     // imagens do DWV (perspectivas e plantas). Por tipologia, e por unidade quando a planta é específica.
     fotosTipo: (() => {

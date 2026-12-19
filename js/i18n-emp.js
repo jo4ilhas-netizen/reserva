@@ -67,6 +67,7 @@ const D = {
   "Disponível":["Disponible","Available"],"Decorado à venda":["Decorado a la venta","Decorated, for sale"],"Decorado · à venda":["Decorado · a la venta","Decorated · for sale"],"Vendido":["Vendido","Sold"],"Reservado":["Reservado","Reserved"],
   "Disponibilidade de dezembro/2026. Sujeita a alteração sem aviso.":["Disponibilidad de diciembre/2026. Sujeta a cambios sin aviso.","Availability as of December 2026. Subject to change without notice."],
   "Toque em uma unidade para ver os detalhes.":["Toca una unidad para ver los detalles.","Tap a unit to see the details."],
+  "Ver a página completa da unidade":["Ver la página completa de la unidad","See the full unit page"],
   "Receber valor e condições":["Recibir precio y condiciones","Get price and terms"],"Agendar visita":["Agendar visita","Book a visit"],
   "Valores e condições são enviados pelo WhatsApp, pelo comercial ou pelo seu corretor.":["Precios y condiciones se envían por WhatsApp, por ventas o por tu corredor.","Prices and terms are sent on WhatsApp by our sales team or your broker."],
   "Esta unidade já foi vendida. Veja as disponíveis no espelho ou fale com a gente.":["Esta unidad ya fue vendida. Mira las disponibles en el mapa o habla con nosotros.","This unit has been sold. See the available ones on the chart or talk to us."],
@@ -170,6 +171,7 @@ const D = {
 const R = [
   [/^Unidade (\w+)$/, ["Unidad $1","Unit $1"]],
   [/^(\d+) suítes$/, ["$1 suites","$1 suites"]],
+  [/^1 suíte$/, ["1 suite","1 suite"]],
   [/^de (\d+) unidades disponíveis$/, ["de $1 unidades disponibles","of $1 units available"]],
   [/^Reserva Mariscal Empreendimentos · Matrícula ([\d.]+) · Comercial (.+)$/, ["Reserva Mariscal Empreendimentos · Matrícula $1 · Ventas $2","Reserva Mariscal Empreendimentos · Property registration $1 · Sales $2"]],
   [/^Reserva Mariscal Empreendimentos · Registro de incorporação ([\w.-]+) · Comercial (.+)$/, ["Reserva Mariscal Empreendimentos · Registro de incorporación $1 · Ventas $2","Reserva Mariscal Empreendimentos · Development registration $1 · Sales $2"]],
