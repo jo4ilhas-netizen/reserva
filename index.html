@@ -14,10 +14,10 @@
 <meta name="geo.placename" content="Bombinhas">
 <link rel="canonical" href="https://reservamariscal.com.br/">
 <link rel="alternate" hreflang="pt-BR" href="https://reservamariscal.com.br/">
-<link rel="alternate" hreflang="es" href="https://reservamariscal.com.br/?lang=es">
-<link rel="alternate" hreflang="en" href="https://reservamariscal.com.br/?lang=en">
+<link rel="alternate" hreflang="es" href="https://reservamariscal.com.br/es.html">
+<link rel="alternate" hreflang="en" href="https://reservamariscal.com.br/en.html">
 <link rel="alternate" hreflang="x-default" href="https://reservamariscal.com.br/">
-<script>(function(){var q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();if(!/^(pt|es|en)$/.test(q))return;try{localStorage.setItem("rm-lang",q)}catch(e){}if(q!=="pt"){var c=document.querySelector("link[rel=canonical]");if(c)c.href=c.href.split("?")[0]+"?lang="+q}})();</script>
+<script src="js/idioma.js?v=1"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reserva Mariscal Empreendimentos">
 <meta property="og:locale" content="pt_BR">
@@ -615,7 +615,7 @@ const PT = {};
 document.querySelectorAll("[data-i18n]").forEach(el=>PT[el.dataset.i18n]=el.textContent);
 document.querySelectorAll("[data-i18n-html]").forEach(el=>PT[el.dataset.i18nHtml]=el.innerHTML);
 const _nl=(navigator.language||"").toLowerCase();
-let lang = store.get("rm-lang") || (_nl.startsWith("es") ? "es" : _nl.startsWith("pt") ? "pt" : _nl ? "en" : "pt");
+let lang = (window.RM_FORCED&&window.RM_FORCE) || store.get("rm-lang") || (_nl.startsWith("es") ? "es" : _nl.startsWith("pt") ? "pt" : _nl ? "en" : "pt");
 const tr=(pt,es,en)=>lang==="es"?es:lang==="en"?en:pt;
 function applyLang(l){
   lang=l; store.set("rm-lang",l); document.documentElement.lang = {es:"es",en:"en"}[l]||"pt-BR";
@@ -625,7 +625,7 @@ function applyLang(l){
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
   renderPrices(); setBrokerLabel(); updateNow();
 }
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{ if(window.RM_GO) return window.RM_GO(b.dataset.lang); applyLang(b.dataset.lang); });
 
 /* ============ Corretor pelo link (?c=apelido) ============ */
 const params = new URLSearchParams(location.search);

@@ -179,7 +179,7 @@ const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s
 const nl=(navigator.language||"").toLowerCase();
 const qlang=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
 if(/^(pt|es|en)$/.test(qlang)) store.set("rm-lang",qlang);
-const lang = store.get("rm-lang") || (nl.startsWith("es")?"es":nl.startsWith("pt")?"pt":nl?"en":"pt");
+const lang = (window.RM_FORCED&&window.RM_FORCE) || store.get("rm-lang") || (nl.startsWith("es")?"es":nl.startsWith("pt")?"pt":nl?"en":"pt");
 window.RM_LANG = lang;
 const k = lang==="es"?0:lang==="en"?1:-1;
 
@@ -205,7 +205,7 @@ function addSwitch(){
   const hs=document.querySelector(".hs-top"); const tools=hs||document.querySelector("header .tools"); if(!tools || tools.querySelector(".lang")) return;
   const box=document.createElement("div"); box.className="lang";
   box.innerHTML=["pt","es","en"].map(l=>`<button data-lang="${l}"${l===lang?' class="on"':""}><span>${l.toUpperCase()}</span></button>`).join("");
-  box.onclick=e=>{ const b=e.target.closest("button"); if(!b||b.dataset.lang===lang) return; store.set("rm-lang",b.dataset.lang); const u=new URL(location.href); if(u.searchParams.has("lang")){ u.searchParams.set("lang",b.dataset.lang); location.href=u.href; } else location.reload(); };
+  box.onclick=e=>{ const b=e.target.closest("button"); if(!b||b.dataset.lang===lang) return; if(window.RM_GO) return window.RM_GO(b.dataset.lang); store.set("rm-lang",b.dataset.lang); const u=new URL(location.href); if(u.searchParams.has("lang")){ u.searchParams.set("lang",b.dataset.lang); location.href=u.href; } else location.reload(); };
   if(hs){ box.classList.add("hs-lang"); const w=hs.querySelector(".hs-wa"); hs.insertBefore(box,w); } else tools.prepend(box);
 }
 document.addEventListener("DOMContentLoaded",()=>{
