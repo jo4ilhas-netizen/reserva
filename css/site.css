@@ -1224,3 +1224,41 @@ footer[data-topo] .ft-wm{cursor:pointer}
 .mnav-two a{font-family:var(--sans);font-size:.6rem!important;letter-spacing:.24em;text-transform:uppercase;color:#6B6660;padding:0!important;line-height:1.45}
 .mnav-two a:hover{color:#A35C2A}
 .mnav-foot{margin-top:1.8rem}
+/* palavra Menu sob o botao do topo e icones das redes no menu (dez/2026) */
+.burger{overflow:visible}
+.burger-t{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);font-style:normal;font-family:var(--sans);font-size:.5rem;letter-spacing:.24em;text-transform:uppercase;line-height:1;white-space:nowrap;padding-left:.24em;pointer-events:none}
+.mnav-social .mnav-ig{display:inline-flex;align-items:center;gap:.55rem}
+.mnav-ig svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.3;flex:none}
+.mnav-ig svg .f{fill:currentColor;stroke:none}
+/* acessibilidade: aba discreta na lateral e painel pequeno (dez/2026) */
+.a11y-btn{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:110;width:32px;height:44px;border:0;border-radius:22px 0 0 22px;background:#1F2A3C;color:#fff;display:grid;place-items:center;padding:0 0 0 5px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(28,38,56,.55);opacity:.9;transition:opacity .2s,width .2s}
+.a11y-btn:hover,.a11y-btn[aria-expanded=true]{opacity:1;width:36px}
+.a11y-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.a11y-btn svg circle{fill:currentColor;stroke:none}
+.a11y-pn{position:fixed;right:46px;top:50%;z-index:111;width:min(290px,calc(100vw - 60px));background:#F5F0EA;color:#1F2A3C;border-radius:16px;box-shadow:0 24px 50px -20px rgba(28,38,56,.45),0 0 0 1px rgba(28,38,56,.08);padding:14px 18px 14px;transform:translate(10px,-50%);opacity:0;transition:opacity .25s,transform .25s;font-family:var(--sans)}
+.a11y-pn.on{opacity:1;transform:translate(0,-50%)}
+.a11y-hd{display:flex;justify-content:space-between;align-items:center;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:#A35C2A;margin-bottom:.2rem}
+.a11y-x{border:0;background:none;font-size:1.5rem;line-height:1;color:#1F2A3C;padding:0 2px;cursor:pointer;font-weight:300}
+.a11y-sz{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem 0;border-bottom:1px solid rgba(28,38,56,.1)}
+.a11y-sz b,.a11y-row b{font-weight:400;font-size:.84rem;letter-spacing:.01em;line-height:1.3}
+.a11y-sz div{display:flex;flex:none;border:1px solid rgba(28,38,56,.2);border-radius:99px;overflow:hidden}
+.a11y-sz div button{border:0;background:none;padding:.32rem .62rem;font-family:var(--serif);font-size:.95rem;color:#1F2A3C;cursor:pointer;line-height:1.1}
+.a11y-sz div button[aria-pressed=true]{background:#1F2A3C;color:#fff}
+.a11y-row{display:flex;width:100%;justify-content:space-between;align-items:center;gap:.8rem;border:0;border-bottom:1px solid rgba(28,38,56,.1);background:none;padding:.7rem 0;text-align:left;color:#1F2A3C;cursor:pointer;font-family:var(--sans)}
+.a11y-row small{display:block;font-size:.68rem;color:#6B6763;margin-top:.15rem}
+.a11y-row i{flex:none;width:32px;height:18px;border-radius:99px;background:rgba(28,38,56,.2);position:relative;transition:background .2s}
+.a11y-row i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.a11y-row[aria-pressed=true] i{background:#A35C2A}
+.a11y-row[aria-pressed=true] i::after{transform:translateX(14px)}
+.a11y-row em{font-style:normal;font-size:1.3rem;line-height:1;color:#A35C2A}
+.a11y-rs{display:block;margin:.85rem 0 0;border:0;background:none;padding:0;font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:#6B6763;cursor:pointer}
+html:has(.mnav.open) .a11y-btn,html:has(#lb.open) .a11y-btn,html:has(.lightbox.open) .a11y-btn{display:none}
+#vlibras-access-wrapper{display:none!important}
+.a11y-lendo{outline:2px solid #A35C2A;outline-offset:4px;border-radius:2px}
+html.a11y-contraste{--muted:#34312D;--ink:#0D131B}
+html.a11y-contraste .mnav-two a,html.a11y-contraste .mnav-social .mnav-ig,html.a11y-contraste .a11y-row small{color:#34312D}
+html.a11y-contraste p a,html.a11y-contraste li a{text-decoration:underline;text-underline-offset:3px}
+html.a11y-calmo *,html.a11y-calmo *::before,html.a11y-calmo *::after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}
+/* modo escuro opcional do painel de acessibilidade: inverte as cores e devolve fotos e vídeos ao normal */
+html.a11y-escuro{filter:invert(1) hue-rotate(180deg);background:#fff}
+html.a11y-escuro :is(img,video,iframe,.a11y-foto){filter:invert(1) hue-rotate(180deg)!important}

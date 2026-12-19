@@ -19,7 +19,7 @@
   const here=location.pathname.split("/").pop()||"index.html";
   const tools=document.querySelector(".nav .tools, header .tools"); if(!tools) return;
   const btn=document.createElement("button"); btn.className="burger"; btn.setAttribute("aria-expanded","false");
-  btn.innerHTML='<span></span><span></span>'; tools.appendChild(btn);
+  btn.innerHTML='<span></span><span></span><i class="burger-t"></i>'; const lbl=()=>{ btn.querySelector(".burger-t").textContent=T[L()][0]; }; lbl(); tools.appendChild(btn);
   const ov=document.createElement("div"); ov.className="mnav"; ov.setAttribute("aria-hidden","true"); document.body.appendChild(ov);
   function render(){
     const l=L(), t=T[l];
@@ -35,7 +35,7 @@
       <nav class="mnav-list mnav-one">${prim.map((it,i)=>`<a href="${it[0]}" style="--d:${i*45}ms">${it[1]}</a>`).join("")}</nav>
       <nav class="mnav-list mnav-two">${sec.map((it,i)=>`<a href="${it[0]}" style="--d:${(prim.length+i)*35}ms">${it[1]}</a>`).join("")}</nav>
       <div class="mnav-foot"><button class="mnav-wa" data-wa>${t[2]}</button>
-      <div class="mnav-social"><a class="mnav-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener">Instagram</a><a class="mnav-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener">YouTube</a></div></div>`;
+      <div class="mnav-social"><a class="mnav-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" class="f"/></svg>Instagram</a><a class="mnav-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" class="f"/></svg>YouTube</a></div></div>`;
     const lang=document.querySelector(".nav .lang");
     if(lang){ const c=lang.cloneNode(true); c.classList.add("mnav-lang"); c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ const o=lang.querySelector(`[data-lang="${b.dataset.lang}"]`); o&&o.click(); })); (ov.querySelector(".mnav-langslot")||ov).appendChild(c); }
   }
@@ -44,5 +44,5 @@
   btn.onclick=()=>ov.classList.contains("open")?close():open();
   ov.addEventListener("click",e=>{ const a=e.target.closest(".mnav-list a, .mnav-home"); if(a&&a.getAttribute("href").startsWith("#")){ e.preventDefault(); close(); const s=document.querySelector(a.getAttribute("href")); history.replaceState(null,"",a.getAttribute("href")); requestAnimationFrame(()=>s&&s.scrollIntoView({behavior:"smooth"})); return; } if(e.target.closest(".mnav-x")||a||e.target.closest(".mnav-wa")) close(); });
   addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
-  new MutationObserver(()=>{ if(ov.classList.contains("open")) render(); }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  new MutationObserver(()=>{ lbl(); if(ov.classList.contains("open")) render(); }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
