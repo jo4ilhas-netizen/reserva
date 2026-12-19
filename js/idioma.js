@@ -26,7 +26,8 @@
   if(target!==(F||"pt")&&alt[target]){ location.replace(alt[target]+tail); return; }
   if(F) S.set("rm-lang",F);
   window.RM_FORCE=F||"pt";
-  window.RM_FORCED=!!F;
+  /* quem fica nesta página vê o idioma dela: robôs de busca (que usam navegador em inglês) leem o português e não uma tradução automática */
+  window.RM_FORCED=!!F||target===(F||"pt");
   /* troca de idioma pelo seletor: guarda a escolha e abre o endereço daquele idioma */
   window.RM_GO=function(l){ S.set("rm-lang",l); if(alt[l]) location.href=alt[l]+tail; };
   /* nas versões es/en, links para as outras páginas públicas seguem no mesmo idioma */
