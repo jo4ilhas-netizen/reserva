@@ -83,4 +83,19 @@
       "ogDescription": "From sunrise on Mariscal Beach to sunset over the Canto Grande bay, all on foot."
     }
   }
+,
+  "comprar-apartamento-mariscal": {
+    "es": {
+      "title": "Comprar departamento en la Playa de Mariscal, Bombinhas | Reserva Mariscal",
+      "description": "Departamentos listos en la Playa de Mariscal, Bombinhas, Brasil, a 150 m del mar. Decorados firmados por Fernanda Consoni, área de ocio amueblada por 4 Elementos y qué verificar antes de comprar.",
+      "ogTitle": "Departamentos en la Playa de Mariscal | Reserva Mariscal",
+      "ogDescription": "14 residencias listas a 150 metros de la playa, con decorados firmados y área de ocio amueblada por 4 Elementos."
+    },
+    "en": {
+      "title": "Buy an apartment on Mariscal Beach, Bombinhas | Reserva Mariscal",
+      "description": "Finished apartments on Mariscal Beach in Bombinhas, Brazil, 150 m from the sea. Show units signed by Fernanda Consoni, amenities furnished by 4 Elementos and what to check before you buy.",
+      "ogTitle": "Apartments on Mariscal Beach | Reserva Mariscal",
+      "ogDescription": "14 finished residences 150 metres from the beach, with signed show units and amenities furnished by 4 Elementos."
+    }
+  }
 }

@@ -9,7 +9,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $enc = New-Object System.Text.UTF8Encoding($false)
 $TXT = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'idiomas.json'), $enc) | ConvertFrom-Json
 $site = 'https://reservamariscal.com.br/'
-$pages = @('index','mariscal','araucaria','construtora','por-que-mariscal','um-dia-em-bombinhas')
+$pages = @('index','mariscal','araucaria','construtora','por-que-mariscal','um-dia-em-bombinhas','comprar-apartamento-mariscal')
 $names = $pages -join '|'
 
 function FileOf($b, $l) {
@@ -39,7 +39,7 @@ foreach ($b in $pages) {
     "<link rel=`"alternate`" hreflang=`"es`" href=`"$(UrlOf $b 'es')`">",
     "<link rel=`"alternate`" hreflang=`"en`" href=`"$(UrlOf $b 'en')`">",
     "<link rel=`"alternate`" hreflang=`"x-default`" href=`"$(UrlOf $b 'pt')`">",
-    "<script src=`"js/idioma.js?v=1`"></script>"
+    "<script src=`"js/idioma.js?v=2`"></script>"
   ) -join $nl
   $lines = $pt -split "\r?\n"
   $keep = $lines | Where-Object { $_ -notmatch '^<link rel="alternate" hreflang=' -and $_ -notmatch '^<script>\(function\(\)\{var q=\(new URLSearchParams\(location\.search\)\.get\("lang"\)' -and $_ -notmatch '^<script src="js/idioma\.js' }

@@ -6,6 +6,7 @@
     ["#empreendimentos",{pt:"Empreendimentos",es:"Proyectos",en:"Residences"}],
     ["#decorados",{pt:"Decorados",es:"Decorados",en:"Furnished units"}],
     ["por-que-mariscal.html",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],
+    ["comprar-apartamento-mariscal.html",{pt:"Comprar em Mariscal",es:"Comprar en Mariscal",en:"Buy in Mariscal"}],
     ["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}],
     ["#videos",{pt:"Vídeos",es:"Videos",en:"Videos"}],
     ["#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}],
@@ -26,7 +27,7 @@
     btn.setAttribute("aria-label",t[0]);
     let items, nPrim=5;
     if(home) items=HOME.map(([h,n])=>[h,n[l]]);
-    else { const pg=[...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]).slice(0,5); nPrim=pg.length; items=pg.concat([["index.html#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}[l]],["index.html",t[3]],["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}[l]]]); }
+    else { const pg=[...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]).slice(0,5); nPrim=pg.length; items=pg.concat([...(here.replace(/-(es|en)\.html$/,".html")!=="comprar-apartamento-mariscal.html"?[["comprar-apartamento-mariscal.html",{pt:"Comprar em Mariscal",es:"Comprar en Mariscal",en:"Buy in Mariscal"}[l]]]:[]),["index.html#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}[l]],["index.html",t[3]],["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}[l]]]); }
     const pages=PAGES, aqui={pt:"Você está aqui",es:"Estás aquí",en:"You are here"}[l]||"Você está aqui";
     const all=items.concat(pages.filter(p=>p[0]!==here).map(p=>[p[0],p[1]]));
     ov.innerHTML=`<div class="mnav-top"><button class="mnav-x" aria-label="${t[1]}"><b>×</b></button><img class="mnav-logo" src="img/logo-rm.png" alt="Reserva Mariscal"><span></span></div>

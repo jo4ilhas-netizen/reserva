@@ -3,21 +3,21 @@
 (function(){
   const L = () => { const l=(document.documentElement.lang||"pt").slice(0,2); return l==="es"||l==="en"?l:"pt"; };
   const T = {
-    pt:{hist:"Nossa história",cons:"A construtora",decoL:"Ver as unidades decoradas",slogan:"Seu refúgio para chamar de lar, perto do mar.",emps:"Empreendimentos",mar:"Reserva Mariscal",marS:"Pronto para morar",ara:"Reserva Araucária",araS:"Em obras · entrega set/2028",deco:"Decorados",cob:"Cobertura 302",at:"Atendimento",wa:"WhatsApp comercial",visita:"Agendar visita",parc:"Seja corretor parceiro",siga:"Siga",
+    pt:{hist:"Nossa história",cons:"A construtora",decoL:"Ver as unidades decoradas",slogan:"Seu refúgio para chamar de lar, perto do mar.",emps:"Empreendimentos",mar:"Reserva Mariscal",marS:"Pronto para morar",buy:"Comprar em Mariscal",buyS:"Guia e unidades disponíveis",ara:"Reserva Araucária",araS:"Em obras · entrega set/2028",deco:"Decorados",cob:"Cobertura 302",at:"Atendimento",wa:"WhatsApp comercial",visita:"Agendar visita",parc:"Seja corretor parceiro",siga:"Siga",
       empresa:"Reserva Mariscal Empreendimentos",cnpj:"CNPJ",
       marL:"Rua Andaluzita, 439 · Praia de Mariscal, Bombinhas, SC · Matrícula 46.957",
       araL:"Av. Araucária, 192 · Canto Grande, Bombinhas, SC · Registro de incorporação R2-46.545 · Patrimônio de afetação",
       corretor:"Intermediação Jonatan Veríssimo · CRECI-SC 69362",
       aviso:"Imagens, perspectivas e decorados são ilustrativos. Móveis, objetos e itens de decoração não fazem parte da unidade, salvo quando previsto em contrato. Disponibilidade e condições sujeitas a alteração sem aviso prévio. O empreendimento Reserva Araucária está registrado no Registro de Imóveis sob o número R2-46.545.",
       dir:"Todos os direitos reservados."},
-    es:{hist:"Nuestra historia",cons:"La constructora",decoL:"Ver las unidades decoradas",slogan:"Tu refugio para llamar hogar, cerca del mar.",emps:"Emprendimientos",mar:"Reserva Mariscal",marS:"Listo para vivir",ara:"Reserva Araucária",araS:"En obra · entrega sep/2028",deco:"Decorados",cob:"Penthouse 302",at:"Atención",wa:"WhatsApp comercial",visita:"Agendar visita",parc:"Corredor asociado",siga:"Síguenos",
+    es:{hist:"Nuestra historia",cons:"La constructora",decoL:"Ver las unidades decoradas",slogan:"Tu refugio para llamar hogar, cerca del mar.",emps:"Emprendimientos",mar:"Reserva Mariscal",marS:"Listo para vivir",buy:"Comprar en Mariscal",buyS:"Guía y unidades disponibles",ara:"Reserva Araucária",araS:"En obra · entrega sep/2028",deco:"Decorados",cob:"Penthouse 302",at:"Atención",wa:"WhatsApp comercial",visita:"Agendar visita",parc:"Corredor asociado",siga:"Síguenos",
       empresa:"Reserva Mariscal Empreendimentos",cnpj:"CNPJ",
       marL:"Rua Andaluzita, 439 · Playa de Mariscal, Bombinhas, SC · Matrícula 46.957",
       araL:"Av. Araucária, 192 · Canto Grande, Bombinhas, SC · Registro de incorporación R2-46.545 · Patrimonio de afectación",
       corretor:"Intermediación Jonatan Veríssimo · CRECI-SC 69362",
       aviso:"Imágenes, perspectivas y decorados son ilustrativos. Muebles, objetos y decoración no forman parte de la unidad, salvo lo previsto en contrato. Disponibilidad y condiciones sujetas a cambios sin previo aviso. Reserva Araucária está registrado en el Registro de Inmuebles bajo el número R2-46.545.",
       dir:"Todos los derechos reservados."},
-    en:{hist:"Our story",cons:"The developer",decoL:"See the furnished units",slogan:"A place to call home, close to the sea.",emps:"Developments",mar:"Reserva Mariscal",marS:"Ready to move in",ara:"Reserva Araucária",araS:"Under construction · Sep 2028",deco:"Show units",cob:"Penthouse 302",at:"Contact",wa:"Sales WhatsApp",visita:"Book a visit",parc:"Partner brokers",siga:"Follow",
+    en:{hist:"Our story",cons:"The developer",decoL:"See the furnished units",slogan:"A place to call home, close to the sea.",emps:"Developments",mar:"Reserva Mariscal",marS:"Ready to move in",buy:"Buy in Mariscal",buyS:"Guide and available residences",ara:"Reserva Araucária",araS:"Under construction · Sep 2028",deco:"Show units",cob:"Penthouse 302",at:"Contact",wa:"Sales WhatsApp",visita:"Book a visit",parc:"Partner brokers",siga:"Follow",
       empresa:"Reserva Mariscal Empreendimentos",cnpj:"CNPJ (company ID)",
       marL:"Rua Andaluzita, 439 · Mariscal Beach, Bombinhas, SC · Title 46.957",
       araL:"Av. Araucária, 192 · Canto Grande, Bombinhas, SC · Incorporation registry R2-46.545 · Ring-fenced project fund",
@@ -34,7 +34,7 @@
       <div class="ft-brand"><div class="ft-wm">Reserva Mariscal<small>Empreendimentos</small></div><p>${t.slogan}</p>
         <a class="ft-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@reservamariscal</a>
         <a class="ft-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a></div>
-      <nav><h5>${t.emps}</h5><a href="mariscal.html">${t.mar}<small>${t.marS}</small></a><a href="araucaria.html">${t.ara}<small>${t.araS}</small></a><a href="construtora.html">${t.cons}</a></nav>
+      <nav><h5>${t.emps}</h5><a href="mariscal.html">${t.mar}<small>${t.marS}</small></a><a href="comprar-apartamento-mariscal.html">${t.buy}<small>${t.buyS}</small></a><a href="araucaria.html">${t.ara}<small>${t.araS}</small></a><a href="construtora.html">${t.cons}</a></nav>
       <nav><h5>${t.deco}</h5><a href="${home}#decorados">${t.decoL}</a><a href="https://www.instagram.com/4elementosoficial" target="_blank" rel="noopener">4 Elementos<small>@4elementosoficial</small></a></nav>
       <nav><h5>${t.at}</h5><a href="#" data-wa>${t.wa}<small>(47) 99732-6550</small></a><a href="#" data-wa>${t.visita}</a><a href="${home}#corretor">${t.parc}</a></nav>
     </div>
