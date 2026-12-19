@@ -11,8 +11,6 @@
 .amb small{letter-spacing:.22em;text-transform:uppercase;font-size:.66rem;opacity:.7}
 .amb b{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.1}
 .amb p{margin:0;max-width:44ch;opacity:.85}
-.amb-par{display:grid;gap:1.1rem}
-.amb-par img+img{aspect-ratio:4/3}
 @media (min-width:900px){
   .ens-head{grid-template-columns:5fr 6fr;align-items:end;column-gap:4rem}
   .ens{grid-template-columns:repeat(12,1fr);column-gap:2.6rem;row-gap:6.5rem;align-items:start}
@@ -25,7 +23,6 @@
   .amb.s-l{grid-column:1/6;margin-top:6rem}
   .amb.s-r{grid-column:7/13}
   .amb.s-r img{aspect-ratio:4/5}
-  .amb-par{grid-template-columns:3fr 2fr;align-items:end}
 }
 .gal{overflow-x:clip}
 .gal-track[hidden]{display:none!important}

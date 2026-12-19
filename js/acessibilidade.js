@@ -3,6 +3,7 @@
    Nada pesa no carregamento: o VLibras só é baixado quando a pessoa pede. */
 (function(){
   const h=document.documentElement;
+  if(/Android/i.test(navigator.userAgent))h.classList.add("and");
   const S={get(){try{return JSON.parse(localStorage.getItem("rm-a11y")||"{}")||{}}catch(e){return {}}},set(v){try{localStorage.setItem("rm-a11y",JSON.stringify(v))}catch(e){}}};
   const lg=()=>{const l=(h.lang||"pt").slice(0,2).toLowerCase();return l==="es"||l==="en"?l:"pt"};
   const T={
@@ -28,6 +29,7 @@
   btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="2"/><path d="M4.6 8.3 12 9.9l7.4-1.6M12 9.9v4.4m0 0-3.1 6.2M12 14.3l3.1 6.2"/></svg>';
   const pn=document.createElement("div"); pn.className="a11y-pn"; pn.setAttribute("role","dialog"); pn.hidden=true;
   document.body.append(btn,pn);
+  const rotulo=()=>btn.setAttribute("aria-label",T[lg()].t); rotulo();
   const row=(k,b,s,on)=>`<button type="button" class="a11y-row" data-k="${k}" aria-pressed="${on?"true":"false"}"><span><b>${b}</b>${s?`<small>${s}</small>`:""}</span><i></i></button>`;
   function render(){
     const t=T[lg()];
@@ -94,5 +96,5 @@
       if(!fx.hidden){ fx.style.left=r.left+"px"; fx.style.width=r.width+"px"; fx.style.top=(r.bottom+12)+"px"; }
     }
   }
-  new MutationObserver(()=>{ if(pn.classList.contains("on")) render(); }).observe(h,{attributes:true,attributeFilter:["lang"]});
+  new MutationObserver(()=>{ rotulo(); if(pn.classList.contains("on")) render(); }).observe(h,{attributes:true,attributeFilter:["lang"]});
 })();

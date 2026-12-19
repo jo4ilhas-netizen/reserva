@@ -34,9 +34,9 @@
       <div class="ft-brand"><div class="ft-wm">Reserva Mariscal<small>Empreendimentos</small></div><p>${t.slogan}</p>
         <a class="ft-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@reservamariscal</a>
         <a class="ft-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a></div>
-      <nav><h5>${t.emps}</h5><a href="mariscal.html">${t.mar}<small>${t.marS}</small></a><a href="comprar-apartamento-mariscal.html">${t.buy}<small>${t.buyS}</small></a><a href="araucaria.html">${t.ara}<small>${t.araS}</small></a><a href="construtora.html">${t.cons}</a></nav>
-      <nav><h5>${t.deco}</h5><a href="${home}#decorados">${t.decoL}</a><a href="https://www.instagram.com/4elementosoficial" target="_blank" rel="noopener">4 Elementos<small>@4elementosoficial</small></a></nav>
-      <nav><h5>${t.at}</h5><a href="#" data-wa>${t.wa}<small>(47) 99732-6550</small></a><a href="#" data-wa>${t.visita}</a><a href="${home}#corretor">${t.parc}</a></nav>
+      <nav><h5 aria-level="2">${t.emps}</h5><a href="mariscal.html">${t.mar}<small>${t.marS}</small></a><a href="comprar-apartamento-mariscal.html">${t.buy}<small>${t.buyS}</small></a><a href="araucaria.html">${t.ara}<small>${t.araS}</small></a><a href="construtora.html">${t.cons}</a></nav>
+      <nav><h5 aria-level="2">${t.deco}</h5><a href="${home}#decorados">${t.decoL}</a><a href="https://www.instagram.com/4elementosoficial" target="_blank" rel="noopener">4 Elementos<small>@4elementosoficial</small></a></nav>
+      <nav><h5 aria-level="2">${t.at}</h5><a href="#" data-wa>${t.wa}<small>(47) 99732-6550</small></a><a href="#" data-wa>${t.visita}</a><a href="${home}#corretor">${t.parc}</a></nav>
     </div>
     <div class="wrap ft-legal">
       <p>${t.empresa} · ${t.cnpj} 40.059.576/0001-49</p>
@@ -48,11 +48,15 @@
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 
-/* Fotos: começa a baixar cerca de duas telas antes de a pessoa chegar nelas, sem mexer na qualidade */
+/* Fotos: começa a baixar cerca de duas telas antes de a pessoa chegar nelas, sem mexer na qualidade.
+   Só depois que a capa carregou, para a foto e o título do topo aparecerem primeiro. */
 (function(){
   if(!("IntersectionObserver" in window)) return;
+  function go(){
   var imgs=[].slice.call(document.querySelectorAll('img[loading="lazy"]'));
   if(!imgs.length) return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.loading="eager"; io.unobserve(e.target); } });},{rootMargin:"200% 0px 200% 0px"});
   imgs.forEach(function(i){io.observe(i)});
+  }
+  if(document.readyState==="complete") go(); else addEventListener("load",go,{once:true});
 })();

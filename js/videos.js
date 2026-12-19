@@ -26,13 +26,17 @@
   /* Fecha e volta para onde a pessoa estava. O botão voltar do celular também fecha. */
   function close(fromBack){ const m=document.getElementById("vModal"); if(!m||!m.classList.contains("open")) return; m.classList.remove("open"); m.innerHTML=""; if(!fromBack&&history.state&&history.state.vmodal) history.back(); }
   window.openVideo=open;
-  /* Na página inicial o vídeo de abertura baixa sozinho primeiro; as capas esperam ele terminar
-     (ou o primeiro toque de rolagem, ou 15 s, o que vier antes). Nas outras páginas carregam na hora. */
+  /* As capas dos vídeos e as fotos marcadas com data-hsrc esperam o topo da página carregar.
+     Com vídeo de abertura (classe hv), esperam ele terminar (ou a rolagem, ou 15 s). */
   window.rmAfterHero=window.rmAfterHero||(f=>{
-    if(!document.documentElement.classList.contains("hv")) return f();
     let d=0; const g=()=>{ if(d) return; d=1; removeEventListener("scroll",sc); f(); };
     const sc=()=>{ if(scrollY>40) g(); };
-    addEventListener("rm-hero-done",g,{once:true}); addEventListener("scroll",sc,{passive:true}); setTimeout(g,15000);
+    addEventListener("scroll",sc,{passive:true});
+    if(document.documentElement.classList.contains("hv")){ addEventListener("rm-hero-done",g,{once:true}); setTimeout(g,15000); return; }
+    /* capa só com fotos: a foto e o título do topo carregam primeiro, as fotos de baixo logo em seguida
+       (ao terminar de carregar a capa, no primeiro toque de rolagem ou em 4 s, o que vier antes) */
+    if(document.readyState==="complete") setTimeout(g,0); else addEventListener("load",()=>setTimeout(g,0),{once:true});
+    setTimeout(g,4000);
   });
   document.querySelectorAll("[data-videos]").forEach(box=>{
     const L=(window.VIDEOS||{})[box.dataset.videos]||[];

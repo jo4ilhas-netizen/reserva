@@ -29,12 +29,10 @@
 </script>
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=126">
-<link rel="preload" as="image" href="img/abertura-familia-m.jpg?v=1" media="(max-width:700px)">
-<link rel="preload" as="image" href="img/abertura-familia.jpg?v=2" media="(min-width:701px)">
+<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=129">
+<link rel="preload" as="image" href="img/abertura-familia-m.jpg?v=1" media="(max-width:700px), (max-width:1100px) and (orientation:portrait)">
+<link rel="preload" as="image" href="img/abertura-familia.jpg?v=2" media="(min-width:1101px), (min-width:701px) and (orientation:landscape)">
 </head>
 <body>
 
@@ -57,6 +55,7 @@
 </header>
 
 <!-- HERO -->
+<main>
 <section class="hero" id="top">
   <div class="hero-bg hb-fam on" role="img" aria-label="Paulo, Keline e Maria Vitória na borda da piscina do Reserva Mariscal" data-cap="heroC4"></div>
   <div class="hero-bg hb-pen" role="img" aria-label="Península do Canto Grande ao pôr do sol, entre a baía e o mar aberto" data-cap="heroC1" data-d="img/abertura-peninsula.jpg?v=4" data-m="img/abertura-peninsula-m.jpg?v=4"><span class="sea sea-in" data-i18n="seaIn">Mar de Dentro</span><span class="sea sea-out" data-i18n="seaOut">Mar de Fora</span></div>
@@ -441,8 +440,9 @@
   </div>
 </section>
 
+</main>
 <footer></footer>
-<script src="js/rodape.js?v=12"></script>
+<script src="js/rodape.js?v=14" defer></script>
 
 <!-- WHATSAPP -->
 <button class="wa-fab" data-wa><span id="fabLabel" data-i18n="talk">Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
@@ -831,9 +831,9 @@ function drawVal(){
   const loc=tr("pt-BR","es","en-US"), fmt=n=>"R$ "+n.toLocaleString(loc);
   const rows=VALORIZACAO.map(([n,v,g])=>[n||tr("Média Brasil","Promedio Brasil","Brazil average"), v, "+"+g.toLocaleString(loc,{minimumFractionDigits:2})+"% "+tr("em 2025","en 2025","in 2025")]);
   s.innerHTML = rows.map(([n,v,g],i)=>{ const y=top+i*row, w=v/max*bw, br=i===rows.length-1;
-    return `<text x="0" y="${y}" font-size="13" fill="${br?"#8a837c":"#1C2638"}" letter-spacing=".02em">${n}</text>
-    <rect class="vbar" x="${x0}" y="${y+8}" width="${w.toFixed(1)}" height="14" rx="2" fill="${br?"#C9C2BA":(i<2?"#A35C2A":"#34496A")}" style="transform-origin:0 0;transform:scaleX(0)"/>
-    <text x="${(w+10).toFixed(1)}" y="${y+20}" font-size="14" fill="#1C2638">${fmt(v)}</text>
+    return `<text x="0" y="${y}" font-size="13" fill="${br?"#8a837c":"#364868"}" letter-spacing=".02em">${n}</text>
+    <rect class="vbar" x="${x0}" y="${y+8}" width="${w.toFixed(1)}" height="14" rx="2" fill="${br?"#C9C2BA":(i<2?"#A35C2A":"#364868")}" style="transform-origin:0 0;transform:scaleX(0)"/>
+    <text x="${(w+10).toFixed(1)}" y="${y+20}" font-size="14" fill="#364868">${fmt(v)}</text>
     <text x="${W}" y="${y+20}" font-size="12" text-anchor="end" fill="#8a837c">${g}</text>`; }).join("");
   const bars=s.querySelectorAll(".vbar"), grow=()=>bars.forEach((b,i)=>{ b.style.transition=`transform 1.4s cubic-bezier(.2,.7,.2,1) ${i*.12}s`; b.style.transform="scaleX(1)"; });
   if(valShown){ bars.forEach(b=>b.style.transform="scaleX(1)"); return; }
@@ -944,7 +944,7 @@ Object.assign(ES,{sbH:"La vida que quieres tener, <em>a 150 metros del mar de Ma
     hv.poster=mob?"img/hero-mariscal-poster-m.jpg?v=5":"img/hero-mariscal-poster.jpg?v=5"; hv.src=mob?"video/hero-mariscal-m.mp4?v=6":"video/hero-mariscal.mp4?v=6";
     hv.addEventListener("playing",()=>{ if(heroDone){ hv.pause(); return; } hv.classList.add("on"); hv.parentNode.classList.add("vid-on"); cap.dataset.i18n="heroC3"; cap.textContent=tr(PT.heroC3,ES.heroC3,EN.heroC3); },{once:true});
     /* A foto da capa fica fora enquanto o vídeo baixa; começa a vir 3 s antes do fim, para entrar pronta. */
-    const pre=()=>{ if(hv.duration && hv.currentTime>hv.duration-3){ hv.removeEventListener("timeupdate",pre); new Image().src=mob?"img/abertura-familia-m.jpg?v=1":"img/abertura-familia.jpg?v=2"; } };
+    const pre=()=>{ if(hv.duration && hv.currentTime>hv.duration-3){ hv.removeEventListener("timeupdate",pre); new Image().src=matchMedia("(max-width:700px),(max-width:1100px) and (orientation:portrait)").matches?"img/abertura-familia-m.jpg?v=1":"img/abertura-familia.jpg?v=2"; } };
     hv.addEventListener("timeupdate",pre);
     hv.addEventListener("ended",after,{once:true}); hv.addEventListener("error",after,{once:true});
     /* Se o vídeo não começa em 5 s ou para de carregar por mais de 2,5 s no meio, as fotos entram. A tela nunca fica parada num quadro. */
@@ -1012,9 +1012,9 @@ Object.assign(ES,{c4H:"Pieza por pieza, ambiente por ambiente.",c4P:"Abre la cur
 Object.assign(EN,{c4H:"Piece by piece, room by room.",c4P:"Open the collection and walk through the show units and common areas that 4 Elementos furnished at Reserva Mariscal, from the dining room to the penthouse terrace.",c4B:"See the collection",c4T:"Curated for Reserva developments",c4X:"Close"});
 </script>
 <script src="js/dados.js?v=45"></script>
-<script src="js/videos.js?v=8"></script>
+<script src="js/videos.js?v=9"></script>
 <script src="js/menu.js?v=15"></script>
-<script src="js/acessibilidade.js?v=7" defer></script>
+<script src="js/acessibilidade.js?v=8" defer></script>
 <script>
 /* Balões de vídeo da página inicial (institucional) */
 window.VBUBBLES=[

@@ -1,59 +1,65 @@
-/* Reserva Araucária com a identidade original do empreendimento.
-   Linho em areia com sombra de folhagem, logo em cobre, mata de araucárias
-   e as frases da própria marca. Sem blocos escuros. */
-body[data-emp="araucaria"]{--oliva:#565038;--navy:#364868;--navy-deep:#364868;--copper:#A35C2C;--copper-soft:#B8723F;background:#F5F0EA}
-body[data-emp="araucaria"] main h2,body[data-emp="araucaria"] section h2{color:#364868}
-body[data-emp="araucaria"] .eyebrow{color:#A35C2C}
+/* Reserva Araucária com a identidade do próprio empreendimento (estudo de marca do Araucária):
+   verde-oliva #4F5243, linho #E1DDD8, fundo #F1EEE9, cobre da logo #A8683C e a fonte Lato.
+   O cabeçalho, o menu e o rodapé seguem com a marca da construtora, que aparece como realização. Sem blocos escuros. */
+body[data-emp="araucaria"]{background:#F1EEE9}
+body[data-emp="araucaria"] main{--oliva:#4F5243;--navy:#4F5243;--navy-deep:#3E4034;--navy-d:#3E4034;--copper:#A5653A;--copper-soft:#A8683C;--sand:#F1EEE9;--paper:#F7F5F1;--serif:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;--sans:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;--ink:#34362C;--muted:#5F6054;color:var(--ink);font-family:var(--sans)}
+body[data-emp="araucaria"] main :is(h1,h2,h3){font-weight:400;letter-spacing:-.01em;line-height:1.15}
+body[data-emp="araucaria"] main h2{font-size:clamp(1.85rem,3.6vw,2.9rem)}
+body[data-emp="araucaria"] main h2,body[data-emp="araucaria"] section h2{color:#4F5243}
+body[data-emp="araucaria"] .eyebrow{color:#86512D;font-weight:700;letter-spacing:.28em}
+body[data-emp="araucaria"] main :is(em,i,b){font-style:normal}
+body[data-emp="araucaria"] .gal-track figcaption b{font-weight:400;font-size:clamp(.98rem,1.3vw,1.15rem)}
+body[data-emp="araucaria"] .gal-track figcaption small{color:#EBCFB4}
 
 /* abertura em linho */
-.ara-abre{position:relative;height:100svh;min-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#EFE8DE;text-align:center;color:#364868}
+.ara-abre{position:relative;height:100svh;min-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#E1DDD8;text-align:center;color:#4F5243}
 .ara-linho{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform-origin:30% 20%;animation:araBrisa 16s ease-in-out infinite alternate}
 @keyframes araBrisa{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.06) translate(-1%,.6%)}}
 .ara-abre-in{position:relative;z-index:1;padding:5rem 1.5rem 3rem;opacity:0;transform:translateY(14px);animation:araSobe 1.6s .2s cubic-bezier(.2,.7,.2,1) forwards}
-.ara-abre .crumb{font-size:.68rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#6B6763;margin-bottom:2.4rem}
-.ara-abre .crumb a{border-bottom:1px solid rgba(54,72,104,.25)}
+.ara-abre .crumb{font-size:.68rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#5F6054;margin-bottom:2.4rem}
+.ara-abre .crumb a{border-bottom:1px solid rgba(79,82,67,.25)}
 .ara-abre h1{margin:0;line-height:0}
 .ara-logo{width:min(360px,64vw);height:auto;display:inline-block}
-.ara-frase{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--oliva);font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.35;max-width:24ch;margin:2.4rem auto 0}
-.ara-desce{position:absolute;left:50%;bottom:2.2rem;transform:translateX(-50%);z-index:1;width:1px;height:56px;background:rgba(86,80,56,.25);overflow:hidden}
-.ara-desce i{position:absolute;left:0;top:-30%;width:1px;height:30%;background:#A35C2C;animation:araGota 2.4s ease-in-out infinite}
+.ara-frase{font-family:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;font-style:normal;font-weight:400;letter-spacing:.01em;color:#4F5243;font-size:clamp(1.12rem,1.9vw,1.45rem);line-height:1.5;max-width:26ch;margin:2.4rem auto 0;text-wrap:balance}
+.ara-desce{position:absolute;left:50%;bottom:2.2rem;transform:translateX(-50%);z-index:1;width:1px;height:56px;background:rgba(79,82,67,.25);overflow:hidden}
+.ara-desce i{position:absolute;left:0;top:-30%;width:1px;height:30%;background:#A8683C;animation:araGota 2.4s ease-in-out infinite}
 @keyframes araSobe{to{opacity:1;transform:none}}
 @keyframes araGota{0%{top:-30%}70%,100%{top:100%}}
 @media (prefers-reduced-motion:reduce){.ara-linho{animation:none}.ara-abre-in{animation:none;opacity:1;transform:none}.ara-desce i{animation:none;top:35%}}
 
 /* foto da fachada, mais baixa, logo depois da abertura */
 body[data-emp="araucaria"] .e-hero{height:72svh;min-height:480px}
-body[data-emp="araucaria"] .e-hero::after{background:linear-gradient(180deg,rgba(15,20,30,0) 45%,rgba(15,20,30,.7))}
-.ara-tag{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.2;margin:0 0 .5rem}
+body[data-emp="araucaria"] .e-hero::after{background:linear-gradient(180deg,rgba(28,30,22,0) 45%,rgba(28,30,22,.7))}
+.ara-tag{font-family:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;font-style:normal;font-weight:400;letter-spacing:.005em;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.3;margin:0 0 .5rem;text-wrap:balance}
 
 /* faixas em areia, sem o verde escuro */
-body[data-emp="araucaria"] .nums{background:#EFE8DE;color:#364868}
-body[data-emp="araucaria"] .num{border-left-color:rgba(86,80,56,.22)}
-body[data-emp="araucaria"] .num b{color:#364868}
-body[data-emp="araucaria"] .num i{color:#A35C2C}
-body[data-emp="araucaria"] .num span{color:#6B6763}
-body[data-emp="araucaria"] .loc{background:#E8E0D5;color:#364868}
-body[data-emp="araucaria"] .loc h2{color:#364868}
-body[data-emp="araucaria"] .loc .eyebrow{color:#A35C2C!important}
-body[data-emp="araucaria"] .loc .btn-line{border-color:#364868!important;color:#364868!important}
-body[data-emp="araucaria"] .loc .btn-line:hover{background:#364868;color:#fff!important}
+body[data-emp="araucaria"] .nums{background:#E1DDD8;color:#4F5243}
+body[data-emp="araucaria"] .num{border-left-color:rgba(79,82,67,.22)}
+body[data-emp="araucaria"] .num b{color:#4F5243}
+body[data-emp="araucaria"] .num i{color:#A8683C}
+body[data-emp="araucaria"] .num span{color:#5F6054}
+body[data-emp="araucaria"] .loc{background:#E1DDD8;color:#4F5243}
+body[data-emp="araucaria"] .loc h2{color:#4F5243}
+body[data-emp="araucaria"] .loc .eyebrow{color:#86512D!important}
+body[data-emp="araucaria"] .loc .btn-line{border-color:#4F5243!important;color:#4F5243!important}
+body[data-emp="araucaria"] .loc .btn-line:hover{background:#4F5243;color:#fff!important}
 body[data-emp="araucaria"] footer.ft{background:#EFE8DE;color:#6B6763}
 body[data-emp="araucaria"] .ft-top{border-bottom-color:rgba(54,72,104,.14)}
 body[data-emp="araucaria"] .ft-brand img{filter:none}
 body[data-emp="araucaria"] .ft-brand p,body[data-emp="araucaria"] .ft-wm,body[data-emp="araucaria"] .ft nav a{color:#364868}
-body[data-emp="araucaria"] .ft h5,body[data-emp="araucaria"] .ft-wm small,body[data-emp="araucaria"] .ft a:hover{color:#A35C2C}
+body[data-emp="araucaria"] .ft h5,body[data-emp="araucaria"] .ft-wm small,body[data-emp="araucaria"] .ft a:hover{color:#8D4E22}
 body[data-emp="araucaria"] .ft nav a small,body[data-emp="araucaria"] .ft-legal,body[data-emp="araucaria"] .ft-copy{color:#6B6763!important}
 
 /* mata de araucárias em tom areia, com a frase da marca */
-.ara-mata{position:relative;margin:0;min-height:86svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#E8E0D5}
+.ara-mata{position:relative;margin:0;min-height:86svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#E1DDD8}
 .ara-mata>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ara-mata-in{position:relative;z-index:1;background:rgba(245,240,234,.9);padding:3.2rem 2.6rem 2.8rem;max-width:520px;margin:0 1.2rem;text-align:center;box-shadow:0 40px 80px -50px rgba(54,72,104,.35)}
+.ara-mata-in{position:relative;z-index:1;background:rgba(241,238,233,.92);padding:3.2rem 2.6rem 2.8rem;max-width:520px;margin:0 1.2rem;text-align:center;box-shadow:0 40px 80px -50px rgba(79,82,67,.35)}
 .ara-simb{width:46px;height:auto;display:block;margin:0 auto}
-.ara-mata .ara-frase{margin-top:1.6rem;max-width:none;font-size:clamp(1.45rem,2.4vw,1.95rem)}
-.ara-nota{font-size:.92rem;color:#6B6763;line-height:1.6;margin:1.4rem auto 0;max-width:36ch}
+.ara-mata .ara-frase{margin-top:1.6rem;max-width:none;font-size:clamp(1.2rem,2vw,1.6rem)}
+.ara-nota{font-size:.92rem;color:#5F6054;line-height:1.6;margin:1.4rem auto 0;max-width:36ch}
 
 /* pausa em areia entre as seções */
-.ara-pausa{padding:14vh 1.5rem;text-align:center;background:#F5F0EA}
+.ara-pausa{padding:14vh 1.5rem;text-align:center;background:#F1EEE9}
 .ara-pausa .ara-frase{margin-top:1.6rem;max-width:30ch}
 
 @media (max-width:700px){
@@ -67,7 +73,16 @@ body[data-emp="araucaria"] .ft nav a small,body[data-emp="araucaria"] .ft-legal,
 }
 
 /* página do corretor, faixa da marca logo depois da abertura */
-.ara-id{position:relative;min-height:78svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#EFE8DE;text-align:center;padding:12vh 1.5rem}
+.ara-id{position:relative;min-height:78svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#E1DDD8;text-align:center;padding:12vh 1.5rem}
 .ara-id-in{position:relative;z-index:1}
 .ara-id .ara-logo{width:min(320px,64vw)}
 .ara-id .ara-frase{max-width:28ch}
+
+/* detalhes que ainda puxavam para o azul: espelho, botões de contorno e gráfico da obra */
+body[data-emp="araucaria"] .building{background:linear-gradient(180deg,#E7E6DE,#F1EEE9)}
+body[data-emp="araucaria"] main .btn-line{color:#4F5243;border-color:rgba(79,82,67,.55)}
+body[data-emp="araucaria"] main .btn-line:hover{background:#4F5243;border-color:#4F5243;color:#fff}
+body[data-emp="araucaria"] :is(.evo-bar,.evo-bar.seg i){background:rgba(79,82,67,.12)}
+body[data-emp="araucaria"] .evo-chart .g{stroke:rgba(79,82,67,.12)}
+body[data-emp="araucaria"] .evo-chart .base{stroke:rgba(79,82,67,.35)}
+body[data-emp="araucaria"] :is(.panel,.evo-tip){box-shadow:0 30px 60px -40px rgba(52,54,44,.45)}

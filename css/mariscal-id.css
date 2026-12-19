@@ -4,7 +4,7 @@ body[data-emp="mariscal"]{background:#F5F0EA}
 body[data-emp="mariscal"] main h2,body[data-emp="mariscal"] section h2{color:#364868}
 body[data-emp="mariscal"] .eyebrow{color:#A35C2C}
 body[data-emp="mariscal"] .loc{background:#E8E0D5;color:#364868}
-body[data-emp="mariscal"] .loc .eyebrow{color:#A35C2C!important}
+body[data-emp="mariscal"] .loc .eyebrow{color:#8D4E22!important}
 
 .rm-abre{position:relative;height:100svh;min-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#F5F0EA 0%,#EFE8DE 55%,#E6DDD0 100%);text-align:center;color:#364868}
 .rm-abre::before{content:"";position:absolute;inset:0;background:url(../img/logo-rm-simbolo.png) no-repeat 112% 120%/min(70vw,820px);opacity:.035;animation:rmBrisa 18s ease-in-out infinite alternate}
@@ -26,7 +26,6 @@ body[data-emp="mariscal"] .loc .eyebrow{color:#A35C2C!important}
 .rm-mar-in{position:relative;z-index:1;background:rgba(245,240,234,.92);padding:3.2rem 2.6rem 2.8rem;max-width:520px;margin:0 1.2rem;text-align:center;box-shadow:0 40px 80px -50px rgba(54,72,104,.35)}
 .rm-mar .rm-simb,.rm-pausa .rm-simb{width:46px}
 .rm-mar .rm-frase{margin-top:1.6rem;max-width:none;color:#364868;font-size:clamp(1.45rem,2.4vw,1.95rem)}
-.rm-nota{font-size:.92rem;color:#6B6763;line-height:1.6;margin:1.4rem auto 0;max-width:36ch}
 
 .rm-pausa{padding:14vh 1.5rem;text-align:center;background:#F5F0EA}
 .rm-pausa .rm-frase{margin-top:1.6rem;max-width:30ch;color:#364868}
@@ -40,9 +39,8 @@ body[data-emp="mariscal"] .loc .eyebrow{color:#A35C2C!important}
 .rm-mar-in{background:none;box-shadow:none;text-align:left;max-width:440px;margin:0 0 0 max(1.4rem,calc((100vw - 1200px)/2));padding:0 0 3.2rem}
 .rm-mar .rm-simb{display:none}
 .rm-mar .rm-frase{color:#fff;margin:0;max-width:22ch;font-size:clamp(1.3rem,2vw,1.7rem);text-shadow:0 1px 12px rgba(8,12,20,.35)}
-.rm-mar .rm-nota{color:rgba(255,255,255,.88);margin:.7rem 0 0;font-size:.86rem;max-width:42ch}
 .rm-mar-in{z-index:2}
-@media (max-width:700px){.rm-mar-in{padding:0 1.2rem 2.2rem 0}.rm-mar .rm-nota{font-size:.8rem}}
+@media (max-width:700px){.rm-mar-in{padding:0 1.2rem 2.2rem 0}}
 .rm-mar{justify-content:flex-end}
 .rm-mar-in{text-align:right;margin:0 max(1.4rem,calc((100vw - 1200px)/2)) 0 0;padding:0 0 3rem}
 .rm-mar .rm-frase{margin-left:auto}

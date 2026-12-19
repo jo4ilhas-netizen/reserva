@@ -43,7 +43,7 @@ if(s){
   const W=600, top=14, row=56, max=16000, bw=W-150, loc=tr("pt-BR","es","en-US"), fmt=n=>"R$ "+n.toLocaleString(loc);
   const rows=V.map(([n,v,g])=>[n||tr("Média Brasil","Promedio Brasil","Brazil average"),v,"+"+g.toLocaleString(loc,{minimumFractionDigits:2})+"% "+tr("em 2025","en 2025","in 2025")]);
   s.innerHTML=rows.map(([n,v,g],i)=>{ const y=top+i*row, w=v/max*bw, br=i===rows.length-1;
-    return `<text x="0" y="${y}" font-size="13" fill="${br?"#8a837c":"#1C2638"}">${n}</text><rect class="vbar" x="0" y="${y+8}" width="${w.toFixed(1)}" height="14" rx="2" fill="${br?"#C9C2BA":(i<2?"#A35C2A":"#34496A")}" style="transform-origin:0 0;transform:scaleX(0)"/><text x="${(w+10).toFixed(1)}" y="${y+20}" font-size="14" fill="#1C2638">${fmt(v)}</text><text x="${W}" y="${y+20}" font-size="12" text-anchor="end" fill="#8a837c">${g}</text>`; }).join("");
+    return `<text x="0" y="${y}" font-size="13" fill="${br?"#8a837c":"#364868"}">${n}</text><rect class="vbar" x="0" y="${y+8}" width="${w.toFixed(1)}" height="14" rx="2" fill="${br?"#C9C2BA":(i<2?"#A35C2A":"#364868")}" style="transform-origin:0 0;transform:scaleX(0)"/><text x="${(w+10).toFixed(1)}" y="${y+20}" font-size="14" fill="#364868">${fmt(v)}</text><text x="${W}" y="${y+20}" font-size="12" text-anchor="end" fill="#8a837c">${g}</text>`; }).join("");
   const bars=s.querySelectorAll(".vbar");
   new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ bars.forEach((b,i)=>{ b.style.transition=`transform 1.4s cubic-bezier(.2,.7,.2,1) ${i*.12}s`; b.style.transform="scaleX(1)"; }); o.disconnect(); } }),{threshold:.4}).observe(s);
 }

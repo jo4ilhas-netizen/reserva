@@ -28,12 +28,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Qual o valor dos apartamentos no Reserva Mariscal?","acceptedAnswer":{"@type":"Answer","text":"A tabela é corrigida todo mês pelo CUB, o índice que acompanha o custo da construção em Santa Catarina. O comercial envia a versão do mês, com a condição de cada unidade."}},{"@type":"Question","name":"O Reserva Mariscal está pronto para morar?","acceptedAnswer":{"@type":"Answer","text":"Está. O prédio foi entregue em 2023, antes do prazo, e você visita o apartamento que vai comprar. A cobertura 302 está decorada e pode ser visitada."}},{"@type":"Question","name":"Aceita financiamento?","acceptedAnswer":{"@type":"Answer","text":"Aceita financiamento bancário e consórcio. O comercial ou o seu corretor faz a simulação para a unidade escolhida."}}]}</script>
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=126">
+<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=129">
 <style>
 /* Página de compra em Mariscal */
-.buy-sec{padding:clamp(4.5rem,12vh,8rem) 0;border-top:1px solid rgba(31,42,60,.08)}
+.buy-sec{padding:clamp(4.5rem,12vh,8rem) 0;border-top:1px solid rgba(54,72,104,.08)}
 #conferir{border-top:0}
 .buy-head{max-width:60ch;margin-bottom:clamp(2rem,5vh,3.2rem)}
 .buy-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:.7rem 0 1rem;color:var(--ink)}
@@ -42,8 +41,8 @@
 .check b{display:block;font-family:var(--serif);font-weight:500;font-size:1.55rem;color:var(--navy);line-height:1.15;margin-bottom:.55rem}
 .check b::before{content:counter(ck,decimal-leading-zero);display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.24em;color:var(--copper);margin-bottom:.6rem}
 .check p{color:var(--muted);font-size:.96rem;line-height:1.65;margin:0}
-.ulist{border-top:1px solid rgba(52,73,106,.14)}
-.urow{display:grid;grid-template-columns:4.5rem 1.6fr 1fr 1fr auto;gap:1rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid rgba(52,73,106,.14)}
+.ulist{border-top:1px solid rgba(54,72,104,.14)}
+.urow{display:grid;grid-template-columns:4.5rem 1.6fr 1fr 1fr auto;gap:1rem;align-items:baseline;padding:1.15rem 0;border-bottom:1px solid rgba(54,72,104,.14)}
 .urow b{font-family:var(--serif);font-weight:500;font-size:1.7rem;color:var(--navy);line-height:1}
 .urow span{color:var(--ink);font-size:.98rem}
 .urow span:nth-child(2){color:var(--muted)}
@@ -53,8 +52,8 @@
 .prov img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:58% 50%;border-radius:18px;display:block}
 .prov figcaption{margin-top:.85rem;font-size:.82rem;color:var(--muted);line-height:1.55}
 .prov-h{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:.7rem 0 1rem;color:var(--ink)}
-.ficha{margin:2rem 0 2.2rem;border-top:1px solid rgba(52,73,106,.18)}
-.ficha div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:1.05rem 0;border-bottom:1px solid rgba(52,73,106,.12);align-items:baseline}
+.ficha{margin:2rem 0 2.2rem;border-top:1px solid rgba(54,72,104,.18)}
+.ficha div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:1.05rem 0;border-bottom:1px solid rgba(54,72,104,.12);align-items:baseline}
 .ficha dt{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);font-weight:500}
 .ficha dd{margin:0;font-family:var(--serif);font-size:1.32rem;color:var(--navy);line-height:1.25}
 .ficha dd small{display:block;font-family:var(--sans);font-size:.86rem;color:var(--muted);margin-top:.3rem;line-height:1.5}
@@ -209,7 +208,7 @@
   </div>
 </section>
 <footer></footer>
-<script src="js/rodape.js?v=12"></script>
+<script src="js/rodape.js?v=14" defer></script>
 <button class="wa-fab" data-wa=""><span>Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="modal" id="waModal" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -229,7 +228,7 @@
 </div>
 <script src="js/dados.js?v=45"></script>
 <script src="js/i18n-comprar.js?v=12"></script>
-<script src="js/pagina.js?v=6"></script>
+<script src="js/pagina.js?v=7"></script>
 <script>
 /* Unidades disponíveis do Reserva Mariscal, lidas do espelho de vendas (js/dados.js). Sem valores. */
 (function(){
@@ -249,7 +248,7 @@
 })();
 </script>
 <script src="js/menu.js?v=15"></script>
-<script src="js/acessibilidade.js?v=7" defer></script>
+<script src="js/acessibilidade.js?v=8" defer></script>
 <script src="js/medicao.js?v=10" defer></script>
 </body>
 </html>

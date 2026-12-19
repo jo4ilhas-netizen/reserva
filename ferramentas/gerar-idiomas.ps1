@@ -32,6 +32,8 @@ foreach ($b in $pages) {
   $ptPath = Join-Path $root (FileOf $b 'pt')
   $pt = [IO.File]::ReadAllText($ptPath, $enc)
   $nl = if ($pt.Contains("`r`n")) { "`r`n" } else { "`n" }
+  # versao do idioma.js: a que ja esta na pagina em portugues (assim o gerador nunca volta para uma versao antiga)
+  $iv = if ($pt -match 'js/idioma\.js\?v=(\d+)') { $Matches[1] } else { "1" }
 
   # bloco de idiomas logo depois da canonica (o mesmo nas tres versoes)
   $block = @(
@@ -39,7 +41,7 @@ foreach ($b in $pages) {
     "<link rel=`"alternate`" hreflang=`"es`" href=`"$(UrlOf $b 'es')`">",
     "<link rel=`"alternate`" hreflang=`"en`" href=`"$(UrlOf $b 'en')`">",
     "<link rel=`"alternate`" hreflang=`"x-default`" href=`"$(UrlOf $b 'pt')`">",
-    "<script src=`"js/idioma.js?v=2`"></script>"
+    "<script src=`"js/idioma.js?v=$iv`"></script>"
   ) -join $nl
   $lines = $pt -split "\r?\n"
   $keep = $lines | Where-Object { $_ -notmatch '^<link rel="alternate" hreflang=' -and $_ -notmatch '^<script>\(function\(\)\{var q=\(new URLSearchParams\(location\.search\)\.get\("lang"\)' -and $_ -notmatch '^<script src="js/idioma\.js' }
