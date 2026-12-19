@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=118">
+<link rel="stylesheet" href="css/site.css?v=119">
 <link rel="preload" as="image" href="img/abertura-familia-m.jpg?v=1" media="(max-width:700px)">
 <link rel="preload" as="image" href="img/abertura-familia.jpg?v=2" media="(min-width:701px)">
 </head>
@@ -786,6 +786,10 @@ addEventListener("scroll", onDayScroll, {passive:true}); addEventListener("resiz
 
 /* ============ Hotspots, mapa, header, reveal ============ */
 document.querySelectorAll(".hs button").forEach(b=>b.onclick=()=>{ const h=b.parentElement; const o=h.classList.contains("open"); document.querySelectorAll(".hs").forEach(x=>x.classList.remove("open")); if(!o) h.classList.add("open"); });
+/* Toque na foto, fora dos pontos: abre (ou fecha) o ponto mais perto do dedo. Ponto na parte de cima da foto mostra o texto embaixo, sem cortar. */
+document.querySelectorAll(".hot-img").forEach(w=>{ const im=w.querySelector(":scope>img"), hs=[...w.querySelectorAll(".hs")]; if(!im||!hs.length) return;
+  hs.forEach(h=>{ if(parseFloat(h.style.top)<45) h.classList.add("tip-under"); });
+  im.addEventListener("click",e=>{ let best=hs[0], bd=Infinity; hs.forEach(h=>{ const r=h.getBoundingClientRect(), d=Math.hypot(r.left+r.width/2-e.clientX, r.top+r.height/2-e.clientY); if(d<bd){ bd=d; best=h; } }); const b=best.querySelector("button"); b&&b.click(); }); });
 document.querySelectorAll("#mapTabs button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("#mapTabs button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
   document.getElementById("mapFrame").src="https://maps.google.com/maps?q="+encodeURIComponent(b.dataset.q)+"&z=14&output=embed";
@@ -839,8 +843,10 @@ drawVal();
 
 /* ============ Lightbox ============ */
 const lb=document.getElementById("lb");
-document.querySelectorAll(".opp-gal img").forEach(i=>i.onclick=()=>{ lb.querySelector("img").src=i.src; lb.classList.add("open"); });
+document.querySelectorAll(".opp-gal img, .nm-ph img").forEach(i=>i.onclick=()=>{ lb.querySelector("img").src=i.currentSrc||i.src; lb.classList.add("open"); });
 lb.onclick=()=>lb.classList.remove("open");
+/* Nome da marca no rodapé: volta ao topo, como o do cabeçalho */
+{ const ft=document.querySelector("footer"); if(ft){ ft.dataset.topo="1"; ft.addEventListener("click",e=>{ if(e.target.closest(".ft-wm")) scrollTo({top:0,behavior:"smooth"}); }); } }
 
 Object.assign(ES,{oppTag:"Oportunidad · decorado",oppH:"Penthouse 302, lista para este verano.",oppP:"Penthouse dúplex en Reserva Mariscal, decorado y amueblado. Recibe la llave y disfruta la temporada, para vivir o alquilar.",toBeach:"de la playa",oppB:"Quiero visitar el 302",
   decoEye:"Decorados Reserva",decoH:"Recíbelo listo para vivir.",dqP:"“Resaltar esta atmósfera playera, tranquilizadora, fue el punto de partida de nuestro proyecto.”",dqM:"Mobiliario 4 Elementos",dqC:"Arquitecta",decoP:"Además de construir, decoramos. Desde 2023 somos socios de 4 Elementos, una de las mayores referencias de diseño de Brasil. Áreas comunes y decorados reciben muebles y objetos elegidos por ellos.",
