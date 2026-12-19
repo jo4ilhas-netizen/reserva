@@ -59,14 +59,17 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1", meta: "2244777206
       }
     } catch (e) {}
   };
+  const UN = document.body && document.body.dataset.un ? { unidade: document.body.dataset.un, empreendimento: document.body.dataset.emp } : {};
   const origOpen = window.open;
   window.open = function (url) {
     if (typeof url === "string" && /wa\.me|whatsapp\.com/.test(url)) {
       const txt = decodeURIComponent((url.split("text=")[1] || "")).slice(0, 100);
-      rmTrack("whatsapp", { pagina: location.pathname.split("/").pop() || "index.html", mensagem: txt });
+      rmTrack("whatsapp", Object.assign({ pagina: location.pathname.split("/").pop() || "index.html", mensagem: txt }, UN));
     }
     return origOpen.apply(window, arguments);
   };
+  // Página própria de unidade: o contato e a visita levam o número da unidade (relatórios e anúncios sabem qual unidade gera procura)
+  if (UN.unidade) rmTrack("ver_unidade", UN);
   const pag = () => (location.pathname.split("/").pop() || "index.html").replace(".html", "");
   document.addEventListener("click", e => {
     const t = e.target;

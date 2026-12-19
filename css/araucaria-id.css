@@ -43,12 +43,12 @@ body[data-emp="araucaria"] .loc h2{color:#4F5243}
 body[data-emp="araucaria"] .loc .eyebrow{color:#86512D!important}
 body[data-emp="araucaria"] .loc .btn-line{border-color:#4F5243!important;color:#4F5243!important}
 body[data-emp="araucaria"] .loc .btn-line:hover{background:#4F5243;color:#fff!important}
-body[data-emp="araucaria"] footer.ft{background:#EFE8DE;color:#6B6763}
+body[data-emp="araucaria"] footer.ft{background:#EFE8DE;color:#5C5752}
 body[data-emp="araucaria"] .ft-top{border-bottom-color:rgba(54,72,104,.14)}
 body[data-emp="araucaria"] .ft-brand img{filter:none}
 body[data-emp="araucaria"] .ft-brand p,body[data-emp="araucaria"] .ft-wm,body[data-emp="araucaria"] .ft nav a{color:#364868}
 body[data-emp="araucaria"] .ft h5,body[data-emp="araucaria"] .ft-wm small,body[data-emp="araucaria"] .ft a:hover{color:#8D4E22}
-body[data-emp="araucaria"] .ft nav a small,body[data-emp="araucaria"] .ft-legal,body[data-emp="araucaria"] .ft-copy{color:#6B6763!important}
+body[data-emp="araucaria"] .ft nav a small,body[data-emp="araucaria"] .ft-legal,body[data-emp="araucaria"] .ft-copy{color:#5C5752!important}
 
 /* mata de araucárias em tom areia, com a frase da marca */
 .ara-mata{position:relative;margin:0;min-height:86svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#E1DDD8}

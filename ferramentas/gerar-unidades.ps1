@@ -112,7 +112,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=130','css/revista-mariscal.css?v=2','css/empreendimento.css?v=16','css/mariscal-id.css?v=2','css/unidade.css?v=2')
+    css  = @('css/site.css?v=131','css/revista-mariscal.css?v=2','css/empreendimento.css?v=16','css/mariscal-id.css?v=2','css/unidade.css?v=2')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -140,7 +140,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=130','css/revista-mariscal.css?v=2','css/empreendimento.css?v=16','css/araucaria-id.css?v=3','css/unidade.css?v=2')
+    css  = @('css/site.css?v=131','css/revista-mariscal.css?v=2','css/empreendimento.css?v=16','css/araucaria-id.css?v=4','css/unidade.css?v=2')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -653,7 +653,7 @@ $lugarBloco
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=15" defer></script>
+<script src="js/rodape.js?v=16" defer></script>
 
 <button class="wa-fab" data-wa="$(A (T $UI.waInfo))"><span>$(T $UI.fale)</span><i>$WA_SVG</i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -674,13 +674,14 @@ $lugarBloco
   </div>
 </div>
 
-<script src="js/dados.js?v=47"></script>
+<script src="js/corretor-mes.js"></script>
+<script src="js/dados.js?v=48"></script>
 <script src="js/videos.js?v=10"></script>
 <script src="js/unidade.js?v=2"></script>
 <script src="js/menu.js?v=15"></script>
 <script src="js/acessibilidade.js?v=8" defer></script>
 <script src="js/i18n-emp.js?v=21"></script>
-<script src="js/medicao.js?v=10" defer></script>
+<script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>
 "@

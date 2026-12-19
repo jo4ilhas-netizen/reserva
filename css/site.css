@@ -200,7 +200,7 @@ footer a:hover{color:#fff}
   .opp-grid,.deco-head{grid-template-columns:1fr}
   .opp-gal{height:90vw}
   .deco-cards{grid-template-columns:1fr 1fr}
-  .wa-fab span{display:none}
+  .wa-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .wa-fab{padding:.55rem}
 }
 /* ---------- por que mariscal ---------- */
@@ -339,7 +339,7 @@ a.logo4:hover{color:var(--copper)}
 a.dcard{color:inherit;text-decoration:none}
 
 /* ---------- rodapé institucional, em areia ---------- */
-footer.ft{background:#E8E0D5;color:var(--muted);padding:9vh 0 3.5vh;font-size:.88rem}
+footer.ft{background:#E8E0D5;color:#5C5752;padding:9vh 0 3.5vh;font-size:.88rem}
 .ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:6vh;border-bottom:1px solid rgba(54,72,104,.14)}
 .ft-brand img{height:44px;width:auto}
 .ft-brand p{font-family:var(--serif);font-size:1.25rem;line-height:1.35;color:var(--ink);margin:1.2rem 0 1.4rem;max-width:22ch}
@@ -354,7 +354,7 @@ footer.ft{background:#E8E0D5;color:var(--muted);padding:9vh 0 3.5vh;font-size:.8
 .ft-legal p{margin:0 0 .25rem}
 .ft-legal b{color:rgba(255,255,255,.75);font-weight:500}
 .ft-aviso{margin-top:1rem!important;max-width:110ch}
-.ft-copy{margin-top:1.2rem!important;color:var(--muted)}
+.ft-copy{margin-top:1.2rem!important;color:#5C5752}
 @media (max-width:900px){.ft-top{grid-template-columns:1fr 1fr;gap:2.2rem}.ft-brand{grid-column:1/-1}}
 .ft-wm{font-family:var(--serif);font-size:1.9rem;color:var(--ink);line-height:1}.ft-wm small{display:block;font-family:inherit;font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;margin-top:.5rem}
 .dc-play{position:relative;display:block;width:100%;padding:0;border:0;cursor:pointer;background:#000}
@@ -879,6 +879,7 @@ html:has(.mnav.open) .a11y-btn,html:has(#lb.open) .a11y-btn,html:has(.lightbox.o
 #vlibras-access-wrapper{display:none!important}
 .a11y-lendo{outline:2px solid #A35C2A;outline-offset:4px;border-radius:2px}
 html.a11y-contraste{--muted:#34312D;--ink:#0D131B}
+html.a11y-contraste footer.ft,html.a11y-contraste .ft-copy{color:#34312D}
 html.a11y-contraste .mnav-two a,html.a11y-contraste .mnav-social .mnav-ig,html.a11y-contraste .a11y-row small{color:#34312D}
 html.a11y-contraste p a,html.a11y-contraste li a{text-decoration:underline;text-underline-offset:3px}
 html.a11y-calmo *,html.a11y-calmo *::before,html.a11y-calmo *::after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;scroll-behavior:auto!important}

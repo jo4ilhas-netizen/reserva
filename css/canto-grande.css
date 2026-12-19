@@ -1,0 +1,123 @@
+/* Página "Comprar apartamento no Canto Grande" (comprar-apartamento-canto-grande.html).
+   Mesma estrutura da página de compra em Mariscal, com a identidade do Reserva Araucária (css/araucaria-id.css):
+   oliva #4F5243, cobre #A5653A e #86512D, linho e areia #F1EEE9 e #E9E5DF, Lato. Sem blocos escuros. Valores nunca aparecem aqui. */
+
+/* botões e links no cobre do Araucária */
+body[data-emp="araucaria"] main .btn-copper{background:#A5653A;border-color:#A5653A}
+body[data-emp="araucaria"] main .btn-copper:hover{background:#86512D;border-color:#86512D}
+body[data-emp="araucaria"] main .emp-go{color:#86512D}
+
+/* Abertura: título e texto em cima, a península inteira embaixo */
+.cg-abre{padding:clamp(2.2rem,5.5vh,4rem) 0 clamp(3.5rem,9vh,6rem);background:radial-gradient(120% 90% at 20% 30%,#F4F1EC 0%,#EEEAE4 60%,#E7E2DB 100%)}
+.cg-abre .wrap{display:grid}
+.cg-abre-tx{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:1.6rem clamp(2.4rem,5vw,5rem);align-items:end;margin-bottom:clamp(1.8rem,4vh,2.6rem)}
+.cg-lugar{font-size:.66rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#86512D;margin:0}
+body[data-emp="araucaria"] .cg-abre h1{font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.04;letter-spacing:-.015em;color:#4F5243;margin:1rem 0 0}
+body[data-emp="araucaria"] .cg-abre h1 em{display:block;color:#6E705F}
+.cg-texto{color:#5F6054;line-height:1.7;max-width:46ch;margin:0}
+.cg-specs{display:flex;flex-wrap:wrap;gap:1rem 2.4rem;border-top:1px solid rgba(79,82,67,.16);border-bottom:1px solid rgba(79,82,67,.16);padding:1rem 0;margin:1.4rem 0 1.5rem}
+.cg-specs b{display:block;font-size:1.45rem;font-weight:400;line-height:1;color:#4F5243}
+.cg-specs span{font-size:.78rem;color:#5F6054}
+.cg-acoes{display:flex;flex-wrap:wrap;gap:.8rem}
+.cg-foto{margin:0;position:relative;border-radius:6px;overflow:hidden;background:#E1DDD8;box-shadow:0 40px 80px -60px rgba(79,82,67,.55)}
+.cg-foto img{display:block;width:100%;height:auto;aspect-ratio:2.3/1;max-height:66svh;object-fit:cover;object-position:50% 60%}
+.cg-foto figcaption{position:absolute;left:1rem;bottom:1rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(40,42,32,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem .85rem;border-radius:99px}
+
+/* Seções */
+.cg-sec{padding:clamp(4.5rem,12vh,8rem) 0}
+.cg-alt{background:#E9E5DF}
+.cg-head{max-width:62ch;margin-bottom:clamp(2rem,5vh,3.2rem)}
+body[data-emp="araucaria"] .cg-head h2,body[data-emp="araucaria"] .cg-prov h2{margin:.7rem 0 1rem}
+.cg-head .lead,.cg-prov .lead{color:#5F6054}
+
+/* O bairro: foto da baía ao lado da ficha */
+.cg-prov{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.cg-prov figure{margin:0;position:sticky;top:6.5rem}
+.cg-prov img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:42% 50%;border-radius:6px}
+.cg-prov figcaption{margin-top:.85rem;font-size:.82rem;color:#5F6054;line-height:1.55}
+.cg-prov p.cg-mais{color:#5F6054;max-width:56ch;line-height:1.7;margin:1rem 0 0}
+.cg-ficha{margin:2rem 0 2rem;border-top:1px solid rgba(79,82,67,.2)}
+.cg-ficha div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:1.05rem 0;border-bottom:1px solid rgba(79,82,67,.14);align-items:baseline}
+.cg-ficha dt{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:#86512D;font-weight:700}
+.cg-ficha dd{margin:0;font-size:1.18rem;color:#4F5243;line-height:1.3}
+.cg-ficha dd small{display:block;font-size:.86rem;color:#5F6054;margin-top:.3rem;line-height:1.5}
+
+/* Unidades à venda, por tipologia */
+.cg-grupos{display:grid;gap:clamp(2.6rem,6vh,3.6rem)}
+.cg-grupo-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 2rem;margin-bottom:1rem}
+body[data-emp="araucaria"] .cg-grupo-h h3{font-size:clamp(1.3rem,2vw,1.6rem);color:#4F5243;margin:0}
+.cg-grupo-h p{margin:0;font-size:.9rem;color:#5F6054}
+.cg-ulist{border-top:1px solid rgba(79,82,67,.22)}
+.cg-urow{display:grid;grid-template-columns:4.5rem minmax(0,1.8fr) minmax(0,1fr) auto;gap:1rem;align-items:baseline;padding:1.1rem .2rem;border-bottom:1px solid rgba(79,82,67,.14);color:#34362C;transition:background .35s}
+.cg-urow:hover{background:rgba(255,255,255,.45)}
+body[data-emp="araucaria"] .cg-urow b{font-size:1.6rem;font-weight:400;line-height:1;color:#4F5243}
+.cg-urow span{font-size:.98rem}
+.cg-urow .cg-area{color:#5F6054}
+.cg-urow .cg-ver{display:inline-flex;align-items:center;gap:.8rem;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#86512D;white-space:nowrap}
+.cg-ver i{position:relative;width:28px;height:1px;background:currentColor;transition:width .45s cubic-bezier(.2,.7,.2,1)}
+.cg-ver i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.cg-urow:hover .cg-ver i{width:44px}
+.cg-nota{font-size:.8rem;color:#5F6054;margin:1.2rem 0 0}
+.cg-fim-lista{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 2.2rem;margin-top:2.2rem}
+.cg-fim-lista .emp-go{margin:0}
+
+/* Lazer: fotos lado a lado com a mesma altura e os mesmos cantos */
+.cg-laz{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.4rem,2.4vw,2rem) clamp(1rem,2vw,1.6rem)}
+.cg-laz figure{margin:0}
+.cg-laz .a{grid-column:span 7}.cg-laz .b{grid-column:span 5}
+.cg-laz img{display:block;width:100%;height:clamp(260px,32vw,460px);object-fit:cover;border-radius:6px}
+.cg-laz figcaption{margin-top:.8rem;font-size:.9rem;color:#5F6054;line-height:1.5}
+body[data-emp="araucaria"] .cg-laz figcaption b{display:block;font-size:1.15rem;font-weight:400;color:#4F5243;margin-bottom:.15rem}
+.cg-difs-h{margin-top:clamp(3rem,7vh,4.2rem)}
+.cg-difs{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(1.4rem,3vw,2.6rem);border-top:1px solid rgba(79,82,67,.22)}
+.cg-difs li{padding:1rem 0;border-bottom:1px solid rgba(79,82,67,.14);color:#34362C;font-size:.98rem;line-height:1.45}
+
+/* Compra na planta: o que conferir */
+.cg-check{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.6rem,3vw,2.6rem);border-top:1px solid rgba(79,82,67,.22);padding-top:2.2rem;counter-reset:ck}
+.cg-check div{counter-increment:ck}
+body[data-emp="araucaria"] .cg-check b{display:block;font-size:1.3rem;font-weight:400;line-height:1.2;color:#4F5243;margin-bottom:.6rem}
+.cg-check b::before{content:counter(ck,decimal-leading-zero);display:block;font-size:.66rem;letter-spacing:.24em;font-weight:700;color:#A5653A;margin-bottom:.6rem}
+.cg-check p{color:#5F6054;font-size:.96rem;line-height:1.65;margin:0}
+.cg-check a{display:inline-block;margin-top:.7rem;color:#86512D;border-bottom:1px solid rgba(134,81,45,.35)}
+.cg-check a:hover{border-bottom-color:#86512D}
+
+/* Perguntas e fecho em areia, linhas em oliva */
+body[data-emp="araucaria"] #perguntas.faq{background:#E9E5DF}
+body[data-emp="araucaria"] #perguntas .faq-list details{border-color:rgba(79,82,67,.2)}
+body[data-emp="araucaria"] #perguntas .faq-list summary{color:#4F5243;font-size:1.18rem}
+body[data-emp="araucaria"] #perguntas .faq-list summary::after{color:#A5653A}
+body[data-emp="araucaria"] #perguntas .faq-list details p{color:#5F6054}
+body[data-emp="araucaria"] .pg-end{border-top:0;background:#F1EEE9}
+
+@media (max-width:900px){
+  .cg-abre-tx{grid-template-columns:1fr;align-items:start}
+  .cg-prov{grid-template-columns:1fr}
+  .cg-prov figure{position:static}
+  .cg-prov img{aspect-ratio:3/2}
+  .cg-check{grid-template-columns:1fr 1fr}
+  .cg-difs{grid-template-columns:1fr 1fr}
+}
+@media (max-width:700px){
+  .cg-abre{padding-top:1.2rem}
+  .cg-foto{order:-1;margin-bottom:1.8rem}
+  .cg-foto img{aspect-ratio:4/3;max-height:none}
+  .cg-abre-tx{margin-bottom:0}
+  .cg-urow{grid-template-columns:3.4rem minmax(0,1fr) auto;row-gap:.35rem}
+  .cg-urow .cg-ver{grid-column:2 / 4;margin-top:.2rem}
+}
+@media (max-width:640px){
+  .cg-sec{padding:3.6rem 0}
+  .cg-check{grid-template-columns:1fr}
+  .cg-difs{grid-template-columns:1fr}
+  .cg-ficha div{grid-template-columns:1fr;gap:.35rem}
+  .cg-acoes .btn{flex:1 1 100%;justify-content:center}
+  .cg-specs{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem}
+  .cg-specs b{font-size:1.3rem}
+  .cg-specs span{font-size:.74rem}
+  .cg-laz{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:none}
+  .cg-laz::-webkit-scrollbar{display:none}
+  .cg-laz figure,.cg-laz .a,.cg-laz .b{grid-column:auto;scroll-snap-align:start}
+  .cg-laz img{height:300px}
+  #perguntas.faq{padding:3.6rem 0 4.5rem}
+}
+@media (prefers-reduced-motion:reduce){.cg-ver i,.cg-urow{transition:none}}

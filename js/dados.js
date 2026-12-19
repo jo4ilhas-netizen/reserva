@@ -148,6 +148,20 @@ window.EMPREENDIMENTOS = {
     })()
   }
 };
+
+// O espelho acompanha as tabelas de venda do mês (js/corretor-mes.js, gravado pelas tabelas do CUB sem nenhum valor).
+// Unidade marcada como VENDIDO na tabela aparece vendida no site, sem editar este arquivo. Nunca faz o caminho contrário.
+(function () {
+  const C = window.CORRETOR, E = window.EMPREENDIMENTOS;
+  if (!C || !E) return;
+  ["mariscal", "araucaria"].forEach(id => {
+    const U = E[id] && E[id].unidades;
+    (C[id] || []).forEach(r => {
+      const u = U && U.find(x => x.un === String(r[0]));
+      if (u && r[r.length - 1] === "V") u.status = "vendido";
+    });
+  });
+})();
 window.CONTATO = { comercial: "554797326550", corretores: {} };
 
 /* =====================================================================
