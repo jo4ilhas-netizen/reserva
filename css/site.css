@@ -1262,3 +1262,7 @@ html.a11y-calmo *,html.a11y-calmo *::before,html.a11y-calmo *::after{animation-d
 /* modo escuro opcional do painel de acessibilidade: inverte as cores e devolve fotos e vídeos ao normal */
 html.a11y-escuro{filter:invert(1) hue-rotate(180deg);background:#fff}
 html.a11y-escuro :is(img,video,iframe,.a11y-foto){filter:invert(1) hue-rotate(180deg)!important}
+/* botão grande para fechar o intérprete de Libras */
+.a11y-lbx{position:fixed;right:8px;top:calc(50% + 198px);z-index:2147483647;width:260px;box-sizing:border-box;padding:.8rem 1rem;border:0;border-radius:12px;background:#1F2A3C;color:#fff;font-family:var(--sans);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 24px -10px rgba(28,38,56,.6)}
+.a11y-lbx span{font-size:1.1rem;letter-spacing:0;vertical-align:-1px;margin-right:.4rem}
+.a11y-lbx[hidden]{display:none}

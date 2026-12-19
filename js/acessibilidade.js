@@ -67,10 +67,32 @@
   /* Libras: o VLibras só é baixado aqui, quando a pessoa pede; o botão azul dele fica escondido */
   let pedido=false;
   function libras(){
-    let n=0; const abre=()=>{ const w=window.VLibrasWidget; if(w&&w.open) w.open(); else if(n++<40) setTimeout(abre,150); };
+    let n=0; const abre=()=>{ const w=window.VLibrasWidget; if(w&&w.open){ w.open(); vigia(); } else if(n++<40) setTimeout(abre,150); };
     if(pedido) return abre(); pedido=true;
     window.VLibrasWidget=Object.assign({position:"r"},window.VLibrasWidget);
     const s=document.createElement("script"); s.src="https://vlibras.gov.br/app/vlibras-plugin.js"; s.async=true; s.onload=()=>setTimeout(abre,100); document.body.appendChild(s);
+  }
+  /* botão grande "Fechar Libras" logo abaixo do intérprete, porque o X do VLibras é pequeno e passa despercebido */
+  let fx=null;
+  function vigia(){
+    const root=document.getElementById("vlibras-app-root"), sr=root&&root.shadowRoot, app=sr&&sr.getElementById("vlibras-app");
+    if(!app){ if((vigia.n=(vigia.n||0)+1)<100) setTimeout(vigia,300); return; }
+    if(!fx){
+      fx=document.createElement("button"); fx.type="button"; fx.className="a11y-lbx"; fx.innerHTML="<span aria-hidden=\"true\">×</span> Fechar Libras"; document.body.appendChild(fx);
+      /* o VLibras captura os toques em textos da página para traduzir; este ouvinte na janela vem antes dele */
+      addEventListener("click",e=>{ if(!e.target.closest||!e.target.closest(".a11y-lbx")) return; e.stopImmediatePropagation(); e.preventDefault(); const x=sr.querySelector("button[aria-label=Fechar]"); if(x) x.click(); fx.hidden=true; },true);
+      new MutationObserver(()=>{ sync(); setTimeout(sync,450); }).observe(app,{attributes:true,attributeFilter:["class"]});
+      const caixa=sr.querySelector(".widget-radius"); if(caixa&&window.ResizeObserver) new ResizeObserver(sync).observe(caixa);
+      addEventListener("resize",sync);
+    }
+    sync(); setTimeout(sync,450);
+    /* acompanha o intérprete: logo abaixo dele; em tela cheia o X do próprio VLibras já fica grande no topo */
+    function sync(){
+      const caixa=sr.querySelector(".widget-radius"), r=caixa&&caixa.getBoundingClientRect();
+      const aberto=!/opacity-0/.test(app.className), cheia=r&&r.height>innerHeight-140;
+      fx.hidden=!aberto||!r||cheia;
+      if(!fx.hidden){ fx.style.left=r.left+"px"; fx.style.width=r.width+"px"; fx.style.top=(r.bottom+12)+"px"; }
+    }
   }
   new MutationObserver(()=>{ if(pn.classList.contains("on")) render(); }).observe(h,{attributes:true,attributeFilter:["lang"]});
 })();
