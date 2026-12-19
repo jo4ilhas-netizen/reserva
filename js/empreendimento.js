@@ -69,6 +69,7 @@ function select(un){
     <h3>Unidade ${u.un}</h3><span class="st ${u.status}">${ST[u.status]}</span>
     <dl><div><dt>Privativa</dt><dd>${fmt(u.priv)} m²</dd></div><div><dt>Total</dt><dd>${fmt(u.total)} m²</dd></div>
     <div><dt>Suítes</dt><dd>${u.suites||"—"}</dd></div><div><dt>Vagas</dt><dd>${u.vagas??"—"}</dd></div></dl>
+    ${livre&&(E.paginas||{})[u.un]&&/^pt/.test(document.documentElement.lang)?`<a class="p-pg" href="${E.paginas[u.un]}">Ver a página completa da unidade</a>`:""}
     ${livre ? `<button class="btn btn-copper" data-wa="unidade ${u.un} do ${E.nome}">Receber valor e condições</button>
                <button class="btn btn-line" data-wa="visita à unidade ${u.un} do ${E.nome}">Agendar visita</button>
                <p class="note">Valores e condições são enviados pelo WhatsApp, pelo comercial ou pelo seu corretor.</p>`

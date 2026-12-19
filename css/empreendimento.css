@@ -153,3 +153,6 @@
 .rm-irmao .btn-line{display:inline-block;padding:.95rem 1.8rem;border:1px solid #364868;color:#364868;font-size:.72rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;transition:background .3s,color .3s}
 .rm-irmao .btn-line:hover{background:#364868;color:#fff}
 @media (min-width:900px){.rm-irmao .wrap{grid-template-columns:5fr 6fr;column-gap:5rem}.rm-irmao figure{max-width:460px}}
+/* Link do painel para a página própria da unidade */
+.panel .p-pg{display:inline-block;margin:0 0 1.1rem;font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8D4E22;border-bottom:1px solid rgba(141,78,34,.45);padding:.6rem 0 .25rem}
+.panel .p-pg:hover{color:#364868;border-color:#364868}

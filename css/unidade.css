@@ -1,0 +1,108 @@
+/* Página própria de cada unidade à venda (começa pela cobertura 302 do Reserva Mariscal).
+   Mesma identidade da página do prédio: areia, marinho #364868, cobre e Cormorant. Sem blocos escuros.
+   Os textos de área, suítes, vagas e status vêm de js/dados.js (js/unidade.js). Valores nunca aparecem aqui. */
+
+/* Abertura: texto à esquerda, foto grande à direita */
+.u-abre{padding:calc(78px + clamp(1.8rem,4.5vh,3.4rem)) 0 clamp(4rem,10vh,7rem);background:radial-gradient(120% 90% at 20% 30%,#F5F0EA 0%,#EFE8DE 60%,#E9E1D6 100%);color:#364868}
+.u-abre .wrap{display:grid;gap:2.6rem;align-items:center}
+.u-crumb{font-size:.66rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#6B6763;margin:0 0 1.7rem}
+.u-crumb a{border-bottom:1px solid rgba(54,72,104,.25)}
+.u-lugar{font-size:.66rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:#8D4E22;margin:0}
+.u-abre h1{font-family:var(--serif);font-weight:400;color:#364868;font-size:clamp(2.6rem,4.6vw,4.1rem);line-height:1.02;letter-spacing:0;margin:1.1rem 0 0}
+.u-abre h1 em{display:block;font-style:italic;font-weight:400;color:#6B6763}
+.u-assina{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,1.6vw,1.35rem);color:#364868;margin:1.3rem 0 0;line-height:1.4}
+.u-texto{color:#5F5A55;max-width:44ch;line-height:1.7;margin:1.1rem 0 0}
+.u-st{display:inline-block;margin-top:1.1rem;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;padding:.42rem .85rem;border-radius:99px;background:#A35C2A;color:#fff}
+.u-st.disponivel{background:#E3F2E9;color:#2C6B47}.u-st.vendido{background:#E7E2DC;color:#6B6763}.u-st.reservado{background:#F1E3C8;color:#7A5A1C}
+.u-specs{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:1.2rem 2.2rem;border-top:1px solid rgba(54,72,104,.14);border-bottom:1px solid rgba(54,72,104,.14);padding:1rem 0;margin:1.5rem 0 1.6rem}
+.u-specs b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1;color:#364868}
+.u-specs span{font-size:.78rem;color:#6B6763}
+.u-acoes{display:flex;flex-wrap:wrap;gap:.8rem}
+.u-mais{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1.1rem}
+.u-mais button{background:none;border:0;padding:0;font:inherit;font-size:.86rem;color:#364868;text-decoration:underline;text-decoration-color:rgba(166,106,63,.55);text-underline-offset:.3em;cursor:pointer;min-height:44px}
+.u-mais button:hover{color:#8D4E22}
+.u-nota{font-size:.8rem;color:#6B6763;margin:.6rem 0 0;max-width:46ch}
+.u-foto{margin:0;position:relative;border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 40px 80px -60px rgba(54,72,104,.55)}
+.u-foto img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 50%}
+.u-foto figcaption{position:absolute;left:1rem;bottom:1rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(28,38,56,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem .8rem;border-radius:99px}
+.u-vendida .u-acoes .btn-copper,.u-vendida .u-mais,.u-vendida .u-fim-acoes .btn-copper{display:none}
+
+/* Ensaio por ambiente: reaproveita .ens/.amb da página do prédio, sem a capitular */
+.u-amb{padding:clamp(5rem,12vh,8rem) 0 clamp(4rem,9vh,6rem)}
+.u-amb .ens-head .lead::first-letter{all:unset}
+.u-amb .amb img{cursor:zoom-in}
+
+/* Todas as fotos: faixa curta e o restante pela galeria */
+.u-todas{padding:0 0 clamp(4.5rem,10vh,7rem)}
+.u-todas-h{display:flex;align-items:end;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;border-top:1px solid rgba(54,72,104,.18);padding-top:1.4rem;margin-bottom:1.6rem}
+.u-todas-h h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.5rem);margin:.4rem 0 0}
+.u-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
+.u-strip button{padding:0;border:0;background:#E8E0D5;border-radius:6px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/2}
+.u-strip img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.u-strip button:hover img{transform:scale(1.04)}
+
+/* Ficha técnica e compra */
+.u-ficha{background:#EFE8DE;padding:clamp(5rem,12vh,8rem) 0}
+.u-ficha .wrap{display:grid;gap:3rem}
+.u-ficha h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.05;margin:.6rem 0 0}
+.u-dl{display:grid;grid-template-columns:1fr 1fr;gap:0 2.4rem;margin:0}
+.u-dl div{border-top:1px solid rgba(54,72,104,.16);padding:1rem 0 1.1rem}
+.u-dl dt{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#6B6763;margin-bottom:.35rem}
+.u-dl dd{margin:0;font-family:var(--serif);font-size:1.3rem;color:#364868;line-height:1.3}
+.u-compra{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2.4rem;margin-top:2.6rem}
+.u-compra b{display:block;font-family:var(--serif);font-weight:400;font-size:1.2rem;color:#364868;margin-bottom:.25rem}
+.u-compra p{margin:0;font-size:.9rem;color:#5F5A55;line-height:1.6}
+
+/* Vídeo do tour */
+.u-video{padding:clamp(5rem,12vh,8rem) 0}
+.u-video .wrap{display:grid;gap:2.6rem;align-items:center}
+.u-video h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.2rem);margin:.6rem 0 1rem}
+.u-video p{color:#5F5A55;max-width:40ch;line-height:1.7}
+.u-play{position:relative;display:block;width:min(100%,360px);aspect-ratio:9/16;border:0;padding:0;border-radius:6px;overflow:hidden;background:#E8E0D5 center/cover;cursor:pointer;justify-self:center;box-shadow:0 40px 80px -60px rgba(54,72,104,.6)}
+.u-play i{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(251,249,246,.92);transition:transform .4s var(--ease)}
+.u-play i::after{content:"";position:absolute;left:29px;top:23px;border-left:18px solid #A35C2A;border-top:13px solid transparent;border-bottom:13px solid transparent}
+.u-play:hover i{transform:scale(1.08)}
+.u-play:focus-visible{outline:2px solid #A35C2A;outline-offset:4px}
+
+/* Outras unidades do mesmo prédio */
+.u-outras{background:#EFE8DE;padding:clamp(5rem,12vh,8rem) 0}
+.u-outras h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2rem,3.8vw,3.2rem);margin:.6rem 0 2.4rem}
+.u-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.u-card{display:flex;flex-direction:column;gap:.35rem;color:#364868}
+.u-card figure{margin:0 0 .7rem;border-radius:6px;overflow:hidden;background:#E8E0D5}
+.u-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s var(--ease)}
+.u-card:hover img{transform:scale(1.04)}
+.u-card small{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#8D4E22}
+.u-card b{font-family:var(--serif);font-weight:400;font-size:1.5rem}
+.u-card span{font-size:.86rem;color:#5F5A55}
+.u-outras .btn-line{margin-top:2.6rem}
+
+/* Fecho */
+.u-fim{padding:clamp(5rem,12vh,8rem) 0;text-align:center;color:#364868}
+.u-fim .rm-simb{width:46px}
+.u-fim h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.2rem);margin:1.6rem 0 .8rem}
+.u-fim p{color:#5F5A55;max-width:46ch;margin:0 auto 2rem;line-height:1.7}
+.u-fim-acoes{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+
+@media (min-width:900px){
+  .u-abre .wrap{grid-template-columns:5fr 6fr;column-gap:clamp(2.4rem,5vw,5rem)}
+  .u-foto img{aspect-ratio:auto;height:min(78svh,760px)}
+  .u-ficha .wrap{grid-template-columns:4fr 7fr;column-gap:5rem;align-items:start}
+  .u-video .wrap{grid-template-columns:6fr 5fr}
+}
+@media (max-width:899px){
+  .u-abre .wrap > figure{order:-1}
+  .u-abre{padding-top:calc(78px + 1.2rem)}
+  .u-foto img{aspect-ratio:4/5}
+  .u-crumb{margin-bottom:1.6rem}
+  .u-cards{grid-template-columns:1fr;gap:2.2rem}
+}
+@media (max-width:600px){
+  .u-specs{grid-template-columns:repeat(2,auto);gap:1rem 2.4rem}
+  .u-strip{grid-template-columns:repeat(2,1fr)}
+  .u-strip button:nth-child(n+7){display:none}
+  .u-dl,.u-compra{grid-template-columns:1fr}
+  .u-acoes .btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.u-strip img,.u-card img,.u-play i{transition:none}}
+.u-vendida .u-fim{display:none}

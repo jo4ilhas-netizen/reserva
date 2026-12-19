@@ -39,6 +39,8 @@ window.EMPREENDIMENTOS = {
       ["img/mariscal-cond/13-predio-mar.jpg", "Reserva Mariscal", "O prédio com o mar ao fundo"]
     ],
     andares: { 1: "Garden", 2: "Tipo", 3: "Duplex" },
+    // unidades com página própria (o painel do espelho mostra o link)
+    paginas: { "302": "cobertura-302-reserva-mariscal.html" },
     unidades: [
       { un: "101", andar: 1, tipo: "Garden", suites: 3, priv: 140.00, total: 203.61, vagas: null, status: "vendido" },
       { un: "102", andar: 1, tipo: "Garden", suites: 3, priv: 151.00, total: 216.97, vagas: null, status: "disponivel" },
