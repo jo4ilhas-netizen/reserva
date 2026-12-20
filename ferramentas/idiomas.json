@@ -57,16 +57,16 @@
   },
   "por-que-mariscal": {
     "es": {
-      "title": "Por qué Mariscal y Canto Grande, en Bombinhas | Reserva Mariscal",
-      "description": "Entre dos mares. Por qué la Playa de Mariscal y Canto Grande, en Bombinhas, conservan su valor. Península, plan director, área preservada y valorización de la región.",
+      "title": "Por qué Mariscal: departamento en la Playa de Mariscal, Bombinhas | Reserva Mariscal",
+      "description": "Por qué la Playa de Mariscal conserva su valor y cómo comprar en Reserva Mariscal, listo a 150 m del mar. Decorados de Fernanda Consoni, área de ocio 4 Elementos.",
       "ogTitle": "Entre dos mares | Reserva Mariscal",
-      "ogDescription": "Mar abierto en Mariscal, bahía calma en Canto Grande, tres minutos a pie entre los dos. Por qué este rincón de Bombinhas conserva su valor."
+      "ogDescription": "Mar abierto en Mariscal, bahía calma en Canto Grande. Por qué este rincón de Bombinhas conserva su valor y las residencias listas a 150 metros de la playa."
     },
     "en": {
-      "title": "Why Mariscal and Canto Grande, in Bombinhas | Reserva Mariscal",
-      "description": "Between two seas. Why Mariscal Beach and Canto Grande, in Bombinhas, hold their value. A peninsula, the city zoning plan, protected land and a region that keeps gaining value.",
+      "title": "Why Mariscal: apartments on Mariscal Beach, Bombinhas | Reserva Mariscal",
+      "description": "Why Mariscal Beach holds its value and how to buy at Reserva Mariscal, ready to move in 150 m from the sea. Show units by Fernanda Consoni, amenities by 4 Elementos.",
       "ogTitle": "Between two seas | Reserva Mariscal",
-      "ogDescription": "Open sea at Mariscal, a calm bay at Canto Grande, a three minute walk apart. Why this part of Bombinhas holds its value."
+      "ogDescription": "Open sea at Mariscal, a calm bay at Canto Grande. Why this part of Bombinhas holds its value, and the finished residences 150 metres from the beach."
     }
   },
   "um-dia-em-bombinhas": {
@@ -84,18 +84,18 @@
     }
   }
 ,
-  "comprar-apartamento-mariscal": {
+  "bombinhas": {
     "es": {
-      "title": "Comprar departamento en la Playa de Mariscal, Bombinhas | Reserva Mariscal",
-      "description": "Departamentos listos en la Playa de Mariscal, Bombinhas, Brasil, a 150 m del mar. Decorados firmados por Fernanda Consoni, área de ocio amueblada por 4 Elementos y qué verificar antes de comprar.",
-      "ogTitle": "Departamentos en la Playa de Mariscal | Reserva Mariscal",
-      "ogDescription": "14 residencias listas a 150 metros de la playa, con decorados firmados y área de ocio amueblada por 4 Elementos."
+      "title": "Bombinhas, SC: playas, barrios y cómo llegar | Reserva Mariscal",
+      "description": "Bombinhas, Brasil: 39 playas en una península con mar de los dos lados. Mariscal, Canto Grande y Zimbros, distancias y cómo llegar por la BR-101.",
+      "ogTitle": "Bombinhas, mar de los dos lados | Reserva Mariscal",
+      "ogDescription": "Playas, barrios y caminos de Bombinhas, del mar abierto de Mariscal a la bahía calma de Canto Grande."
     },
     "en": {
-      "title": "Buy an apartment on Mariscal Beach, Bombinhas | Reserva Mariscal",
-      "description": "Finished apartments on Mariscal Beach in Bombinhas, Brazil, 150 m from the sea. Show units signed by Fernanda Consoni, amenities furnished by 4 Elementos and what to check before you buy.",
-      "ogTitle": "Apartments on Mariscal Beach | Reserva Mariscal",
-      "ogDescription": "14 finished residences 150 metres from the beach, with signed show units and amenities furnished by 4 Elementos."
+      "title": "Bombinhas, Brazil: beaches, neighbourhoods and how to get there | Reserva Mariscal",
+      "description": "Bombinhas, Brazil: 39 beaches on a peninsula with sea on both sides. Mariscal, Canto Grande and Zimbros, distances and how to get there via BR-101.",
+      "ogTitle": "Bombinhas, sea on both sides | Reserva Mariscal",
+      "ogDescription": "Beaches, neighbourhoods and routes in Bombinhas, from the open sea at Mariscal to the calm bay of Canto Grande."
     }
   }
 }

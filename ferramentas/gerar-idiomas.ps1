@@ -9,7 +9,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $enc = New-Object System.Text.UTF8Encoding($false)
 $TXT = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'idiomas.json'), $enc) | ConvertFrom-Json
 $site = 'https://reservamariscal.com.br/'
-$pages = @('index','mariscal','araucaria','construtora','por-que-mariscal','um-dia-em-bombinhas','comprar-apartamento-mariscal')
+$pages = @('index','mariscal','araucaria','construtora','por-que-mariscal','um-dia-em-bombinhas','bombinhas')
 $names = $pages -join '|'
 
 function FileOf($b, $l) {

@@ -6,12 +6,12 @@
     ["#empreendimentos",{pt:"Empreendimentos",es:"Proyectos",en:"Residences"}],
     ["#decorados",{pt:"Decorados",es:"Decorados",en:"Furnished units"}],
     ["por-que-mariscal.html",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],
-    ["comprar-apartamento-mariscal.html",{pt:"Comprar em Mariscal",es:"Comprar en Mariscal",en:"Buy in Mariscal"}],
     ["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}],
     ["#videos",{pt:"Vídeos",es:"Videos",en:"Videos"}],
     ["#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}],
     ["#localizacao",{pt:"Localização",es:"Ubicación",en:"Location"}],
     ["#historia",{pt:"Nossa história",es:"Nuestra historia",en:"Our story"}],
+    ["bombinhas.html",{pt:"Conheça Bombinhas",es:"Conozca Bombinhas",en:"Discover Bombinhas"}],
     ["um-dia-em-bombinhas.html",{pt:"Um dia em Bombinhas",es:"Un día en Bombinhas",en:"A day in Bombinhas"}],
     ["#depoimentos",{pt:"Depoimentos",es:"Testimonios",en:"Testimonials"}]
   ];
@@ -25,7 +25,7 @@
     const l=L(), t=T[l];
     btn.setAttribute("aria-label",t[0]);
     const base=here.replace(/-(es|en)\.html$/,".html");
-    const PRIM=[["mariscal.html","Reserva Mariscal"],["araucaria.html","Reserva Araucária"],["comprar-apartamento-mariscal.html",{pt:"Comprar em Mariscal",es:"Comprar en Mariscal",en:"Buy in Mariscal"}],["por-que-mariscal.html",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}],[home?"#corretor":"index.html#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}]];
+    const PRIM=[["mariscal.html","Reserva Mariscal"],["araucaria.html","Reserva Araucária"],["por-que-mariscal.html",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],["bombinhas.html",{pt:"Conheça Bombinhas",es:"Conozca Bombinhas",en:"Discover Bombinhas"}],["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}],[home?"#corretor":"index.html#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}]];
     const prim=PRIM.filter(p=>p[0]!==base).map(([h,n])=>[h,typeof n==="string"?n:n[l]]);
     let sec;
     if(home) sec=["#decorados","#localizacao","#videos","#historia","#depoimentos","um-dia-em-bombinhas.html"].map(k=>HOME.find(([h])=>h===k)).map(([h,n])=>[h,n[l]]);

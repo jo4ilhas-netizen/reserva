@@ -10,7 +10,7 @@
   Array.prototype.forEach.call(document.querySelectorAll('link[rel="alternate"][hreflang]'),function(l){
     var k=l.getAttribute("hreflang").slice(0,2).toLowerCase(); if((k==="pt"||k==="es"||k==="en")&&!alt[k]) alt[k]=l.href;
   });
-  var PAGES=["index","mariscal","araucaria","construtora","por-que-mariscal","um-dia-em-bombinhas","comprar-apartamento-mariscal"];
+  var PAGES=["index","mariscal","araucaria","construtora","por-que-mariscal","um-dia-em-bombinhas","bombinhas"];
   var sp=new URLSearchParams(location.search), q=(sp.get("lang")||"").toLowerCase();
   if(!/^(pt|es|en)$/.test(q)) q="";
   if(q) S.set("rm-lang",q);
