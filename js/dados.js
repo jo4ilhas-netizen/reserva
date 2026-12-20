@@ -126,7 +126,7 @@ window.EMPREENDIMENTOS = {
       { un: "508", andar: 5, tipo: "Flat", suites: 0, priv: 42.55, total: 42.55, vagas: 1, status: "vendido" },
       { un: "509", andar: 5, tipo: "Flat", suites: 0, priv: 42.65, total: 42.65, vagas: 1, status: "vendido" },
       { un: "601", andar: 6, tipo: "Cobertura", suites: 2, priv: 107.89, total: 158.40, vagas: 2, status: "disponivel" },
-      { un: "602", andar: 6, tipo: "Cobertura", suites: null, priv: 51.58, total: 51.58, vagas: 1, status: "vendido" },
+      { un: "602", andar: 6, tipo: "Cobertura", suites: 0, dorms: 1, priv: 51.58, total: 51.58, vagas: 1, status: "vendido" },
       { un: "603", andar: 6, tipo: "Cobertura", suites: 1, priv: 79.86, total: 79.90, vagas: 2, status: "disponivel" }
     ],
     // imagens do DWV (perspectivas e plantas). Por tipologia, e por unidade quando a planta é específica.

@@ -28,7 +28,8 @@
     const svg=$("evoChart").querySelector("svg"), sc=svg.getBoundingClientRect().width/W;
     tip.style.left=Math.min(Math.max(x(i)*sc,60),svg.getBoundingClientRect().width-60)+"px"; tip.style.top=(y(v)*sc-14)+"px";
     tip.innerHTML=`<b>${fmt(v)}%</b> ${C[i][0]}<small>${i===ai?"hoje":done?"realizado":"previsto"}</small>`;
-    lab.textContent=i===ai?`da obra executada · ${O.atual}`:done?`executado até ${C[i][0]}`:`previsto para ${C[i][0]}`;
+    const LG=(document.documentElement.lang||"pt").slice(0,2), W3=LG==="es"?["de la obra ejecutada","ejecutado hasta","previsto para"]:LG==="en"?["of the build completed","completed by","planned for"]:["da obra executada","executado até","previsto para"];
+    lab.textContent=i===ai?`${W3[0]} · ${O.atual}`:done?`${W3[1]} ${C[i][0]}`:`${W3[2]} ${C[i][0]}`;
     rng.value=i;
     if(anim){ const t0=performance.now(); const go=t=>{const k=Math.min(1,(t-t0)/1400), e=1-Math.pow(1-k,3); pct.textContent=fmt(v*e)+"%"; if(k<1) requestAnimationFrame(go);}; requestAnimationFrame(go); }
     else pct.textContent=fmt(v)+"%";

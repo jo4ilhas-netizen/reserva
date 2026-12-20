@@ -81,6 +81,7 @@
   .esp-grid{grid-template-columns:1fr}
   .panel{position:fixed;left:0;right:0;bottom:0;top:auto;border-radius:22px 22px 0 0;z-index:115;transform:translateY(110%);transition:transform .45s var(--ease);min-height:0;max-height:80vh;max-height:80svh;overflow:auto}
   .panel.open{transform:none}
+  .lightbox{z-index:118} /* a foto ampliada abre por cima da ficha da unidade */
   .floor{grid-template-columns:1fr}
   .floor-label{text-align:left}
   .loc iframe{aspect-ratio:4/3}
@@ -89,8 +90,8 @@
 .difs{display:grid;grid-template-columns:repeat(3,1fr);gap:.2rem 2rem;margin-top:2.6rem;list-style:none;padding:0}
 .difs li{padding:.9rem 0;border-bottom:1px solid #e3ddd6;font-size:.95rem}
 .difs li::before{content:"—";color:var(--copper);margin-right:.7rem}
-.panel .pclose{position:absolute;top:1rem;right:1.2rem;font-size:1.5rem;color:var(--muted);display:none}
-@media (max-width:900px){.panel .pclose{display:block}}
+.panel .pclose{position:absolute;top:1rem;right:1.2rem;z-index:3;font-size:1.5rem;color:var(--muted);display:none}
+@media (max-width:900px){.panel .pclose{display:flex;align-items:center;justify-content:center;width:40px;height:40px;top:.8rem;right:.8rem;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.15);line-height:1}}
 .buy{padding:10vh 0 4vh}
 .buy h2{font-size:clamp(2rem,3.6vw,3rem);margin:.6rem 0 2.4rem;max-width:22ch}
 .buy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}

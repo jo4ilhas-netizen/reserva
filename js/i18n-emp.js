@@ -6,6 +6,10 @@
    ===================================================================== */
 (function(){
 const D = {
+  /* evolução da obra do Araucária (títulos, status e nomes fixos das etapas) */
+  "Evolução da obra":["Evolución de la obra","Construction progress"],"Onde a obra está.":["Dónde está la obra.","Where the build stands."],"Escolha o mês":["Elija el mes","Choose the month"],
+  "Concluída":["Concluida","Completed"],"Em andamento":["En curso","In progress"],"A iniciar":["Por iniciar","Not started"],"hoje":["hoy","today"],"realizado":["realizado","done"],"previsto":["previsto","planned"],
+  "Canteiro, terraplanagem e fundações":["Obrador, movimiento de suelos y fundaciones","Site setup, earthworks and foundations"],"Estrutura":["Estructura","Structure"],"Alvenaria":["Mampostería","Masonry"],"Instalações e reboco interno":["Instalaciones y revoque interior","Building services and interior plaster"],"Impermeabilização e contrapiso":["Impermeabilización y contrapiso","Waterproofing and subfloor"],"Revestimentos, gesso e pintura interna":["Revestimientos, yeso y pintura interior","Finishes, plaster and interior paint"],"Fachadas, esquadrias e telhado":["Fachadas, aberturas y techo","Facades, windows and roof"],"Portas e vasos sanitários":["Puertas y sanitarios","Doors and sanitary ware"],"Paisagismo, mobiliário da área social e limpeza final":["Paisajismo, mobiliario del área social y limpieza final","Landscaping, common-area furniture and final clean"],"Entrega das chaves":["Entrega de llaves","Key handover"],
   /* identidade do Reserva Mariscal e blocos Conheça também */
   "Praia de Mariscal · Bombinhas":["Playa de Mariscal · Bombinhas","Mariscal Beach · Bombinhas"],
   "Seu refúgio para chamar de lar, perto do mar.":["Tu refugio para llamar hogar, cerca del mar.","A place to call home, close to the sea."],
@@ -48,7 +52,7 @@ const D = {
   "até a areia":["hasta la arena","to the sand"],"unidades, apenas":["unidades, solamente","units only"],"apartamentos decorados":["departamentos decorados","decorated apartments"],"entregue":["entregado","delivered"],
   "mares, um de cada lado":["mares, uno a cada lado","seas, one on each side"],"a pé da praia":["a pie de la playa","walk to the beach"],"pavimentos, edifício boutique":["pisos, edificio boutique","floors, boutique building"],"entrega prevista":["entrega prevista","expected delivery"],
   /* ficha */
-  "Obra":["Obra","Construction"],"Unidades":["Unidades","Units"],"Suítes":["Suites","Suites"],"Área privativa":["Área privada","Private area"],"Praia":["Playa","Beach"],"Matrículas":["Matrículas","Property titles"],
+  "Dormitórios":["Dormitorios","Bedrooms"],"1 dormitório":["1 dormitorio","1 bedroom"],"Obra":["Obra","Construction"],"Unidades":["Unidades","Units"],"Suítes":["Suites","Suites"],"Área privativa":["Área privada","Private area"],"Praia":["Playa","Beach"],"Matrículas":["Matrículas","Property titles"],
   "2021 a 2023 · entregue":["2021 a 2023 · entregado","2021 to 2023 · delivered"],"14 · Garden, Tipo e Duplex":["14 · Garden, Tipo y Dúplex","14 · Garden, Standard and Duplex"],"2 ou 3":["2 o 3","2 or 3"],"75 a 151 m²":["75 a 151 m²","75 to 151 m²"],
   "150 m · 2 min a pé":["150 m · 2 min a pie","150 m · 2-minute walk"],"individualizadas":["individuales","individual"],
   "Projeto":["Proyecto","Architecture"],"Edifício":["Edificio","Building"],"Tipologias":["Tipologías","Unit types"],"Incorporação":["Registro","Registration"],
