@@ -46,3 +46,14 @@
   addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
   new MutationObserver(()=>{ lbl(); if(ov.classList.contains("open")) render(); }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
+/* No celular, os botões flutuantes (WhatsApp, acessibilidade e balões de vídeo) saem da frente
+   enquanto a pessoa rola para baixo lendo, e voltam assim que ela rola um pouco para cima. */
+(function(){
+  if(!matchMedia("(max-width:900px)").matches) return;
+  let y=scrollY, up=0;
+  addEventListener("scroll",()=>{ const n=scrollY, d=n-y; y=n;
+    if(n<300){ document.documentElement.classList.remove("rm-down"); up=0; return; }
+    if(d>0){ up=0; document.documentElement.classList.add("rm-down"); }
+    else { up-=d; if(up>40) document.documentElement.classList.remove("rm-down"); }
+  },{passive:true});
+})();

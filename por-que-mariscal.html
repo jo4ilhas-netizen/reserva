@@ -29,7 +29,7 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=133">
+<link rel="stylesheet" href="css/site.css?v=134">
 <style>
 /* Vídeo da praia (só nesta página): o cartão vertical da home, centralizado */
 .pq-vid{display:flex;flex-direction:column;align-items:center;margin:9vh auto 0;max-width:340px}
@@ -174,7 +174,7 @@
 
 <section class="why" id="comprar">
   <figure class="why-hero">
-    <picture><source media="(max-width:700px)" srcset="img/mariscal-costao-mobile.jpg"><img decoding="async" loading="lazy" src="img/mariscal-costao.jpg" alt="Praia de Mariscal vista do costão, com o mar aberto e a mata em volta" width="2040" height="1146"></picture>
+    <picture><source media="(max-width:700px)" srcset="img/mariscal-costao-mobile.jpg?v=2"><img decoding="async" loading="lazy" src="img/mariscal-costao.jpg" alt="Praia de Mariscal vista do costão, com o mar aberto e a mata em volta" width="2040" height="1146"></picture>
     <figcaption class="wrap">
       <p class="eyebrow buy-loc" data-i18n="cpE">Praia de Mariscal, Bombinhas</p>
       <h2 class="buy-h1" data-i18n-html="cpH1">Apartamento<em>na Praia de Mariscal</em></h2>
@@ -300,14 +300,14 @@
   </div>
 </div>
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=50"></script>
+<script src="js/dados.js?v=51"></script>
 <script src="js/i18n-comprar.js?v=12"></script>
 <script>/* Textos extras desta página em espanhol e inglês (lidos pelo pagina.js) */
 window.RM_I18N=window.RM_I18N||{};
 window.RM_I18N.es=Object.assign(window.RM_I18N.es||{},{pqvE:"En video",pqvT:"¿Qué te trajo a Mariscal?",pqvD:"Les preguntamos a quienes estaban en la arena",pqBb:"Conozca Bombinhas"});
 window.RM_I18N.en=Object.assign(window.RM_I18N.en||{},{pqvE:"On video",pqvT:"What brought you to Mariscal?",pqvD:"We asked people on the beach",pqBb:"Discover Bombinhas"});</script>
-<script src="js/pagina.js?v=8"></script>
-<script src="js/videos.js?v=10"></script>
+<script src="js/pagina.js?v=9"></script>
+<script src="js/videos.js?v=11"></script>
 <script>/* Cartão do vídeo da praia: abre o vídeo grande só no toque, com o título no idioma da página */
 document.querySelectorAll(".pq-vid .vcard").forEach(b=>b.addEventListener("click",()=>window.openVideo&&window.openVideo({file:b.dataset.file,poster:b.dataset.poster,t:b.querySelector("b").textContent,vertical:true})));</script>
 <script>
@@ -328,7 +328,7 @@ document.querySelectorAll(".pq-vid .vcard").forEach(b=>b.addEventListener("click
   });
 })();
 </script>
-<script src="js/menu.js?v=16"></script>
+<script src="js/menu.js?v=17"></script>
 <script src="js/acessibilidade.js?v=8" defer></script>
 <script src="js/i18n-emp.js?v=26"></script>
 <script src="js/medicao.js?v=11" defer></script>

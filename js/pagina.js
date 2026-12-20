@@ -31,7 +31,7 @@ if(modal){
   document.addEventListener("keydown",e=>{ if(e.key==="Escape") modal.classList.remove("open"); });
   $('[data-ans="no"]').onclick=()=>{ modal.classList.remove("open"); waOpen(C.comercial,msg(subj)); };
   $('[data-ans="yes"]').onclick=()=>{ $("#stepA").classList.add("hidden"); $("#stepB").classList.remove("hidden"); $("#brokerName").focus(); };
-  $("#sendB").onclick=()=>{ const n=$("#brokerName").value.trim()||"—"; modal.classList.remove("open"); waOpen(C.comercial,msg(subj)+tr(` Já sou atendido pelo corretor ${n}.`,` Ya me atiende el corredor ${n}.`,` I am already working with broker ${n}.`)); };
+  $("#sendB").onclick=()=>{ const n=$("#brokerName").value.trim(); modal.classList.remove("open"); waOpen(C.comercial,msg(subj)+(n?tr(` Já sou atendido pelo corretor ${n}.`,` Ya me atiende el corredor ${n}.`,` I am already working with broker ${n}.`):tr(` Já sou atendido por um corretor.`,` Ya me atiende un corredor.`,` I am already working with a broker.`))); };
 }
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }),{threshold:.12});

@@ -16,7 +16,7 @@ const W={un:["Unidade","Unidad","Unit"],priv:["m² privativos","m² privados","m
   vend:["Esta unidade já foi vendida. As unidades disponíveis do "+E.nome+" estão logo abaixo.","Esta unidad ya fue vendida. Las unidades disponibles del "+E.nome+" están abajo.","This unit has been sold. The available units at "+E.nome+" are listed below."],
   oi:["Olá! Vi no site ","¡Hola! Vi en el sitio ","Hello! I saw "],e:[" e "," y "," on your website and "],
   info:["quero mais informações","quiero más información","I'd like more information"],
-  cor:[n=>` Já sou atendido pelo corretor ${n}.`,n=>` Ya me atiende el corredor ${n}.`,n=>` I'm already working with broker ${n}.`]};
+  cor:[n=>n?` Já sou atendido pelo corretor ${n}.`:` Já sou atendido por um corretor.`,n=>n?` Ya me atiende el corredor ${n}.`:` Ya me atiende un corredor.`,n=>n?` I'm already working with broker ${n}.`:` I'm already working with a broker.`]};
 const fotos=(E.fotos||{})[un]||((E.fotosTipo||{})[u.tipo])||[];
 const pagina=x=>{ const p=(E.paginas||{})[x]; return p?(K?p.replace(/\.html$/,"-"+L+".html"):p):null; };
 
@@ -86,7 +86,7 @@ modal.addEventListener("click",e=>{ if(e.target===modal||e.target.closest("[data
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") modal.classList.remove("open"); });
 $('[data-ans="no"]').onclick=()=>{ modal.classList.remove("open"); waOpen(C.comercial,msg(subj)); };
 $('[data-ans="yes"]').onclick=()=>{ $("#stepA").classList.add("hidden"); $("#stepB").classList.remove("hidden"); $("#brokerName").focus(); };
-$("#sendB").onclick=()=>{ const n=$("#brokerName").value.trim()||"—"; modal.classList.remove("open"); waOpen(C.comercial,msg(subj)+W.cor[K](n)); };
+$("#sendB").onclick=()=>{ const n=$("#brokerName").value.trim(); modal.classList.remove("open"); waOpen(C.comercial,msg(subj)+W.cor[K](n)); };
 
 /* Entrada suave ao rolar */
 const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }),{threshold:.12});

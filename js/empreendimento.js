@@ -37,7 +37,7 @@ const andares = Object.keys(E.andares).map(Number).sort((a,b)=>b-a);
 $("#building").innerHTML = andares.map(a=>`<div class="floor"><div class="floor-label">${E.andares[a]}</div><div class="units">${
   U.filter(u=>u.andar===a).map(u=>`<button class="unit ${u.status}" data-un="${u.un}" aria-label="Unidade ${u.un}, ${ST[u.status]}">${u.un}<small>${u.tipo.split(" ")[0]}</small></button>`).join("")
 }</div></div>`).join("");
-$("#list tbody").innerHTML = U.map(u=>`<tr class="${u.status}" data-un="${u.un}"><td><b>${u.un}</b></td><td>${u.tipo}</td><td class="hide-m">${u.suites?u.suites+(u.suites>1?" suítes":" suíte"):u.dorms?u.dorms+(u.dorms>1?" dormitórios":" dormitório"):"—"}</td><td>${fmt(u.priv)} m²</td><td class="hide-m">${u.vagas??"—"}</td><td><span class="st ${u.status}">${ST[u.status]}</span></td></tr>`).join("");
+$("#list tbody").innerHTML = U.map(u=>`<tr class="${u.status}" data-un="${u.un}"><td><b>${u.un}</b></td><td>${u.tipo}</td><td class="hide-m">${u.suites?u.suites+(u.suites>1?" suítes":" suíte"):u.dorms?u.dorms+(u.dorms>1?" dormitórios":" dormitório"):""}</td><td>${fmt(u.priv)} m²</td><td class="hide-m">${u.vagas??""}</td><td><span class="st ${u.status}">${ST[u.status]}</span></td></tr>`).join("");
 
 let filtro="*";
 function applyFilter(){
@@ -68,7 +68,7 @@ function select(un){
     <small style="letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-size:.66rem">${E.nome} · ${u.tipo}</small>
     <h3>Unidade ${u.un}</h3><span class="st ${u.status}">${ST[u.status]}</span>
     <dl><div><dt>Privativa</dt><dd>${fmt(u.priv)} m²</dd></div><div><dt>Total</dt><dd>${fmt(u.total)} m²</dd></div>
-    ${!u.suites&&u.dorms?`<div><dt>Dormitórios</dt><dd>${u.dorms}</dd></div>`:`<div><dt>Suítes</dt><dd>${u.suites||"—"}</dd></div>`}<div><dt>Vagas</dt><dd>${u.vagas??"—"}</dd></div></dl>
+    ${!u.suites&&u.dorms?`<div><dt>Dormitórios</dt><dd>${u.dorms}</dd></div>`:u.suites?`<div><dt>Suítes</dt><dd>${u.suites}</dd></div>`:""}${u.vagas!=null?`<div><dt>Vagas</dt><dd>${u.vagas}</dd></div>`:""}</dl>
     ${livre&&(E.paginas||{})[u.un]?`<a class="p-pg" href="${E.paginas[u.un].replace(/\.html$/,{es:"-es.html",en:"-en.html"}[(document.documentElement.getAttribute("data-lang-force")||"")]||".html")}">Ver a página completa da unidade</a>`:""}
     ${livre ? `<button class="btn btn-copper" data-wa="unidade ${u.un} do ${E.nome}">Receber valor e condições</button>
                <button class="btn btn-line" data-wa="visita à unidade ${u.un} do ${E.nome}">Agendar visita</button>
@@ -119,7 +119,7 @@ modal.addEventListener("click",e=>{ if(e.target===modal||e.target.closest("[data
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ modal.classList.remove("open"); lb.classList.remove("open"); panel.classList.remove("open"); } });
 $('[data-ans="no"]').onclick=()=>{ modal.classList.remove("open"); waOpen(C.comercial,msg(subj)); };
 $('[data-ans="yes"]').onclick=()=>{ $("#stepA").classList.add("hidden"); $("#stepB").classList.remove("hidden"); $("#brokerName").focus(); };
-$("#sendB").onclick=()=>{ const n=$("#brokerName").value.trim()||"—"; modal.classList.remove("open"); waOpen(C.comercial,msg(subj)+({es:` Ya me atiende el corredor ${n}.`,en:` I am already working with broker ${n}.`}[L()]||` Já sou atendido pelo corretor ${n}.`)); };
+$("#sendB").onclick=()=>{ const n=$("#brokerName").value.trim(); modal.classList.remove("open"); waOpen(C.comercial,msg(subj)+(n?({es:` Ya me atiende el corredor ${n}.`,en:` I am already working with broker ${n}.`}[L()]||` Já sou atendido pelo corretor ${n}.`):({es:` Ya me atiende un corredor.`,en:` I am already working with a broker.`}[L()]||` Já sou atendido por um corretor.`))); };
 
 /* header sólido + reveal */
 const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }),{threshold:.12});

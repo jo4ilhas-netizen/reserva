@@ -979,3 +979,5 @@ html.and .vtag{background:rgba(54,72,104,.72)}
 html.hv .hero{background-color:#2A2520}
 /* Slogan do rodapé: "perto do mar." em cobre itálico, como na capa (cobre escuro para leitura no fundo areia) */
 .ft-brand p em{font-style:italic;color:#8D4E22}
+/* Celular: botões flutuantes somem ao rolar para baixo e voltam ao rolar para cima (js/menu.js) */
+@media (max-width:900px){html.rm-down :is(.wa-fab,.vdock,.a11y-btn){opacity:0!important;pointer-events:none!important;transform:translateY(16px)!important}}
