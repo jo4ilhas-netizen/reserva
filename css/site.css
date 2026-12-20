@@ -692,6 +692,19 @@ body.pg main{padding-top:84px}
 .pg-end h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem);margin:.8rem 0 2rem}
 .pg-end-go{display:flex;flex-wrap:wrap;gap:1.6rem 2.4rem;justify-content:center;align-items:center}
 .pg-end-go .emp-go{margin:0}
+/* Por que Mariscal: fecho com a península vista do alto (mar de dentro e mar de fora, como em /links). Só nesta página. */
+.pg-end.pg-end-mar{background:var(--sand);border-top:0;padding-top:clamp(3.5rem,9vh,6rem)}
+.pg-end-foto{position:relative;margin:0 0 clamp(2.8rem,7vh,4.4rem);border-radius:4px;overflow:hidden;background:#E8E0D5}
+.pg-end-foto img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 62%}
+.pg-end-foto .mar{position:absolute;z-index:1;padding:.9rem 1.4rem;margin:-.9rem -1.4rem;font-size:.62rem;line-height:1;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,240,232,.66);background:radial-gradient(closest-side,rgba(14,20,32,.2),rgba(14,20,32,.07) 60%,rgba(14,20,32,0));text-shadow:0 0 8px rgba(10,20,35,.5),0 1px 2px rgba(10,20,35,.35);white-space:nowrap;pointer-events:none}
+.pg-end-foto .mar b{font-weight:inherit}
+.pg-end-foto .mar-in{left:6%;top:55%}.pg-end-foto .mar-out{right:6%;top:55%}
+@media (max-width:700px){
+  .pg-end-foto img{aspect-ratio:1440/1560;object-position:50% 50%}
+  .pg-end-foto .mar{font-size:.5625rem;letter-spacing:.2em;line-height:1.7;text-align:center;padding:.7rem .9rem;margin:-.7rem -.9rem}
+  .pg-end-foto .mar b{display:block}
+  .pg-end-foto .mar-in{left:14%;top:50%}.pg-end-foto .mar-out{right:5%;top:50%}
+}
 /* chamada curta na página inicial */
 .teaser-go{display:inline-flex;align-items:center;gap:.9rem;margin-top:1.8rem;color:inherit;text-decoration:none;font-size:var(--lbl-size);letter-spacing:var(--lbl-track);text-transform:uppercase;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:6px}
 .teaser-go:hover{color:#F2C9A6}
