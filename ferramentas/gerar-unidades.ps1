@@ -112,7 +112,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=132','css/revista-mariscal.css?v=2','css/empreendimento.css?v=16','css/mariscal-id.css?v=2','css/unidade.css?v=2')
+    css  = @('css/site.css?v=133','css/revista-mariscal.css?v=2','css/empreendimento.css?v=16','css/mariscal-id.css?v=2','css/unidade.css?v=2')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -140,7 +140,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=132','css/revista-mariscal.css?v=2','css/empreendimento.css?v=16','css/araucaria-id.css?v=4','css/unidade.css?v=2')
+    css  = @('css/site.css?v=133','css/revista-mariscal.css?v=2','css/empreendimento.css?v=16','css/araucaria-id.css?v=4','css/unidade.css?v=2')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -675,7 +675,7 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=48"></script>
+<script src="js/dados.js?v=49"></script>
 <script src="js/videos.js?v=10"></script>
 <script src="js/unidade.js?v=2"></script>
 <script src="js/menu.js?v=15"></script>

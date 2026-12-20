@@ -424,6 +424,8 @@ footer.ft{background:#E8E0D5;color:#5C5752;padding:9vh 0 3.5vh;font-size:.88rem}
 .vmodal .vframe .vx b{font-size:1.2rem;font-weight:400;line-height:.8}
 .vmodal{padding-top:calc(64px + env(safe-area-inset-top,0px))}
 .vframe.vert video{max-height:calc(100svh - 250px);margin:0 auto}
+/* vídeo em pé pelo YouTube (Shorts): quadro 9:16, na mesma altura do vídeo próprio */
+.vframe.vert iframe{width:min(100%,calc((100svh - 250px)*9/16));aspect-ratio:9/16;display:block;margin:0 auto}
 /* ===== Menu ☰ (js/menu.js): botão redondo com a palavra Menu; painel em vidro areia, tela cheia no celular e lateral no computador ===== */
 .burger{display:block;position:relative;width:42px;height:42px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;margin-left:.4rem;flex:none;overflow:visible}
 .burger span{position:absolute;left:12px;right:12px;height:1px;background:currentColor;transition:transform .35s}

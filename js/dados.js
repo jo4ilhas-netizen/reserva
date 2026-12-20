@@ -173,14 +173,14 @@ window.VIDEOS = {
   home: [
     { t: "Conheça o Reserva Araucária", d: "Canto Grande, Bombinhas", file: "video/conheca-araucaria.mp4", vertical: true, poster: "img/video/v-araucaria.jpg" },
     { t: "Praias com Bandeira Azul", d: "O que a certificação avalia em Bombinhas", file: "video/bandeira-azul.mp4", poster: "img/video/n-bandeira-azul.jpg", vertical: true },
-    { t: "Trilha do Morro do Macaco", d: "A subida até a vista dos dois mares", file: "video/trilha-macaco.mp4", poster: "img/video/n-trilha-macaco.jpg", vertical: true },
-    { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", file: "video/pordosol.mp4", poster: "img/video/n-pordosol.jpg", vertical: true },
+    { t: "Trilha do Morro do Macaco", d: "A subida até a vista dos dois mares", youtube: "LiEy6bjFEqg", poster: "img/video/n-trilha-macaco.jpg", vertical: true },
+    { t: "Canto Grande ao pôr do sol", d: "O mar de dentro no fim do dia", youtube: "KyiRPLM6YL4", poster: "img/video/n-pordosol.jpg", vertical: true },
   ],
   depo: [
-    { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", file: "video/paulo-34-anos.mp4", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
+    { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", youtube: "77LsNyzia_o", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
     { t: "Depoimento · Elvis Bubans", d: "Comprador, de Misiones, Argentina", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.jpg" },
     { t: "Depoimento · Jessica Thomazoni", d: "Corretora parceira", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true, tag: "Parceiro" },
-    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", file: "video/depo-federico.mp4", poster: "img/video/n-depo-federico.jpg", vertical: true, tag: "Parceiro" },
+    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", youtube: "0-VGbSHmNxI", poster: "img/video/n-depo-federico.jpg", vertical: true, tag: "Parceiro" },
     { t: "Depoimento · Alfredo Martins", d: "VRM Imóveis, imobiliária parceira", file: "video/depo-alfredo.mp4", poster: "img/video/n-depo-alfredo.jpg", vertical: true, tag: "Parceiro" },
     { t: "Depoimento · Gedan Rocco", d: "Rocco Imob, imobiliária parceira", file: "video/depo-gedan.mp4", poster: "img/video/n-depo-gedan.jpg", vertical: true, tag: "Parceiro" }
   ],
