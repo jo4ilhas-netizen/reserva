@@ -44,6 +44,9 @@
 .bb-praias small{display:block;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--copper);font-weight:500;margin-bottom:.55rem}
 .bb-praias h3{font-family:var(--serif);font-weight:500;font-size:1.55rem;color:var(--navy);line-height:1.15;margin-bottom:.5rem}
 .bb-praias p{color:var(--muted);font-size:.96rem;line-height:1.65}
+.bb-pf{position:relative;margin:0 0 1.1rem}
+.bb-pf img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px;display:block}
+.bb-pf span{position:absolute;right:.45rem;bottom:.45rem;font-size:.58rem;letter-spacing:.03em;color:#fff;background:rgba(20,28,44,.45);padding:.12rem .4rem;border-radius:3px}
 .bb-note{margin-top:2.4rem}
 /* bairros: foto e texto lado a lado, mesmas proporções e cantos */
 .bb-row{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
@@ -215,15 +218,15 @@
       <p class="lead" data-i18n="bbPrL">São 39 praias numa península. Umas recebem a onda do oceano, outras ficam voltadas para a baía, com barcos ancorados e água calma até o fim do dia.</p>
     </div>
     <ul class="bb-praias rv">
-      <li><small data-i18n="bbTmar">Mar aberto</small><h3>Mariscal</h3><p data-i18n="bbPr1">Faixa longa de areia, ondas e restinga preservada entre as ruas e o mar. Tem a Bandeira Azul, selo internacional de qualidade da água e cuidado com a praia.</p></li>
-      <li><small data-i18n="bbTmar">Mar aberto</small><h3>Quatro Ilhas</h3><p data-i18n="bbPr2">Vizinha do Mariscal, com ondas e as quatro ilhas que dão nome à praia bem à frente. Também tem a Bandeira Azul.</p></li>
-      <li><small data-i18n="bbTagua">Água clara</small><h3 data-i18n="bbNbb">Praia de Bombinhas</h3><p data-i18n="bbPr6">Mar calmo e transparente, ponto de partida de muitos mergulhos da cidade.</p></li>
-      <li><small data-i18n="bbTbaia">Baía calma</small><h3>Zimbros</h3><p data-i18n="bbPr4">Vila de pescadores, com barcos de pesca ancorados na enseada e água tranquila para nadar.</p></li>
-      <li><small data-i18n="bbTorla">Orla</small><h3>Bombas</h3><p data-i18n="bbPr5">A praia do centro, com calçadão, ciclovia e restaurantes de frente para o mar. À noite, o calçadão fica iluminado.</p></li>
-      <li><small data-i18n="bbTdois">Dois mares</small><h3>Canto Grande</h3><p data-i18n="bbPr3">De um lado, o mar de fora, aberto. Do outro, o mar de dentro, uma baía calma onde os barcos descansam e o sol se põe na água.</p></li>
-      <li><small data-i18n="bbTens">Enseada</small><h3>Sepultura</h3><p data-i18n="bbPr7">Pequena e protegida, com água transparente entre as pedras. Um dos lugares mais procurados para o snorkel.</p></li>
-      <li><small data-i18n="bbTpis">Piscina natural</small><h3>Lagoinha</h3><p data-i18n="bbPr8">Água rasa e calma entre as pedras, onde os peixes aparecem a poucos passos da areia.</p></li>
-      <li><small data-i18n="bbTens">Enseada</small><h3>Retiro dos Padres</h3><p data-i18n="bbPr9">Uma pequena faixa de areia, de água limpa, cercada de mata atlântica.</p></li>
+      <li><figure class="bb-pf"><img src="img/praias/mariscal.jpg" alt="Praia de Mariscal com ondas batendo nas pedras e banhistas na beira da água" loading="lazy" decoding="async" width="1600" height="1067"><span>W.Feistler · CC BY-SA 3.0</span></figure><small data-i18n="bbTmar">Mar aberto</small><h3>Mariscal</h3><p data-i18n="bbPr1">Faixa longa de areia, ondas e restinga preservada entre as ruas e o mar. Tem a Bandeira Azul, selo internacional de qualidade da água e cuidado com a praia.</p></li>
+      <li><figure class="bb-pf"><img src="img/praias/quatro-ilhas.jpg" alt="�gua clara de Quatro Ilhas, com a praia em curva e pedras em primeiro plano" loading="lazy" decoding="async" width="1600" height="1067"><span>Gohanrs</span></figure><small data-i18n="bbTmar">Mar aberto</small><h3>Quatro Ilhas</h3><p data-i18n="bbPr2">Vizinha do Mariscal, com as quatro ilhas que dão nome à praia bem à frente. Perto do costão da direita tem ondas, e perto do costão da esquerda a água fica calma. Também tem a Bandeira Azul.</p></li>
+      <li><figure class="bb-pf"><img src="img/praias/bombinhas.jpg" alt="Praia de Bombinhas vista do alto, com água verde clara e guarda-sóis na areia" loading="lazy" decoding="async" width="1600" height="1067"><span>Renato Soares/MTur</span></figure><small data-i18n="bbTagua">Água clara</small><h3 data-i18n="bbNbb">Praia de Bombinhas</h3><p data-i18n="bbPr6">Mar calmo e transparente, ponto de partida de muitos mergulhos da cidade.</p></li>
+      <li><figure class="bb-pf"><img src="img/praias/zimbros.jpg" alt="Praia da Costeira de Zimbros vista do alto, com a enseada de água verde entre a mata atlântica" loading="lazy" decoding="async" width="1600" height="1067"><span>Tiago Flores</span></figure><small data-i18n="bbTmata">Praias de mata virgem</small><h3>Costeira de Zimbros</h3><p data-i18n="bbPr4">Parque de mata atlântica com 1.044 hectares, cerca de 30% da cidade. Praias pequenas como Cardoso, Triste e Vermelha ficam entre a mata e o mar, e só se chega a elas por trilha ou de barco, saindo de Zimbros.</p></li>
+      <li><figure class="bb-pf"><img src="img/praias/bombas.jpg" alt="Praia de Bombas vista do alto, com a cidade e o mar calmo" loading="lazy" decoding="async" width="1600" height="1067"><span>Renato Soares/MTur</span></figure><small data-i18n="bbTorla">Orla</small><h3>Bombas</h3><p data-i18n="bbPr5">A praia do centro, com calçadão, ciclovia e restaurantes de frente para o mar. À noite, o calçadão fica iluminado.</p></li>
+      <li><figure class="bb-pf"><img src="img/praias/canto-grande.jpg" alt="Mar do Canto Grande, com água verde clara e pedras na beira" loading="lazy" decoding="async" width="1600" height="1067"><span>caetano051068 · CC BY-SA 3.0</span></figure><small data-i18n="bbTdois">Dois mares</small><h3>Canto Grande</h3><p data-i18n="bbPr3">De um lado, o mar de fora, aberto. Do outro, o mar de dentro, uma baía calma onde os barcos descansam e o sol se põe na água.</p></li>
+      <li><figure class="bb-pf"><img src="img/praias/sepultura.jpg" alt="Praia da Sepultura entre a mata e o mar, com a ilha em frente" loading="lazy" decoding="async" width="1600" height="1067"><span>Renato Soares/MTur</span></figure><small data-i18n="bbTens">Enseada</small><h3>Sepultura</h3><p data-i18n="bbPr7">Pequena e protegida, com água transparente entre as pedras. Um dos lugares mais procurados para o snorkel.</p></li>
+      <li><figure class="bb-pf"><img src="img/praias/lagoinha.jpg" alt="Peixes listrados na água rasa da piscina natural da Lagoinha" loading="lazy" decoding="async" width="1600" height="1067"><span>Arterra · CC BY-SA 3.0</span></figure><small data-i18n="bbTpis">Piscina natural</small><h3>Lagoinha</h3><p data-i18n="bbPr8">Água rasa e calma entre as pedras, onde os peixes aparecem a poucos passos da areia.</p></li>
+      <li><figure class="bb-pf"><img src="img/praias/retiro.jpg" alt="Praia do Retiro dos Padres vista do alto, com pedras e mata atlântica" loading="lazy" decoding="async" width="1600" height="1067"><span>Renato Soares/MTur</span></figure><small data-i18n="bbTens">Enseada</small><h3>Retiro dos Padres</h3><p data-i18n="bbPr9">Uma pequena faixa de areia, de água limpa, cercada de mata atlântica.</p></li>
     </ul>
     <small class="src bb-note" data-i18n="bbPrS">Algumas das praias mais conhecidas. A Bandeira Azul é renovada a cada ano.</small>
   </div>
@@ -368,9 +371,9 @@ bbEcS:"Fuentes Decreto Federal 99.142/1990 y CNUC/MMA. Plan de Manejo del Parque
 bbPrE:"Playas",bbPrH:"Las playas de Bombinhas.",bbPrL:"Son 39 playas en una península. Algunas reciben la ola del océano, otras miran a la bahía, con barcos anclados y agua calma hasta el final del día.",
 bbTmar:"Mar abierto",bbTdois:"Dos mares",bbTbaia:"Bahía calma",bbTorla:"Costanera",bbTagua:"Agua clara",bbTens:"Cala",bbTpis:"Piscina natural",bbNbb:"Playa de Bombinhas",
 bbPr1:"Larga franja de arena, olas y restinga preservada entre las calles y el mar. Tiene la Bandera Azul, sello internacional de calidad del agua y cuidado de la playa.",
-bbPr2:"Vecina de Mariscal, con olas y las cuatro islas que dan nombre a la playa justo enfrente. También tiene la Bandera Azul.",
+bbPr2:"Vecina de Mariscal, con las cuatro islas que dan nombre a la playa justo enfrente. Cerca del costón de la derecha hay olas, y cerca del costón de la izquierda el agua es tranquila. También tiene la Bandera Azul.",
 bbPr3:"De un lado, el mar de afuera, abierto. Del otro, el mar de adentro, una bahía calma donde descansan los barcos y el sol se pone en el agua.",
-bbPr4:"Pueblo de pescadores, con barcos de pesca anclados en la ensenada y agua tranquila para nadar.",
+bbPr4:"Parque de mata atlántica de 1.044 hectáreas, cerca del 30% de la ciudad. Playas pequeñas como Cardoso, Triste y Vermelha quedan entre la mata y el mar, y solo se llega a ellas por sendero o en barco, saliendo de Zimbros.",bbTmata:"Playas de mata virgen",
 bbPr5:"La playa del centro, con paseo costero, ciclovía y restaurantes frente al mar. De noche, el paseo queda iluminado.",
 bbPr6:"Mar calmo y transparente, punto de partida de muchas inmersiones en la ciudad.",
 bbPr7:"Pequeña y protegida, con agua transparente entre las piedras. Uno de los lugares más buscados para el snorkel.",
@@ -425,9 +428,9 @@ bbEcS:"Sources Federal Decree 99,142/1990 and CNUC/MMA. Management Plan of the C
 bbPrE:"Beaches",bbPrH:"The beaches of Bombinhas.",bbPrL:"There are 39 beaches on one peninsula. Some take the ocean swell, others face the bay, with boats at anchor and calm water until the end of the day.",
 bbTmar:"Open sea",bbTdois:"Two seas",bbTbaia:"Calm bay",bbTorla:"Promenade",bbTagua:"Clear water",bbTens:"Cove",bbTpis:"Natural pool",bbNbb:"Bombinhas Beach",
 bbPr1:"A long stretch of sand, waves and protected restinga between the streets and the sea. It holds the Blue Flag, the international seal for water quality and beach care.",
-bbPr2:"Next to Mariscal, with waves and the four islands that give the beach its name right offshore. It also holds the Blue Flag.",
+bbPr2:"Next to Mariscal, with the four islands that give the beach its name right offshore. Near the rocks on the right there are waves, and near the rocks on the left the water is calm. It also holds the Blue Flag.",
 bbPr3:"On one side, the outer sea, open to the ocean. On the other, the inner sea, a calm bay where boats rest and the sun sets on the water.",
-bbPr4:"A fishing village, with fishing boats moored in the cove and quiet water for swimming.",
+bbPr4:"An Atlantic forest park of 1,044 hectares, about 30% of the town. Small beaches such as Cardoso, Triste and Vermelha sit between the forest and the sea, reached only by trail or by boat from Zimbros.",bbTmata:"Untouched forest beaches",
 bbPr5:"The town beach, with a promenade, a cycle path and restaurants facing the sea. At night the promenade is lit.",
 bbPr6:"Calm, clear water, the starting point for many of the town's dives.",
 bbPr7:"Small and sheltered, with clear water among the rocks. One of the most popular spots for snorkelling.",
