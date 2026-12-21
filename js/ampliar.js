@@ -5,8 +5,7 @@
   var fotos=[].slice.call(document.querySelectorAll(sel)); if(!fotos.length) return;
   var st=document.createElement('style');
   st.textContent='.amp-f{position:relative;cursor:zoom-in}'+
-  '.amp-f::after{content:"";position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;z-index:2;background:rgba(255,253,249,.92) url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%231B2A4A\' stroke-width=\'1.4\'%3E%3Cpath d=\'M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7\'/%3E%3C/svg%3E") center/15px no-repeat;opacity:.88;transition:opacity .4s;pointer-events:none}'+
-  '.amp-f:hover::after{opacity:1}.amp-f img{cursor:zoom-in}'+
+    '.amp-f img{cursor:zoom-in}'+
   '.amp-lb{position:fixed;inset:0;z-index:200;background:rgba(14,19,30,.97);display:none;align-items:center;justify-content:center;flex-direction:column;padding:4vh 4vw}'+
   '.amp-lb.on{display:flex}'+
   '.amp-lb img{max-width:100%;max-height:80vh;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#222}'+
