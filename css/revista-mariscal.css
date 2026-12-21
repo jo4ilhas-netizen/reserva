@@ -27,17 +27,4 @@
 .gal{overflow-x:clip}
 .gal-track[hidden]{display:none!important}
 /* Fotos do ensaio abrem grandes ao tocar */
-.amb-ph{display:block;position:relative;overflow:hidden;cursor:zoom-in;outline-offset:3px}
-/* Moldura das fotos, no mesmo padrão da página Bombinhas */
-.amb-pf{display:block;position:relative;background:#fffdf9;padding:10px;box-shadow:0 24px 48px -28px rgba(27,42,74,.3)}
-.amb-pf::after{content:"";position:absolute;inset:5px;border:1px solid rgba(165,101,58,.38);pointer-events:none}
-.amb-pf .amb-ph img{transition:transform 1s cubic-bezier(.2,.6,.2,1)}
-.amb-pf .amb-ph:hover img,.amb-pf .amb-ph:focus-visible img{transform:scale(1.045)}
-@media (min-width:900px){
-  .ens .amb.full:has(.amb-pf){margin:0}
-  .ens .amb.full:has(.amb-pf) figcaption{width:auto;margin:0}
-}
-@media (max-width:700px){
-  .amb-pf{padding:7px}
-  .amb-pf::after{inset:3px}
-}
+.amb-ph{display:block;position:relative;overflow:hidden;cursor:pointer;outline-offset:3px}

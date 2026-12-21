@@ -69,7 +69,7 @@
 /* galeria */
 .gal{padding:0 0 12vh}
 .gal-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
-.gal-track figure{flex:0 0 min(70vw,720px);scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;cursor:zoom-in}
+.gal-track figure{flex:0 0 min(70vw,720px);scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;cursor:pointer}
 .gal-track img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .gal-track figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.92);font-size:.78rem;padding:.4rem .8rem;border-radius:99px}
 .loc{background:var(--navy-deep);color:#fff;padding:12vh 0}
@@ -101,7 +101,7 @@
 @media (max-width:900px){.buy-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.buy-grid{grid-template-columns:1fr}}
 .u-gal{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin:0 0 1.4rem;border-radius:14px;overflow:hidden}
-.u-gal button{background-size:cover;background-position:center;border:0;cursor:zoom-in;position:relative}
+.u-gal button{background-size:cover;background-position:center;border:0;cursor:pointer;position:relative}
 .u-main{aspect-ratio:4/3}
 .u-main span{position:absolute;left:10px;bottom:10px;background:rgba(15,20,30,.7);color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.08em;padding:.3rem .6rem;border-radius:99px}
 .u-thumbs{display:grid;grid-template-rows:repeat(2,1fr);grid-template-columns:1fr 1fr;gap:6px}
@@ -135,7 +135,7 @@
 .loc-grid>*{height:100%;min-height:0}
 .loc-grid iframe{margin-top:0;aspect-ratio:auto;width:100%;border-radius:6px}
 .loc-foto{position:relative;margin:0;border-radius:6px;overflow:hidden}
-.loc-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;cursor:zoom-in}
+.loc-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;cursor:pointer}
 .loc-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;background:linear-gradient(180deg,rgba(12,18,28,0),rgba(12,18,28,.6));color:#fff;font-family:var(--serif);font-style:italic;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.35;pointer-events:none}
 @media (max-width:900px){
   .loc-grid{grid-template-columns:1fr;height:auto}

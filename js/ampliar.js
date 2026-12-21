@@ -4,8 +4,8 @@
   var me=document.currentScript, sel=me&&me.getAttribute('data-sel'); if(!sel) return;
   var fotos=[].slice.call(document.querySelectorAll(sel)); if(!fotos.length) return;
   var st=document.createElement('style');
-  st.textContent='.amp-f{position:relative;cursor:zoom-in}'+
-    '.amp-f img{cursor:zoom-in}'+
+  st.textContent='.amp-f{position:relative;cursor:pointer}'+
+    '.amp-f img{cursor:pointer}'+
   '.amp-lb{position:fixed;inset:0;z-index:200;background:rgba(14,19,30,.97);display:none;align-items:center;justify-content:center;flex-direction:column;padding:4vh 4vw}'+
   '.amp-lb.on{display:flex}'+
   '.amp-lb img{max-width:100%;max-height:80vh;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.45);background:#222}'+

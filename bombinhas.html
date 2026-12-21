@@ -51,12 +51,10 @@
 .bb-praias li:nth-child(6n) .bb-tx{grid-column:8/-1}
 .bb-pf{position:relative;margin:0 0 1.8rem;background:#fffdf9;padding:10px;box-shadow:0 24px 48px -28px rgba(27,42,74,.3)}
 .bb-pf::after{content:"";position:absolute;inset:5px;border:1px solid rgba(165,101,58,.38);pointer-events:none}
-.bb-ph{display:block;position:relative;overflow:hidden;aspect-ratio:4/5;cursor:zoom-in;outline-offset:3px}
+.bb-ph{display:block;position:relative;overflow:hidden;aspect-ratio:4/5;cursor:pointer;outline-offset:3px}
 .bb-praias li:nth-child(3n) .bb-ph{aspect-ratio:3/2}
 .bb-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.6,.2,1)}
 .bb-ph:hover img,.bb-ph:focus-visible img{transform:scale(1.045)}
-.bb-ph::after{content:"";position:absolute;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,253,249,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B2A4A' stroke-width='1.4'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center/15px no-repeat;opacity:.88;transition:opacity .4s}
-.bb-ph:hover::after{opacity:1}
 .bb-tx{max-width:40ch}
 .bb-n{display:block;font-family:var(--serif);font-size:2.7rem;font-weight:400;line-height:1;color:var(--copper);opacity:.55;margin-bottom:.9rem;letter-spacing:.02em}
 .bb-praias small{display:block;font-size:.64rem;letter-spacing:.26em;text-transform:uppercase;color:var(--copper);font-weight:500;margin-bottom:.6rem}
@@ -83,7 +81,6 @@
   .bb-praias li:nth-child(3n) .bb-tx{margin:-2.6rem 1rem 0;padding:1.6rem 1.5rem 1.7rem}
   .bb-pf{padding:7px}
   .bb-pf::after{inset:3px}
-  .bb-praias li:nth-child(3n) .bb-ph::after{top:12px;bottom:auto}
   .bb-lb .pv,.bb-lb .nx{top:auto;bottom:3vh;transform:none}
 }
 /* bairros: foto e texto lado a lado, mesmas proporções e cantos */
