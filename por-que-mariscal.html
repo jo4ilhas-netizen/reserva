@@ -93,17 +93,12 @@
 .why-hero .buy-h1{max-width:none}
 .buy-h1 em{display:block;font-style:italic;font-weight:300}
 .buy-sub{font-weight:300;font-size:1.04rem;line-height:1.7;letter-spacing:.01em;max-width:46ch;margin-top:1.4rem}
-/* Moldura nas fotos da praia, no mesmo padrão da página Bombinhas */
-.aerial figure{background:#fffdf9;padding:10px;border-radius:0;overflow:hidden;box-shadow:0 24px 48px -28px rgba(27,42,74,.3)}
-.aerial figure::after{content:"";position:absolute;inset:5px;border:1px solid rgba(165,101,58,.38);pointer-events:none;z-index:1}
+/* Moldura nas fotos da praia, no mesmo padrão da página Bombinhas. A moldura é borda, então a foto cresce no passar do mouse sem cobrir a moldura */
+.aerial figure{border:10px solid #fffdf9;border-radius:0;overflow:hidden;outline:1px solid rgba(165,101,58,.38);outline-offset:-5px;box-shadow:0 24px 48px -28px rgba(27,42,74,.3)}
 .aerial img{border-radius:0}
-.aerial figure:hover img{transform:none}
-.aerial figcaption{left:10px;right:10px;bottom:10px}
 @media (max-width:700px){
-  .aerial figure{padding:7px;background:#fffdf9}
-  .aerial figure::after{inset:3px}
+  .aerial figure{border-width:7px;outline-offset:-3px}
   .aerial img{border-radius:0}
-  .aerial figcaption{left:7px;right:7px;bottom:7px}
 }
 </style>
 </head>
