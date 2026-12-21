@@ -29,7 +29,7 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=134">
+<link rel="stylesheet" href="css/site.css?v=135">
 <style>
 /* Página Bombinhas (guia da cidade). Só nesta página. Fundo claro, sem blocos escuros. */
 .bb-sec{padding:clamp(4.5rem,12vh,8rem) 0;border-top:1px solid rgba(54,72,104,.08)}
@@ -103,6 +103,24 @@
 /* como chegar */
 .bb-go{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2.4rem,6vw,6rem);align-items:start}
 .bb-go .lead{margin-bottom:.4rem}
+.bb-pq-head{max-width:46rem;margin:0 auto clamp(2.6rem,5vw,4rem);text-align:center}
+.bb-pq-head h2{margin:0 auto}
+.bb-pq{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.6rem)}
+.bb-pq-col{position:relative;background:#fffdf9;padding:clamp(2rem,4vw,3.4rem) clamp(1.6rem,3.6vw,3.2rem);box-shadow:0 22px 50px -30px rgba(29,42,66,.32)}
+.bb-pq-col::after{content:"";position:absolute;inset:7px;border:1px solid rgba(165,101,58,.32);pointer-events:none}
+.bb-pq-k{display:flex;align-items:center;gap:.9rem;margin:0 0 1.4rem;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--copper);font-weight:500}
+.bb-pq-i{font-family:var(--serif);font-size:1.5rem;letter-spacing:0;text-transform:none;font-weight:400}
+.bb-pq-k::after{content:"";flex:0 0 46px;height:1px;background:var(--copper);opacity:.6}
+.bb-pq-col h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.65rem,2.6vw,2.2rem);line-height:1.15;color:var(--navy);margin:0 0 1rem}
+.bb-pq-col>p:not(.bb-pq-k){color:var(--muted);line-height:1.7;margin:0 0 1.8rem;max-width:34rem}
+.bb-pq-n{list-style:none;margin:0;padding:0;border-top:1px solid rgba(54,72,104,.14)}
+.bb-pq-n li{display:grid;grid-template-columns:7.2rem 1fr;align-items:baseline;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(54,72,104,.1)}
+.bb-pq-n b{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,2.4vw,2.1rem);line-height:1;color:var(--copper);white-space:nowrap}
+.bb-pq-n span{font-size:.92rem;color:var(--navy);line-height:1.45}
+.bb-fim{font-family:var(--serif);font-size:clamp(1.45rem,2.6vw,2.1rem);line-height:1.3;color:var(--navy);text-align:center;max-width:28ch;margin:clamp(3rem,6vw,4.6rem) auto 0}
+.bb-fim::before{content:"";display:block;width:56px;height:1px;background:var(--copper);margin:0 auto 1.6rem}
+.bb-fim-src{display:block;text-align:center;max-width:46rem;margin:1.4rem auto 0}
+@media (max-width:900px){.bb-pq{grid-template-columns:1fr}.bb-pq-n li{grid-template-columns:6.4rem 1fr}}
 .bb-ficha{margin:2rem 0 0;border-top:1px solid rgba(54,72,104,.18)}
 .bb-ficha div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;padding:1.1rem 0;border-bottom:1px solid rgba(54,72,104,.12);align-items:baseline}
 .bb-ficha dt{font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--copper);font-weight:500}
@@ -254,7 +272,7 @@
     </div>
     <ul class="bb-praias rv">
       <li><figure class="bb-pf"><span class="bb-ph" role="button" tabindex="0" aria-label="Ampliar foto" data-full="img/praias/ampliada/mariscal.jpg"><img src="img/praias/mariscal.jpg" alt="Praia do Mariscal vista do alto, com a faixa longa de areia, as ondas e os morros ao fundo" loading="lazy" decoding="async" width="1200" height="1500"></span></figure><div class="bb-tx"><span class="bb-n" aria-hidden="true">01</span><small data-i18n="bbTmar">Mar aberto</small><h3>Mariscal</h3><p data-i18n="bbPr1">Faixa longa de areia, ondas e restinga preservada entre as ruas e o mar. Tem a Bandeira Azul, selo internacional de qualidade da água e cuidado com a praia.</p></div></li>
-      <li><figure class="bb-pf"><span class="bb-ph" role="button" tabindex="0" aria-label="Ampliar foto" data-full="img/praias/ampliada/quatro-ilhas.jpg"><img src="img/praias/quatro-ilhas.jpg" alt="Quatro Ilhas vista do alto, com a praia em curva, o morro e as ilhas à frente" loading="lazy" decoding="async" width="1600" height="1067"></span></figure><div class="bb-tx"><span class="bb-n" aria-hidden="true">02</span><small data-i18n="bbTmar">Mar aberto</small><h3>Quatro Ilhas</h3><p data-i18n="bbPr2">Vizinha do Mariscal, com as quatro ilhas que dão nome à praia bem à frente. Perto do costão da direita tem ondas, e perto do costão da esquerda a água fica calma. Também tem a Bandeira Azul.</p></div></li>
+      <li><figure class="bb-pf"><span class="bb-ph" role="button" tabindex="0" aria-label="Ampliar foto" data-full="img/praias/ampliada/quatro-ilhas.jpg"><img src="img/praias/quatro-ilhas.jpg" alt="Quatro Ilhas vista do alto, com a praia em curva entre dois morros de mata e o mar azul em volta" loading="lazy" decoding="async" width="1200" height="1500"></span></figure><div class="bb-tx"><span class="bb-n" aria-hidden="true">02</span><small data-i18n="bbTmar">Mar aberto</small><h3>Quatro Ilhas</h3><p data-i18n="bbPr2">Vizinha do Mariscal, com as quatro ilhas que dão nome à praia bem à frente. Perto do costão da direita tem ondas, e perto do costão da esquerda a água fica calma. Também tem a Bandeira Azul.</p></div></li>
       <li><figure class="bb-pf"><span class="bb-ph" role="button" tabindex="0" aria-label="Ampliar foto" data-full="img/praias/ampliada/bombinhas.jpg"><img src="img/praias/bombinhas.jpg" alt="Praia de Bombinhas vista do alto, com a enseada calma, barcos ancorados e a ilha ao fundo" loading="lazy" decoding="async" width="1600" height="1067"></span></figure><div class="bb-tx"><span class="bb-n" aria-hidden="true">03</span><small data-i18n="bbTagua">Água clara</small><h3 data-i18n="bbNbb">Praia de Bombinhas</h3><p data-i18n="bbPr6">A praia do centro, de mar calmo e transparente, ponto de partida de muitos mergulhos da cidade.</p></div></li>
       <li><figure class="bb-pf"><span class="bb-ph" role="button" tabindex="0" aria-label="Ampliar foto" data-full="img/praias/ampliada/zimbros.jpg"><img src="img/praias/zimbros.jpg" alt="Praia da Costeira de Zimbros vista do alto, com a enseada de água verde entre a mata atlântica" loading="lazy" decoding="async" width="1600" height="1067"></span></figure><div class="bb-tx"><span class="bb-n" aria-hidden="true">04</span><small data-i18n="bbTmata">Praias de mata virgem</small><h3>Costeira de Zimbros</h3><p data-i18n="bbPr4">Parque de mata atlântica com 1.044 hectares, cerca de 30% da cidade. Praias pequenas como Cardoso, Triste e Vermelha ficam entre a mata e o mar, e só se chega a elas por trilha ou de barco, saindo de Zimbros.</p></div></li>
       <li><figure class="bb-pf"><span class="bb-ph" role="button" tabindex="0" aria-label="Ampliar foto" data-full="img/praias/ampliada/bombas.jpg"><img src="img/praias/bombas.jpg" alt="Praia de Bombas vista do alto, com a avenida, o calçadão e o mar" loading="lazy" decoding="async" width="1600" height="1067"></span></figure><div class="bb-tx"><span class="bb-n" aria-hidden="true">05</span><small data-i18n="bbTorla">Orla</small><h3>Bombas</h3><p data-i18n="bbPr5">Faixa longa de areia com calçadão, ciclovia e restaurantes de frente para o mar. À noite, o calçadão fica iluminado.</p></div></li>
@@ -298,6 +316,38 @@
   </div>
 </section>
 
+<section class="bb-sec bb-sand bb-pq-sec" id="por-que">
+  <div class="wrap">
+    <div class="bb-pq-head rv">
+      <p class="eyebrow" data-i18n="bbPqE">Por que Bombinhas</p>
+      <h2 data-i18n="bbPqH">Uma península pequena, protegida e cada vez mais procurada.</h2>
+    </div>
+    <div class="bb-pq">
+      <article class="bb-pq-col rv">
+        <p class="bb-pq-k"><span class="bb-pq-i" aria-hidden="true">I</span><span data-i18n="bbPqM">Para morar</span></p>
+        <h3 data-i18n="bbPqMh">A vida entre dois mares.</h3>
+        <p data-i18n="bbPqMp">Baía calma pela manhã, mar aberto no fim da tarde, tudo a poucos minutos de casa. Em volta, mata atlântica protegida e uma reserva marinha em frente.</p>
+        <ul class="bb-pq-n">
+          <li><b>5</b><span data-i18n="bbPqM1">praias com Bandeira Azul</span></li>
+          <li><b>30%</b><span data-i18n="bbPqM2">da cidade é parque natural</span></li>
+          <li><b>65 km</b><span data-i18n="bbPqM3">do aeroporto de Navegantes</span></li>
+        </ul>
+      </article>
+      <article class="bb-pq-col rv" style="transition-delay:.12s">
+        <p class="bb-pq-k"><span class="bb-pq-i" aria-hidden="true">II</span><span data-i18n="bbPqI">Para investir</span></p>
+        <h3 data-i18n="bbPqIh">Pouca terra, muita procura.</h3>
+        <p data-i18n="bbPqIp">O menor município de Santa Catarina, com boa parte do território protegida por lei. A cidade cresce num espaço que não aumenta, e quem chega primeiro escolhe melhor.</p>
+        <ul class="bb-pq-n">
+          <li><b>+72%</b><span data-i18n="bbPqI1">de domicílios entre 2010 e 2022</span></li>
+          <li><b>35,1 km²</b><span data-i18n="bbPqI2">o menor município do estado</span></li>
+          <li><b data-i18n="bbPqI3n">2,3 mi</b><span data-i18n="bbPqI3">de visitantes em um ano</span></li>
+        </ul>
+      </article>
+    </div>
+    <p class="bb-fim rv" data-i18n="bbPqF">Morar perto do mar e investir com critério, na mesma península.</p>
+    <small class="src bb-fim-src" data-i18n="bbPqS">Fontes IBGE, Censos 2010 e 2022. Prefeitura de Bombinhas. Programa Bandeira Azul 2025/26. Plano de Manejo do Parque Costeira de Zimbros. Valorização passada não garante valorização futura.</small>
+  </div>
+</section>
 <section class="bb-sec" id="empreendimentos">
   <div class="wrap">
     <div class="bb-head rv">
@@ -416,7 +466,7 @@ bbPr7:"Pequeña y protegida, con agua transparente entre las piedras. Uno de los
 bbPr8:"Agua baja y calma entre las piedras, donde los peces aparecen a pocos pasos de la arena.",
 bbPr9:"Una pequeña franja de arena, de agua limpia, rodeada de mata atlántica.",
 bbPrS:"Algunas de las playas más conocidas. La Bandera Azul se renueva cada año.",
-bbGoE:"Cómo llegar",bbGoH:"Cómo llegar a Bombinhas.",bbGoL:"Bombinhas está en la costa de Santa Catarina, entre Florianópolis y Balneário Camboriú. Por ser una península, la entrada por tierra es siempre por Porto Belo.",
+bbPqE:"Por qué Bombinhas",bbPqH:"Una península pequeña, protegida y cada vez más buscada.",bbPqM:"Para vivir",bbPqMh:"La vida entre dos mares.",bbPqMp:"Bahía calma por la mañana, mar abierto al final de la tarde, todo a pocos minutos de casa. Alrededor, mata atlántica protegida y una reserva marina enfrente.",bbPqM1:"playas con Bandera Azul",bbPqM2:"de la ciudad es parque natural",bbPqM3:"del aeropuerto de Navegantes",bbPqI:"Para invertir",bbPqIh:"Poca tierra, mucha demanda.",bbPqIp:"El municipio más pequeño de Santa Catarina, con buena parte del territorio protegida por ley. La ciudad crece en un espacio que no aumenta, y quien llega primero elige mejor.",bbPqI1:"de domicilios entre 2010 y 2022",bbPqI2:"el municipio más pequeño del estado",bbPqI3n:"2,3 M",bbPqI3:"de visitantes en un año",bbPqF:"Vivir cerca del mar e invertir con criterio, en la misma península.",bbPqS:"Fuentes IBGE, Censos 2010 y 2022. Municipalidad de Bombinhas. Programa Bandera Azul 2025/26. Plan de Manejo del Parque Costeira de Zimbros. La valorización pasada no garantiza valorización futura.",bbGoE:"Cómo llegar",bbGoH:"Cómo llegar a Bombinhas.",bbGoL:"Bombinhas está en la costa de Santa Catarina, entre Florianópolis y Balneário Camboriú. Por ser una península, la entrada por tierra es siempre por Porto Belo.",
 bbGo1:"<dt>En auto</dt><dd>Por la BR-101, en la salida a Porto Belo y Bombinhas<small>Desde allí, la SC-412 atraviesa Porto Belo y sigue hasta Bombinhas, en un tramo de poco más de 10 km.</small></dd>",
 bbGo2:"<dt>En avión</dt><dd>Aeropuertos de Navegantes y Florianópolis<small>Navegantes es el más cercano, a unos 65 km. Florianópolis está a unos 90 km. En los dos hay alquiler de autos.</small></dd>",
 bbGo3:"<dt>En verano</dt><dd>Llegar temprano hace la diferencia<small>En feriados y en verano, el acceso por Porto Belo suele tener filas. Temprano por la mañana, el tránsito es mucho menor.</small></dd>",
@@ -473,7 +523,7 @@ bbPr7:"Small and sheltered, with clear water among the rocks. One of the most po
 bbPr8:"Shallow, calm water among the rocks, where fish appear a few steps from the sand.",
 bbPr9:"A small strip of sand with clean water, surrounded by Atlantic forest.",
 bbPrS:"Some of the best-known beaches. The Blue Flag is renewed every year.",
-bbGoE:"Getting here",bbGoH:"How to get to Bombinhas.",bbGoL:"Bombinhas is on the coast of Santa Catarina, between Florianópolis and Balneário Camboriú. As it is a peninsula, the only way in by land is through Porto Belo.",
+bbPqE:"Why Bombinhas",bbPqH:"A small peninsula, protected and ever more sought after.",bbPqM:"To live",bbPqMh:"Life between two seas.",bbPqMp:"A calm bay in the morning, open sea in the late afternoon, all a few minutes from home. Around it, protected Atlantic Forest and a marine reserve offshore.",bbPqM1:"Blue Flag beaches",bbPqM2:"of the town is natural parkland",bbPqM3:"from Navegantes airport",bbPqI:"To invest",bbPqIh:"Little land, strong demand.",bbPqIp:"The smallest municipality in Santa Catarina, with much of its land protected by law. The town grows within an area that cannot expand, and those who arrive first choose best.",bbPqI1:"more households between 2010 and 2022",bbPqI2:"the smallest municipality in the state",bbPqI3n:"2.3 M",bbPqI3:"visitors in a single year",bbPqF:"Live close to the sea and invest with judgement, on the same peninsula.",bbPqS:"Sources IBGE, 2010 and 2022 censuses. Bombinhas City Hall. Blue Flag programme 2025/26. Costeira de Zimbros Park Management Plan. Past appreciation does not guarantee future appreciation.",bbGoE:"Getting here",bbGoH:"How to get to Bombinhas.",bbGoL:"Bombinhas is on the coast of Santa Catarina, between Florianópolis and Balneário Camboriú. As it is a peninsula, the only way in by land is through Porto Belo.",
 bbGo1:"<dt>By car</dt><dd>BR-101, exit for Porto Belo and Bombinhas<small>From there, the SC-412 runs through Porto Belo to Bombinhas, a stretch of just over 10 km.</small></dd>",
 bbGo2:"<dt>By air</dt><dd>Navegantes and Florianópolis airports<small>Navegantes is the closest, about 65 km away. Florianópolis is about 90 km. Both have car rental.</small></dd>",
 bbGo3:"<dt>In summer</dt><dd>Arriving early makes a difference<small>On holidays and in summer, the road through Porto Belo often backs up. Early in the morning, traffic is much lighter.</small></dd>",
@@ -492,7 +542,7 @@ bbQ5q:"Where are Reserva Mariscal's developments in Bombinhas?",bbQ5a:"Reserva M
 bbEnH:"Bombinhas is best seen up close.",bbEnB:"Book a visit",bbEnW:"a visit to the developments in Bombinhas",bbEnG1:"Why Mariscal",bbEnG2:"A day in Bombinhas"
 });</script>
 <script src="js/pagina.js?v=9"></script>
-<script src="js/menu.js?v=17"></script>
+<script src="js/menu.js?v=18"></script>
 <script src="js/acessibilidade.js?v=8" defer></script>
 <script src="js/i18n-emp.js?v=26"></script>
 <script src="js/medicao.js?v=11" defer></script>

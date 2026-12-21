@@ -26,13 +26,13 @@
     btn.setAttribute("aria-label",t[0]);
     const base=here.replace(/-(es|en)\.html$/,".html");
     const PRIM=[["mariscal.html","Reserva Mariscal"],["araucaria.html","Reserva Araucária"],["por-que-mariscal.html",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],["bombinhas.html",{pt:"Conheça Bombinhas",es:"Conozca Bombinhas",en:"Discover Bombinhas"}],["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}],[home?"#corretor":"index.html#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}]];
-    const prim=PRIM.filter(p=>p[0]!==base).map(([h,n])=>[h,typeof n==="string"?n:n[l]]);
+    const prim=PRIM.map(([h,n])=>[h===base?"#top":h,typeof n==="string"?n:n[l],h===base]);
     let sec;
     if(home) sec=["#decorados","#localizacao","#videos","#historia","#depoimentos","um-dia-em-bombinhas.html"].map(k=>HOME.find(([h])=>h===k)).map(([h,n])=>[h,n[l]]);
     else sec=[["index.html",t[3]]].concat([...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]).slice(0,5));
     ov.innerHTML=`<div class="mnav-top"><button class="mnav-x" aria-label="${t[1]}"><b>×</b></button><a class="mnav-home" href="${home?"#top":"index.html"}" aria-label="${t[3]}"><img class="mnav-logo" src="img/logo-rm-simbolo.png" alt="Reserva Mariscal"></a><span></span></div>
       <div class="mnav-langslot"></div>
-      <nav class="mnav-list mnav-one">${prim.map((it,i)=>`<a href="${it[0]}" style="--d:${i*45}ms">${it[1]}</a>`).join("")}</nav>
+      <nav class="mnav-list mnav-one">${prim.map((it,i)=>`<a href="${it[0]}"${it[2]?' class="cur" aria-current="page"':""} style="--d:${i*45}ms">${it[1]}</a>`).join("")}</nav>
       <nav class="mnav-list mnav-two">${sec.map((it,i)=>`<a href="${it[0]}" style="--d:${(prim.length+i)*35}ms">${it[1]}</a>`).join("")}</nav>
       <div class="mnav-foot"><button class="mnav-wa" data-wa>${t[2]}</button>
       <div class="mnav-social"><a class="mnav-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" class="f"/></svg>Instagram</a><a class="mnav-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" class="f"/></svg>YouTube</a></div></div>`;
@@ -42,7 +42,7 @@
   const open=()=>{ render(); ov.classList.add("open"); ov.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); document.documentElement.style.overflow="hidden"; };
   const close=()=>{ ov.classList.remove("open"); ov.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); document.documentElement.style.overflow=""; };
   btn.onclick=()=>ov.classList.contains("open")?close():open();
-  ov.addEventListener("click",e=>{ const a=e.target.closest(".mnav-list a, .mnav-home"); if(a&&a.getAttribute("href").startsWith("#")){ e.preventDefault(); close(); const s=document.querySelector(a.getAttribute("href")); history.replaceState(null,"",a.getAttribute("href")); requestAnimationFrame(()=>s&&s.scrollIntoView({behavior:"smooth"})); return; } if(e.target.closest(".mnav-x")||a||e.target.closest(".mnav-wa")) close(); });
+  ov.addEventListener("click",e=>{ const a=e.target.closest(".mnav-list a, .mnav-home"); if(a&&a.getAttribute("href").startsWith("#")){ e.preventDefault(); close(); const s=document.querySelector(a.getAttribute("href")); history.replaceState(null,"",a.getAttribute("href")); requestAnimationFrame(()=>s?s.scrollIntoView({behavior:"smooth"}):scrollTo({top:0,behavior:"smooth"})); return; } if(e.target.closest(".mnav-x")||a||e.target.closest(".mnav-wa")) close(); });
   addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
   new MutationObserver(()=>{ lbl(); if(ov.classList.contains("open")) render(); }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
