@@ -25,14 +25,16 @@
     const l=L(), t=T[l];
     btn.setAttribute("aria-label",t[0]);
     const base=here.replace(/-(es|en)\.html$/,".html");
-    const PRIM=[["mariscal.html","Reserva Mariscal"],["araucaria.html","Reserva Araucária"],["por-que-mariscal.html",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],["bombinhas.html",{pt:"Conheça Bombinhas",es:"Conozca Bombinhas",en:"Discover Bombinhas"}],["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}],[home?"#corretor":"index.html#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}]];
-    const prim=PRIM.map(([h,n])=>[h===base?"#top":h,typeof n==="string"?n:n[l],h===base]);
+    const GR=[[{pt:"Residências",es:"Residencias",en:"Residences"},[["mariscal.html","Reserva Mariscal"],["araucaria.html","Reserva Araucária"]]],[{pt:"O lugar",es:"El lugar",en:"The place"},[["por-que-mariscal.html",{pt:"Praia de Mariscal",es:"Playa de Mariscal",en:"Mariscal Beach"}],["bombinhas.html",{pt:"Bombinhas",es:"Bombinhas",en:"Bombinhas"}]]],[{pt:"A empresa",es:"La empresa",en:"The company"},[["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}]]]];
+    let k=0; const prim=[]; const one=GR.map(([g,its])=>`<div class="mnav-g"><p class="mnav-gt" style="--d:${k*45}ms">${g[l]}</p>${its.map(([h,n])=>{const cur=h===base; prim.push(h); k++; return `<a href="${cur?"#top":h}"${cur?' class="cur" aria-current="page"':""} style="--d:${k*45}ms">${typeof n==="string"?n:n[l]}</a>`;}).join("")}</div>`).join("");
+    const BRK=[home?"#corretor":"index.html#corretor",{pt:"Área do corretor",es:"Área del agente",en:"Broker area"}[l]];
     let sec;
     if(home) sec=["#decorados","#localizacao","#videos","#historia","#depoimentos","um-dia-em-bombinhas.html"].map(k=>HOME.find(([h])=>h===k)).map(([h,n])=>[h,n[l]]);
     else sec=[["index.html",t[3]]].concat([...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]).slice(0,5));
+    sec.push(BRK);
     ov.innerHTML=`<div class="mnav-top"><button class="mnav-x" aria-label="${t[1]}"><b>×</b></button><a class="mnav-home" href="${home?"#top":"index.html"}" aria-label="${t[3]}"><img class="mnav-logo" src="img/logo-rm-simbolo.png" alt="Reserva Mariscal"></a><span></span></div>
       <div class="mnav-langslot"></div>
-      <nav class="mnav-list mnav-one">${prim.map((it,i)=>`<a href="${it[0]}"${it[2]?' class="cur" aria-current="page"':""} style="--d:${i*45}ms">${it[1]}</a>`).join("")}</nav>
+      <nav class="mnav-list mnav-one">${one}</nav>
       <nav class="mnav-list mnav-two">${sec.map((it,i)=>`<a href="${it[0]}" style="--d:${(prim.length+i)*35}ms">${it[1]}</a>`).join("")}</nav>
       <div class="mnav-foot"><button class="mnav-wa" data-wa>${t[2]}</button>
       <div class="mnav-social"><a class="mnav-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" class="f"/></svg>Instagram</a><a class="mnav-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" class="f"/></svg>YouTube</a></div></div>`;
