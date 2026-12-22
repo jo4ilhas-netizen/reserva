@@ -34,7 +34,8 @@
 <style>.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(15,20,30,.5);color:#fff;font-size:2rem;line-height:1;padding:0 0 .2rem;display:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.lightbox.multi .lb-nav{display:block}.lightbox .prev{left:max(10px,2vw)}.lightbox .next{right:max(10px,2vw)}.lightbox.multi img{max-height:78vh}.lightbox .lb-cap{position:absolute;left:1.2rem;right:1.2rem;bottom:max(3vh,env(safe-area-inset-bottom));margin:0;text-align:center;color:#F5F0EA;font-size:.9rem;line-height:1.45}.lightbox .lb-cap:empty{display:none}.lightbox .lb-cap small{display:block;margin-top:.3rem;font-size:.72rem;letter-spacing:.14em;opacity:.7}</style>
 <link rel="preload" as="image" href="img/abertura-familia-m.jpg?v=1" media="(max-width:700px), (max-width:1100px) and (orientation:portrait)">
 <link rel="preload" as="image" href="img/abertura-familia.jpg?v=2" media="(min-width:1101px), (min-width:701px) and (orientation:landscape)">
-<style>/* capa com movimento lento (zoom suave), em todas as fotos, sem salto na troca */@keyframes heroZoom{from{transform:scale(1.03)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}.hero .hero-bg,.hero .hero-bg.on{animation:heroZoom 16s ease-in-out infinite alternate}</style>
+<style>/* capa com movimento lento (zoom suave), em todas as fotos, sem salto na troca */@keyframes heroZoom{from{transform:scale(1.03)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}.hero .hero-bg,.hero .hero-bg.on{animation:heroZoom 16s ease-in-out infinite alternate}/* faixa 150 metros: foto do livro com o mesmo zoom lento, presa na própria moldura */.sb-ph{position:absolute;inset:0;overflow:hidden}@media (min-width:900px){.sb-ph{left:50%}.sb-ph .sb-bg.sb-pool{left:0;width:100%}}@keyframes sbZoom{from{transform:scale(1)}to{transform:scale(1.1)}}.sb-ph .sb-bg{animation:sbZoom 18s ease-in-out infinite alternate}</style>
+<style>/* um dia em Bombinhas: foto maior, revelada ao rolar e com o mesmo zoom lento, presa na própria moldura */.tz-in{grid-template-columns:1.25fr 1fr}.tz-ph{position:relative;overflow:hidden;border-radius:4px;background:#E8E0D5;isolation:isolate}.tz-ph img{aspect-ratio:5/4;transform-origin:40% 62%;animation:tzZoom 18s ease-in-out infinite alternate;will-change:transform}@keyframes tzZoom{from{transform:scale(1)}to{transform:scale(1.1)}}.tz-ph.rv{transform:none;clip-path:inset(16% 0 0 0 round 4px);transition:opacity 1.4s var(--ease),clip-path 1.8s var(--ease)}.tz-ph.rv.in{clip-path:inset(0 0 0 0 round 4px)}@media (max-width:800px){.tz-in{grid-template-columns:1fr}.tz-ph img{aspect-ratio:4/3}}@media (prefers-reduced-motion:reduce){.tz-ph.rv{clip-path:none}}@media (scripting:none){.tz-ph.rv{clip-path:none}}</style>
 </head>
 <body>
 
@@ -259,7 +260,7 @@
 
 <!-- VIDEOS -->
 <section class="sb" aria-label="Reserva Mariscal">
-  <img class="sb-bg sb-pool" src="img/institucional/piscina-leitura.jpg" alt="" loading="lazy" width="1200" height="1600">
+  <div class="sb-ph"><img class="sb-bg sb-pool" src="img/institucional/piscina-leitura.jpg" alt="" loading="lazy" width="1200" height="1600"></div>
   <div class="sb-in rv">
     <p class="sb-h" data-i18n-html="sbH">A vida que você quer ter, <em>a 150 metros do mar de Mariscal.</em></p>
     <p class="sb-s">Reserva Mariscal Empreendimentos</p>
