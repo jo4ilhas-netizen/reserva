@@ -36,6 +36,17 @@
 <link rel="stylesheet" href="css/revista-obra.css?v=1">
 <link rel="stylesheet" href="css/araucaria-id.css?v=4">
 <link rel="stylesheet" href="css/contato-form.css?v=1">
+<style>/* movimento lento em algumas fotos, sempre preso na própria moldura (overflow hidden) */
+@keyframes araZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+body[data-emp="araucaria"] .e-hero .bg{transform:none;animation:araZoom 20s ease-in-out infinite alternate;transform-origin:50% 80%}
+.ara-mata>img{animation:araZoom 18s ease-in-out infinite alternate;transform-origin:45% 25%}
+.gal-track figure{isolation:isolate}
+.gal-track img:is([src*="araucaria-piscina"],[src*="araucaria/terraco"],[src*="araucaria/flat-living"]){animation:araZoom 18s ease-in-out infinite alternate}
+.gal-track img[src*="araucaria-piscina"]{transform-origin:50% 30%}
+.gal-track img[src*="araucaria/terraco"]{transform-origin:75% 50%;animation-duration:20s}
+.gal-track img[src*="araucaria/flat-living"]{transform-origin:25% 55%;animation-duration:16s}
+@media (prefers-reduced-motion:reduce){body[data-emp="araucaria"] .e-hero .bg,.ara-mata>img,.gal-track img{animation:none!important;transform:none!important}}
+</style>
 <link rel="preload" as="image" href="img/araucaria/id-linho.jpg">
 </head>
 <body data-emp="araucaria">
