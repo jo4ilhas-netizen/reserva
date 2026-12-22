@@ -34,6 +34,7 @@
 <style>.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(15,20,30,.5);color:#fff;font-size:2rem;line-height:1;padding:0 0 .2rem;display:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.lightbox.multi .lb-nav{display:block}.lightbox .prev{left:max(10px,2vw)}.lightbox .next{right:max(10px,2vw)}.lightbox.multi img{max-height:78vh}.lightbox .lb-cap{position:absolute;left:1.2rem;right:1.2rem;bottom:max(3vh,env(safe-area-inset-bottom));margin:0;text-align:center;color:#F5F0EA;font-size:.9rem;line-height:1.45}.lightbox .lb-cap:empty{display:none}.lightbox .lb-cap small{display:block;margin-top:.3rem;font-size:.72rem;letter-spacing:.14em;opacity:.7}</style>
 <link rel="preload" as="image" href="img/abertura-familia-m.jpg?v=1" media="(max-width:700px), (max-width:1100px) and (orientation:portrait)">
 <link rel="preload" as="image" href="img/abertura-familia.jpg?v=2" media="(min-width:1101px), (min-width:701px) and (orientation:landscape)">
+<style>/* capa com movimento lento (zoom suave), em todas as fotos, sem salto na troca */@keyframes heroZoom{from{transform:scale(1.03)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}.hero .hero-bg,.hero .hero-bg.on{animation:heroZoom 16s ease-in-out infinite alternate}</style>
 </head>
 <body>
 
@@ -59,7 +60,7 @@
 <main>
 <section class="hero" id="top">
   <div class="hero-bg hb-fam on" role="img" aria-label="Paulo, Keline e Maria Vitória na borda da piscina do Reserva Mariscal" data-cap="heroC4"></div>
-  <div class="hero-bg hb-pds" role="img" aria-label="Canto Grande ao pôr do sol visto do alto, com o morro, a baía dos barcos e o mar aberto" data-cap="heroC5" data-d="img/abertura-por-do-sol.jpg?v=1" data-m="img/abertura-por-do-sol-m.jpg?v=1"></div>
+  <div class="hero-bg hb-pds" style="background-position:50% 28%" role="img" aria-label="Canto Grande ao pôr do sol visto do alto, com o morro, a baía dos barcos e o mar aberto" data-cap="heroC5" data-d="img/abertura-por-do-sol.jpg?v=1" data-m="img/abertura-por-do-sol-m.jpg?v=1"></div>
   <div class="hero-bg hb-pen" role="img" aria-label="Península do Canto Grande ao pôr do sol, entre a baía e o mar aberto" data-cap="heroC1" data-d="img/abertura-peninsula.jpg?v=4" data-m="img/abertura-peninsula-m.jpg?v=4"><span class="sea sea-in" data-i18n="seaIn">Mar de Dentro</span><span class="sea sea-out" data-i18n="seaOut">Mar de Fora</span></div>
   <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   <p class="hero-cap" id="heroCap" data-i18n="heroC4">Reserva Mariscal · A família Campilongo na piscina</p>
