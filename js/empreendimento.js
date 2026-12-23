@@ -118,8 +118,10 @@ function select(un){
   const fotos = livre ? ((E.fotos||{})[u.un] || (E.fotosTipo||{})[u.tipo] || []) : [];
   const G = fotosDaPagina(u.un, fotos);
   lbSet = G.lista;
-  const galHTML = fotos.length ? `<div class="u-gal"><button class="u-main" data-f="${G.ini}" style="background-image:url(${fotos[0][0]})" aria-label="Ver fotos"><span>${G.lista.length} fotos</span></button>
-    <div class="u-thumbs">${fotos.slice(1,5).map((f,i)=>`<button data-f="${G.ini+i+1}" style="background-image:url(${f[0]})" aria-label="${f[1]}"></button>`).join("")}</div></div>` : "";
+  /* planta ou desenho (window.rmDesenho, em js/dados.js): inteiro, sobre papel claro, sem corte (classe pl, css/empreendimento.css) */
+  const pl = s => window.rmDesenho && window.rmDesenho(s) ? " pl" : "";
+  const galHTML = fotos.length ? `<div class="u-gal"><button class="u-main${pl(fotos[0][0])}" data-f="${G.ini}" style="background-image:url(${fotos[0][0]})" aria-label="Ver fotos"><span>${G.lista.length} fotos</span></button>
+    <div class="u-thumbs">${fotos.slice(1,5).map((f,i)=>`<button${pl(f[0])?' class="pl"':""} data-f="${G.ini+i+1}" style="background-image:url(${f[0]})" aria-label="${f[1]}"></button>`).join("")}</div></div>` : "";
   panel.innerHTML = `<button class="x pclose" aria-label="Fechar">×</button>${galHTML}
     <small style="letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-size:.66rem">${E.nome} · <span>${rot(u.tipo)}</span></small>
     <h3>Unidade ${u.un}</h3><span class="st ${u.status}">${ST[u.status]}</span>
@@ -145,7 +147,8 @@ const first = U.find(u=>u.status==="decorado") || U.find(u=>u.status==="disponiv
 if(first && innerWidth>900) select(first.un);
 
 /* galeria + lightbox */
-$("#galTrack").innerHTML = E.galeria.map(([src,lb,cap])=>`<figure tabindex="0" role="button"><img src="${src}" alt="${cap||lb}" loading="lazy"><figcaption>${cap?`<small>${lb}</small><b>${cap}</b>`:lb}</figcaption></figure>`).join("");
+/* planta ou desenho (window.rmDesenho, em js/dados.js) aparece inteiro, sem corte (classe pl, css/empreendimento.css) */
+$("#galTrack").innerHTML = E.galeria.map(([src,lb,cap])=>`<figure tabindex="0" role="button"${window.rmDesenho&&window.rmDesenho(src)?' class="pl"':""}><img src="${src}" alt="${cap||lb}" loading="lazy"><figcaption>${cap?`<small>${lb}</small><b>${cap}</b>`:lb}</figcaption></figure>`).join("");
 const lb=$("#lb"), lbImg=lb.querySelector("img");
 /* Galeria em tela cheia (fotos do prédio, do ensaio e da unidade no painel).
    Arrastar o dedo para o lado troca a foto, o X de 44 px fecha, o contador mostra "3 / 27".

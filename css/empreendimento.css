@@ -106,6 +106,8 @@
 .u-main{aspect-ratio:4/3}
 .u-main span{position:absolute;left:10px;bottom:10px;background:rgba(15,20,30,.7);color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.08em;padding:.3rem .6rem;border-radius:99px}
 .u-thumbs{display:grid;grid-template-rows:repeat(2,1fr);grid-template-columns:1fr 1fr;gap:6px}
+/* planta ou desenho (classe pl, js/empreendimento.js): inteiro, sobre papel claro, sem corte */
+.u-gal button.pl{background-color:#FBF9F6;background-size:contain;background-repeat:no-repeat;background-origin:content-box;background-blend-mode:multiply;padding:6px}
 .lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(15,20,30,.45);color:#fff;font-size:2rem;line-height:1;display:none}
 .lightbox.multi .lb-nav{display:block}
 .lightbox .prev{left:2vw}.lightbox .next{right:2vw}
@@ -130,6 +132,12 @@
 .gal-track figcaption small::before{content:"";width:18px;height:1px;background:currentColor;opacity:.8}
 .gal-track figcaption b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.3}
 .gal-track figure{border-radius:6px}
+/* planta ou desenho na galeria do prédio (classe pl, js/empreendimento.js): inteiro, sobre papel claro, sem a sombra escura, legenda em oliva */
+.gal-track figure.pl{background:#FBF9F6}
+.gal-track figure.pl img{object-fit:contain;padding:1rem 1.4rem 4.6rem;box-sizing:border-box;mix-blend-mode:multiply}
+.gal-track figure.pl::after{display:none}
+.gal-track figure.pl figcaption{color:#4F5243}
+body[data-emp="araucaria"] .gal-track figure.pl figcaption small{color:#A8683C}
 .e-status{border-radius:2px;font-size:.62rem;letter-spacing:.26em;padding:.6rem 1rem}
 /* Localização: foto da descida para a praia ao lado do mapa, mesma altura e mesmos cantos */
 .loc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.2rem;margin-top:2rem;height:clamp(420px,38vw,560px)}

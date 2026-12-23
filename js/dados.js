@@ -6,6 +6,16 @@
    Status: "disponivel" | "decorado" | "vendido" | "reservado"
    Próximo passo: trocar este arquivo pela leitura automática da planilha pública.
    ===================================================================== */
+/* Reserva Araucária: o lazer do prédio, no fim da galeria de todas as unidades (fotosTipo e fotos, mais abaixo) */
+const RM_ARA_LAZER = [
+  ["img/araucaria-piscina.jpg", "Piscina climatizada no rooftop, perspectiva ilustrativa"],
+  ["img/araucaria/terraco.jpg", "Salão gourmet ao pôr do sol, perspectiva ilustrativa"],
+  ["img/araucaria-salao.jpg", "Salão gourmet e terraço do rooftop, perspectiva ilustrativa"],
+  ["img/araucaria/rooftop-planta.jpg", "Planta do rooftop com piscina e salão gourmet"],
+  ["img/araucaria/aerea-predio.jpg", "Vista aérea com o prédio, fotomontagem ilustrativa"],
+  ["img/araucaria/fachada-noturna.jpg", "Fachada à noite, perspectiva ilustrativa"],
+  ["img/araucaria/fachada-frontal.jpg", "Fachada de dia, perspectiva ilustrativa"]
+];
 window.EMPREENDIMENTOS = {
   mariscal: {
     nome: "Reserva Mariscal",
@@ -86,7 +96,7 @@ window.EMPREENDIMENTOS = {
       ["img/araucaria/fachada-frontal.jpg", "Fachada", "Na Avenida Araucária, no Canto Grande"],
       ["img/araucaria-piscina.jpg", "Rooftop", "Piscina com vista para o mar"],
       ["img/araucaria-salao.jpg", "Rooftop", "Salão gourmet mobiliado pela 4 Elementos"],
-      ["img/araucaria/terraco.jpg", "Cobertura", "O terraço no fim da tarde"],
+      ["img/araucaria/terraco.jpg", "Rooftop", "O salão gourmet ao pôr do sol"],
       ["img/araucaria/fachada-noturna.jpg", "Entrada", "O prédio iluminado à noite"],
       ["img/araucaria/flat-living.jpg", "Flat", "Living e cozinha integrados"],
       ["img/araucaria/2s-living.jpg", "2 suítes", "O living do apartamento"],
@@ -129,22 +139,22 @@ window.EMPREENDIMENTOS = {
       { un: "602", andar: 6, tipo: "Cobertura", suites: 0, dorms: 1, priv: 51.58, total: 51.58, vagas: 1, status: "vendido" },
       { un: "603", andar: 6, tipo: "Cobertura", suites: 1, priv: 79.86, total: 79.90, vagas: 2, status: "disponivel" }
     ],
-    // imagens do DWV (perspectivas e plantas). Por tipologia, e por unidade quando a planta é específica.
+    // Galeria de cada unidade, no modelo do DWV (dez/2026): o living, a planta humanizada, a planta com as medidas
+    // de cada cômodo e, no fim, o lazer do prédio, igual para todas e sem repetir cena.
+    // Por tipologia, e por unidade quando a planta é específica. As plantas aparecem inteiras (window.rmDesenho, mais abaixo).
     fotosTipo: (() => {
-      const a = n => "img/araucaria/" + n + ".jpg";
-      const comuns = [[a("terraco"), "Terraço do salão de festas no rooftop, perspectiva"], [a("rooftop-planta"), "Planta do rooftop com piscina e salão gourmet"]];
+      const a = n => "img/araucaria/" + n + ".jpg", lazer = RM_ARA_LAZER;
       return {
-        "Flat": [[a("flat-living"), "Living do flat, perspectiva ilustrativa"], [a("flat-planta"), "Planta humanizada do flat"], ...comuns],
-        "2 suítes": [[a("2s-living"), "Living do apartamento de 2 suítes, perspectiva ilustrativa"], [a("2s-planta-final01"), "Planta humanizada, 2 suítes final 01"], ...comuns],
-        "Cobertura": [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], ...comuns]
+        "Flat": [[a("flat-living"), "Living do flat, perspectiva ilustrativa"], [a("flat-planta"), "Planta humanizada do flat"], [a("flat-planta-medidas"), "Planta com medidas do flat"], ...lazer],
+        "2 suítes": [[a("2s-living"), "Living do apartamento de 2 suítes, perspectiva ilustrativa"], [a("2s-planta-final01"), "Planta humanizada, 2 suítes final 01"], [a("2s-planta-final01-medidas"), "Planta com medidas, 2 suítes final 01"], ...lazer],
+        "Cobertura": [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], ...lazer]
       };
     })(),
     fotos: (() => {
-      const a = n => "img/araucaria/" + n + ".jpg";
-      const comuns = [[a("terraco"), "Terraço do salão de festas no rooftop, perspectiva"], [a("rooftop-planta"), "Planta do rooftop com piscina e salão gourmet"]];
-      const s6 = [[a("2s-living"), "Living do apartamento de 2 suítes, perspectiva ilustrativa"], [a("2s-planta-final06"), "Planta da unidade final 06"], ...comuns];
-      const cob = n => [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], [a("cob-" + n), "Planta da cobertura " + n], ...comuns];
-      return { "306": s6, "406": s6, "506": s6, "601": cob("601"), "602": cob("602"), "603": cob("603") };
+      const a = n => "img/araucaria/" + n + ".jpg", lazer = RM_ARA_LAZER;
+      const s6 = [[a("2s-living"), "Living do apartamento de 2 suítes, perspectiva ilustrativa"], [a("2s-planta-final06"), "Planta com medidas, 2 suítes final 06"], ...lazer];
+      const cob = n => [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], [a("cob-" + n + "-humanizada"), "Planta humanizada da cobertura " + n], [a("cob-" + n), "Planta com medidas da cobertura " + n], ...lazer];
+      return { "306": s6, "406": s6, "506": s6, "601": cob("601"), "602": [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], [a("cob-602"), "Planta da cobertura 602"], ...lazer], "603": cob("603") };
     })()
   }
 };
@@ -162,6 +172,9 @@ window.EMPREENDIMENTOS = {
     });
   });
 })();
+/* Plantas e desenhos do Araucária (não são fotos): nas miniaturas da página da unidade (js/unidade.js) e do painel do
+   espelho (js/empreendimento.js) aparecem inteiros, sobre papel claro #FBF9F6, sem corte. Na galeria em tela cheia já aparecem inteiros. */
+window.rmDesenho = s => /\/(?:[\w-]*planta[\w-]*|cob-60\d[\w-]*)\.jpg(?:[?#]|$)/.test(String(s || ""));
 window.CONTATO = { comercial: "554797326550", corretores: {} };
 
 /* =====================================================================

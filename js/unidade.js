@@ -122,7 +122,9 @@ document.addEventListener("keydown",e=>{ if(!lb.classList.contains("open")) retu
 const strip=$("#uStrip");
 if(strip&&fotos.length){
   const pick=(strip.dataset.pick||"0,1,2,3,4,5,6,7").split(",").map(Number).filter(i=>i<fotos.length);
-  strip.innerHTML=pick.map(i=>`<button type="button" data-f="${i}" aria-label="${fotos[i][1]}"><img src="${fotos[i][0]}" alt="${fotos[i][1]}" loading="lazy" decoding="async" width="1600" height="1067"></button>`).join("");
+  /* planta ou desenho (window.rmDesenho, em js/dados.js): inteiro, sobre papel claro, sem corte (classe pl, css/unidade.css) */
+  const des=window.rmDesenho||(()=>false);
+  strip.innerHTML=pick.map(i=>`<button type="button" data-f="${i}"${des(fotos[i][0])?' class="pl"':""} aria-label="${fotos[i][1]}"><img src="${fotos[i][0]}" alt="${fotos[i][1]}" loading="lazy" decoding="async" width="1600" height="1067"></button>`).join("");
   strip.onclick=e=>{ const b=e.target.closest("[data-f]"); if(b) show(todas,extras.length+ +b.dataset.f); };
   /* no celular vira faixa de arrastar para o lado, com fotos maiores (css/unidade.css; contador em js/rodape.js) */
   strip.classList.add("faixa");

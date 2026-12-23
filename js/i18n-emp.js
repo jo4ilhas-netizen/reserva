@@ -283,6 +283,18 @@ const D = {
   "Planta humanizada, 2 suítes final 01":["Plano humanizado, 2 suites final 01","Furnished floor plan, two-suite 01-line units"],
   "Living da cobertura, perspectiva ilustrativa":["Living del penthouse, perspectiva ilustrativa","Penthouse living room, illustrative rendering"],
   "Planta da unidade final 06":["Plano de la unidad final 06","Floor plan of the 06-line unit"],
+  /* galeria das unidades do Araucária, no modelo do DWV (dez/2026): plantas com medidas e o lazer do prédio */
+  "Planta com medidas, 2 suítes final 01":["Plano con medidas, 2 suites final 01","Floor plan with dimensions, two-suite 01-line units"],
+  "Planta com medidas, 2 suítes final 06":["Plano con medidas, 2 suites final 06","Floor plan with dimensions, two-suite 06-line unit"],
+  "Planta com medidas do flat":["Plano con medidas del flat","Floor plan of the flat with dimensions"],
+  "Piscina climatizada no rooftop, perspectiva ilustrativa":["Piscina climatizada en el rooftop, perspectiva ilustrativa","Heated rooftop pool, illustrative rendering"],
+  "Salão gourmet ao pôr do sol, perspectiva ilustrativa":["Salón gourmet al atardecer, perspectiva ilustrativa","Gourmet lounge at sunset, illustrative rendering"],
+  "Salão gourmet e terraço do rooftop, perspectiva ilustrativa":["Salón gourmet y terraza del rooftop, perspectiva ilustrativa","Rooftop gourmet lounge and terrace, illustrative rendering"],
+  "Vista aérea com o prédio, fotomontagem ilustrativa":["Vista aérea con el edificio, fotomontaje ilustrativo","Aerial view with the building, illustrative photomontage"],
+  "Fachada à noite, perspectiva ilustrativa":["Fachada de noche, perspectiva ilustrativa","Façade at night, illustrative rendering"],
+  "Fachada de dia, perspectiva ilustrativa":["Fachada de día, perspectiva ilustrativa","Façade by day, illustrative rendering"],
+  /* galeria do araucaria.html: o render ao pôr do sol é o salão gourmet do rooftop, não a cobertura */
+  "O salão gourmet ao pôr do sol":["El salón gourmet al atardecer","The gourmet lounge at sunset"],
 };
 /* frases com número */
 const R = [
@@ -295,7 +307,9 @@ const R = [
   [/^Unidade (\w+), (.+)$/, ["Unidad $1, $2","Unit $1, $2"]],
   /* painel do espelho: "28 fotos" na foto grande e a planta de cada cobertura do Araucária (dez/2026) */
   [/^(\d+) fotos$/, ["$1 fotos","$1 photos"]],
-  [/^Planta da cobertura (\d+)$/, ["Plano del penthouse $1","Penthouse $1 floor plan"]]
+  [/^Planta da cobertura (\d+)$/, ["Plano del penthouse $1","Penthouse $1 floor plan"]],
+  [/^Planta humanizada da cobertura (\d+)$/, ["Plano humanizado del penthouse $1","Furnished floor plan of penthouse $1"]],
+  [/^Planta com medidas da cobertura (\d+)$/, ["Plano con medidas del penthouse $1","Penthouse $1 floor plan with dimensions"]]
 ];
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const nl=(navigator.language||"").toLowerCase();

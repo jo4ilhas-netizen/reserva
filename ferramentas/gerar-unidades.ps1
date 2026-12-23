@@ -113,7 +113,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=137','css/revista-mariscal.css?v=5','css/empreendimento.css?v=19','css/mariscal-id.css?v=4','css/unidade.css?v=3')
+    css  = @('css/site.css?v=137','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/mariscal-id.css?v=4','css/unidade.css?v=4')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -141,7 +141,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=137','css/revista-mariscal.css?v=5','css/empreendimento.css?v=19','css/araucaria-id.css?v=4','css/unidade.css?v=3')
+    css  = @('css/site.css?v=137','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/araucaria-id.css?v=4','css/unidade.css?v=4')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -429,6 +429,11 @@ foreach ($a in $ARA) {
       $u.amb = & $araAmb
     }
   }
+  # faixa de fotos, no modelo do DWV: living, planta humanizada, planta com medidas e o lazer do prédio (lista em js/dados.js).
+  # A faixa leva todas as fotos: no celular passam uma a uma (01 / 10); no computador ficam as 8 primeiras, em 4 x 2 (css/unidade.css).
+  # n é só o número inicial do botão; o js/unidade.js conta de novo pela lista de js/dados.js. A 306 não tem planta humanizada.
+  $nF = if ($a.t -eq '2s06') { 9 } else { 10 }
+  $u.strip = @{ h2 = P 'Do living ao rooftop.' 'Del living al rooftop.' 'From the living room to the rooftop.'; pick = ((0..($nF - 1)) -join ','); n = $nF }
   $UNIDADES += $u
 }
 
@@ -613,7 +618,7 @@ $amb
   </div>
 </section>
 
-$strip$planta
+$strip$(if ($strip -and $planta) { $nl })$planta
 <section class="u-ficha" id="ficha">
   <div class="wrap">
     <div class="rv"><p class="eyebrow">$(T $UI.eyFicha)</p><h2>$(T $u.ficha.h2)</h2></div>
@@ -680,12 +685,12 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=51"></script>
+<script src="js/dados.js?v=52"></script>
 <script src="js/videos.js?v=12"></script>
-<script src="js/unidade.js?v=3"></script>
+<script src="js/unidade.js?v=4"></script>
 <script src="js/menu.js?v=21"></script>
 <script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=27"></script>
+<script src="js/i18n-emp.js?v=28"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>
