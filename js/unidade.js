@@ -47,11 +47,11 @@ const E=(window.EMPREENDIMENTOS||{})[id]; if(!E) return;
 const U=E.unidades, u=U.find(x=>x.un===un); if(!u) return;
 const $=s=>document.querySelector(s);
 const L=(document.documentElement.lang||"pt").slice(0,2), K=L==="es"?1:L==="en"?2:0;
-const fmt=n=>n.toLocaleString(["pt-BR","es-ES","en-US"][K],{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=n=>n.toLocaleString(["pt-BR","es-ES","en-US"][K],n%1===0?{maximumFractionDigits:0}:{minimumFractionDigits:2,maximumFractionDigits:2});
 const ST={disponivel:["Disponível","Disponible","Available"],decorado:[u.tipo.startsWith("Cobertura")?"Decorada · à venda":"Decorado · à venda","Decorado · a la venta","Decorated · for sale"],vendido:["Unidade vendida","Unidad vendida","Sold"],reservado:["Unidade reservada","Unidad reservada","Reserved"]};
 /* "Tipo" (jargão de obra) aparece como "Apartamento", igual ao espelho (ROT em js/empreendimento.js) */
 const TIPO={"Garden":["Garden","Garden","Garden"],"Tipo":["Apartamento","Departamento","Apartment"],"Duplex":["Duplex","Dúplex","Duplex"],"Cobertura duplex":["Cobertura duplex","Penthouse dúplex","Duplex penthouse"],"Cobertura":["Cobertura","Penthouse","Penthouse"],"Flat":["Flat","Flat","Flat"],"2 suítes":["2 suítes","2 suites","2 suites"]};
-const W={un:["Unidade","Unidad","Unit"],priv:["m² privativos","m² privados","m² private"],su:["suítes","suites","suites"],va:["vagas","cocheras","parking"],a:[" a "," a "," to "],
+const W={un:["Unidade","Unidad","Unit"],priv:["m² privativos","m² privados","m² private"],su:["suítes","suites","suites"],su1:["suíte","suite","suite"],va:["vagas","cocheras","parking"],va1:["vaga","cochera","parking"],a:[" a "," a "," to "],
   vend:["Esta unidade já foi vendida. As unidades disponíveis do "+E.nome+" estão logo abaixo.","Esta unidad ya fue vendida. Las unidades disponibles del "+E.nome+" están abajo.","This unit has been sold. The available units at "+E.nome+" are listed below."],
   oi:["Olá! Vi no site ","¡Hola! Vi en el sitio ","Hello! I saw "],e:[" e "," y "," on your website and "],
   info:["quero mais informações","quiero más información","I'd like more information"],
@@ -168,7 +168,7 @@ if(box){
   if(!out.length) box.closest("section").hidden=true;
   else if(out.length<=4){
     box.innerHTML=out.map(x=>{ const c=capa(x);
-      return `<a class="u-card" href="${pagina(x.un)||espelho}">${c?`<figure><img src="${c}" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>`:""}<small>${tipoT(x.tipo)}</small><b>${W.un[K]} ${x.un}</b><span>${fmt(x.priv)} ${W.priv[K]}${x.suites?" · "+x.suites+" "+W.su[K]:""}${x.vagas?" · "+x.vagas+" "+W.va[K]:""}</span></a>`; }).join("");
+      return `<a class="u-card" href="${pagina(x.un)||espelho}">${c?`<figure><img src="${c}" alt="" loading="lazy" decoding="async" width="1600" height="1067"></figure>`:""}<small>${tipoT(x.tipo)}</small><b>${W.un[K]} ${x.un}</b><span>${fmt(x.priv)} ${W.priv[K]}${x.suites?" · "+x.suites+" "+(x.suites==1?W.su1:W.su)[K]:""}${x.vagas?" · "+x.vagas+" "+(x.vagas==1?W.va1:W.va)[K]:""}</span></a>`; }).join("");
   } else {
     /* muitas unidades: agrupa por tipologia, com o número de cada uma */
     const grupos=[]; out.forEach(x=>{ let g=grupos.find(g=>g.t===x.tipo); if(!g) grupos.push(g={t:x.tipo,us:[]}); g.us.push(x); });

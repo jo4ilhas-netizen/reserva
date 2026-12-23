@@ -24,7 +24,7 @@ function Pg($b) {
 }
 function Num($n) {
   $c = @{ pt = 'pt-BR'; es = 'es-ES'; en = 'en-US' }[$global:L]
-  return ([double]$n).ToString('N2', [Globalization.CultureInfo]::GetCultureInfo($c))
+  $f = if (([double]$n) % 1 -eq 0) { 'N0' } else { 'N2' }; return ([double]$n).ToString($f, [Globalization.CultureInfo]::GetCultureInfo($c))
 }
 function Andar($n) {
   switch ($global:L) {
@@ -388,7 +388,7 @@ $araPredio = @{
   items = @(
     @{ b = P 'Rooftop com piscina climatizada' 'Rooftop con piscina climatizada' 'Rooftop with heated pool'; p = P 'No último andar, a piscina de água aquecida tem vista panorâmica para os dois mares. Ao lado ficam a prainha infantil e o spa.' 'En el último piso, la piscina de agua climatizada tiene vista panorámica a los dos mares. Al lado están la playita infantil y el spa.' "On the top floor, the heated pool has a panoramic view of both seas. Next to it are the children's splash area and the spa." },
     @{ b = P 'Salão gourmet' 'Salón gourmet' 'Gourmet lounge'; p = P 'Também no rooftop, com mobiliário selecionado pela 4&nbsp;Elementos. O terraço ao lado recebe o pôr do sol.' 'También en el rooftop, con mobiliario seleccionado por 4&nbsp;Elementos. La terraza de al lado recibe la puesta de sol.' 'Also on the rooftop, with furniture selected by 4&nbsp;Elementos. The terrace beside it catches the sunset.' },
-    @{ b = P 'Minimercado 24 horas' 'Minimercado 24 horas' '24-hour mini market'; p = P 'Aberto dia e noite, só para os moradores do prédio.' 'Abierto día y noche, solo para los residentes del edificio.' "Open day and night, for the building's residents only." },
+    @{ b = P 'Minimercado 24 horas' 'Minimercado 24 horas' '24-hour mini market'; p = P 'Autônomo, aberto dia e noite e só para os moradores do prédio.' 'Autónomo, abierto día y noche y solo para los residentes del edificio.' "Self-service, open day and night, for the building's residents only." },
     @{ b = P 'Box de praia' 'Box de playa' 'Beach storage'; p = P 'Um espaço para guardar cadeiras e guarda-sol, com banheiro no hall. O dia na areia começa no próprio prédio.' 'Un espacio para guardar sillas y sombrilla, con baño en el hall. El día en la arena empieza en el propio edificio.' 'A place to keep beach chairs and umbrellas, with a washroom in the lobby. A day on the sand starts in the building itself.' }
   )
 }
@@ -764,10 +764,10 @@ $lugarBloco
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=52"></script>
 <script src="js/videos.js?v=12"></script>
-<script src="js/unidade.js?v=4"></script>
+<script src="js/unidade.js?v=5"></script>
 <script src="js/menu.js?v=22"></script>
 <script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=29"></script>
+<script src="js/i18n-emp.js?v=30"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ const D = {
   "Seu refúgio para chamar de lar, perto do mar.":["Tu refugio para llamar hogar, cerca del mar.","A place to call home, close to the sea."],
   "Quatorze apartamentos a 150 metros do mar.":["Catorce apartamentos a 150 metros del mar.","Fourteen apartments 150 metres from the sea."],
   "Da porta do prédio à areia, 2 minutos a pé.":["De la puerta del edificio a la arena, 2 minutos a pie.","From the front door to the sand, a 2-minute walk."],
-  "Entregue em 2023. Pronto para morar.":["Entregado en 2023. Listo para vivir.","Delivered in 2023. Ready to move in."],
+  "Entregue antes do prazo, com habite⁠-⁠se e matrícula individualizada.":["Entregado antes del plazo, con habite⁠-⁠se y matrícula individual de cada unidad.","Delivered ahead of schedule, with occupancy permit and individual title deeds."],
   "Conheça também":["Conozca también","Also discover"],
   "O segundo prédio da Reserva Mariscal Empreendimentos, na Avenida Araucária, no Canto Grande. Em obra, com entrega em 2028.":["El segundo edificio de Reserva Mariscal Empreendimentos, en la Avenida Araucária, en Canto Grande. En obra, con entrega en 2028.","The second building by Reserva Mariscal Empreendimentos, on Avenida Araucária in Canto Grande. Under construction, delivery in 2028."],
   "Ver o Reserva Araucária":["Ver el Reserva Araucária","See Reserva Araucária"],
