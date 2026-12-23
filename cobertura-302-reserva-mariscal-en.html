@@ -36,11 +36,12 @@
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
 <link rel="preload" as="image" href="img/ensaio/04-terraco.jpg">
-<link rel="stylesheet" href="css/site.css?v=136">
-<link rel="stylesheet" href="css/revista-mariscal.css?v=2">
-<link rel="stylesheet" href="css/empreendimento.css?v=18">
-<link rel="stylesheet" href="css/mariscal-id.css?v=2">
-<link rel="stylesheet" href="css/unidade.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=137">
+<link rel="stylesheet" href="css/revista-mariscal.css?v=5">
+<link rel="stylesheet" href="css/empreendimento.css?v=19">
+<link rel="stylesheet" href="css/mariscal-id.css?v=4">
+<link rel="stylesheet" href="css/unidade.css?v=3">
+<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 </head>
 <body data-emp="mariscal" data-un="302" data-nome="penthouse 302 at Reserva Mariscal">
 
@@ -61,7 +62,8 @@
 <section class="u-abre" id="top">
   <div class="wrap">
     <div class="u-txt">
-      <p class="u-crumb"><a href="en.html">Home</a> · <a href="mariscal-en.html">Reserva Mariscal</a> · Penthouse 302</p>
+      <a class="u-back" href="mariscal-en.html#espelho"><span aria-hidden="true">&larr;</span> Other units</a>
+      <p class="u-crumb"><a href="en.html">Home</a> · <a href="mariscal-en.html#espelho">Reserva Mariscal</a> · Penthouse 302</p>
       <p class="u-lugar">Reserva Mariscal · Mariscal Beach, Bombinhas</p>
       <h1>Penthouse 302, <em>at the top of Reserva Mariscal.</em></h1>
       <p class="u-assina">Interiors by Fernanda Consoni, furniture by 4 Elementos.</p>
@@ -91,10 +93,10 @@
       <p class="lead">The penthouse was decorated by architect Fernanda Consoni's studio, with furniture curated by 4 Elementos. The buyer receives the keys with everything in place.</p>
     </div>
     <div class="ens">
-      <figure class="amb full rv"><img loading="lazy" decoding="async" src="img/ensaio/02-jantar-terraco.jpg" alt="Round dining table in penthouse 302 with the door open to the terrace" width="2000" height="1333"><figcaption><small>Living and dining</small><b>The table facing the forest</b><p>Living, dining and kitchen in a single space. When the aluminium doors open fully, the table becomes part of the terrace.</p></figcaption></figure>
-      <figure class="amb s-l rv"><img loading="lazy" decoding="async" src="img/ensaio/03-suite.jpg" alt="Suite in penthouse 302 with a cane headboard" width="1600" height="1067"><figcaption><small>Suite</small><b>The suite</b><p>Cane headboard, wood-look vinyl flooring and a wardrobe with open niches.</p></figcaption></figure>
-      <figure class="amb s-r rv"><img loading="lazy" decoding="async" src="img/unidades/mariscal-302-61.jpg" alt="Hot tub on the terrace of penthouse 302 with timber deck and the hillside behind" width="1600" height="1067"><figcaption><small>Terrace</small><b>The spa</b><p>Hot tub with a timber deck, open to the sky.</p></figcaption></figure>
-      <figure class="amb l rv"><img loading="lazy" decoding="async" src="img/unidades/mariscal-302-57.jpg" alt="Barbecue and kitchen on the terrace of penthouse 302, next to the outdoor table" width="1600" height="1067"><figcaption><small>Terrace</small><b>The outdoor kitchen</b><p>Barbecue, cooktop and sink on the terrace, next to the table.</p></figcaption></figure>
+      <figure class="amb full rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/ensaio/02-jantar-terraco.jpg" alt="Round dining table in penthouse 302 with the door open to the terrace" width="2000" height="1333"></span><figcaption><small>Living and dining</small><b>The table facing the forest</b><p>Living, dining and kitchen in a single space. When the aluminium doors open fully, the table becomes part of the terrace.</p></figcaption></figure>
+      <figure class="amb s-l rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/ensaio/03-suite.jpg" alt="Suite in penthouse 302 with a cane headboard" width="1600" height="1067"></span><figcaption><small>Suite</small><b>The suite</b><p>Cane headboard, wood-look vinyl flooring and a wardrobe with open niches.</p></figcaption></figure>
+      <figure class="amb s-r rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/unidades/mariscal-302-61.jpg" alt="Hot tub on the terrace of penthouse 302 with timber deck and the hillside behind" width="1600" height="1067"></span><figcaption><small>Terrace</small><b>The spa</b><p>Hot tub with a timber deck, open to the sky.</p></figcaption></figure>
+      <figure class="amb l rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/unidades/mariscal-302-57.jpg" alt="Barbecue and kitchen on the terrace of penthouse 302, next to the outdoor table" width="1600" height="1067"></span><figcaption><small>Terrace</small><b>The outdoor kitchen</b><p>Barbecue, cooktop and sink on the terrace, next to the table.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -169,7 +171,7 @@
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=18" defer></script>
+<script src="js/rodape.js?v=19" defer></script>
 
 <button class="wa-fab" data-wa="I'd like more information"><span>Talk to sales</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -192,11 +194,11 @@
 
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=51"></script>
-<script src="js/videos.js?v=11"></script>
+<script src="js/videos.js?v=12"></script>
 <script src="js/unidade.js?v=3"></script>
-<script src="js/menu.js?v=19"></script>
-<script src="js/acessibilidade.js?v=8" defer></script>
-<script src="js/i18n-emp.js?v=26"></script>
+<script src="js/menu.js?v=21"></script>
+<script src="js/acessibilidade.js?v=9" defer></script>
+<script src="js/i18n-emp.js?v=27"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

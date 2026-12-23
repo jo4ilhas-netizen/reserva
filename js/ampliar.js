@@ -1,5 +1,30 @@
 /* Fotos que abrem grandes ao tocar, com a legenda delas e setas entre uma e outra.
    Uso: <script src="js/ampliar.js" data-sel=".aerial figure img, .laz figure img"></script> */
+/* Botão Voltar do celular fecha a janela aberta (vídeo, galeria, menu, painel da unidade, WhatsApp) e a pessoa fica na página.
+   A mesma função está em videos.js, menu.js, empreendimento.js, unidade.js, pagina.js e ampliar.js: vale a primeira que carregar.
+   rmVoltar(fechar) cria um passo no histórico e devolve sair(). Chame sair() ao fechar pelo X, ESC ou fundo.
+   Uma pilha só: com duas janelas abertas (painel e galeria), o Voltar fecha só a de cima. */
+window.rmVoltar=window.rmVoltar||(function(){
+  var P=[], ign=0, meu=function(){ return history.state&&history.state.rmov; };
+  addEventListener("popstate",function(){ if(ign){ ign--; return; } var f=P.pop(); if(f) f(); });
+  /* Link clicado com janela aberta: o passo extra vira o próprio destino, para o Voltar não precisar de dois toques */
+  document.addEventListener("click",function(e){
+    if(!P.length||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest&&e.target.closest("a[href]"); if(!a||(a.target&&a.target!=="_self")||a.hasAttribute("download")||a.hasAttribute("data-wa")) return;
+    var u=new URL(a.href,location.href); if(u.origin!==location.origin) return;
+    P.length=0;
+    if(u.pathname===location.pathname&&u.search===location.search){ if(meu()) history.replaceState(null,"",u.href); return; }
+    if(meu()){ e.preventDefault(); location.replace(u.href); }
+  },true);
+  /* Fechar uma janela e abrir outra no mesmo toque (menu e depois WhatsApp) reaproveita o passo, sem voltar e avançar */
+  var n=0, tm=0;
+  return function(fechar){
+    var it=function(){ fechar(); }; P.push(it);
+    if(n){ n--; if(!n){ clearTimeout(tm); tm=0; } } else history.pushState({rmov:1},"");
+    return function(){ var i=P.indexOf(it); if(i<0) return; P.splice(i,1); if(!meu()) return; n++;
+      if(!tm) tm=setTimeout(function(){ var k=n; n=0; tm=0; if(k&&meu()){ ign++; history.go(-k); } },0); };
+  };
+})();
 (function(){
   var me=document.currentScript, sel=me&&me.getAttribute('data-sel'); if(!sel) return;
   var fotos=[].slice.call(document.querySelectorAll(sel)); if(!fotos.length) return;
@@ -27,8 +52,10 @@
     else cap.textContent=tudo;
   }
   function mostra(n){ i=(n+fotos.length)%fotos.length; var f=fotos[i]; im.src=f.currentSrc||f.src; im.alt=f.alt; legenda(f); }
-  function abre(n){ volta=document.activeElement; mostra(n); lb.classList.add('on'); document.documentElement.style.overflow='hidden'; lb.querySelector('.x').focus(); }
-  function fecha(){ lb.classList.remove('on'); document.documentElement.style.overflow=''; if(volta) volta.focus(); }
+  /* o Voltar do celular fecha a foto ampliada (window.rmVoltar) */
+  var sair=null;
+  function abre(n){ volta=document.activeElement; mostra(n); lb.classList.add('on'); document.documentElement.style.overflow='hidden'; lb.querySelector('.x').focus(); if(!sair) sair=window.rmVoltar(fecha); }
+  function fecha(){ if(!lb.classList.contains('on')) return; lb.classList.remove('on'); document.documentElement.style.overflow=''; if(volta) volta.focus(); if(sair){ var s=sair; sair=null; s(); } }
   fotos.forEach(function(f,n){
     var w=f.closest('figure')||f.parentNode; w.classList.add('amp-f');
     f.setAttribute('role','button'); f.setAttribute('tabindex','0');

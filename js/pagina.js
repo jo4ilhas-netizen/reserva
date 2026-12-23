@@ -1,4 +1,42 @@
 /* Páginas de conteúdo (Por que Mariscal, Um dia em Bombinhas): idioma, WhatsApp, reveal, gráfico e cena do dia */
+/* Botão Voltar do celular fecha a janela aberta (vídeo, galeria, menu, painel da unidade, WhatsApp) e a pessoa fica na página.
+   A mesma função está em videos.js, menu.js, empreendimento.js, unidade.js, pagina.js e ampliar.js: vale a primeira que carregar.
+   rmVoltar(fechar) cria um passo no histórico e devolve sair(). Chame sair() ao fechar pelo X, ESC ou fundo.
+   Uma pilha só: com duas janelas abertas (painel e galeria), o Voltar fecha só a de cima. */
+window.rmVoltar=window.rmVoltar||(function(){
+  var P=[], ign=0, meu=function(){ return history.state&&history.state.rmov; };
+  addEventListener("popstate",function(){ if(ign){ ign--; return; } var f=P.pop(); if(f) f(); });
+  /* Link clicado com janela aberta: o passo extra vira o próprio destino, para o Voltar não precisar de dois toques */
+  document.addEventListener("click",function(e){
+    if(!P.length||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest&&e.target.closest("a[href]"); if(!a||(a.target&&a.target!=="_self")||a.hasAttribute("download")||a.hasAttribute("data-wa")) return;
+    var u=new URL(a.href,location.href); if(u.origin!==location.origin) return;
+    P.length=0;
+    if(u.pathname===location.pathname&&u.search===location.search){ if(meu()) history.replaceState(null,"",u.href); return; }
+    if(meu()){ e.preventDefault(); location.replace(u.href); }
+  },true);
+  /* Fechar uma janela e abrir outra no mesmo toque (menu e depois WhatsApp) reaproveita o passo, sem voltar e avançar */
+  var n=0, tm=0;
+  return function(fechar){
+    var it=function(){ fechar(); }; P.push(it);
+    if(n){ n--; if(!n){ clearTimeout(tm); tm=0; } } else history.pushState({rmov:1},"");
+    return function(){ var i=P.indexOf(it); if(i<0) return; P.splice(i,1); if(!meu()) return; n++;
+      if(!tm) tm=setTimeout(function(){ var k=n; n=0; tm=0; if(k&&meu()){ ign++; history.go(-k); } },0); };
+  };
+})();
+/* Entrada suave ao rolar: o bloco começa a aparecer assim que a ponta entra na tela (6% acima da borda de baixo).
+   Rolagem muito rápida (mais de 1,5 tela em 0,2 s): aparece na hora, sem animação (classe ja), para não deixar faixa vazia.
+   A mesma função está em index.html, pagina.js, empreendimento.js, unidade.js e diario-obra.js: vale a primeira que carregar. */
+window.rmRevelar=window.rmRevelar||(function(){
+  var A=[], io=null;
+  addEventListener("scroll",function(){ A.push([performance.now(),scrollY]); if(A.length>40) A.shift(); },{passive:true});
+  var rapido=function(){ var t=performance.now(); while(A.length&&t-A[0][0]>200) A.shift(); return A.length>0&&Math.abs(scrollY-A[0][1])>innerHeight*1.5; };
+  return function(els){
+    if(!("IntersectionObserver" in window)){ [].forEach.call(els,function(el){ el.classList.add("in"); }); return; }
+    io=io||new IntersectionObserver(function(es){ var r=rapido(); es.forEach(function(x){ if(!x.isIntersecting) return; if(r){ var t=x.target; t.classList.add("ja"); setTimeout(function(){ t.classList.remove("ja"); },150); } x.target.classList.add("in"); io.unobserve(x.target); }); },{threshold:0,rootMargin:"0px 0px -6% 0px"});
+    [].forEach.call(els,function(el){ io.observe(el); });
+  };
+})();
 (function(){
 const store=(()=>{const L=k=>{try{return localStorage.getItem(k)}catch(e){return null}},S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},CK=/^rm-corretor(-x)?$/,SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};/* Corretor do link vale só nesta visita (aba aberta). Nunca fica gravado no aparelho. ?c=comercial limpa na hora. */try{["rm-corretor","rm-corretor-x","rm-corretor-t","rm-corretor-x-t"].forEach(k=>localStorage.removeItem(k))}catch(e){}if((new URLSearchParams(location.search).get("c")||"").toLowerCase()==="comercial"){SS.del("rm-corretor");SS.del("rm-corretor-x");}return{get:k=>CK.test(k)?SS.get(k):L(k),set:(k,v)=>CK.test(k)?SS.set(k,v):S(k,v)};})();
 const nl=(navigator.language||"").toLowerCase();
@@ -24,18 +62,21 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-wa]"); if(!t||!modal) return; e.preventDefault();
   subj=t.dataset.wa||"";
   if(corretor){ waOpen(corretor.fone,msg(subj)); return; }
-  $("#stepA").classList.remove("hidden"); $("#stepB").classList.add("hidden"); modal.classList.add("open");
+  $("#stepA").classList.remove("hidden"); $("#stepB").classList.add("hidden"); abreWa();
 });
+/* janela do WhatsApp: o Voltar do celular também fecha (window.rmVoltar) */
+let waSair=null;
+function abreWa(){ modal.classList.add("open"); if(!waSair) waSair=window.rmVoltar(fechaWa); }
+function fechaWa(){ modal.classList.remove("open"); if(waSair){ const s=waSair; waSair=null; s(); } }
 if(modal){
-  modal.addEventListener("click",e=>{ if(e.target===modal||e.target.closest("[data-close]")) modal.classList.remove("open"); });
-  document.addEventListener("keydown",e=>{ if(e.key==="Escape") modal.classList.remove("open"); });
-  $('[data-ans="no"]').onclick=()=>{ modal.classList.remove("open"); waOpen(C.comercial,msg(subj)); };
+  modal.addEventListener("click",e=>{ if(e.target===modal||e.target.closest("[data-close]")) fechaWa(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&modal.classList.contains("open")) fechaWa(); });
+  $('[data-ans="no"]').onclick=()=>{ fechaWa(); waOpen(C.comercial,msg(subj)); };
   $('[data-ans="yes"]').onclick=()=>{ $("#stepA").classList.add("hidden"); $("#stepB").classList.remove("hidden"); $("#brokerName").focus(); };
-  $("#sendB").onclick=()=>{ const n=$("#brokerName").value.trim(); modal.classList.remove("open"); waOpen(C.comercial,msg(subj)+(n?tr(` Já sou atendido pelo corretor ${n}.`,` Ya me atiende el corredor ${n}.`,` I am already working with broker ${n}.`):tr(` Já sou atendido por um corretor.`,` Ya me atiende un corredor.`,` I am already working with a broker.`))); };
+  $("#sendB").onclick=()=>{ const n=$("#brokerName").value.trim(); fechaWa(); waOpen(C.comercial,msg(subj)+(n?tr(` Já sou atendido pelo corretor ${n}.`,` Ya me atiende el corredor ${n}.`,` I am already working with broker ${n}.`):tr(` Já sou atendido por um corretor.`,` Ya me atiende un corredor.`,` I am already working with a broker.`))); };
 }
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }),{threshold:.12});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+/* reveal (window.rmRevelar, no começo do arquivo) */
+window.rmRevelar(document.querySelectorAll(".rv"));
 /* Valorização: Índice FipeZap, venda residencial, dez/2025 */
 const s=document.getElementById("valChart");
 if(s){

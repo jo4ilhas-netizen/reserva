@@ -36,11 +36,12 @@
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
 <link rel="preload" as="image" href="img/araucaria/cob-living.jpg">
-<link rel="stylesheet" href="css/site.css?v=136">
-<link rel="stylesheet" href="css/revista-mariscal.css?v=2">
-<link rel="stylesheet" href="css/empreendimento.css?v=18">
+<link rel="stylesheet" href="css/site.css?v=137">
+<link rel="stylesheet" href="css/revista-mariscal.css?v=5">
+<link rel="stylesheet" href="css/empreendimento.css?v=19">
 <link rel="stylesheet" href="css/araucaria-id.css?v=4">
-<link rel="stylesheet" href="css/unidade.css?v=2">
+<link rel="stylesheet" href="css/unidade.css?v=3">
+<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 </head>
 <body data-emp="araucaria" data-un="601" data-nome="el penthouse 601 del Reserva Araucária">
 
@@ -61,7 +62,8 @@
 <section class="u-abre" id="top">
   <div class="wrap">
     <div class="u-txt">
-      <p class="u-crumb"><a href="es.html">Inicio</a> · <a href="araucaria-es.html">Reserva Araucária</a> · Penthouse 601</p>
+      <a class="u-back" href="araucaria-es.html#espelho"><span aria-hidden="true">&larr;</span> Otras unidades</a>
+      <p class="u-crumb"><a href="es.html">Inicio</a> · <a href="araucaria-es.html#espelho">Reserva Araucária</a> · Penthouse 601</p>
       <p class="u-lugar">Reserva Araucária · Canto Grande, Bombinhas</p>
       <h1>Penthouse 601, <em>terraza de 33&nbsp;m² con spa privado.</em></h1>
       <p class="u-assina">Proyecto de Cibeli Spolti Arquitetura, entrega en septiembre de 2028.</p>
@@ -91,9 +93,9 @@
       <p class="lead">Perspectivas ilustrativas del departamento y de las áreas comunes. El rooftop tiene piscina climatizada y salón gourmet amueblado por 4 Elementos.</p>
     </div>
     <div class="ens">
-      <figure class="amb full rv"><img loading="lazy" decoding="async" src="img/araucaria-piscina.jpg" alt="Piscina climatizada en el rooftop del Reserva Araucária, perspectiva ilustrativa" width="2000" height="1125"><figcaption><small>Rooftop · perspectiva ilustrativa</small><b>La piscina climatizada</b><p>En el último piso, con vista al mar.</p></figcaption></figure>
-      <figure class="amb s-l rv"><img loading="lazy" decoding="async" src="img/araucaria/fachada-noturna.jpg" alt="Entrada del Reserva Araucária de noche, perspectiva ilustrativa" width="1800" height="1298"><figcaption><small>Entrada · perspectiva ilustrativa</small><b>La llegada</b><p>El edificio sobre la Avenida Araucária, de noche.</p></figcaption></figure>
-      <figure class="amb s-r rv"><img loading="lazy" decoding="async" src="img/araucaria-salao.jpg" alt="Salón gourmet del rooftop del Reserva Araucária, perspectiva ilustrativa" width="2500" height="1875"><figcaption><small>Rooftop · perspectiva ilustrativa</small><b>El salón gourmet</b><p>Amueblado por 4 Elementos.</p></figcaption></figure>
+      <figure class="amb full rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/araucaria-piscina.jpg" alt="Piscina climatizada en el rooftop del Reserva Araucária, perspectiva ilustrativa" width="2000" height="1125"></span><figcaption><small>Rooftop · perspectiva ilustrativa</small><b>La piscina climatizada</b><p>En el último piso, con vista al mar.</p></figcaption></figure>
+      <figure class="amb s-l rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/araucaria/fachada-noturna.jpg" alt="Entrada del Reserva Araucária de noche, perspectiva ilustrativa" width="1800" height="1298"></span><figcaption><small>Entrada · perspectiva ilustrativa</small><b>La llegada</b><p>El edificio sobre la Avenida Araucária, de noche.</p></figcaption></figure>
+      <figure class="amb s-r rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/araucaria-salao.jpg" alt="Salón gourmet del rooftop del Reserva Araucária, perspectiva ilustrativa" width="2500" height="1875"></span><figcaption><small>Rooftop · perspectiva ilustrativa</small><b>El salón gourmet</b><p>Amueblado por 4 Elementos.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -166,7 +168,7 @@
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=18" defer></script>
+<script src="js/rodape.js?v=19" defer></script>
 
 <button class="wa-fab" data-wa="quiero más información"><span>Hablar con ventas</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -189,11 +191,11 @@
 
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=51"></script>
-<script src="js/videos.js?v=11"></script>
+<script src="js/videos.js?v=12"></script>
 <script src="js/unidade.js?v=3"></script>
-<script src="js/menu.js?v=19"></script>
-<script src="js/acessibilidade.js?v=8" defer></script>
-<script src="js/i18n-emp.js?v=26"></script>
+<script src="js/menu.js?v=21"></script>
+<script src="js/acessibilidade.js?v=9" defer></script>
+<script src="js/i18n-emp.js?v=27"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

@@ -63,6 +63,7 @@ $UI = @{
   eyPlanta = P 'Planta' 'Plano' 'Floor plan'
   eyOutras = P 'No mesmo prédio' 'En el mismo edificio' 'In the same building'
   h2Outras = P 'Outras unidades à venda.' 'Otras unidades a la venta.' 'Other units for sale.'
+  voltaEsp = P 'Outras unidades' 'Otras unidades' 'Other units'
   verTodas = P 'Ver as <span data-u="nfotos">{n}</span> fotos' 'Ver las <span data-u="nfotos">{n}</span> fotos' 'See all <span data-u="nfotos">{n}</span> photos'
   verVideo = P 'Ver o vídeo' 'Ver el video' 'Watch the video'
   mEy      = P 'Antes de abrir o WhatsApp' 'Antes de abrir WhatsApp' 'Before opening WhatsApp'
@@ -112,7 +113,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=133','css/revista-mariscal.css?v=2','css/empreendimento.css?v=16','css/mariscal-id.css?v=2','css/unidade.css?v=2')
+    css  = @('css/site.css?v=137','css/revista-mariscal.css?v=5','css/empreendimento.css?v=19','css/mariscal-id.css?v=4','css/unidade.css?v=3')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -140,7 +141,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=133','css/revista-mariscal.css?v=2','css/empreendimento.css?v=16','css/araucaria-id.css?v=4','css/unidade.css?v=2')
+    css  = @('css/site.css?v=137','css/revista-mariscal.css?v=5','css/empreendimento.css?v=19','css/araucaria-id.css?v=4','css/unidade.css?v=3')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -469,6 +470,8 @@ function Page($u) {
     "<link rel=`"alternate`" hreflang=`"x-default`" href=`"$site$(FileOf $u.slug 'pt')`">"
   ) -join $nl
   $css = ($B.css | ForEach-Object { "<link rel=`"stylesheet`" href=`"$_`">" }) -join $nl
+  # troca de página suave: a adesão vai no próprio HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar
+  $css += $nl + '<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>'
   $pgEmp = Pg $B.page
 
   # dados para o Google (sem preço)
@@ -483,7 +486,8 @@ function Page($u) {
 
   $specs = ($u.specs | ForEach-Object { Spec $_ $u }) -join $nl
   $amb = ($u.amb.items | ForEach-Object {
-    "      <figure class=`"amb $($_.cls) rv`"><img loading=`"lazy`" decoding=`"async`" src=`"$($_.src)`" alt=`"$(A (T $_.alt))`" width=`"$($_.w)`" height=`"$($_.h)`"><figcaption><small>$(T $_.sm)</small><b>$(T $_.b)</b><p>$(T $_.p)</p></figcaption></figure>"
+    # a foto vai dentro de .ph-in: é a moldura em que ela anda com a rolagem e abre em cortina (css/site.css), sem cobrir a legenda
+    "      <figure class=`"amb $($_.cls) rv`"><span class=`"ph-in`"><img loading=`"lazy`" decoding=`"async`" src=`"$($_.src)`" alt=`"$(A (T $_.alt))`" width=`"$($_.w)`" height=`"$($_.h)`"></span><figcaption><small>$(T $_.sm)</small><b>$(T $_.b)</b><p>$(T $_.p)</p></figcaption></figure>"
   }) -join $nl
   $ey = if ($u.emp -eq 'araucaria') { T $UI.eyProj } else { T $UI.eyAmb }
   $rows = ($u.ficha.rows | ForEach-Object { Row $_ $u }) -join $nl
@@ -540,7 +544,7 @@ function Page($u) {
 <meta name="geo.placename" content="Bombinhas">
 <link rel="canonical" href="$url">
 $alts
-<script src="js/idioma.js?v=3"></script>
+<script src="js/idioma.js?v=4"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reserva Mariscal Empreendimentos">
 <meta property="og:locale" content="$loc">
@@ -576,7 +580,8 @@ $css
 <section class="u-abre" id="top">
   <div class="wrap">
     <div class="u-txt">
-      <p class="u-crumb"><a href="$(Pg 'index')">$(T $UI.home)</a> · <a href="$pgEmp">$($B.nome)</a> · $(T $u.crumb)</p>
+      <a class="u-back" href="$pgEmp#espelho"><span aria-hidden="true">&larr;</span> $(T $UI.voltaEsp)</a>
+      <p class="u-crumb"><a href="$(Pg 'index')">$(T $UI.home)</a> · <a href="$pgEmp#espelho">$($B.nome)</a> · $(T $u.crumb)</p>
       <p class="u-lugar">$(T $B.lugar)</p>
       <h1>$(T $u.h1) <em>$(T $u.h1em)</em></h1>
       <p class="u-assina">$(T $u.assina)</p>
@@ -653,7 +658,7 @@ $lugarBloco
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=17" defer></script>
+<script src="js/rodape.js?v=19" defer></script>
 
 <button class="wa-fab" data-wa="$(A (T $UI.waInfo))"><span>$(T $UI.fale)</span><i>$WA_SVG</i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -675,12 +680,12 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=49"></script>
-<script src="js/videos.js?v=10"></script>
-<script src="js/unidade.js?v=2"></script>
-<script src="js/menu.js?v=15"></script>
-<script src="js/acessibilidade.js?v=8" defer></script>
-<script src="js/i18n-emp.js?v=22"></script>
+<script src="js/dados.js?v=51"></script>
+<script src="js/videos.js?v=12"></script>
+<script src="js/unidade.js?v=3"></script>
+<script src="js/menu.js?v=21"></script>
+<script src="js/acessibilidade.js?v=9" defer></script>
+<script src="js/i18n-emp.js?v=27"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>
@@ -699,6 +704,32 @@ foreach ($u in $UNIDADES) {
     if ($html -ne $old) { [IO.File]::WriteAllText($dest, $html, $enc); $changed += (FileOf $u.slug $l) }
   }
 }
+
+# fotos que a página da unidade mostra além das de js/dados.js (a da abertura e as dos ambientes), para o painel
+# do espelho (js/empreendimento.js) contar e abrir a mesma galeria da página: "67 fotos" nos dois lugares
+$global:L = 'pt'
+$fj = New-Object System.Collections.Generic.List[string]
+$ftr = [ordered]@{}
+foreach ($emp in @('mariscal','araucaria')) {
+  $its = @($UNIDADES | Where-Object { $_.emp -eq $emp } | ForEach-Object {
+    $uu = $_
+    $caps = @($uu.hero.cap) + @($uu.amb.items | ForEach-Object { $_.b })
+    foreach ($c in $caps) { if ($c -is [hashtable] -and -not $ftr.Contains($c.pt)) { $ftr[$c.pt] = "[`"$(J $c.es)`",`"$(J $c.en)`"]" } }
+    $amb = (@($uu.amb.items) | ForEach-Object { "[`"$(J $_.src)`",`"$(J (T $_.b))`"]" }) -join ','
+    "  `"$($uu.un)`":{`"abre`":[`"$(J $uu.hero.src)`",`"$(J (T $uu.hero.cap))`"],`"amb`":[$amb]}"
+  })
+  $fj.Add(" `"$emp`":{`n" + ($its -join ",`n") + "`n }")
+}
+$trj = ($ftr.Keys | ForEach-Object { " `"$(J $_)`":$($ftr[$_])" }) -join ",`n"
+$fjs = "/* Gerado por ferramentas/gerar-unidades.ps1 (não editar à mão; rode o gerador de novo).`n" +
+  "   Fotos que a página própria de cada unidade mostra além das de js/dados.js: a da abertura e as dos ambientes.`n" +
+  "   O painel do espelho (js/empreendimento.js) soma estas às de js/dados.js, como a página da unidade (js/unidade.js).`n" +
+  "   RM_FOTOS_PG_TR: as legendas destas fotos em espanhol e inglês, para a galeria do painel nas versões es e en. */`n" +
+  "window.RM_FOTOS_PG={`n" + ($fj -join ",`n") + "`n};`n" +
+  "window.RM_FOTOS_PG_TR={`n" + $trj + "`n};`n"
+$fp = Join-Path $root 'js/fotos-unidades.js'
+$fo = if (Test-Path $fp) { [IO.File]::ReadAllText($fp, $enc) } else { '' }
+if ($fjs -ne $fo) { [IO.File]::WriteAllText($fp, $fjs, $enc); $changed += 'js/fotos-unidades.js' }
 
 # mapa do site: as três versões de cada unidade, com os idiomas ligados
 $sm = Join-Path $root 'sitemap.xml'

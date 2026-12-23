@@ -44,3 +44,18 @@
   .dob-e:nth-child(even) .dob-ph{grid-column:3;justify-self:start}
   .dob-e:nth-child(even) .dob-tx{grid-column:1;justify-self:end;text-align:right}
 }
+
+/* Celular: a linha do tempo deita e vira faixa de arrastar para o lado (classe .faixa, posta pelo diario-obra.js;
+   base da faixa e contador "01 / 09" em css/site.css). Abre no vídeo mais recente, à direita.
+   Número em cima, cortando uma linha fina que liga um cartão ao outro; foto e texto embaixo. Os vídeos são os mesmos. */
+@media (max-width:899px){
+  .dob-list.faixa{align-items:start}
+  .dob-list.faixa::before{display:none}
+  .dob-list.faixa .dob-e{grid-template-columns:1fr;row-gap:1rem}
+  .dob-list.faixa .dob-e+.dob-e{margin-top:0}
+  .dob-list.faixa .dob-e::before{content:"";position:absolute;top:.95rem;left:0;right:-1rem;height:1px;background:rgba(26,30,38,.2)}
+  .dob-list.faixa .dob-e:last-child::before{right:0}
+  .dob-list.faixa .dob-n{grid-column:1;grid-row:1;justify-self:start;padding:.1rem .8rem .4rem 0}
+  .dob-list.faixa .dob-ph{grid-column:1;grid-row:2}
+  .dob-list.faixa .dob-tx{grid-column:1;grid-row:3;padding-top:.1rem}
+}

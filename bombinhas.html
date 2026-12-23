@@ -31,7 +31,8 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=136">
+<link rel="stylesheet" href="css/site.css?v=137">
+<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <style>
 /* Página Bombinhas (guia da cidade). Só nesta página. Fundo claro, sem blocos escuros. */
 .bb-sec{padding:clamp(4.5rem,12vh,8rem) 0;border-top:1px solid rgba(54,72,104,.08)}
@@ -82,6 +83,17 @@
   .bb-pf{padding:7px}
   .bb-pf::after{inset:3px}
   .bb-lb .pv,.bb-lb .nx{top:auto;bottom:3vh;transform:none}
+}
+/* Praias no celular: faixa de arrastar para o lado (a base da faixa e o contador "01 / 09" ficam em css/site.css, classe .faixa).
+   Todas as fotos no mesmo retrato 4/5 e o texto embaixo, sem o cartão sobreposto das praias 3, 6 e 9, para os cartões ficarem iguais lado a lado.
+   A moldura .bb-pf continua (é a seção O lugar). O espaço embaixo deixa a sombra da moldura inteira dentro da faixa. No computador nada muda. */
+@media (max-width:899px){
+  .bb-praias.faixa{align-items:start;padding-top:2.4rem;padding-bottom:2.6rem;margin-bottom:-1.2rem}
+  .bb-praias.faixa li{flex:0 0 min(84%,26rem);margin-top:0}
+  .bb-praias.faixa li .bb-pf,.bb-praias.faixa li:nth-child(3n) .bb-pf{margin:0 0 1.5rem}
+  .bb-praias.faixa li .bb-ph,.bb-praias.faixa li:nth-child(3n) .bb-ph{aspect-ratio:4/5}
+  .bb-praias.faixa li:nth-child(3n) .bb-tx{margin:0;padding:0;background:none;box-shadow:none;position:static}
+  .bb-praias.faixa .bb-n{font-size:2.2rem;margin-bottom:.7rem}
 }
 /* bairros: foto e texto lado a lado, mesmas proporções e cantos */
 .bb-row{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
@@ -160,7 +172,7 @@
   #perguntas.faq{padding:3.6rem 0 4.5rem}
 }
 </style>
-<style>/* capa com movimento lento (zoom suave) */@keyframes bbZoom{from{transform:scale(1)}to{transform:scale(1.12)}}.bb-hero picture img{animation:bbZoom 18s ease-in-out infinite alternate;transform-origin:50% 60%}.bb-hero picture{overflow:hidden}/* foto da península em Bombinhas em números, com moldura e o mesmo zoom lento */.bb-numph{margin:0 0 clamp(2.6rem,5vw,3.6rem)}.bb-numph .bb-nph{display:block;overflow:hidden;aspect-ratio:21/9}.bb-numph picture{display:block;height:100%}.bb-numph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block;animation:bbZoom 20s ease-in-out infinite alternate;transform-origin:50% 40%}@media (max-width:700px){.bb-numph .bb-nph{aspect-ratio:4/5}.bb-numph img{object-position:50% 50%}}</style>
+<style>/* capa: o zoom que se percebe logo ao abrir (capaZoom) e a foto da península que anda com a rolagem seguem o bloco "Movimento das fotos" no fim de css/site.css; aqui só o ponto de onde a capa se aproxima e a moldura (clip, para o movimento não congelar) */.bb-hero picture img{transform-origin:50% 60%}.bb-hero picture{overflow:hidden}/* foto da península em Bombinhas em números, com moldura */.bb-numph{margin:0 0 clamp(2.6rem,5vw,3.6rem)}.bb-numph .bb-nph{display:block;overflow:hidden;overflow:clip;aspect-ratio:21/9}.bb-numph picture{display:block;height:100%}.bb-numph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}@media (max-width:700px){.bb-numph .bb-nph{aspect-ratio:4/5}.bb-numph img{object-position:50% 50%}}</style>
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo */:where([id]){scroll-margin-top:84px}/* bloco que ainda vai subir 40px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:124px}</style>
 <style>/* celular: texto da abertura não fica embaixo dos botões do WhatsApp e da acessibilidade */@media (max-width:700px){.why-hero .why-sub{padding-right:72px}}</style>
 </head>
@@ -273,7 +285,7 @@
       <h2 data-i18n="bbPrH">As praias de Bombinhas.</h2>
       <p class="lead" data-i18n="bbPrL">São 39 praias numa península. Umas recebem a onda do oceano, outras ficam voltadas para a baía, com barcos ancorados e água calma até o fim do dia.</p>
     </div>
-    <ul class="bb-praias">
+    <ul class="bb-praias faixa">
       <li class="rv"><figure class="bb-pf"><span class="bb-ph" role="button" tabindex="0" aria-label="Ampliar foto" data-full="img/praias/ampliada/mariscal.jpg"><img src="img/praias/mariscal.jpg" alt="Praia do Mariscal vista do alto, com a faixa longa de areia, as ondas e os morros ao fundo" loading="lazy" decoding="async" width="1200" height="1500"></span></figure><div class="bb-tx"><span class="bb-n" aria-hidden="true">01</span><small data-i18n="bbTmar">Mar aberto</small><h3>Mariscal</h3><p data-i18n="bbPr1">Faixa longa de areia, ondas e restinga preservada entre as ruas e o mar. Tem a Bandeira Azul, selo internacional de qualidade da água e cuidado com a praia.</p></div></li>
       <li class="rv"><figure class="bb-pf"><span class="bb-ph" role="button" tabindex="0" aria-label="Ampliar foto" data-full="img/praias/ampliada/quatro-ilhas.jpg"><img src="img/praias/quatro-ilhas.jpg" alt="Quatro Ilhas vista do alto, com a praia em curva entre dois morros de mata e o mar azul em volta" loading="lazy" decoding="async" width="1200" height="1500"></span></figure><div class="bb-tx"><span class="bb-n" aria-hidden="true">02</span><small data-i18n="bbTmar">Mar aberto</small><h3>Quatro Ilhas</h3><p data-i18n="bbPr2">Vizinha do Mariscal, com as quatro ilhas que dão nome à praia bem à frente. Perto do costão da direita tem ondas, e perto do costão da esquerda a água fica calma. Também tem a Bandeira Azul.</p></div></li>
       <li class="rv"><figure class="bb-pf"><span class="bb-ph" role="button" tabindex="0" aria-label="Ampliar foto" data-full="img/praias/ampliada/bombinhas.jpg"><img src="img/praias/bombinhas.jpg" alt="Praia de Bombinhas vista do alto, com a enseada calma, barcos ancorados e a ilha ao fundo" loading="lazy" decoding="async" width="1600" height="1067"></span></figure><div class="bb-tx"><span class="bb-n" aria-hidden="true">03</span><small data-i18n="bbTagua">Água clara</small><h3 data-i18n="bbNbb">Praia de Bombinhas</h3><p data-i18n="bbPr6">A praia do centro, de mar calmo e transparente, ponto de partida de muitos mergulhos da cidade.</p></div></li>
@@ -408,7 +420,7 @@
   </div>
 </section>
 <footer></footer>
-<script src="js/rodape.js?v=18" defer></script>
+<script src="js/rodape.js?v=19" defer></script>
 <button class="wa-fab" data-wa=""><span>Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="modal" id="waModal" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -544,10 +556,10 @@ bbQ3q:"Which airport is closest to Bombinhas?",bbQ3a:"Navegantes, about 65 km aw
 bbQ5q:"Where are Reserva Mariscal's developments in Bombinhas?",bbQ5a:"Reserva Mariscal is at Rua Andaluzita, 439, 150 metres from Mariscal Beach, and is ready to move into. Reserva Araucária is under construction at Avenida Araucária, 192, in Canto Grande, a three-minute walk from two beaches, with completion in the second half of 2028.",
 bbEnH:"Bombinhas is best seen up close.",bbEnB:"Book a visit",bbEnW:"a visit to the developments in Bombinhas",bbEnG1:"Why Mariscal",bbEnG2:"A day in Bombinhas"
 });</script>
-<script src="js/pagina.js?v=10"></script>
-<script src="js/menu.js?v=19"></script>
-<script src="js/acessibilidade.js?v=8" defer></script>
-<script src="js/i18n-emp.js?v=26"></script>
+<script src="js/pagina.js?v=11"></script>
+<script src="js/menu.js?v=21"></script>
+<script src="js/acessibilidade.js?v=9" defer></script>
+<script src="js/i18n-emp.js?v=27"></script>
 <script src="js/medicao.js?v=11" defer></script>
 <script>
 (function(){

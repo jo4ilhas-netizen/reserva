@@ -2,6 +2,19 @@
    Lê a lista VIDEOS.obra de js/dados.js: cada vídeo novo colocado lá entra aqui sozinho,
    numerado e em ordem de data. O título "Etapa · mmm/aaaa" vira título + data.
    Clicar abre o mesmo player de js/videos.js (window.openVideo). */
+/* Entrada suave ao rolar: o bloco começa a aparecer assim que a ponta entra na tela (6% acima da borda de baixo).
+   Rolagem muito rápida (mais de 1,5 tela em 0,2 s): aparece na hora, sem animação (classe ja), para não deixar faixa vazia.
+   A mesma função está em index.html, pagina.js, empreendimento.js, unidade.js e diario-obra.js: vale a primeira que carregar. */
+window.rmRevelar=window.rmRevelar||(function(){
+  var A=[], io=null;
+  addEventListener("scroll",function(){ A.push([performance.now(),scrollY]); if(A.length>40) A.shift(); },{passive:true});
+  var rapido=function(){ var t=performance.now(); while(A.length&&t-A[0][0]>200) A.shift(); return A.length>0&&Math.abs(scrollY-A[0][1])>innerHeight*1.5; };
+  return function(els){
+    if(!("IntersectionObserver" in window)){ [].forEach.call(els,function(el){ el.classList.add("in"); }); return; }
+    io=io||new IntersectionObserver(function(es){ var r=rapido(); es.forEach(function(x){ if(!x.isIntersecting) return; if(r){ var t=x.target; t.classList.add("ja"); setTimeout(function(){ t.classList.remove("ja"); },150); } x.target.classList.add("in"); io.unobserve(x.target); }); },{threshold:0,rootMargin:"0px 0px -6% 0px"});
+    [].forEach.call(els,function(el){ io.observe(el); });
+  };
+})();
 (function(){
   const box=document.getElementById("dobList"); if(!box) return;
   const L=((window.VIDEOS||{}).obra||[]).slice();
@@ -57,6 +70,15 @@
       </div></li>`;
   }).join("");
 
+  /* No celular a linha do tempo vira faixa de arrastar para o lado (css/revista-obra.css e css/site.css, contador em js/rodape.js).
+     Ela abre no vídeo mais recente, o último da direita; arrastando para a direita a pessoa volta no tempo. No computador nada muda. */
+  box.classList.add("faixa");
+  if(window.matchMedia&&matchMedia("(max-width:899px)").matches){
+    box.scrollLeft=box.scrollWidth;
+    /* se a página ainda não tinha medida na hora, tenta de novo ao terminar de carregar (sem tirar do lugar quem já arrastou) */
+    addEventListener("load",()=>{ if(box.scrollLeft===0) box.scrollLeft=box.scrollWidth; },{once:true});
+  }
+
   /* Mesmo player dos outros vídeos da página */
   box.addEventListener("click",ev=>{
     const li=ev.target.closest(".dob-e"); if(!li||!window.openVideo) return;
@@ -66,10 +88,10 @@
   const intro=document.getElementById("dobIntro");
   if(intro&&k>=0){ const s=intro.textContent.trim(); if(D[s]) intro.textContent=D[s][k]; }
 
-  /* Entrada suave ao rolar (só com JS; sem JS tudo aparece) */
-  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches){
+  /* Entrada suave ao rolar (só com JS; sem JS tudo aparece). Com "reduzir movimento" no aparelho,
+     só esmaece, sem subir (regra em css/site.css). Mesmo observador do resto da página (window.rmRevelar). */
+  if("IntersectionObserver" in window){
     box.classList.add("js");
-    const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }),{threshold:.15});
-    box.querySelectorAll(".dob-e").forEach(li=>io.observe(li));
+    window.rmRevelar(box.querySelectorAll(".dob-e"));
   }
 })();

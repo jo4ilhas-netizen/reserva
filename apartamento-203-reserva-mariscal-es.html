@@ -36,11 +36,12 @@
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
 <link rel="preload" as="image" href="img/unidades/mariscal-203-04.jpg">
-<link rel="stylesheet" href="css/site.css?v=136">
-<link rel="stylesheet" href="css/revista-mariscal.css?v=2">
-<link rel="stylesheet" href="css/empreendimento.css?v=18">
-<link rel="stylesheet" href="css/mariscal-id.css?v=2">
-<link rel="stylesheet" href="css/unidade.css?v=2">
+<link rel="stylesheet" href="css/site.css?v=137">
+<link rel="stylesheet" href="css/revista-mariscal.css?v=5">
+<link rel="stylesheet" href="css/empreendimento.css?v=19">
+<link rel="stylesheet" href="css/mariscal-id.css?v=4">
+<link rel="stylesheet" href="css/unidade.css?v=3">
+<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 </head>
 <body data-emp="mariscal" data-un="203" data-nome="el departamento 203 del Reserva Mariscal">
 
@@ -61,7 +62,8 @@
 <section class="u-abre" id="top">
   <div class="wrap">
     <div class="u-txt">
-      <p class="u-crumb"><a href="es.html">Inicio</a> · <a href="mariscal-es.html">Reserva Mariscal</a> · Departamento 203</p>
+      <a class="u-back" href="mariscal-es.html#espelho"><span aria-hidden="true">&larr;</span> Otras unidades</a>
+      <p class="u-crumb"><a href="es.html">Inicio</a> · <a href="mariscal-es.html#espelho">Reserva Mariscal</a> · Departamento 203</p>
       <p class="u-lugar">Reserva Mariscal · Playa de Mariscal, Bombinhas</p>
       <h1>Departamento 203, <em>con el cerro en la ventana.</em></h1>
       <p class="u-assina">Dos suites y parrilla dentro del living.</p>
@@ -90,9 +92,9 @@
       <p class="lead">El departamento tiene las terminaciones entregadas y está sin muebles, listo para recibir el proyecto de interiores de quien lo compre.</p>
     </div>
     <div class="ens">
-      <figure class="amb full rv"><img loading="lazy" decoding="async" src="img/unidades/mariscal-203-27.jpg" alt="Living del departamento 203 visto desde la entrada, con la ventana al cerro" width="1600" height="1069"><figcaption><small>Living</small><b>El living</b><p>Visto desde la entrada, con la ventana al cerro al fondo.</p></figcaption></figure>
-      <figure class="amb s-l rv"><img loading="lazy" decoding="async" src="img/unidades/mariscal-203-06.jpg" alt="Parrilla dentro del living del departamento 203" width="1600" height="1067"><figcaption><small>Living</small><b>La parrilla</b><p>Dentro del living, para recibir sin salir de la sala.</p></figcaption></figure>
-      <figure class="amb s-r rv"><img loading="lazy" decoding="async" src="img/unidades/mariscal-203-08.jpg" alt="Ventana de la sala del departamento 203 con vista a la vegetación del cerro" width="1600" height="1067"><figcaption><small>Vista</small><b>El verde en la ventana</b><p>La vegetación del cerro, vista desde la sala.</p></figcaption></figure>
+      <figure class="amb full rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/unidades/mariscal-203-27.jpg" alt="Living del departamento 203 visto desde la entrada, con la ventana al cerro" width="1600" height="1069"></span><figcaption><small>Living</small><b>El living</b><p>Visto desde la entrada, con la ventana al cerro al fondo.</p></figcaption></figure>
+      <figure class="amb s-l rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/unidades/mariscal-203-06.jpg" alt="Parrilla dentro del living del departamento 203" width="1600" height="1067"></span><figcaption><small>Living</small><b>La parrilla</b><p>Dentro del living, para recibir sin salir de la sala.</p></figcaption></figure>
+      <figure class="amb s-r rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/unidades/mariscal-203-08.jpg" alt="Ventana de la sala del departamento 203 con vista a la vegetación del cerro" width="1600" height="1067"></span><figcaption><small>Vista</small><b>El verde en la ventana</b><p>La vegetación del cerro, vista desde la sala.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -165,7 +167,7 @@
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=18" defer></script>
+<script src="js/rodape.js?v=19" defer></script>
 
 <button class="wa-fab" data-wa="quiero más información"><span>Hablar con ventas</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -188,11 +190,11 @@
 
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=51"></script>
-<script src="js/videos.js?v=11"></script>
+<script src="js/videos.js?v=12"></script>
 <script src="js/unidade.js?v=3"></script>
-<script src="js/menu.js?v=19"></script>
-<script src="js/acessibilidade.js?v=8" defer></script>
-<script src="js/i18n-emp.js?v=26"></script>
+<script src="js/menu.js?v=21"></script>
+<script src="js/acessibilidade.js?v=9" defer></script>
+<script src="js/i18n-emp.js?v=27"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

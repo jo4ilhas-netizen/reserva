@@ -30,13 +30,14 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=136">
+<link rel="stylesheet" href="css/site.css?v=137">
+<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="stylesheet" href="css/revista-mariscal.css?v=5">
-<link rel="stylesheet" href="css/empreendimento.css?v=18">
+<link rel="stylesheet" href="css/empreendimento.css?v=19">
 <link rel="stylesheet" href="css/mariscal-id.css?v=4">
 <link rel="stylesheet" href="css/contato-form.css?v=1">
-<style>/* movimento lento (zoom suave) em fotos escolhidas, sempre preso na própria moldura; as demais ficam paradas */@keyframes rmZoom{from{transform:scale(1)}to{transform:scale(1.1)}}.rm-mar{overflow:hidden}.rm-mar>img{animation:rmZoom 20s ease-in-out infinite alternate;transform-origin:32% 58%;will-change:transform}.amb-ph{overflow:hidden}.amb.full .amb-ph img,.amb.l .amb-ph img{animation:rmZoom 18s ease-in-out infinite alternate;will-change:transform}.amb.full:nth-child(1) .amb-ph img{transform-origin:62% 50%}.amb.full:nth-child(4) .amb-ph img{transform-origin:38% 56%;animation-duration:19s}.amb.l .amb-ph img{transform-origin:50% 72%;animation-duration:17s}.loc-foto{overflow:hidden}.loc-foto img{animation:rmZoom 18s ease-in-out infinite alternate;transform-origin:50% 82%;will-change:transform}@media (prefers-reduced-motion:reduce){.rm-mar>img,.amb-ph img,.loc-foto img{animation:none!important;transform:none!important}}</style>
-<style>/* âncoras do menu param logo abaixo do cabeçalho fixo */:where([id]){scroll-margin-top:84px}/* bloco que ainda vai subir 40px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:124px}</style>
+<style>/* o movimento das fotos (Praia de Mariscal, ensaio, descida para a praia) e a cortina de entrada ficam no bloco "Movimento das fotos" no fim de css/site.css */</style>
+<style>/* âncoras do menu param logo abaixo do cabeçalho fixo e da faixa de atalhos (.subnav, 78 + 55 px, sem fresta da seção de cima) */:where([id]){scroll-margin-top:133px}/* bloco que ainda vai subir 18px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:151px}</style>
 </head>
 <body data-emp="mariscal">
 
@@ -63,8 +64,8 @@
     <h1>Reserva Mariscal</h1>
     <p class="rm-lugar">Praia de Mariscal · Bombinhas</p>
     <p class="rm-frase">Seu refúgio para chamar de lar, perto do mar.</p>
+    <a class="abre-escolha" href="#espelho">Escolher minha unidade</a>
   </div>
-  <a class="rm-desce" href="#eHero" aria-label="Descer"><i></i></a>
 </section>
 
 <section class="e-hero" id="eHero">
@@ -75,6 +76,14 @@
     <span class="e-status" id="eStatus"></span>
   </div>
 </section>
+
+<nav class="subnav" id="subnav" aria-label="Nesta página">
+  <a href="#espelho"><span>Unidades</span></a>
+  <a href="#galeria"><span>Fotos</span></a>
+  <a href="#videos"><span>Vídeos</span></a>
+  <a href="#local"><span>Localização</span></a>
+  <a href="#contato"><span>Contato</span></a>
+</nav>
 
 <div class="wrap facts rv" id="facts"></div>
 
@@ -162,7 +171,7 @@
     <p class="eyebrow">Localização</p>
     <h2>Rua Andaluzita, 439. A 150 m da areia.</h2>
     <div class="loc-grid">
-      <figure class="loc-foto"><img src="img/mariscal-cond/descida-praia.jpg?v=1" alt="Acesso de pedestres à Praia de Mariscal, perto do Reserva Mariscal" loading="lazy" decoding="async" width="1800" height="2400"><figcaption>A descida para a Praia de Mariscal, a 2 minutos a pé do prédio.</figcaption></figure>
+      <figure class="loc-foto rv"><img src="img/mariscal-cond/descida-praia.jpg?v=1" alt="Acesso de pedestres à Praia de Mariscal, perto do Reserva Mariscal" loading="lazy" decoding="async" width="1800" height="2400"><figcaption>A descida para a Praia de Mariscal, a 2 minutos a pé do prédio.</figcaption></figure>
       <iframe id="mapFrame" data-q="-27.17341,-48.50142" title="Mapa do Reserva Mariscal" loading="lazy"></iframe>
     </div>
     <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
@@ -199,7 +208,7 @@
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=18" defer></script>
+<script src="js/rodape.js?v=19" defer></script>
 
 <button class="wa-fab" data-wa="Reserva Mariscal"><span>Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -222,8 +231,9 @@
 
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=51"></script>
-<script src="js/empreendimento.js?v=13"></script>
-<script src="js/videos.js?v=11"></script>
+<script src="js/fotos-unidades.js?v=1"></script>
+<script src="js/empreendimento.js?v=14"></script>
+<script src="js/videos.js?v=12"></script>
 <script>
 /* Balão de vídeo desta página */
 window.VBUBBLES=[
@@ -236,9 +246,9 @@ window.VBUBBLES=[
 ];
 </script>
 <script src="js/vbubble.js?v=14"></script>
-<script src="js/menu.js?v=19"></script>
-<script src="js/acessibilidade.js?v=8" defer></script>
-<script src="js/i18n-emp.js?v=26"></script>
+<script src="js/menu.js?v=21"></script>
+<script src="js/acessibilidade.js?v=9" defer></script>
+<script src="js/i18n-emp.js?v=27"></script>
 <script src="js/contato-form.js?v=1"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>

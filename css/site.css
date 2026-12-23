@@ -55,7 +55,6 @@ header.solid .lang button.on span{color:#fff}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:max(100svh,620px);overflow:hidden;color:#fff;display:flex;align-items:flex-start;background-color:#364868}
-@keyframes drift{to{transform:scale(1.04) translate3d(-1.5%,0,0)}}
 .hero-tint{display:none}
 .hero-content{position:relative;z-index:1;padding-top:clamp(120px,19vh,190px);padding-bottom:0;width:min(1200px,92vw);margin-inline:auto;display:grid;grid-template-columns:1fr;justify-items:center;text-align:center;align-items:end;gap:3rem}
 .hero h1{font-size:clamp(2.6rem,5.4vw,5rem);max-width:16ch;margin-inline:auto;text-shadow:0 2px 24px rgba(0,0,0,.35)}
@@ -185,7 +184,8 @@ footer a:hover{color:#fff}
 .dcard.next small{color:#A35C2A}
 
 /* ---------- reveal ---------- */
-.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+/* sobe só 18 px e aparece em 0,7 s: o bloco chega antes e mais rápido (o observador começa na ponta, ver window.rmRevelar) */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
@@ -510,7 +510,7 @@ footer.ft{background:#E8E0D5;color:#5C5752;padding:9vh 0 3.5vh;font-size:.88rem}
 @media (max-width:600px){.hero .now{gap:.6rem;padding:.5rem .9rem;font-size:.7rem}.hero .now .eyebrow{display:none}}
 /* Capa em sequência: a foto da família abre (corte próprio no celular), depois a península, que o script carrega */
 .hero .hero-bg{position:absolute;inset:0;background-size:cover;background-position:50% 50%;transform:scale(1.04);opacity:0;animation:none;transition:opacity 2.6s ease}
-.hero .hero-bg.on{opacity:1;animation:drift 22s var(--ease) infinite alternate}
+.hero .hero-bg.on{opacity:1}
 .hero .hero-bg.hb-fam:first-of-type{background-image:url(../img/abertura-familia.jpg?v=2);background-position:50% 45%}
 .hero-dots{position:absolute;z-index:1;right:clamp(1.2rem,4vw,3rem);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.5rem}
 .hero-dots i{display:block;width:2px;height:22px;background:rgba(255,255,255,.35);transition:background .6s,height .6s}
@@ -988,3 +988,165 @@ html.hv .hero{background-color:#2A2520}
 .ft-brand p em{font-style:italic;color:#8D4E22}
 /* Celular: botões flutuantes somem ao rolar para baixo e voltam ao rolar para cima (js/menu.js) */
 @media (max-width:900px){html.rm-down :is(.wa-fab,.vdock,.a11y-btn){opacity:0!important;pointer-events:none!important;transform:translateY(16px)!important}}
+
+/* ---------- Movimento das fotos (dez/2026) ----------
+   Um só lugar para o movimento das fotos do site. Os zooms lentos de 18 a 20 s que ficavam em cada página saíram:
+   começavam quando a página abria e quem rolava não percebia.
+   1) Fotos que andam com a rolagem: a foto desliza de leve dentro da própria moldura enquanto a página rola
+      (animation-timeline:view()). As molduras passam de overflow:hidden para overflow:clip, porque com hidden
+      a moldura vira caixa de rolagem e a foto congela. Fotos com arquivo de até uns 1200 px de largura
+      (atributo width) andam menos, para não ampliar além do arquivo.
+      Sem suporte (Firefox, iPhone antes do iOS 26): a foto entra um pouco ampliada e assenta quando aparece
+      na tela (js/rodape.js põe a classe .vivo). A lista de fotos lá é a mesma daqui.
+      As legendas ficam fora da moldura: nas figuras com legenda embaixo a foto vai dentro de <span class="ph-in">.
+   2) Capas: a aproximação começa forte e vai assentando, sem repetir; na home a troca de fotos reinicia o zoom.
+   9) Cortina: a foto abre de baixo para cima quando entra na tela (o .in vem do mesmo observer do .rv).
+      O recorte vai além da caixa nas laterais e embaixo, para não cortar sombra nem moldura.
+   Quem pede menos movimento (no aparelho ou no botão de acessibilidade) não vê nada disso; na home as fotos
+   da capa trocam em esmaecimento. */
+@keyframes capaZoom{from{transform:scale(1.02)}to{transform:scale(1.12) translate3d(-2%,-1%,0)}}
+.ph-in{display:block;position:relative;overflow:hidden;line-height:0}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    :is(.tz-ph,.rm-mar,.amb-ph,.loc-foto,.ara-mata,.bb-nph,.cap-hero,.ph-in,.aerial figure,.u-foto,.cg-foto,.sb,.sb-ph){overflow:clip}
+    @keyframes respiro{from{translate:0 -6%;scale:1.18}to{translate:0 6%;scale:1.15}}
+    @keyframes respiroLeve{from{translate:0 -4%;scale:1.1}to{translate:0 4%;scale:1.09}}
+    :is(.tz-ph img,.rm-mar>img,.amb-ph img,.loc-foto img,.ara-mata>img,.bb-numph img,.cap-hero img,.ph-in img,.aerial img,.u-foto img,.cg-foto img,.sb-ph .sb-bg){animation:respiro linear both;animation-timeline:view();animation-range:cover 0% cover 100%;will-change:auto}
+    :is(.tz-ph img,.rm-mar>img,.amb-ph img,.loc-foto img,.ara-mata>img,.bb-numph img,.cap-hero img,.ph-in img,.aerial img,.u-foto img,.cg-foto img,.sb-ph .sb-bg):is([width^="7"],[width^="8"],[width^="9"],[width^="10"],[width^="11"],[width^="12"]){animation-name:respiroLeve}
+  }
+  @supports not (animation-timeline:view()){
+    :is(.tz-ph img,.rm-mar>img,.amb-ph img,.loc-foto img,.ara-mata>img,.bb-numph img,.cap-hero img,.ph-in img,.aerial img,.u-foto img,.cg-foto img,.sb-ph .sb-bg){animation:none!important;scale:1.08;transition:scale 3.2s var(--ease)}
+    :is(.tz-ph img,.rm-mar>img,.amb-ph img,.loc-foto img,.ara-mata>img,.bb-numph img,.cap-hero img,.ph-in img,.aerial img,.u-foto img,.cg-foto img,.sb-ph .sb-bg).vivo{scale:1}
+  }
+}
+html.a11y-calmo :is(.tz-ph img,.rm-mar>img,.amb-ph img,.loc-foto img,.ara-mata>img,.bb-numph img,.cap-hero img,.ph-in img,.aerial img,.u-foto img,.cg-foto img,.sb-ph .sb-bg){animation:none!important;scale:none!important;translate:none!important}
+/* capas: zoom que se percebe logo ao abrir (a home tem a sua regra no próprio index.html) */
+.e-hero .bg,.bb-hero picture img{transform:scale(1.02);animation:capaZoom 12s cubic-bezier(.3,.1,.3,1) both}
+@media (prefers-reduced-motion:reduce){.hero .hero-bg{animation:none!important;transform:none!important;transition:opacity 1.6s ease!important}.e-hero .bg,.bb-hero picture img{animation:none!important;transform:none!important}}
+html.a11y-calmo :is(.hero .hero-bg,.e-hero .bg,.bb-hero picture img){animation:none!important;transform:none!important}
+/* cortina de entrada */
+:is(.amb.rv .amb-ph,.amb.rv .ph-in,.loc-foto.rv,.bb-praias li.rv .bb-ph,.bb-numph.rv .bb-nph,.dcard.photo.rv>img,.dcard.photo.rv .dc-play>img,.dcard.photo.rv .dc-img,.hist-ph.rv img,.ph.rv .ph-in,.cap-hero.rv,.aerial.rv figure){clip-path:inset(14% -60px -80px -60px);transition:clip-path 1.6s cubic-bezier(.16,1,.3,1)}
+:is(.amb.rv.in .amb-ph,.amb.rv.in .ph-in,.loc-foto.rv.in,.bb-praias li.rv.in .bb-ph,.bb-numph.rv.in .bb-nph,.dcard.photo.rv.in>img,.dcard.photo.rv.in .dc-play>img,.dcard.photo.rv.in .dc-img,.hist-ph.rv.in img,.ph.rv.in .ph-in,.cap-hero.rv.in,.aerial.rv.in figure){clip-path:inset(0 -60px -80px -60px)}
+@media (prefers-reduced-motion:reduce){:is(.amb.rv .amb-ph,.amb.rv .ph-in,.loc-foto.rv,.bb-praias li.rv .bb-ph,.bb-numph.rv .bb-nph,.dcard.photo.rv>img,.dcard.photo.rv .dc-play>img,.dcard.photo.rv .dc-img,.hist-ph.rv img,.ph.rv .ph-in,.cap-hero.rv,.aerial.rv figure){clip-path:none}}
+@media (scripting:none){:is(.amb.rv .amb-ph,.amb.rv .ph-in,.loc-foto.rv,.bb-praias li.rv .bb-ph,.bb-numph.rv .bb-nph,.dcard.photo.rv>img,.dcard.photo.rv .dc-play>img,.dcard.photo.rv .dc-img,.hist-ph.rv img,.ph.rv .ph-in,.cap-hero.rv,.aerial.rv figure){clip-path:none}}
+
+/* ===== Comportamento: entrada ao rolar, galeria em tela cheia, vídeo aberto e troca de página ===== */
+/* Entrada ao rolar (window.rmRevelar nos js): na rolagem muito rápida o bloco aparece na hora, sem animação (classe ja, dura 0,15 s) */
+:is(.rv,.dob-e).ja,:is(.rv,.dob-e).ja *{transition:none!important}
+/* Reduzir movimento no aparelho: no lugar de subir, o bloco só esmaece */
+@media (prefers-reduced-motion:reduce){
+  main .rv{opacity:0;transform:none!important;transition:opacity .9s ease!important}
+  main .rv.in{opacity:1}
+  .dob-list.js .dob-e{transform:none!important;transition:opacity .9s ease!important}
+}
+@media (scripting:none){main .rv{opacity:1!important}}
+
+/* Galeria em tela cheia (js/empreendimento.js e js/unidade.js põem a classe lbx). Mesmo fundo escuro de antes.
+   X de 48 px no canto, contador "3 / 27" à esquerda, setas na base no celular para não cobrir a foto. Sem lupa. */
+#lb.lbx{padding:calc(72px + env(safe-area-inset-top,0px)) 4vw calc(84px + env(safe-area-inset-bottom,0px));touch-action:pinch-zoom;overscroll-behavior:contain}
+#lb.lbx img{max-width:100%;max-height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+#lb.lbx .lb-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:2;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid rgba(245,240,234,.45);background:rgba(15,20,30,.45);color:#F5F0EA;display:grid;place-items:center;cursor:pointer}
+#lb.lbx .lb-x b{font-size:1.7rem;font-weight:300;line-height:1}
+#lb.lbx .lb-n{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:18px;height:48px;margin:0;display:flex;align-items:center;color:#F5F0EA;font-size:.74rem;letter-spacing:.2em;opacity:.85;font-variant-numeric:tabular-nums}
+#lb.lbx .lb-n:empty{display:none}
+#lb.lbx .lb-nav{z-index:2;cursor:pointer}
+#lb.lbx .lb-cap{left:72px;right:72px;bottom:calc(14px + env(safe-area-inset-bottom,0px));min-height:52px;margin:0;display:flex;align-items:center;justify-content:center;line-height:1.35;font-size:.9rem}
+#lb.lbx .lb-cap:empty{display:none}
+#lb.lbx :is(button,.lb-nav):focus-visible{outline:2px solid #F5F0EA;outline-offset:3px}
+@media (max-width:900px){
+  #lb.lbx{padding-left:12px;padding-right:12px}
+  #lb.lbx .lb-nav{top:auto;transform:none;bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+  #lb.lbx .prev{left:12px}
+  #lb.lbx .next{right:12px}
+  #lb.lbx .lb-cap{bottom:calc(1rem + env(safe-area-inset-bottom,0px));font-size:.82rem}
+}
+/* fotos que abrem a galeria: contorno visível quando escolhidas pelo teclado */
+.u-foto img[role=button]:focus-visible,.u-amb .amb img[role=button]:focus-visible,.gal-track figure[role=button]:focus-visible,.loc-foto img[role=button]:focus-visible{outline:2px solid #A35C2A;outline-offset:3px}
+
+/* Vídeo aberto (js/videos.js): sem os controles do navegador. Tocar no vídeo pausa ou continua;
+   o ícone grande de play aparece com o vídeo parado e some quando volta a tocar. */
+.vbox{position:relative}
+.vbox video{display:block}
+.vbox .vpp{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:14px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vbox .vpp i{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(245,240,234,.92);box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;transform:scale(.8);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.vbox .vpp i::after{content:"";position:absolute;left:30px;top:24px;border-left:22px solid #364868;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.vbox .vpp.parado i{opacity:1;transform:none}
+.vbox .vpp:focus-visible{outline:2px solid #F5F0EA;outline-offset:3px}
+/* Som: botão grande sobre o vídeo. Mudo, ele fica claro e diz "Toque para ouvir"; com som, vira só o ícone. */
+.vbox .vsnd{position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-width:48px;min-height:48px;margin:0;padding:0;border:0;border-radius:999px;background:rgba(15,20,30,.55);color:#fff;font-size:.82rem;letter-spacing:.04em;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.vbox .vsnd i{width:22px;height:22px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='%23fff'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E") center/22px no-repeat}
+.vbox .vsnd.mudo{padding:0 18px 0 14px;background:rgba(245,240,234,.96);color:#364868;font-weight:500}
+.vbox .vsnd.mudo i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23364868' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='%23364868'/%3E%3Cpath d='M16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E")}
+/* Nas páginas do Reserva Araucária (marca própria) o play e o "Toque para ouvir" saem em oliva, não no marinho da Reserva Mariscal */
+body[data-emp="araucaria"] .vbox .vpp i::after{border-left-color:#4F5243}
+body[data-emp="araucaria"] .vbox .vsnd.mudo{color:#4F5243}
+body[data-emp="araucaria"] .vbox .vsnd.mudo i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234F5243' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='%234F5243'/%3E%3Cpath d='M16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E")}
+.vbox .vsnd span:empty{display:none}
+.vbox .vsnd:focus-visible{outline:2px solid #F5F0EA;outline-offset:3px}
+@media (prefers-reduced-motion:no-preference){.vbox .vsnd.mudo{animation:vsndPulso 2.4s ease-in-out 3}}
+@keyframes vsndPulso{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 0 rgba(245,240,234,.65)}50%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 12px rgba(245,240,234,0)}}
+/* Andamento: linha fina na base do vídeo; tocar ou arrastar leva àquele ponto (área de toque de 44 px) */
+.vbox .vbar{position:absolute;left:0;right:0;bottom:0;z-index:2;height:44px;border-radius:0 0 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.22));cursor:pointer;touch-action:none}
+.vbox .vbar::before,.vbox .vbar i{content:"";position:absolute;left:14px;right:14px;bottom:13px;height:3px;border-radius:3px;background:rgba(255,255,255,.35)}
+.vbox .vbar i{background:#F5F0EA;transform-origin:0 50%;transform:scaleX(0);transition:transform .25s linear}
+.vbox .vbar.on i{transition:none}
+.vbox .vbar:focus-visible{outline:2px solid #F5F0EA;outline-offset:-4px}
+
+/* Troca de página suave (Chrome e Android; Safari 18.2 ou mais novo; os outros navegadores ignoram).
+   O topo fica parado e só o conteúdo troca, num esmaecimento curto. Não mexe nas fotos. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:.35s cubic-bezier(.4,0,.2,1) both vt-out}
+  ::view-transition-new(root){animation:.45s cubic-bezier(.2,.7,.2,1) both vt-in}
+  body>header{view-transition-name:topo}
+}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(12px)}}
+/* "Menos movimento" no botão de acessibilidade do site também desliga a transição */
+html.a11y-calmo::view-transition-group(*),html.a11y-calmo::view-transition-old(*),html.a11y-calmo::view-transition-new(*){animation:none!important}
+
+/* Faixas de arrastar para o lado, só no celular (até 899 px). No computador a lista continua como sempre.
+   Usadas nas praias de Bombinhas, no diário da obra do Araucária e, nas unidades, em "Da porta às suítes" e "Outras unidades".
+   A lista ganha a classe .faixa e vira uma fila de cartões que param um de cada vez (scroll-snap), encostando nas bordas da tela.
+   O cartão seguinte aparece um pouco na direita, mostrando que dá para arrastar. Cada página ajusta a largura e o formato dos seus cartões.
+   Embaixo, o contador "01 / 09" em cobre (p.car-n), escrito pelo js/rodape.js. O seletor :is() vence o display:grid de cada lista. */
+.car-n{display:none}
+@media (max-width:899px){
+  :is(ul,ol,div).faixa{display:flex;gap:1rem;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-inline:-4vw;padding-inline:4vw;scroll-padding-inline:4vw;-webkit-overflow-scrolling:touch}
+  :is(ul,ol,div).faixa::-webkit-scrollbar{display:none}
+  :is(ul,ol,div).faixa>*{flex:0 0 min(84%,26rem);min-width:0;scroll-snap-align:start}
+  .car-n{display:block;margin:1.1rem 0 0;font-family:var(--serif);font-size:1.5rem;line-height:1;letter-spacing:.04em;color:var(--copper);font-variant-numeric:tabular-nums}
+  .car-n b{font-weight:500}
+  /* nas páginas com faixa, arrastar para o lado fora dela não vira o gesto de Voltar do navegador (a pessoa ficaria sem a página).
+     Dentro da faixa, com ela já no começo, quem segura é o js/rodape.js. O Voltar do aparelho continua normal. */
+  html:has(.faixa,.u-pl-in,.subnav){overscroll-behavior-x:none}
+}
+
+/* ---------- Botões flutuantes fora de cima do texto (dez/2026) ----------
+   No celular e no tablet (até 900 px) só o WhatsApp continua flutuando. A acessibilidade vira um item do menu
+   e do rodapé (botões data-a11y-abre em js/menu.js e js/rodape.js), que abrem o mesmo painel.
+   A aba sai da tela com left:-9999px e não com display:none, para o painel continuar funcionando;
+   quem navega pelo teclado e chega nela continua vendo o botão no lugar de sempre.
+   O WhatsApp e os balões de vídeo esmaecem enquanto um título (h1, h2 ou h3) ou um controle (botão, campo,
+   rótulo de formulário) passa por trás deles, no celular e no computador (classes rm-cobre-wa e rm-cobre-vd, js/menu.js).
+   Os balões dentro do .vdock têm pointer-events próprio, por isso a regra vale também para os filhos:
+   balão esmaecido ou ainda escondido não rouba o toque de quem está embaixo. */
+@media (max-width:900px){
+  .a11y-btn:not(:focus-visible){position:absolute;left:-9999px}
+  .a11y-pn{top:auto;right:16px;left:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(10px);max-height:calc(100svh - 110px)}
+  .a11y-pn.on{transform:none}
+  html.rm-down .vdock *{pointer-events:none!important}
+}
+html.rm-cobre-wa .wa-fab,html.rm-cobre-vd .vdock{opacity:0!important;pointer-events:none!important}
+html.rm-cobre-vd .vdock *,.vdock:not(.on) *{pointer-events:none!important}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.a11y-pn{transform:none}}
+/* item do menu: mesmo desenho dos links do Instagram e do YouTube, com 44 px de altura para o dedo */
+.mnav-a11y{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;margin:.4rem 0 0;padding:0;border:0;background:none;cursor:pointer;font-family:var(--sans);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#6B6660}
+.mnav-a11y:hover{color:#A35C2A}
+.mnav-a11y svg{width:15px;height:15px}
+@media (max-width:700px){.mnav-a11y{font-size:.65625rem;letter-spacing:.2em}}
+html.a11y-contraste .mnav-a11y{color:#34312D}
+/* item do rodapé: igual aos links do Atendimento */
+.ft nav .ft-a11y{display:block;width:100%;min-height:44px;margin:-.7rem 0;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;line-height:1.3;color:var(--ink)}
+.ft nav .ft-a11y:hover{color:#A35C2A}

@@ -1,4 +1,29 @@
 /* Menu ☰ em tela cheia para celular e tablet (no computador o menu do topo continua). */
+/* Botão Voltar do celular fecha a janela aberta (vídeo, galeria, menu, painel da unidade, WhatsApp) e a pessoa fica na página.
+   A mesma função está em videos.js, menu.js, empreendimento.js, unidade.js, pagina.js e ampliar.js: vale a primeira que carregar.
+   rmVoltar(fechar) cria um passo no histórico e devolve sair(). Chame sair() ao fechar pelo X, ESC ou fundo.
+   Uma pilha só: com duas janelas abertas (painel e galeria), o Voltar fecha só a de cima. */
+window.rmVoltar=window.rmVoltar||(function(){
+  var P=[], ign=0, meu=function(){ return history.state&&history.state.rmov; };
+  addEventListener("popstate",function(){ if(ign){ ign--; return; } var f=P.pop(); if(f) f(); });
+  /* Link clicado com janela aberta: o passo extra vira o próprio destino, para o Voltar não precisar de dois toques */
+  document.addEventListener("click",function(e){
+    if(!P.length||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest&&e.target.closest("a[href]"); if(!a||(a.target&&a.target!=="_self")||a.hasAttribute("download")||a.hasAttribute("data-wa")) return;
+    var u=new URL(a.href,location.href); if(u.origin!==location.origin) return;
+    P.length=0;
+    if(u.pathname===location.pathname&&u.search===location.search){ if(meu()) history.replaceState(null,"",u.href); return; }
+    if(meu()){ e.preventDefault(); location.replace(u.href); }
+  },true);
+  /* Fechar uma janela e abrir outra no mesmo toque (menu e depois WhatsApp) reaproveita o passo, sem voltar e avançar */
+  var n=0, tm=0;
+  return function(fechar){
+    var it=function(){ fechar(); }; P.push(it);
+    if(n){ n--; if(!n){ clearTimeout(tm); tm=0; } } else history.pushState({rmov:1},"");
+    return function(){ var i=P.indexOf(it); if(i<0) return; P.splice(i,1); if(!meu()) return; n++;
+      if(!tm) tm=setTimeout(function(){ var k=n; n=0; tm=0; if(k&&meu()){ ign++; history.go(-k); } },0); };
+  };
+})();
 (function(){
   const home = /^(index\.html)?$/.test(location.pathname.split("/").pop());
   const L=()=>({es:"es",en:"en"}[(document.documentElement.lang||"pt").slice(0,2)]||"pt");
@@ -15,7 +40,9 @@
     ["um-dia-em-bombinhas.html",{pt:"Um dia em Bombinhas",es:"Un día en Bombinhas",en:"A day in Bombinhas"}],
     ["#depoimentos",{pt:"Depoimentos",es:"Testimonios",en:"Testimonials"}]
   ];
-  const T={pt:["Menu","Fechar","Falar com o comercial","Início","Residências","Atendimento","Explore"],es:["Menú","Cerrar","Hablar con ventas","Inicio","Residencias","Atención","Explore"],en:["Menu","Close","Talk to sales","Home","Residences","Concierge","Explore"]};
+  const T={pt:["Menu","Fechar","Falar com o comercial","Início","Residências","Atendimento","Explore","Acessibilidade"],es:["Menú","Cerrar","Hablar con ventas","Inicio","Residencias","Atención","Explore","Accesibilidad"],en:["Menu","Close","Talk to sales","Home","Residences","Concierge","Explore","Accessibility"]};
+  /* item "Acessibilidade" no pé do menu: abre o mesmo painel da aba lateral (js/acessibilidade.js), que no celular sai da tela */
+  const A11Y_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="2" class="f"/><path d="M4.6 8.3 12 9.9l7.4-1.6M12 9.9v4.4m0 0-3.1 6.2M12 14.3l3.1 6.2"/></svg>';
   const here=location.pathname.split("/").pop()||"index.html";
   const tools=document.querySelector(".nav .tools, header .tools"); if(!tools) return;
   const btn=document.createElement("button"); btn.className="burger"; btn.setAttribute("aria-expanded","false");
@@ -37,14 +64,16 @@
       <nav class="mnav-list mnav-one">${one}</nav>
       <nav class="mnav-list mnav-two">${sec.map((it,i)=>`<a href="${it[0]}" style="--d:${(prim.length+i)*35}ms">${it[1]}</a>`).join("")}</nav>
       <div class="mnav-foot"><button class="mnav-wa" data-wa>${t[2]}</button>
-      <div class="mnav-social"><a class="mnav-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" class="f"/></svg>Instagram</a><a class="mnav-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" class="f"/></svg>YouTube</a></div></div>`;
+      <div class="mnav-social"><a class="mnav-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" class="f"/></svg>Instagram</a><a class="mnav-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.6-2.7z" class="f"/></svg>YouTube</a></div>${document.querySelector(".a11y-btn")?`<button type="button" class="mnav-ig mnav-a11y" data-a11y-abre aria-haspopup="dialog">${A11Y_SVG}${t[7]}</button>`:""}</div>`;
     const lang=document.querySelector(".nav .lang");
     if(lang){ const c=lang.cloneNode(true); c.classList.add("mnav-lang"); c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ const o=lang.querySelector(`[data-lang="${b.dataset.lang}"]`); o&&o.click(); })); (ov.querySelector(".mnav-langslot")||ov).appendChild(c); }
   }
-  const open=()=>{ render(); ov.classList.add("open"); ov.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); document.documentElement.style.overflow="hidden"; };
-  const close=()=>{ ov.classList.remove("open"); ov.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); document.documentElement.style.overflow=""; };
+  /* O Voltar do celular fecha o menu (window.rmVoltar, no começo do arquivo) */
+  let sair=null;
+  const open=()=>{ render(); ov.classList.add("open"); ov.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); document.documentElement.style.overflow="hidden"; if(!sair) sair=window.rmVoltar(close); };
+  const close=()=>{ if(!ov.classList.contains("open")) return; ov.classList.remove("open"); ov.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); document.documentElement.style.overflow=""; if(sair){ const s=sair; sair=null; s(); } };
   btn.onclick=()=>ov.classList.contains("open")?close():open();
-  ov.addEventListener("click",e=>{ const a=e.target.closest(".mnav-list a, .mnav-home"); if(a&&a.getAttribute("href").startsWith("#")){ e.preventDefault(); close(); const s=document.querySelector(a.getAttribute("href")); history.replaceState(null,"",a.getAttribute("href")); requestAnimationFrame(()=>s?s.scrollIntoView({behavior:"smooth"}):scrollTo({top:0,behavior:"smooth"})); return; } if(e.target.closest(".mnav-x")||a||e.target.closest(".mnav-wa")) close(); });
+  ov.addEventListener("click",e=>{ const a=e.target.closest(".mnav-list a, .mnav-home"); if(a&&a.getAttribute("href").startsWith("#")){ e.preventDefault(); close(); const s=document.querySelector(a.getAttribute("href")); history.replaceState(null,"",a.getAttribute("href")); requestAnimationFrame(()=>s?s.scrollIntoView({behavior:"smooth"}):scrollTo({top:0,behavior:"smooth"})); return; } if(e.target.closest(".mnav-x")||a||e.target.closest(".mnav-wa,.mnav-a11y")) close(); });
   addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
   new MutationObserver(()=>{ lbl(); if(ov.classList.contains("open")) render(); }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
@@ -58,4 +87,45 @@
     if(d>0){ up=0; document.documentElement.classList.add("rm-down"); }
     else { up-=d; if(up>40) document.documentElement.classList.remove("rm-down"); }
   },{passive:true});
+})();
+/* No celular e no computador, o botão do WhatsApp e os balões de vídeo nunca ficam por cima de um título
+   (h1, h2 e h3 da página) nem de um controle (botão, campo e rótulo de formulário, filtros do espelho):
+   enquanto um deles passa por trás do botão, só aquele botão esmaece (classe rm-cobre-wa ou rm-cobre-vd em <html>)
+   e volta logo depois. Nos títulos e rótulos conta só onde há letra (linhas de texto e a logo), não a caixa inteira;
+   nos botões e campos conta a caixa, porque é onde o dedo toca. A lista é relida a cada segundo, para pegar o que
+   os scripts montam depois (espelho, formulário de contato).
+   A posição do botão é a do CSS (right/left e bottom), sem o deslocamento da animação, para não piscar. */
+(function(){
+  /* além dos títulos e controles: as medidas do painel da unidade (dt/dd do #panel) e a legenda do espelho
+     ("Disponível", "Vendido" e a nota "Disponibilidade de ...") e a nota do painel ("Valores e condições ..."), que ficam na altura dos botões no computador.
+     Também os títulos e números em <b> e <strong> (títulos das fotos do ensaio, pilares, "75 a 151", "R$ 16.554" do m² de referência, "Sob consulta")
+     e o link "Escolher minha unidade" dos cartões da página inicial: no computador o balão aberto cortava a primeira letra deles. */
+  const SEL="main :is(h1,h2,h3,label,button,.btn,input,select,textarea,#panel dt,#panel dd,#panel p,.legend span,.legend+.note,b,strong,.emp-go span)";
+  const html=document.documentElement, rg=document.createRange(); let pend=0, itens=[], lido=0;
+  const lista=()=>{ const t=Date.now(); if(t-lido>1000){ lido=t; itens=[...document.querySelectorAll(SEL)].filter(e=>!e.closest(".wa-fab,.vdock,.modal,#lb,[aria-hidden=true]")); } return itens; };
+  const caixa=f=>{ const cs=getComputedStyle(f), w=f.offsetWidth, h=f.offsetHeight; if(!w||cs.position!=="fixed") return null;
+    const b=parseFloat(cs.bottom), r=parseFloat(cs.right), l=parseFloat(cs.left), top=innerHeight-(isNaN(b)?0:b)-h, left=cs.right!=="auto"&&!isNaN(r)?innerWidth-r-w:(isNaN(l)?0:l);
+    return {top:top-8,bottom:top+h+8,left:left-8,right:left+w+8, c0:{top,bottom:top+h,left,right:left+w}}; };
+  const linhas=el=>{ const out=[], tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    while(tw.nextNode()){ if(!tw.currentNode.nodeValue.trim()) continue; rg.selectNodeContents(tw.currentNode); for(const r of rg.getClientRects()) if(r.width&&r.height) out.push(r); }
+    el.querySelectorAll("img").forEach(i=>out.push(i.getBoundingClientRect())); return out; };
+  const bate=(c,r)=>r.bottom>c.top&&r.top<c.bottom&&r.right>c.left&&r.left<c.right;
+  const texto=/^(H1|H2|H3|LABEL|DT|DD|SPAN|P|B|STRONG)$/;
+  const cobre=(c,e)=>{ const b=e.getBoundingClientRect(); if(!b.width||!b.height||!bate(c,b)) return false;
+    return texto.test(e.tagName)?linhas(e).some(r=>bate(c,r)):bate(c.c0,b); };
+  const ver=()=>{ pend=0; const L=lista();
+    [[".wa-fab","rm-cobre-wa"],[".vdock","rm-cobre-vd"]].forEach(([s,k])=>{ const f=document.querySelector(s), c=f&&caixa(f);
+      html.classList.toggle(k,!!c&&L.some(e=>cobre(c,e))); }); };
+  const pede=()=>{ if(!pend) pend=requestAnimationFrame(ver); };
+  /* os blocos que entram com a rolagem (.rv) ainda sobem por quase 1 s depois que a pessoa para: confere de novo no fim */
+  let tq=0, tq2=0; const rola=()=>{ pede(); clearTimeout(tq); clearTimeout(tq2); tq=setTimeout(pede,400); tq2=setTimeout(pede,1100); };
+  addEventListener("scroll",rola,{passive:true}); addEventListener("resize",pede); addEventListener("load",pede);
+  /* um toque pode abrir algo sem rolar a página (o painel da unidade no espelho, com o botão "Ver a página completa"):
+     relê a lista e confere de novo, também no fim da animação de abertura */
+  addEventListener("click",()=>{ lido=0; rola(); },{passive:true});
+  addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ lido=0; rola(); } },{passive:true});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pede);
+  pede(); setTimeout(pede,1200);
+  /* o balão de vídeo cresce e encolhe sozinho (js/vbubble.js): confere de novo quando o tamanho dele muda */
+  addEventListener("load",()=>{ if(!window.ResizeObserver) return; const ro=new ResizeObserver(pede); document.querySelectorAll(".wa-fab,.vdock").forEach(f=>ro.observe(f)); });
 })();

@@ -26,6 +26,10 @@
       dir:"All rights reserved."}
   };
   const home = /index\.html$|\/$/.test(location.pathname) ? "" : "index.html";
+  /* "Acessibilidade" no Atendimento: abre o painel de js/acessibilidade.js (no celular a aba lateral sai da tela).
+     Só aparece nas páginas que carregam o acessibilidade.js. */
+  const A11Y = {pt:"Acessibilidade",es:"Accesibilidad",en:"Accessibility"};
+  const temA11y = () => !!document.querySelector('script[src*="acessibilidade.js"]');
   function render(){
     const f=document.querySelector("footer"); if(!f) return; const t=T[L()];
     f.className="ft";
@@ -36,7 +40,7 @@
         <a class="ft-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a></div>
       <nav><h5 aria-level="2">${t.emps}</h5><a href="mariscal.html">${t.mar}<small>${t.marS}</small></a><a href="por-que-mariscal.html#comprar">${t.buy}<small>${t.buyS}</small></a><a href="araucaria.html">${t.ara}<small>${t.araS}</small></a>${t.buyC?`<a href="comprar-apartamento-canto-grande.html">${t.buyC}<small>${t.buyCS}</small></a>`:""}<a href="construtora.html">${t.cons}</a></nav>
       <nav><h5 aria-level="2">${t.deco}</h5><a href="${home}#decorados">${t.decoL}</a><a href="https://www.instagram.com/4elementosoficial" target="_blank" rel="noopener">4 Elementos<small>@4elementosoficial</small></a></nav>
-      <nav><h5 aria-level="2">${t.at}</h5><a href="#" data-wa>${t.wa}<small>(47) 99732-6550</small></a><a href="mailto:contato@reservamariscal.com.br">${t.mail}<small>contato@reservamariscal.com.br</small></a><a href="#" data-wa>${t.visita}</a><a href="${home}#corretor">${t.parc}</a></nav>
+      <nav><h5 aria-level="2">${t.at}</h5><a href="#" data-wa>${t.wa}<small>(47) 99732-6550</small></a><a href="mailto:contato@reservamariscal.com.br">${t.mail}<small>contato@reservamariscal.com.br</small></a><a href="#" data-wa>${t.visita}</a><a href="${home}#corretor">${t.parc}</a>${temA11y()?`<button type="button" class="ft-a11y" data-a11y-abre aria-haspopup="dialog">${A11Y[L()]}</button>`:""}</nav>
     </div>
     <div class="wrap ft-legal">
       <p>${t.empresa} · ${t.cnpj} 40.059.576/0001-49</p>
@@ -59,4 +63,69 @@
   imgs.forEach(function(i){io.observe(i)});
   }
   if(document.readyState==="complete") go(); else addEventListener("load",go,{once:true});
+})();
+
+/* Fotos que andam com a rolagem: plano B para navegador sem animation-timeline (Firefox, iPhone antes do iOS 26).
+   Lá a foto entra um pouco ampliada e assenta devagar quando aparece na tela (classe .vivo).
+   A lista é a mesma do bloco "Movimento das fotos" no fim de css/site.css: mudou lá, muda aqui. */
+(function(){
+  if(!window.CSS || !CSS.supports || CSS.supports("animation-timeline","view()")) return;
+  var SEL=".tz-ph img,.rm-mar>img,.amb-ph img,.loc-foto img,.ara-mata>img,.bb-numph img,.cap-hero img,.ph-in img,.aerial img,.u-foto img,.cg-foto img,.sb-ph .sb-bg";
+  var fotos=[].slice.call(document.querySelectorAll(SEL));
+  if(!fotos.length) return;
+  if(!("IntersectionObserver" in window)){ fotos.forEach(function(i){ i.classList.add("vivo"); }); return; }
+  var fo=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("vivo"); fo.unobserve(e.target); } });},{threshold:.25});
+  fotos.forEach(function(i){fo.observe(i)});
+})();
+
+/* Faixas de arrastar para o lado (só no celular; o visual está no bloco "Faixas" no fim de css/site.css).
+   Toda lista com a classe .faixa ganha embaixo o contador "01 / 09" em cobre, que acompanha o cartão que está na tela.
+   Quem monta a lista por script (diario-obra.js, unidade.js) põe a classe antes; este arquivo roda depois (defer).
+   No computador o contador fica escondido pelo CSS e a lista segue como sempre. */
+(function(){
+  var faixas=[].slice.call(document.querySelectorAll(".faixa"));
+  if(!faixas.length) return;
+  var cel=window.matchMedia?matchMedia("(max-width:899px)"):{matches:false};
+  var d2=function(n){ return (n<10?"0":"")+n; };
+  faixas.forEach(function(lista){
+    var itens=[].slice.call(lista.children), tot=itens.length;
+    if(tot<2) return;
+    var p=document.createElement("p"); p.className="car-n"; p.setAttribute("aria-hidden","true");
+    var atual=-1, pinta=function(i){ if(i===atual) return; atual=i; p.innerHTML="<b>"+d2(i+1)+"</b> / "+d2(tot); };
+    pinta(0);
+    lista.parentNode.insertBefore(p,lista.nextSibling);
+    if(!("IntersectionObserver" in window)) return;
+    /* o próximo e o seguinte já começam a baixar, para o arrasto não mostrar cartão vazio (o arquivo é o mesmo, sem perda) */
+    var adianta=function(i){ [i+1,i+2].forEach(function(j){ var it=itens[j]; if(it) [].forEach.call(it.querySelectorAll('img[loading="lazy"]'),function(im){ im.loading="eager"; }); }); };
+    var R=[];
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ R[itens.indexOf(e.target)]=e.intersectionRatio; });
+      var m=0; for(var i=1;i<tot;i++) if((R[i]||0)>(R[m]||0)) m=i;
+      if((R[m]||0)>=.6){ pinta(m); if(cel.matches) adianta(m); }
+    },{root:lista,threshold:[0,.25,.5,.6,.75,.9,1]});
+    itens.forEach(function(it){ io.observe(it); });
+    /* No celular os cartões da faixa aparecem juntos quando ela chega na tela. Os que estão à direita, fora da tela,
+       não esperam a vez: se esperassem, entrariam vazios ao arrastar. No computador vale a entrada normal de cada um. */
+    var vista=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting||!cel.matches) return;
+      itens.forEach(function(it){ it.classList.add("in"); }); vista.disconnect();
+    },{rootMargin:"0px 0px -6% 0px"});
+    vista.observe(lista);
+  });
+})();
+
+/* Faixas, planta da unidade e faixa de atalhos: arrastar para a direita com a lista já no começo não vira o gesto de
+   Voltar do navegador (a pessoa sairia da página). Só esse caso é segurado; arrastar para o outro lado e rolar a página
+   para cima e para baixo seguem normais. A página inteira tem a mesma proteção pelo CSS (overscroll-behavior-x, css/site.css). */
+(function(){
+  var els=document.querySelectorAll(".faixa,.u-pl-in,.subnav");
+  [].forEach.call(els,function(el){
+    var x0=0, y0=0;
+    el.addEventListener("touchstart",function(e){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+    el.addEventListener("touchmove",function(e){
+      if(!e.cancelable||e.touches.length>1) return;
+      var dx=e.touches[0].clientX-x0, dy=e.touches[0].clientY-y0;
+      if(dx>0&&Math.abs(dx)>Math.abs(dy)&&el.scrollLeft<=0) e.preventDefault();
+    },{passive:false});
+  });
 })();

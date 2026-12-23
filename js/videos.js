@@ -1,6 +1,31 @@
 /* Renderiza listas de vídeo em [data-videos="home|mariscal|araucaria|obra"]. Toca só ao clicar.
    Aceita youtube:"código", drive:"id" ou file:"video/arquivo.mp4" (vertical:true para vídeo em pé).
    Qualquer botão com data-vfile="video/x.mp4" data-vt="título" também abre o vídeo. */
+/* Botão Voltar do celular fecha a janela aberta (vídeo, galeria, menu, painel da unidade, WhatsApp) e a pessoa fica na página.
+   A mesma função está em videos.js, menu.js, empreendimento.js, unidade.js, pagina.js e ampliar.js: vale a primeira que carregar.
+   rmVoltar(fechar) cria um passo no histórico e devolve sair(). Chame sair() ao fechar pelo X, ESC ou fundo.
+   Uma pilha só: com duas janelas abertas (painel e galeria), o Voltar fecha só a de cima. */
+window.rmVoltar=window.rmVoltar||(function(){
+  var P=[], ign=0, meu=function(){ return history.state&&history.state.rmov; };
+  addEventListener("popstate",function(){ if(ign){ ign--; return; } var f=P.pop(); if(f) f(); });
+  /* Link clicado com janela aberta: o passo extra vira o próprio destino, para o Voltar não precisar de dois toques */
+  document.addEventListener("click",function(e){
+    if(!P.length||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest&&e.target.closest("a[href]"); if(!a||(a.target&&a.target!=="_self")||a.hasAttribute("download")||a.hasAttribute("data-wa")) return;
+    var u=new URL(a.href,location.href); if(u.origin!==location.origin) return;
+    P.length=0;
+    if(u.pathname===location.pathname&&u.search===location.search){ if(meu()) history.replaceState(null,"",u.href); return; }
+    if(meu()){ e.preventDefault(); location.replace(u.href); }
+  },true);
+  /* Fechar uma janela e abrir outra no mesmo toque (menu e depois WhatsApp) reaproveita o passo, sem voltar e avançar */
+  var n=0, tm=0;
+  return function(fechar){
+    var it=function(){ fechar(); }; P.push(it);
+    if(n){ n--; if(!n){ clearTimeout(tm); tm=0; } } else history.pushState({rmov:1},"");
+    return function(){ var i=P.indexOf(it); if(i<0) return; P.splice(i,1); if(!meu()) return; n++;
+      if(!tm) tm=setTimeout(function(){ var k=n; n=0; tm=0; if(k&&meu()){ ign++; history.go(-k); } },0); };
+  };
+})();
 (function(){
   const src=v=>v.youtube?`https://www.youtube-nocookie.com/embed/${v.youtube}?autoplay=1&rel=0`:`https://drive.google.com/file/d/${v.drive}/preview`;
   /* Títulos e legendas dos vídeos em espanhol e inglês. A chave é o texto em português de js/dados.js,
@@ -77,28 +102,55 @@
       return [p,dt].filter(Boolean).join(" ");
     }).join(" · "); };
   const trV=v=>Object.assign({},v,{t:tv(v.t),d:tv(v.d),tag:tv(v.tag),waT:tv(v.waT||"Falar com o comercial")});
+  let sair=null;
   function open(v){ v=trV(v);
     let m=document.getElementById("vModal");
     if(!m){ m=document.createElement("div"); m.id="vModal"; m.className="vmodal"; document.body.appendChild(m);
-      m.onclick=ev=>{ if(ev.target===m||ev.target.closest(".vx")) close(); };
-      addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
-      addEventListener("popstate",()=>{ if(m.classList.contains("open")) close(true); }); }
+      /* O botão do WhatsApp dentro do vídeo fecha o vídeo antes: a janela do WhatsApp abria escondida atrás dele */
+      m.onclick=ev=>{ if(ev.target===m||ev.target.closest(".vx")||ev.target.closest("[data-wa]")) close(); };
+      addEventListener("keydown",e=>{ if(e.key==="Escape") close(); }); }
+    /* Vídeo próprio sem os controles do navegador: no celular, tocar neles só mostrava a barra e parecia que nada acontecia.
+       Agora um toque no vídeo pausa ou continua (ícone grande que aparece e some), o som tem um botão grande sobre o vídeo
+       e a linha de baixo mostra o andamento e deixa adiantar ou voltar. */
+    const lg=(document.documentElement.lang||"pt").slice(0,2), S={
+      pt:["Toque para ouvir","Desligar o som","Fechar","Pausar","Continuar","Ligar o som","Andamento do vídeo"],
+      es:["Toca para escuchar","Silenciar","Cerrar","Pausar","Reanudar","Activar el sonido","Avance del video"],
+      en:["Tap to hear","Mute","Close","Pause","Play","Turn sound on","Video progress"]}, T=S[lg]||S.pt;
+    const snd=v.file&&v.sound!==false?`<button class="vsnd" type="button"><i aria-hidden="true"></i><span></span></button>`:"";
     const player=v.file
-      ?`<video src="${v.file}"${v.poster?` poster="${v.poster}"`:""} controls autoplay playsinline></video>`
+      ?`<div class="vbox"><video src="${v.file}"${v.poster?` poster="${v.poster}"`:""} autoplay playsinline preload="auto"></video><button class="vpp" type="button" aria-label="${T[3]}"><i aria-hidden="true"></i></button>${snd}<div class="vbar" role="slider" tabindex="0" aria-label="${T[6]}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>`
       :`<iframe src="${src(v)}" allow="autoplay; fullscreen" allowfullscreen title="${v.t}"></iframe>`;
     const cta=v.wa?`<button class="btn vcta" data-wa="${v.wa}">${v.waT}</button>`:"";
-    /* Vídeo próprio: o cliente escolhe com ou sem som. Começa com som, porque ele clicou para assistir. */
-    const lg=(document.documentElement.lang||"pt").slice(0,2), S={pt:["Som ligado","Sem som","Fechar"],es:["Con sonido","Sin sonido","Cerrar"],en:["Sound on","Sound off","Close"]}[lg]||["Som ligado","Sem som","Fechar"];
-    const snd=v.file&&v.sound!==false?`<button class="vsnd" type="button"></button>`:"";
-    m.innerHTML=`<div class="vframe${v.vertical?" vert":""}"><button class="vx" aria-label="${S[2]}">${S[2]} <b>×</b></button>${player}${snd}<p>${v.t}</p>${cta}</div>`;
-    m.classList.add("open"); if(!history.state||!history.state.vmodal) history.pushState({vmodal:1},"");
-    const ve=m.querySelector("video"), sb=m.querySelector(".vsnd");
-    if(ve&&sb){ const paint=()=>{ sb.textContent=(ve.muted?"🔇 ":"🔊 ")+(ve.muted?S[1]:S[0]); };
-      ve.muted=false; ve.play().catch(()=>{ ve.muted=true; ve.play().catch(()=>{}); paint(); });
-      sb.onclick=()=>{ ve.muted=!ve.muted; paint(); }; ve.addEventListener("volumechange",paint); paint(); }
+    m.innerHTML=`<div class="vframe${v.vertical?" vert":""}"><button class="vx" aria-label="${T[2]}">${T[2]} <b>×</b></button>${player}<p>${v.t}</p>${cta}</div>`;
+    if(!m.classList.contains("open")){ m.classList.add("open"); sair=window.rmVoltar(()=>close()); }
+    const ve=m.querySelector("video"); if(!ve) return;
+    const pp=m.querySelector(".vpp"), sb=m.querySelector(".vsnd"), bar=m.querySelector(".vbar"), barI=bar.querySelector("i");
+    /* autoMudo: o navegador não deixou começar com som. Aí o primeiro toque no vídeo liga o som em vez de pausar. */
+    let autoMudo=false;
+    const pinta=()=>{
+      pp.classList.toggle("parado",ve.paused); pp.setAttribute("aria-label",ve.paused?T[4]:T[3]);
+      if(sb){ sb.classList.toggle("mudo",ve.muted); sb.querySelector("span").textContent=ve.muted?T[0]:""; sb.setAttribute("aria-label",ve.muted?T[5]:T[1]); }
+    };
+    const anda=()=>{ const p=ve.duration?ve.currentTime/ve.duration:0; barI.style.transform=`scaleX(${p})`; bar.setAttribute("aria-valuenow",Math.round(p*100)); };
+    ["play","pause","ended","volumechange"].forEach(t=>ve.addEventListener(t,pinta)); ve.addEventListener("timeupdate",anda);
+    /* Começa com som, porque a pessoa tocou para assistir. Se o navegador bloquear, começa mudo e o botão pede o toque. */
+    if(v.sound===false) ve.muted=true; else ve.muted=false;
+    ve.play().catch(()=>{ autoMudo=!ve.muted; ve.muted=true; ve.play().catch(()=>{}); pinta(); });
+    pp.onclick=()=>{
+      if(autoMudo){ autoMudo=false; ve.muted=false; if(ve.paused) ve.play().catch(()=>{}); return; }
+      if(ve.paused||ve.ended) ve.play().catch(()=>{}); else ve.pause();
+    };
+    if(sb) sb.onclick=()=>{ autoMudo=false; ve.muted=!ve.muted; if(!ve.muted&&ve.paused) ve.play().catch(()=>{}); };
+    /* Andamento: tocar ou arrastar na linha leva àquele ponto; setas do teclado andam 5 s */
+    const vai=e=>{ const r=bar.getBoundingClientRect(); if(ve.duration) ve.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*ve.duration; anda(); };
+    bar.addEventListener("pointerdown",e=>{ try{ bar.setPointerCapture(e.pointerId); }catch(x){} bar.classList.add("on"); vai(e); });
+    bar.addEventListener("pointermove",e=>{ if(bar.classList.contains("on")) vai(e); });
+    ["pointerup","pointercancel","lostpointercapture"].forEach(t=>bar.addEventListener(t,()=>bar.classList.remove("on")));
+    bar.addEventListener("keydown",e=>{ const d={ArrowLeft:-5,ArrowRight:5}[e.key]; if(d&&ve.duration){ e.preventDefault(); ve.currentTime=Math.min(ve.duration,Math.max(0,ve.currentTime+d)); anda(); } });
+    pinta(); pp.focus({preventScroll:true});
   }
-  /* Fecha e volta para onde a pessoa estava. O botão voltar do celular também fecha. */
-  function close(fromBack){ const m=document.getElementById("vModal"); if(!m||!m.classList.contains("open")) return; m.classList.remove("open"); m.innerHTML=""; if(!fromBack&&history.state&&history.state.vmodal) history.back(); }
+  /* Fecha e volta para onde a pessoa estava. O botão Voltar do celular também fecha (window.rmVoltar). */
+  function close(){ const m=document.getElementById("vModal"); if(!m||!m.classList.contains("open")) return; m.classList.remove("open"); m.innerHTML=""; if(sair){ const s=sair; sair=null; s(); } }
   window.openVideo=open;
   /* As capas dos vídeos e as fotos marcadas com data-hsrc esperam o topo da página carregar.
      Com vídeo de abertura (classe hv), esperam ele terminar (ou a rolagem, ou 15 s). */

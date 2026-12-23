@@ -36,6 +36,8 @@
 .mom h3::before{content:"";display:block;width:2.4rem;height:1px;background:var(--copper);margin-bottom:1.1rem}
 .ph{display:flex;flex-direction:column}
 .ph img{border-radius:2px}
+/* a foto anda com a rolagem dentro de .ph-in (css/site.css); o canto arredondado fica na moldura para não sair junto */
+.ph .ph-in{border-radius:2px}
 .ph figcaption{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--muted);padding-top:.7rem;border-top:1px solid rgba(54,72,104,.2);margin-top:.8rem}
 .g-port-l img,.g-port-r img,.g-port-r2 img,.g-port-s img{aspect-ratio:4/5}
 .g-wide-l img,.g-mid img{aspect-ratio:3/2}

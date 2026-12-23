@@ -31,24 +31,26 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=136">
-<link rel="stylesheet" href="css/empreendimento.css?v=18">
-<link rel="stylesheet" href="css/revista-obra.css?v=1">
+<link rel="stylesheet" href="css/site.css?v=137">
+<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="css/empreendimento.css?v=19">
+<link rel="stylesheet" href="css/revista-obra.css?v=2">
 <link rel="stylesheet" href="css/araucaria-id.css?v=4">
 <link rel="stylesheet" href="css/contato-form.css?v=1">
-<style>/* movimento lento em algumas fotos, sempre preso na própria moldura (overflow hidden) */
+<style>/* A capa (zoom que se percebe logo ao abrir) e a mata de araucárias (foto que anda com a rolagem) seguem o bloco
+   "Movimento das fotos" no fim de css/site.css; aqui só o ponto de onde a capa se aproxima.
+   Na galeria de arrastar para o lado, três fotos mantêm o zoom lento, sempre preso na própria moldura. */
+body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 @keyframes araZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
-body[data-emp="araucaria"] .e-hero .bg{transform:none;animation:araZoom 20s ease-in-out infinite alternate;transform-origin:50% 80%}
-.ara-mata>img{animation:araZoom 18s ease-in-out infinite alternate;transform-origin:45% 25%}
 .gal-track figure{isolation:isolate}
 .gal-track img:is([src*="araucaria-piscina"],[src*="araucaria/terraco"],[src*="araucaria/flat-living"]){animation:araZoom 18s ease-in-out infinite alternate}
 .gal-track img[src*="araucaria-piscina"]{transform-origin:50% 30%}
 .gal-track img[src*="araucaria/terraco"]{transform-origin:75% 50%;animation-duration:20s}
 .gal-track img[src*="araucaria/flat-living"]{transform-origin:25% 55%;animation-duration:16s}
-@media (prefers-reduced-motion:reduce){body[data-emp="araucaria"] .e-hero .bg,.ara-mata>img,.gal-track img{animation:none!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.gal-track img{animation:none!important;transform:none!important}}
 </style>
 <link rel="preload" as="image" href="img/araucaria/id-linho.jpg">
-<style>/* âncoras do menu param logo abaixo do cabeçalho fixo */:where([id]){scroll-margin-top:84px}/* bloco que ainda vai subir 40px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:124px}</style>
+<style>/* âncoras do menu param logo abaixo do cabeçalho fixo e da faixa de atalhos (.subnav, 78 + 55 px, sem fresta da seção de cima) */:where([id]){scroll-margin-top:133px}/* bloco que ainda vai subir 18px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:151px}</style>
 </head>
 <body data-emp="araucaria">
 
@@ -74,8 +76,8 @@ body[data-emp="araucaria"] .e-hero .bg{transform:none;animation:araZoom 20s ease
     <p class="crumb"><a href="index.html">Início</a> · Empreendimentos</p>
     <h1><img class="ara-logo" src="img/logos/araucaria-logo-cobre.png" alt="Reserva Araucária" width="854" height="634"></h1>
     <p class="ara-frase">Eu sou o tempo vivo nas coisas quietas.</p>
+    <a class="abre-escolha" href="#espelho">Escolher minha unidade</a>
   </div>
-  <a class="ara-desce" href="#eHero" aria-label="Descer"><i></i></a>
 </section>
 
 <section class="e-hero" id="eHero">
@@ -86,6 +88,14 @@ body[data-emp="araucaria"] .e-hero .bg{transform:none;animation:araZoom 20s ease
     <span class="e-status" id="eStatus"></span>
   </div>
 </section>
+
+<nav class="subnav" id="subnav" aria-label="Nesta página">
+  <a href="#espelho"><span>Unidades</span></a>
+  <a href="#galeria"><span>Fotos</span></a>
+  <a href="#videos"><span>Vídeos</span></a>
+  <a href="#local"><span>Localização</span></a>
+  <a href="#contato"><span>Contato</span></a>
+</nav>
 
 <div class="wrap facts rv" id="facts"></div>
 
@@ -201,7 +211,7 @@ body[data-emp="araucaria"] .e-hero .bg{transform:none;animation:araZoom 20s ease
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=18" defer></script>
+<script src="js/rodape.js?v=19" defer></script>
 
 <button class="wa-fab" data-wa="Reserva Araucária"><span>Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -224,8 +234,9 @@ body[data-emp="araucaria"] .e-hero .bg{transform:none;animation:araZoom 20s ease
 
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=51"></script>
-<script src="js/empreendimento.js?v=13"></script>
-<script src="js/videos.js?v=11"></script>
+<script src="js/fotos-unidades.js?v=1"></script>
+<script src="js/empreendimento.js?v=14"></script>
+<script src="js/videos.js?v=12"></script>
 <script src="js/obra.js?v=4"></script>
 <script>
 /* Balões de vídeo desta página */
@@ -239,11 +250,11 @@ window.VBUBBLES=[
 ];
 </script>
 <script src="js/vbubble.js?v=14"></script>
-<script src="js/menu.js?v=19"></script>
-<script src="js/acessibilidade.js?v=8" defer></script>
-<script src="js/i18n-emp.js?v=26"></script>
+<script src="js/menu.js?v=21"></script>
+<script src="js/acessibilidade.js?v=9" defer></script>
+<script src="js/i18n-emp.js?v=27"></script>
 <script src="js/contato-form.js?v=1"></script>
-<script src="js/diario-obra.js?v=1"></script>
+<script src="js/diario-obra.js?v=2"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

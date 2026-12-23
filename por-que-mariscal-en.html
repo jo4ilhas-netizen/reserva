@@ -28,7 +28,8 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=136">
+<link rel="stylesheet" href="css/site.css?v=137">
+<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <style>
 /* Vídeo da praia (só nesta página): o cartão vertical da home, centralizado */
 .pq-vid{display:flex;flex-direction:column;align-items:center;margin:9vh auto 0;max-width:340px}
@@ -92,8 +93,9 @@
 .why-hero .buy-h1{max-width:none}
 .buy-h1 em{display:block;font-style:italic;font-weight:300}
 .buy-sub{font-weight:300;font-size:1.04rem;line-height:1.7;letter-spacing:.01em;max-width:46ch;margin-top:1.4rem}
-/* Moldura nas fotos da praia, no mesmo padrão da página Bombinhas. A moldura é borda, então a foto cresce no passar do mouse sem cobrir a moldura */
-.aerial figure{border:10px solid #fffdf9;border-radius:0;overflow:hidden;outline:1px solid rgba(165,101,58,.38);outline-offset:-5px;box-shadow:0 24px 48px -28px rgba(27,42,74,.3)}
+/* Moldura nas fotos da praia, no mesmo padrão da página Bombinhas. A moldura é borda, então a foto cresce no passar do mouse sem cobrir a moldura.
+   overflow:clip (com hidden de reserva) para a foto andar com a rolagem sem congelar (bloco "Movimento das fotos" em css/site.css) */
+.aerial figure{border:10px solid #fffdf9;border-radius:0;overflow:hidden;overflow:clip;outline:1px solid rgba(165,101,58,.38);outline-offset:-5px;box-shadow:0 24px 48px -28px rgba(27,42,74,.3)}
 .aerial img{border-radius:0}
 @media (max-width:700px){
   .aerial figure{border-width:7px;outline-offset:-3px}
@@ -289,7 +291,7 @@
   </div>
 </section>
 <footer></footer>
-<script src="js/rodape.js?v=18" defer></script>
+<script src="js/rodape.js?v=19" defer></script>
 <button class="wa-fab" data-wa=""><span>Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="modal" id="waModal" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -314,8 +316,8 @@
 window.RM_I18N=window.RM_I18N||{};
 window.RM_I18N.es=Object.assign(window.RM_I18N.es||{},{pqvE:"En video",pqvT:"¿Qué te trajo a Mariscal?",pqvD:"Les preguntamos a quienes estaban en la arena",pqBb:"Conozca Bombinhas"});
 window.RM_I18N.en=Object.assign(window.RM_I18N.en||{},{pqvE:"On video",pqvT:"What brought you to Mariscal?",pqvD:"We asked people on the beach",pqBb:"Discover Bombinhas"});</script>
-<script src="js/pagina.js?v=10"></script>
-<script src="js/videos.js?v=11"></script>
+<script src="js/pagina.js?v=11"></script>
+<script src="js/videos.js?v=12"></script>
 <script>/* Cartão do vídeo da praia: abre o vídeo grande só no toque, com o título no idioma da página */
 document.querySelectorAll(".pq-vid .vcard").forEach(b=>b.addEventListener("click",()=>window.openVideo&&window.openVideo({file:b.dataset.file,poster:b.dataset.poster,t:b.querySelector("b").textContent,vertical:true})));</script>
 <script>
@@ -336,10 +338,10 @@ document.querySelectorAll(".pq-vid .vcard").forEach(b=>b.addEventListener("click
   });
 })();
 </script>
-<script src="js/menu.js?v=19"></script>
-<script src="js/ampliar.js?v=3" data-sel=".aerial figure img, .prov figure img, .laz figure img"></script>
-<script src="js/acessibilidade.js?v=8" defer></script>
-<script src="js/i18n-emp.js?v=26"></script>
+<script src="js/menu.js?v=21"></script>
+<script src="js/ampliar.js?v=4" data-sel=".aerial figure img, .prov figure img, .laz figure img"></script>
+<script src="js/acessibilidade.js?v=9" defer></script>
+<script src="js/i18n-emp.js?v=27"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

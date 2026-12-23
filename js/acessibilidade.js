@@ -40,9 +40,18 @@
       ${lg()==="pt"?`<button type="button" class="a11y-row a11y-lb" data-k="lb"><span><b>${t.lb}</b><small>${t.lbS}</small></span><em>›</em></button>`:""}
       <button type="button" class="a11y-rs">${t.rs}</button>`;
   }
-  const open=()=>{render(); pn.hidden=false; requestAnimationFrame(()=>pn.classList.add("on")); btn.setAttribute("aria-expanded","true");};
-  const close=()=>{pn.classList.remove("on"); btn.setAttribute("aria-expanded","false"); setTimeout(()=>{ if(!pn.classList.contains("on")) pn.hidden=true; },260);};
+  /* No celular (até 900 px) o Voltar do aparelho fecha o painel e a pessoa fica na página (window.rmVoltar,
+     de js/menu.js e dos outros scripts das páginas). O painel aberto pelo menu reaproveita o passo do menu. */
+  let sair=null;
+  const open=()=>{render(); pn.hidden=false; requestAnimationFrame(()=>pn.classList.add("on")); btn.setAttribute("aria-expanded","true");
+    if(!sair&&window.rmVoltar&&matchMedia("(max-width:900px)").matches) sair=window.rmVoltar(close);};
+  const close=()=>{pn.classList.remove("on"); btn.setAttribute("aria-expanded","false"); setTimeout(()=>{ if(!pn.classList.contains("on")) pn.hidden=true; },260);
+    if(sair){ const s=sair; sair=null; s(); }};
   btn.addEventListener("click",()=>pn.classList.contains("on")?close():open());
+  /* No celular a aba lateral sai da tela (css/site.css) e o painel abre pelo item "Acessibilidade" do menu e do rodapé
+     (botões com data-a11y-abre, em js/menu.js e js/rodape.js). O foco vai para dentro do painel. */
+  document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-a11y-abre]"); if(!b) return; e.preventDefault();
+    open(); setTimeout(()=>{ const x=pn.querySelector(".a11y-x"); if(x) x.focus({preventScroll:true}); },60); });
   document.addEventListener("click",e=>{ if(pn.classList.contains("on")&&!pn.contains(e.target)&&!btn.contains(e.target)) close(); },true);
   addEventListener("keydown",e=>{ if(e.key==="Escape"&&pn.classList.contains("on")) close(); });
   pn.addEventListener("click",e=>{
