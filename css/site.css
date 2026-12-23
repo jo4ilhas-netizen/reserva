@@ -1019,6 +1019,14 @@ html.hv .hero{background-color:#2A2520}
     :is(.tz-ph img,.rm-mar>img,.amb-ph img,.loc-foto img,.ara-mata>img,.bb-numph img,.cap-hero img,.ph-in img,.aerial img,.u-foto img,.cg-foto img,.sb-ph .sb-bg).vivo{scale:1}
   }
 }
+/* "Imagens do projeto" nas páginas de unidade (23/12): aproximação lenta e contínua, que se percebe em qualquer aparelho,
+   no lugar do deslocamento pela rolagem. Cada imagem anda num tempo diferente para não se moverem juntas. */
+@keyframes projetoVivo{from{scale:1.03;translate:-1.5% 1%}to{scale:1.13;translate:1.5% -1.5%}}
+@media (prefers-reduced-motion:no-preference){
+  .u-amb .ph-in img{animation:projetoVivo 16s ease-in-out infinite alternate!important;animation-timeline:auto!important;transition:none!important}
+  .u-amb .amb:nth-child(2) .ph-in img{animation-duration:19s!important;animation-delay:-6s!important}
+  .u-amb .amb:nth-child(3) .ph-in img{animation-duration:22s!important;animation-delay:-11s!important;animation-direction:alternate-reverse!important}
+}
 html.a11y-calmo :is(.tz-ph img,.rm-mar>img,.amb-ph img,.loc-foto img,.ara-mata>img,.bb-numph img,.cap-hero img,.ph-in img,.aerial img,.u-foto img,.cg-foto img,.sb-ph .sb-bg){animation:none!important;scale:none!important;translate:none!important}
 /* capas: zoom que se percebe logo ao abrir (a home tem a sua regra no próprio index.html) */
 .e-hero .bg,.bb-hero picture img{transform:scale(1.02);animation:capaZoom 12s cubic-bezier(.3,.1,.3,1) both}

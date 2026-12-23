@@ -30,7 +30,7 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=137">
+<link rel="stylesheet" href="css/site.css?v=138">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="stylesheet" href="css/empreendimento.css?v=20">
 <link rel="stylesheet" href="css/revista-obra.css?v=2">
@@ -47,6 +47,10 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 .gal-track img[src*="araucaria/terraco"]{transform-origin:75% 50%;animation-duration:20s}
 .gal-track img[src*="araucaria/flat-living"]{transform-origin:25% 55%;animation-duration:16s}
 @media (prefers-reduced-motion:reduce){.gal-track img{animation:none!important;transform:none!important}}
+/* quem assina, além do projeto (que já está na faixa de fatos): uma linha discreta logo abaixo dela */
+.ara-quem{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.6rem;margin:0 auto;padding-block:1.1rem;border-bottom:1px solid #e3ddd6;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#86512D;text-align:center}
+.ara-quem b{font-weight:400;font-size:.95rem;letter-spacing:0;text-transform:none;color:#4F5243;margin-left:.6rem}
+@media (max-width:600px){.ara-quem{flex-direction:column;gap:.7rem}.ara-quem span{display:flex;flex-direction:column;gap:.2rem}.ara-quem b{margin-left:0}}
 </style>
 <link rel="preload" as="image" href="img/araucaria/id-linho.jpg">
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo e da faixa de atalhos (.subnav, 78 + 55 px, sem fresta da seção de cima) */:where([id]){scroll-margin-top:133px}/* bloco que ainda vai subir 18px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:151px}</style>
@@ -97,6 +101,7 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 </nav>
 
 <div class="wrap facts rv" id="facts"></div>
+<p class="wrap ara-quem rv"><span>Interiores do prédio e decorado <b>VOO Arquitetura</b></span><span>Móveis das áreas comuns <b>4 Elementos</b></span></p>
 
 <section class="ara-mata" aria-label="A araucária">
   <img src="img/araucaria/id-floresta.jpg" alt="Mata de araucárias" width="4468" height="2611" loading="lazy" decoding="async">
@@ -249,9 +254,9 @@ window.VBUBBLES=[
 ];
 </script>
 <script src="js/vbubble.js?v=14"></script>
-<script src="js/menu.js?v=21"></script>
+<script src="js/menu.js?v=22"></script>
 <script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=28"></script>
+<script src="js/i18n-emp.js?v=29"></script>
 <script src="js/contato-form.js?v=1"></script>
 <script src="js/diario-obra.js?v=2"></script>
 <script src="js/medicao.js?v=11" defer></script>

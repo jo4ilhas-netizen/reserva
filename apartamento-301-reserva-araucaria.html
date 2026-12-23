@@ -36,11 +36,11 @@
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
 <link rel="preload" as="image" href="img/araucaria/2s-living.jpg">
-<link rel="stylesheet" href="css/site.css?v=137">
+<link rel="stylesheet" href="css/site.css?v=138">
 <link rel="stylesheet" href="css/revista-mariscal.css?v=5">
 <link rel="stylesheet" href="css/empreendimento.css?v=20">
 <link rel="stylesheet" href="css/araucaria-id.css?v=4">
-<link rel="stylesheet" href="css/unidade.css?v=4">
+<link rel="stylesheet" href="css/unidade.css?v=6">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 </head>
 <body data-emp="araucaria" data-un="301" data-nome="o apartamento 301 do Reserva Araucária">
@@ -66,8 +66,12 @@
       <p class="u-crumb"><a href="index.html">Início</a> · <a href="araucaria.html#espelho">Reserva Araucária</a> · Apartamento 301</p>
       <p class="u-lugar">Reserva Araucária · Canto Grande, Bombinhas</p>
       <h1>Apartamento 301, <em>duas suítes no 3º andar.</em></h1>
-      <p class="u-assina">Projeto de Cibeli Spolti Arquitetura, entrega em setembro de 2028.</p>
-      <p class="u-texto">Living, jantar e cozinha integrados, abertos para a sacada. Duas suítes e duas vagas. No rooftop, piscina climatizada com vista para o mar.</p>
+      <dl class="u-quem">
+        <div><dt>Projeto arquitetônico</dt><dd>Cibeli Spolti Arquitetura</dd></div>
+        <div><dt>Interiores do prédio e decorado</dt><dd>VOO Arquitetura</dd></div>
+        <div><dt>Móveis das áreas comuns</dt><dd>4 Elementos</dd></div>
+      </dl>
+      <p class="u-texto">74,10 m² privativos, com living, jantar e cozinha integrados e abertos para a sacada. Duas vagas de garagem e entrega em setembro de 2028.</p>
       <span class="u-st disponivel" id="uSt">Disponível</span>
       <div class="u-specs">
 <div><b data-u="priv">74,10</b><span>m² privativos</span></div>
@@ -86,16 +90,27 @@
   </div>
 </section>
 
+<section class="u-predio" id="predio">
+  <div class="wrap">
+    <div class="rv"><p class="eyebrow">Áreas comuns</p><h2>No mesmo prédio.</h2><p class="u-predio-lead">Um edifício boutique de seis pavimentos, entre dois mares, a três minutos a pé da praia. Os interiores das áreas comuns são da VOO Arquitetura.</p></div>
+    <div class="u-predio-l rv">
+        <div><b>Rooftop com piscina climatizada</b><p>No último andar, a piscina de água aquecida tem vista panorâmica para os dois mares. Ao lado ficam a prainha infantil e o spa.</p></div>
+        <div><b>Salão gourmet</b><p>Também no rooftop, com mobiliário selecionado pela 4&nbsp;Elementos. O terraço ao lado recebe o pôr do sol.</p></div>
+        <div><b>Minimercado 24 horas</b><p>Aberto dia e noite, só para os moradores do prédio.</p></div>
+        <div><b>Box de praia</b><p>Um espaço para guardar cadeiras e guarda-sol, com banheiro no hall. O dia na areia começa no próprio prédio.</p></div>
+    </div>
+  </div>
+</section>
 <section class="gal u-amb" id="ambientes">
   <div class="wrap">
     <div class="ens-head rv">
       <div><p class="eyebrow">O projeto</p><h2>Imagens do projeto.</h2></div>
-      <p class="lead">Perspectivas ilustrativas do apartamento e das áreas comuns. O rooftop tem piscina climatizada e salão gourmet mobiliado pela 4 Elementos.</p>
+      <p class="lead">Perspectivas ilustrativas das áreas comuns, da piscina no rooftop à entrada pela Avenida Araucária.</p>
     </div>
     <div class="ens">
-      <figure class="amb full rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/araucaria-piscina.jpg" alt="Piscina climatizada no rooftop do Reserva Araucária, perspectiva ilustrativa" width="2000" height="1125"></span><figcaption><small>Rooftop · perspectiva ilustrativa</small><b>A piscina climatizada</b><p>No último andar, com vista para o mar.</p></figcaption></figure>
+      <figure class="amb full rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/araucaria-piscina.jpg" alt="Piscina climatizada no rooftop do Reserva Araucária, perspectiva ilustrativa" width="2000" height="1125"></span><figcaption><small>Rooftop · perspectiva ilustrativa</small><b>A piscina climatizada</b><p>No último andar, aberta para os dois mares.</p></figcaption></figure>
       <figure class="amb s-l rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/araucaria/fachada-noturna.jpg" alt="Entrada do Reserva Araucária à noite, perspectiva ilustrativa" width="1800" height="1298"></span><figcaption><small>Entrada · perspectiva ilustrativa</small><b>A chegada</b><p>O prédio na Avenida Araucária, à noite.</p></figcaption></figure>
-      <figure class="amb s-r rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/araucaria-salao.jpg" alt="Salão gourmet do rooftop do Reserva Araucária, perspectiva ilustrativa" width="2500" height="1875"></span><figcaption><small>Rooftop · perspectiva ilustrativa</small><b>O salão gourmet</b><p>Mobiliado pela 4 Elementos.</p></figcaption></figure>
+      <figure class="amb s-r rv"><span class="ph-in"><img loading="lazy" decoding="async" src="img/araucaria-salao.jpg" alt="Salão gourmet do rooftop do Reserva Araucária, perspectiva ilustrativa" width="2500" height="1875"></span><figcaption><small>Rooftop · perspectiva ilustrativa</small><b>O salão gourmet</b><p>No mesmo andar da piscina, aberto para o terraço.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -125,15 +140,19 @@
 <div><dt>Suítes</dt><dd data-u="suites">2</dd></div>
 <div><dt>Vagas de garagem</dt><dd data-u="vagas">2</dd></div>
 <div><dt>Andar</dt><dd>3º andar</dd></div>
-<div><dt>Tipologia</dt><dd>Apartamento de 2 suítes</dd></div>
+<div><dt>Ambientes</dt><dd>2 suítes e living, jantar e cozinha integrados, com sacada</dd></div>
 <div><dt>Entrega</dt><dd>Setembro de 2028</dd></div>
-<div><dt>Arquitetura</dt><dd>Cibeli Spolti Arquitetura</dd></div>
+<div><dt>Projeto arquitetônico</dt><dd>Cibeli Spolti Arquitetura</dd></div>
+<div><dt>Interiores do prédio e decorado</dt><dd>VOO Arquitetura</dd></div>
+<div><dt>Móveis das áreas comuns</dt><dd>4 Elementos</dd></div>
+<div><dt>Incorporação</dt><dd>Registrada, R2-46.545, com patrimônio de afetação</dd></div>
 <div><dt>Praia</dt><dd>3 minutos a pé, dos dois lados</dd></div>
 <div><dt>Endereço</dt><dd>Avenida Araucária, 192</dd></div>
       </dl>
+      <p class="eyebrow u-compra-t">Segurança da compra</p>
       <div class="u-compra">
-        <div><b>Patrimônio de afetação</b><p>O dinheiro pago pelos compradores fica separado do caixa da construtora e só pode ser usado nesta obra.</p></div>
-        <div><b>Incorporação registrada</b><p>Registro de incorporação R2-46.545 no Registro de Imóveis.</p></div>
+        <div><b>Incorporação registrada</b><p>O prédio está registrado no Registro de Imóveis sob o R2-46.545. É esse registro que autoriza a venda das unidades na planta.</p></div>
+        <div><b>Patrimônio de afetação</b><p>O dinheiro da obra fica separado das contas da construtora e só pode ser usado neste prédio.</p></div>
         <div><b>Obra acompanhada mês a mês</b><p>A evolução da obra é publicada todo mês na página do Reserva Araucária.</p></div>
         <div><b>Quem já entregou</b><p>A mesma construtora entregou o Reserva Mariscal em 2023, antes do prazo.</p></div>
       </div>
@@ -159,7 +178,7 @@
 
 <section class="u-outras" id="outras">
   <div class="wrap">
-    <p class="eyebrow rv">No mesmo prédio</p>
+    <p class="eyebrow rv">Reserva Araucária</p>
     <h2 class="rv">Outras unidades à venda.</h2>
     <div class="u-cards rv" id="uCards"></div>
     <a class="btn btn-line" href="araucaria.html">Conhecer o Reserva Araucária</a>
@@ -202,9 +221,9 @@
 <script src="js/dados.js?v=52"></script>
 <script src="js/videos.js?v=12"></script>
 <script src="js/unidade.js?v=4"></script>
-<script src="js/menu.js?v=21"></script>
+<script src="js/menu.js?v=22"></script>
 <script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=28"></script>
+<script src="js/i18n-emp.js?v=29"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

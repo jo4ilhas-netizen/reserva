@@ -113,9 +113,12 @@ window.rmVoltar=window.rmVoltar||(function(){
   const texto=/^(H1|H2|H3|LABEL|DT|DD|SPAN|P|B|STRONG)$/;
   const cobre=(c,e)=>{ const b=e.getBoundingClientRect(); if(!b.width||!b.height||!bate(c,b)) return false;
     return texto.test(e.tagName)?linhas(e).some(r=>bate(c,r)):bate(c.c0,b); };
+  /* Os balões de vídeo esmaecem só por cima de um controle que se toca (botão, campo). Por cima de título e texto
+     eles ficavam sumindo e voltando a cada rolagem, e no celular quase nunca apareciam (23/12). */
+  const ctrl=e=>/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)||e.classList.contains("btn");
   const ver=()=>{ pend=0; const L=lista();
-    [[".wa-fab","rm-cobre-wa"],[".vdock","rm-cobre-vd"]].forEach(([s,k])=>{ const f=document.querySelector(s), c=f&&caixa(f);
-      html.classList.toggle(k,!!c&&L.some(e=>cobre(c,e))); }); };
+    [[".wa-fab","rm-cobre-wa",L],[".vdock","rm-cobre-vd",L.filter(ctrl)]].forEach(([s,k,LL])=>{ const f=document.querySelector(s), c=f&&caixa(f);
+      html.classList.toggle(k,!!c&&LL.some(e=>cobre(c,e))); }); };
   const pede=()=>{ if(!pend) pend=requestAnimationFrame(ver); };
   /* os blocos que entram com a rolagem (.rv) ainda sobem por quase 1 s depois que a pessoa para: confere de novo no fim */
   let tq=0, tq2=0; const rola=()=>{ pede(); clearTimeout(tq); clearTimeout(tq2); tq=setTimeout(pede,400); tq2=setTimeout(pede,1100); };

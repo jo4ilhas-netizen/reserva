@@ -24,8 +24,8 @@
 <link rel="icon" href="/img/icone-corretor-192.png">
 <link rel="apple-touch-icon" href="/img/icone-corretor-180.png"><link rel="manifest" href="/links.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Corretor">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="preload" as="image" href="/img/links-peninsula-m.jpg" media="(max-width:700px)">
-<link rel="preload" as="image" href="/img/abertura-peninsula.jpg" media="(min-width:701px)">
+<link rel="preload" as="image" href="/img/abertura-por-do-sol-m.jpg?v=1" media="(max-width:700px)">
+<link rel="preload" as="image" href="/img/abertura-por-do-sol.jpg?v=1" media="(min-width:701px)">
 <style>
 :root{--navy:#364868;--copper:#A35C2A;--taupe:#B1A8A3;--sand:#F5F0EA;--paper:#FBF9F6;--ink:#364868;--muted:#6B6763;--line:rgba(54,72,104,.14);--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -40,8 +40,12 @@ header{position:absolute;inset:0 0 auto;z-index:3;padding:1.4rem 0;color:#fff}
 .brand span{font-family:var(--serif);font-size:1.35rem;letter-spacing:.04em;line-height:1.1}
 .brand small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;opacity:.8;margin-top:2px}
 .hero{position:relative;overflow:hidden;background:var(--sand)}
-.hero img{width:100%;height:auto;aspect-ratio:2560/1494;max-height:88svh;object-fit:cover;object-position:50% 64%}
+.hero img{width:100%;height:auto;aspect-ratio:2560/1488;max-height:88svh;object-fit:cover;object-position:50% 45%}
 .hero::after{content:"";position:absolute;inset:0 0 auto;height:9rem;background:linear-gradient(180deg,rgba(14,20,32,.38),rgba(14,20,32,0));pointer-events:none}
+/* capa: o pôr do sol se aproxima devagar e volta, sem parar (23/12); quem pede menos movimento vê a foto parada */
+@keyframes capaPds{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2%,1.5%,0)}}
+@media (prefers-reduced-motion:no-preference){.hero img{transform-origin:45% 40%;animation:capaPds 18s ease-in-out infinite alternate;will-change:transform}}
+html.a11y-calmo .hero img{animation:none}
 .mar{position:absolute;z-index:2;padding:.9rem 1.4rem;margin:-.9rem -1.4rem;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,240,232,.66);background:radial-gradient(closest-side,rgba(14,20,32,.2),rgba(14,20,32,.07) 60%,rgba(14,20,32,0));text-shadow:0 0 8px rgba(10,20,35,.5),0 1px 2px rgba(10,20,35,.35);white-space:nowrap;pointer-events:none}
 .mar b{font-weight:inherit}
 .mar-in,.mar-out{top:62%}.mar-in{left:7%}.mar-out{right:7%}
@@ -213,7 +217,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){
   .how-g{grid-template-columns:1fr;gap:.8rem}
   .wrap{width:calc(100% - 2.6rem)}
-  .hero img{aspect-ratio:1440/1560;max-height:none;object-position:50% 50%}
+  .hero img{aspect-ratio:1440/1560;max-height:none;object-position:50% 38%}
   .mar{font-size:.5rem;letter-spacing:.26em;line-height:1.7;text-align:center;padding:.7rem .9rem;margin:-.7rem -.9rem}
   .mar b{display:block}
   .mar-in,.mar-out{top:56%}.mar-in{left:5%}.mar-out{right:5%}
@@ -254,14 +258,14 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
 
 <div class="hero">
-  <picture><source media="(max-width:700px)" srcset="/img/links-peninsula-m.jpg" width="1440" height="1560"><img src="/img/abertura-peninsula.jpg" alt="Península de Bombinhas vista do alto, entre o mar de dentro e o mar de fora" width="2560" height="1494" fetchpriority="high"></picture>
-  <a class="hlogo" href="/"><img src="/img/logo-rm-simbolo.png" alt=""><span>Reserva Mariscal</span><small>Empreendimentos</small></a><span class="mar mar-in">Mar de <b>Dentro</b></span><span class="mar mar-out">Mar de <b>Fora</b></span>
+  <picture><source media="(max-width:700px)" srcset="/img/abertura-por-do-sol-m.jpg?v=1" width="1440" height="2560"><img src="/img/abertura-por-do-sol.jpg?v=1" alt="Canto Grande ao pôr do sol visto do alto, com o morro, a baía dos barcos e o mar aberto" width="2560" height="1488" fetchpriority="high"></picture>
+  <a class="hlogo" href="/"><img src="/img/logo-rm-simbolo.png" alt=""><span>Reserva Mariscal</span><small>Empreendimentos</small></a>
 </div>
 <div class="intro">
   <div class="wrap">
     <p class="eyebrow">Corretores parceiros</p>
     <h1>Canal do <em>corretor</em></h1>
-    <p class="lead">A tabela do mês e uma linha direta com o comercial. Para você apresentar cada empreendimento com a segurança de uma construtora que entregou o primeiro prédio antes do prazo.</p>
+    <p class="lead">A tabela do mês, atualizada todo dia 3, e o espelho de vendas dos dois prédios. O comercial atende direto pelo WhatsApp. Você apresenta o Reserva Mariscal e o Reserva Araucária com a segurança de uma construtora que entregou o primeiro prédio antes do prazo.</p>
   </div>
 </div>
 

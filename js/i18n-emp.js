@@ -25,7 +25,7 @@ const D = {
   "Fachada do Reserva Araucária, no Canto Grande":["Fachada del Reserva Araucária, en Canto Grande","Reserva Araucária facade, in Canto Grande"],
   "Fachada do Reserva Mariscal, na Praia de Mariscal":["Fachada del Reserva Mariscal, en la Playa de Mariscal","Reserva Mariscal facade, at Mariscal Beach"],
   /* ensaio por ambiente, galeria do Reserva Mariscal */
-  "Seis ambientes do Reserva Mariscal fotografados como estão hoje, da cobertura 302 às áreas comuns. A cobertura foi decorada pelo escritório da arquiteta Fernanda Consoni e está à venda.":["Seis ambientes del Reserva Mariscal fotografiados tal como están hoy, del penthouse 302 a las áreas comunes. El penthouse fue decorado por el estudio de la arquitecta Fernanda Consoni y está a la venta.","Six spaces at Reserva Mariscal photographed as they are today, from penthouse 302 to the common areas. The penthouse was decorated by architect Fernanda Consoni's studio and is for sale."],
+  "Seis ambientes do Reserva Mariscal fotografados como estão hoje, da cobertura 302 às áreas comuns. A cobertura foi decorada pelo escritório da arquiteta Fernanda Consonni e está à venda.":["Seis ambientes del Reserva Mariscal fotografiados tal como están hoy, del penthouse 302 a las áreas comunes. El penthouse fue decorado por el estudio de la arquitecta Fernanda Consonni y está a la venta.","Six spaces at Reserva Mariscal photographed as they are today, from penthouse 302 to the common areas. The penthouse was decorated by architect Fernanda Consonni's studio and is for sale."],
   "unidades no prédio":["unidades en el edificio","units in the building"],
   "Rua Andaluzita, 439":["Rua Andaluzita, 439","Rua Andaluzita, 439"],"A chegada":["La llegada","Arrival"],
   "Porta de madeira, revestimento claro e rampa de acesso na entrada do prédio.":["Puerta de madera, revestimiento claro y rampa de acceso en la entrada del edificio.","Wooden door, light cladding and an access ramp at the building entrance."],
@@ -59,6 +59,8 @@ const D = {
   "2021 a 2023 · entregue":["2021 a 2023 · entregado","2021 to 2023 · delivered"],"14 · Garden, Tipo e Duplex":["14 · Garden, Tipo y Dúplex","14 · Garden, Standard and Duplex"],"2 ou 3":["2 o 3","2 or 3"],"75 a 151 m²":["75 a 151 m²","75 to 151 m²"],
   "150 m · 2 min a pé":["150 m · 2 min a pie","150 m · 2-minute walk"],"individualizadas":["individuales","individual"],
   "Projeto":["Proyecto","Architecture"],"Edifício":["Edificio","Building"],"Tipologias":["Tipologías","Unit types"],"Incorporação":["Registro","Registration"],
+  /* quem assina, na linha logo abaixo da faixa de fatos do Araucária (dez/2026) */
+  "Interiores do prédio e decorado":["Interiores del edificio y unidad modelo","Building interiors and show unit"],"Móveis das áreas comuns":["Muebles de las áreas comunes","Common-area furniture"],
   "jul/2025 a set/2028":["jul/2025 a sep/2028","Jul/2025 to Sep/2028"],"boutique · 1 torre · 6 pav.":["boutique · 1 torre · 6 pisos","boutique · 1 tower · 6 floors"],
   "Flat 42 m² · 2 suítes · coberturas":["Flat 42 m² · 2 suites · penthouses","Flat 42 m² · 2 suites · penthouses"],"3 min a pé, dos dois lados":["3 min a pie, de ambos lados","3-minute walk, on both sides"],
   "R2-46.545 · patrimônio de afetação":["R2-46.545 · patrimonio de afectación","R2-46.545 · ring-fenced project assets"],
