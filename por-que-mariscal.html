@@ -105,6 +105,41 @@
 </style>
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo */:where([id]){scroll-margin-top:84px}/* bloco que ainda vai subir 40px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:124px}</style>
 <style>/* celular: texto da abertura não fica embaixo dos botões do WhatsApp e da acessibilidade */@media (max-width:700px){.why-hero .why-sub{padding-right:72px}}</style>
+<style>/* Abertura "Entre dois mares" (23/12): carrossel que começa no pôr do sol do Canto Grande e passa para a península a cada 5 s.
+   O pôr do sol tem o mesmo movimento da tela inicial (no celular a foto inteira passa da esquerda para a direita, no computador um zoom leve).
+   Setas, pontos e arrasto com o dedo trocam a foto. Quem pede menos movimento vê as fotos paradas e troca só pelas setas. */
+.wy-car .wy-slides{position:absolute;inset:0;overflow:hidden;overflow:clip}
+.wy-s{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.wy-s.on{opacity:1}
+.wy-s picture{position:absolute;inset:0}
+.wy-car .wy-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wy-pds img{object-position:50% 42%;transform-origin:42% 38%}
+.wy-pen img{transform-origin:50% 55%}
+@keyframes wyZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes wyPan{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100vw - 100%),0,0)}}
+@media (prefers-reduced-motion:no-preference){.wy-s img{animation:wyZoom 16s ease-in-out infinite alternate;will-change:transform}.wy-pen img{animation-duration:20s}}
+.wy-ctl{position:absolute;z-index:2;right:clamp(1.2rem,3vw,2.6rem);bottom:clamp(1.1rem,2.4vw,1.8rem);display:flex;align-items:center;gap:1rem;color:#fff;text-shadow:0 1px 10px rgba(10,20,35,.55)}
+.wy-cap{display:grid;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.86)}
+.wy-cap b{grid-area:1/1;font-weight:400;text-align:right;opacity:0;transition:opacity .9s ease}
+.wy-cap b.on{opacity:1}
+.wy-nav{display:flex;align-items:center;gap:.5rem}
+.wy-nav button{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(15,20,30,.18);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .3s}
+.wy-nav button:hover{background:rgba(15,20,30,.4)}
+.wy-dots{display:flex;gap:6px}
+.wy-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .4s,transform .4s}
+.wy-dots i.on{background:#fff;transform:scale(1.15)}
+.wy-car{touch-action:pan-y}
+@media (max-width:700px){
+  .wy-car .wy-slides{position:relative;inset:auto;aspect-ratio:1200/1411}
+  .wy-car .wy-pds img{right:auto;width:auto;max-width:none;height:100%;aspect-ratio:4096/2381;object-fit:fill}
+  @media (prefers-reduced-motion:no-preference){.wy-pds img{animation:wyPan 22s ease-in-out infinite alternate}}
+  .wy-ctl{left:1rem;right:1rem;bottom:.9rem;justify-content:space-between;gap:.6rem}
+  .wy-cap{font-size:.52rem;letter-spacing:.2em;line-height:1.7;max-width:60%;color:#fff}.wy-cap b{font-weight:500}.wy-cap b{text-align:left}
+  .wy-car .wy-slides::after{content:"";position:absolute;inset:auto 0 0;height:40%;z-index:1;background:linear-gradient(180deg,rgba(15,20,30,0),rgba(15,20,30,.38) 45%,rgba(15,20,30,.68));pointer-events:none}
+  .wy-nav button{width:30px;height:30px}
+}
+html.a11y-calmo .wy-s img{animation:none!important;transform:none!important}
+</style>
 </head>
 <body class="pg">
 <header class="solid">
@@ -123,8 +158,15 @@
 </header>
 <main>
 <section class="why" id="por-que">
-  <figure class="why-hero">
-    <picture><source media="(max-width:700px)" srcset="img/peninsula-mobile.jpg"><img fetchpriority="high" decoding="async" src="img/peninsula-dia.jpg" alt="Península do Canto Grande entre o mar aberto do Mariscal e a baía" width="2400" height="1350"></picture>
+  <figure class="why-hero wy-car" id="wyCar" aria-roledescription="carrossel" aria-label="Canto Grande">
+    <div class="wy-slides">
+      <div class="wy-s wy-pds on"><picture><source media="(max-width:700px)" srcset="img/abertura-por-do-sol-pan.jpg?v=1" width="4096" height="2381"><img fetchpriority="high" decoding="async" src="img/abertura-por-do-sol.jpg?v=1" alt="Canto Grande ao pôr do sol visto do alto, com o morro, a baía dos barcos e o mar aberto" width="2560" height="1488"></picture></div>
+      <div class="wy-s wy-pen"><picture><source media="(max-width:700px)" srcset="img/peninsula-mobile.jpg" width="1200" height="1411"><img decoding="async" src="img/peninsula-dia.jpg" alt="Península do Canto Grande entre o mar aberto do Mariscal e a baía" width="2400" height="1350"></picture></div>
+      <div class="wy-ctl">
+        <span class="wy-cap"><b class="on" data-i18n="wyC1">Canto Grande ao pôr do sol</b><b data-i18n="wyC2">Península do Canto Grande entre os dois mares</b></span>
+        <span class="wy-nav"><button type="button" class="wy-prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button><span class="wy-dots" aria-hidden="true"><i class="on"></i><i></i></span><button type="button" class="wy-next" aria-label="Próxima foto"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button></span>
+      </div>
+    </div>
     <figcaption class="wrap">
       <p class="eyebrow" data-i18n="wyE">Por que Mariscal e Canto Grande</p>
       <h1 class="wy-h1" data-i18n="wyH">Entre dois mares.</h1>
@@ -315,8 +357,26 @@
 <script src="js/i18n-comprar.js?v=12"></script>
 <script>/* Textos extras desta página em espanhol e inglês (lidos pelo pagina.js) */
 window.RM_I18N=window.RM_I18N||{};
-window.RM_I18N.es=Object.assign(window.RM_I18N.es||{},{pqvE:"En video",pqvT:"¿Qué te trajo a Mariscal?",pqvD:"Les preguntamos a quienes estaban en la arena",pqBb:"Conozca Bombinhas"});
-window.RM_I18N.en=Object.assign(window.RM_I18N.en||{},{pqvE:"On video",pqvT:"What brought you to Mariscal?",pqvD:"We asked people on the beach",pqBb:"Discover Bombinhas"});</script>
+window.RM_I18N.es=Object.assign(window.RM_I18N.es||{},{pqvE:"En video",pqvT:"¿Qué te trajo a Mariscal?",pqvD:"Les preguntamos a quienes estaban en la arena",pqBb:"Conozca Bombinhas",wyC1:"Canto Grande al atardecer",wyC2:"Península del Canto Grande entre los dos mares"});
+window.RM_I18N.en=Object.assign(window.RM_I18N.en||{},{pqvE:"On video",pqvT:"What brought you to Mariscal?",pqvD:"We asked people on the beach",pqBb:"Discover Bombinhas",wyC1:"Canto Grande at sunset",wyC2:"Canto Grande peninsula between the two seas"});</script>
+<script>/* Abertura "Entre dois mares": troca a cada 5 s, setas, pontos e arrasto. Para quando a seção sai da tela ou a aba fica escondida. */
+(function(){
+  var c=document.getElementById("wyCar"); if(!c) return;
+  var S=c.querySelectorAll(".wy-s"),D=c.querySelectorAll(".wy-dots i"),C=c.querySelectorAll(".wy-cap b"),i=0,t=null,vis=true,x0=null;
+  var calmo=function(){return matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.contains("a11y-calmo")};
+  function go(n){i=(n+S.length)%S.length;[S,D,C].forEach(function(L){for(var k=0;k<L.length;k++)L[k].classList.toggle("on",k===i)})}
+  function stop(){clearInterval(t);t=null}
+  function play(){stop();if(calmo()||!vis||document.hidden)return;t=setInterval(function(){go(i+1)},5000)}
+  c.querySelector(".wy-prev").addEventListener("click",function(){go(i-1);play()});
+  c.querySelector(".wy-next").addEventListener("click",function(){go(i+1);play()});
+  var box=c.querySelector(".wy-slides");
+  box.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")x0=e.clientX});
+  box.addEventListener("pointerup",function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play()}});
+  box.addEventListener("pointercancel",function(){x0=null});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;vis?play():stop()},{threshold:.25}).observe(c);
+  document.addEventListener("visibilitychange",function(){document.hidden?stop():play()});
+  play();
+})();</script>
 <script src="js/pagina.js?v=11"></script>
 <script src="js/videos.js?v=12"></script>
 <script>/* Cartão do vídeo da praia: abre o vídeo grande só no toque, com o título no idioma da página */

@@ -170,7 +170,7 @@
   #perguntas.faq{padding:3.6rem 0 4.5rem}
 }
 </style>
-<style>/* capa: o zoom que se percebe logo ao abrir (capaZoom) e a foto da península que anda com a rolagem seguem o bloco "Movimento das fotos" no fim de css/site.css; aqui só o ponto de onde a capa se aproxima e a moldura (clip, para o movimento não congelar) */.bb-hero picture img{transform-origin:50% 60%}.bb-hero picture{overflow:hidden}/* foto da península em Bombinhas em números, com moldura */.bb-numph{margin:0 0 clamp(2.6rem,5vw,3.6rem)}.bb-numph .bb-nph{display:block;overflow:hidden;overflow:clip;aspect-ratio:21/9}.bb-numph picture{display:block;height:100%}.bb-numph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}@media (max-width:700px){.bb-numph .bb-nph{aspect-ratio:4/5}.bb-numph img{object-position:50% 50%}}</style>
+<style>/* capa: o zoom que se percebe logo ao abrir (capaZoom) e a foto da península que anda com a rolagem seguem o bloco "Movimento das fotos" no fim de css/site.css; aqui só o ponto de onde a capa se aproxima e a moldura (clip, para o movimento não congelar) */.bb-hero picture img{transform-origin:50% 60%}.bb-hero picture{overflow:hidden}/* foto da península em Bombinhas em números, com moldura */.bb-numph{margin:0 0 clamp(2.6rem,5vw,3.6rem)}.bb-numph .bb-nph{display:block;overflow:hidden;overflow:clip;aspect-ratio:21/9}.bb-numph picture{display:block;height:100%}.bb-numph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}.bb-numph figcaption{position:relative;z-index:1;padding:.75rem .3rem .35rem;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}@media (max-width:700px){.bb-numph .bb-nph{aspect-ratio:4/5}.bb-numph figcaption{font-size:.54rem;letter-spacing:.2em}.bb-numph img{object-position:50% 50%}}</style>
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo */:where([id]){scroll-margin-top:84px}/* bloco que ainda vai subir 40px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:124px}</style>
 <style>/* celular: texto da abertura não fica embaixo dos botões do WhatsApp e da acessibilidade */@media (max-width:700px){.why-hero .why-sub{padding-right:72px}}</style>
 </head>
@@ -212,7 +212,7 @@
       <h2 data-i18n="bbNuH">Bombinhas em números.</h2>
       <p class="lead" data-i18n="bbNuL">Uma cidade pequena no mapa, com procura de cidade grande.</p>
     </div>
-    <figure class="bb-pf bb-numph rv"><span class="bb-nph"><picture><source media="(max-width:700px)" srcset="img/links-peninsula-m.jpg" width="1440" height="1560"><img src="img/abertura-peninsula.jpg?v=4" alt="Península de Bombinhas vista do alto ao fim da tarde, com a baía calma de um lado e o mar aberto do outro" loading="lazy" decoding="async" width="2560" height="1494"></picture></span></figure>
+    <figure class="bb-pf bb-numph rv"><span class="bb-nph"><picture><source media="(max-width:700px)" srcset="img/links-peninsula-m.jpg" width="1440" height="1560"><img src="img/abertura-peninsula.jpg?v=4" alt="Península de Canto Grande e Praia de Mariscal vistas do alto ao fim da tarde, com a baía calma de um lado e o mar aberto do outro" loading="lazy" decoding="async" width="2560" height="1494"></picture></span><figcaption data-i18n="bbNuF">Península de Canto Grande e Praia de Mariscal</figcaption></figure>
     <ul class="bb-num rv">
       <li><b>29.722</b><p data-i18n="bbN1">habitantes, pela estimativa do IBGE para 2026. Em 2010 eram 14.293.</p></li>
       <li><b>+75%</b><p data-i18n="bbN2">de crescimento da população entre os Censos de 2010 e 2022.</p></li>
@@ -445,7 +445,7 @@ bbM1:"Playas",bbM3:"Cómo llegar",bbM6:"Números",bbM7:"Mercado",bbM8:"Naturalez
 bbE:"Bombinhas · Santa Catarina",bbH1:"Bombinhas, capital del buceo ecológico.",
 bbS:"La ciudad más pequeña de Santa Catarina en superficie tiene parques de mata atlántica, una reserva marina enfrente y cinco playas con Bandera Azul.",
 bbL:"Bombinhas crece rápido y protege lo que tiene. La población casi se duplicó en doce años, los visitantes llegan de Brasil y de Argentina, y quien entra en auto paga una tasa que vuelve a las playas, los parques y el mar. Los números de abajo son públicos, para quien estudia la ciudad antes de invertir.",
-bbNuE:"Números",bbNuH:"Bombinhas en números.",bbNuL:"Una ciudad pequeña en el mapa, con demanda de ciudad grande.",
+bbNuE:"Números",bbNuH:"Bombinhas en números.",bbNuL:"Una ciudad pequeña en el mapa, con demanda de ciudad grande.",bbNuF:"Península de Canto Grande y Playa de Mariscal",
 bbN1:"habitantes, según la estimación del IBGE para 2026. En 2010 eran 14.293.",
 bbN2:"de crecimiento de la población entre los Censos de 2010 y 2022.",
 bbN3:"de superficie, el municipio más pequeño de Santa Catarina. Son 10,3 km² de área urbanizada.",
@@ -502,7 +502,7 @@ bbM1:"Beaches",bbM3:"Getting here",bbM6:"Figures",bbM7:"Market",bbM8:"Nature",
 bbE:"Bombinhas · Santa Catarina",bbH1:"Bombinhas, capital of ecological diving.",
 bbS:"The smallest town in Santa Catarina by area has Atlantic forest parks, a marine reserve offshore and five Blue Flag beaches.",
 bbL:"Bombinhas is growing fast and protecting what it has. The population nearly doubled in twelve years, visitors come from Brazil and Argentina, and anyone driving in pays a fee that goes back into the beaches, the parks and the sea. The figures below are public, for anyone studying the town before investing.",
-bbNuE:"Figures",bbNuH:"Bombinhas in figures.",bbNuL:"A small town on the map, with the demand of a big one.",
+bbNuE:"Figures",bbNuH:"Bombinhas in figures.",bbNuL:"A small town on the map, with the demand of a big one.",bbNuF:"Canto Grande peninsula and Mariscal Beach",
 bbN1:"residents, according to the IBGE estimate for 2026. In 2010 there were 14,293.",
 bbN2:"population growth between the 2010 and 2022 Censuses.",
 bbN3:"in area, the smallest municipality in Santa Catarina, with 10.3 km² urbanised.",
