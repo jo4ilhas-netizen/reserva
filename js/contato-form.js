@@ -30,16 +30,16 @@ const T={
     assunto:n=>`Interesse no ${EMP}, ${n}`
   },
   es:{
-    eyebrow:"Contacto", titulo:"Cuéntenos qué busca.", apoio:"Le respondemos por el canal que prefiera. Si ya tiene corredor, seguimos con él.", menu:"Contacto",
-    nome:"Su nombre", faixa:"Cuánto piensa invertir", tipo:"El inmueble es para", canal:"Cómo prefiere el contacto",
+    eyebrow:"Contacto", titulo:"Cuéntanos qué buscas.", apoio:"Te respondemos por el canal que prefieras. Si ya tienes corredor, seguimos con él.", menu:"Contacto",
+    nome:"Tu nombre", faixa:"Cuánto piensas invertir", tipo:"El inmueble es para", canal:"Cómo prefieres el contacto",
     F:["Hasta R$ 1,5 millones","R$ 1,5 a 2,5 millones","R$ 2,5 a 4 millones","Más de R$ 4 millones"],
     P:["Vivir","Veraneo","Renta con alquiler","Reventa"],
     C:["WhatsApp","Llamada","Correo"],
     enviar:"Enviar", enviarWa:"Enviar por WhatsApp", enviarMail:"Enviar por correo",
-    priv:"Sus datos no quedan guardados en el sitio. Solo van en el mensaje que usted envía.", privLink:"Política de privacidad",
+    priv:"Tus datos no quedan guardados en el sitio. Solo van en el mensaje que envías.", privLink:"Política de privacidad",
     reg:r=>`Incorporación registrada bajo el ${r}.`,
-    eNome:"Escriba su nombre.", eFaixa:"Elija un rango de inversión.", eTipo:"Elija para qué es el inmueble.", eCanal:"Elija cómo prefiere el contacto.",
-    okWa:"Abrimos WhatsApp con su mensaje. Solo tiene que enviarlo.", okMail:"Abrimos su correo con el mensaje listo. Solo tiene que enviarlo.",
+    eNome:"Escribe tu nombre.", eFaixa:"Elige un rango de inversión.", eTipo:"Elige para qué es el inmueble.", eCanal:"Elige cómo prefieres el contacto.",
+    okWa:"Abrimos WhatsApp con tu mensaje. Solo tienes que enviarlo.", okMail:"Abrimos tu correo con el mensaje listo. Solo tienes que enviarlo.",
     mF:["hasta R$ 1,5 millones","entre R$ 1,5 y 2,5 millones","entre R$ 2,5 y 4 millones","más de R$ 4 millones"],
     mP:["para vivir","para veranear","para tener renta con alquiler","para revender"],
     mC:["Prefiero seguir por WhatsApp.","Prefiero que me llamen.","Prefiero contacto por correo electrónico."],
@@ -100,6 +100,8 @@ function botao(){ const t=T[L()], c=val("canal"); btn.textContent=c===2?t.enviar
 function aplicar(){
   const t=T[L()];
   sec.querySelectorAll("[data-ct]").forEach(el=>{ const k=el.dataset.ct, v=t[k]; if(k==="reg") el.textContent=t.reg(REG); else if(typeof v==="string") el.textContent=v; });
+  /* política de privacidade no idioma da página */
+  const pl=form.querySelector('a[data-ct="privLink"]'); if(pl) pl.setAttribute("href",L()==="pt"?"politica-de-privacidade.html":"politica-de-privacidade-"+L()+".html");
   sec.querySelectorAll("[data-ctx]").forEach(el=>{ const arr=t[Object.keys(KEY).find(k=>KEY[k]===el.dataset.ctx)]; el.textContent=arr[+el.dataset.i]; });
   document.querySelectorAll('nav.menu a[href="#contato"]').forEach(a=>a.textContent=t.menu);
   form.querySelectorAll(".ct-err").forEach(p=>{ if(p.dataset.k) p.textContent=t[p.dataset.k]; });

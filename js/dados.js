@@ -204,7 +204,7 @@ window.VIDEOS = {
     { t: "Cobertura 304", d: "Unidade disponível", file: "video/apt-304.mp4", poster: "img/video/c-c304.jpg", vertical: true },
     { t: "Tipo 203", d: "Unidade disponível", file: "video/tipo-203.mp4", vertical: true, poster: "img/video/c-t203.jpg" },
     { t: "Salão de jogos", d: "Mesa de sinuca, cozinha e mobiliário da 4 Elementos", file: "video/salao-jogos.mp4", poster: "img/video/n-salao-jogos.jpg" },
-    { t: "Espaço gourmet", d: "Cozinha completa no térreo", file: "video/salao-gourmet.mp4", poster: "img/video/n-salao-gourmet.jpg", vertical: true },
+    { t: "Espaço gourmet", d: "Cozinha completa no térreo", file: "video/salao-gourmet.mp4", poster: "img/video/n-salao-gourmet.jpg", vertical: true, sound: false },
     { t: "Garden 102", d: "Apresentado por Alfredo, corretor da VRM", file: "video/garden-102.mp4", poster: "img/video/n-garden-102.jpg", vertical: true, tag: "Parceiro" },
     { t: "O que te trouxe a Mariscal?", d: "Perguntamos para quem estava na areia", file: "video/praia-entrevista.mp4", poster: "img/video/n-praia-entrevista.jpg", vertical: true },
     { t: "Praia de Mariscal vista de drone", d: "150 m da porta até a areia", file: "video/mariscal-drone.mp4", vertical: true, poster: "img/video/v-drone.jpg" },

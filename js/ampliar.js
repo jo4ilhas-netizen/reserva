@@ -41,7 +41,10 @@ window.rmVoltar=window.rmVoltar||(function(){
   '@media (max-width:700px){.amp-lb .pv,.amp-lb .nx{top:auto;bottom:3vh;transform:none}}';
   document.head.appendChild(st);
   var lb=document.createElement('div');lb.className='amp-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
-  lb.innerHTML='<img alt=""><p></p><button class="x" aria-label="Fechar">&#10005;</button><button class="pv" aria-label="Anterior">&#8249;</button><button class="nx" aria-label="Próxima">&#8250;</button>';
+  /* rótulos dos botões no idioma da página (<html lang>; as cópias -es/-en já vêm com lang="es"/"en") */
+  var lg=(document.documentElement.lang||'pt').slice(0,2).toLowerCase();
+  var R={pt:['Fechar','Anterior','Próxima'],es:['Cerrar','Anterior','Siguiente'],en:['Close','Previous','Next']}[lg==='es'||lg==='en'?lg:'pt'];
+  lb.innerHTML='<img alt=""><p></p><button class="x" aria-label="'+R[0]+'">&#10005;</button><button class="pv" aria-label="'+R[1]+'">&#8249;</button><button class="nx" aria-label="'+R[2]+'">&#8250;</button>';
   document.body.appendChild(lb);
   var im=lb.querySelector('img'),cap=lb.querySelector('p'),i=0,volta=null;
   function legenda(img){

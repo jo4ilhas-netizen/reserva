@@ -149,8 +149,9 @@ window.rmVoltar=window.rmVoltar||(function(){
     bar.addEventListener("keydown",e=>{ const d={ArrowLeft:-5,ArrowRight:5}[e.key]; if(d&&ve.duration){ e.preventDefault(); ve.currentTime=Math.min(ve.duration,Math.max(0,ve.currentTime+d)); anda(); } });
     pinta(); pp.focus({preventScroll:true});
   }
-  /* Fecha e volta para onde a pessoa estava. O botão Voltar do celular também fecha (window.rmVoltar). */
-  function close(){ const m=document.getElementById("vModal"); if(!m||!m.classList.contains("open")) return; m.classList.remove("open"); m.innerHTML=""; if(sair){ const s=sair; sair=null; s(); } }
+  /* Fecha e volta para onde a pessoa estava. O botão Voltar do celular também fecha (window.rmVoltar).
+     Avisa com o evento rm-video-fechou (X, Voltar, Esc, fundo ou WhatsApp): os balões (js/vbubble.js) voltam a tocar a prévia. */
+  function close(){ const m=document.getElementById("vModal"); if(!m||!m.classList.contains("open")) return; m.classList.remove("open"); m.innerHTML=""; if(sair){ const s=sair; sair=null; s(); } dispatchEvent(new Event("rm-video-fechou")); }
   window.openVideo=open;
   /* As capas dos vídeos e as fotos marcadas com data-hsrc esperam o topo da página carregar.
      Com vídeo de abertura (classe hv), esperam ele terminar (ou a rolagem, ou 15 s). */

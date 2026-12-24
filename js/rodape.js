@@ -26,6 +26,12 @@
       dir:"All rights reserved."}
   };
   const home = /index\.html$|\/$/.test(location.pathname) ? "" : "index.html";
+  /* política de privacidade no idioma da página (politica-de-privacidade-es.html, -en.html) */
+  const POL = () => L()==="pt" ? "politica-de-privacidade.html" : "politica-de-privacidade-"+L()+".html";
+  /* links para a política montados por outros scripts (aviso de cookies do medicao.js, formulários) também seguem o idioma.
+     Link com hreflang (ex.: "versão original em português" na própria política) fica como está. */
+  const polFix = e => { const a=e.target.closest&&e.target.closest("a[href]"); if(!a||a.hasAttribute("hreflang")) return; const h=a.getAttribute("href"), m=/^(\/?)politica-de-privacidade(?:-(?:es|en))?\.html(#.*)?$/.exec(h||""); if(m){ const n=m[1]+POL()+(m[2]||""); if(n!==h) a.setAttribute("href",n); } };
+  ["mouseover","focusin","touchstart","click"].forEach(ev=>document.addEventListener(ev,polFix,{capture:true,passive:true}));
   /* "Acessibilidade" no Atendimento: abre o painel de js/acessibilidade.js (no celular a aba lateral sai da tela).
      Só aparece nas páginas que carregam o acessibilidade.js. */
   const A11Y = {pt:"Acessibilidade",es:"Accesibilidad",en:"Accessibility"};
@@ -45,7 +51,7 @@
     <div class="wrap ft-legal">
       <p>${t.empresa} · ${t.cnpj} 40.059.576/0001-49</p>
       <p class="ft-aviso">${t.aviso}</p>
-      <p class="ft-copy">© ${new Date().getFullYear()} ${t.empresa}. ${t.dir} · <a href="politica-de-privacidade.html">${{pt:"Política de privacidade",es:"Política de privacidad",en:"Privacy policy"}[L()]}</a> · <a href="#" onclick="try{localStorage.removeItem('rm-consent2')}catch(e){};location.reload();return false">${{pt:"Preferências de cookies",es:"Preferencias de cookies",en:"Cookie settings"}[L()]}</a></p>
+      <p class="ft-copy">© ${new Date().getFullYear()} ${t.empresa}. ${t.dir} · <a href="${POL()}">${{pt:"Política de privacidade",es:"Política de privacidad",en:"Privacy policy"}[L()]}</a> · <a href="#" onclick="try{localStorage.removeItem('rm-consent2')}catch(e){};location.reload();return false">${{pt:"Preferências de cookies",es:"Preferencias de cookies",en:"Cookie settings"}[L()]}</a></p>
     </div>`;
   }
   render();

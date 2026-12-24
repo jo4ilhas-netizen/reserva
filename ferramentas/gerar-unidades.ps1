@@ -533,6 +533,9 @@ function Page($u) {
   $css += $nl + '<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>'
   # agendar a visita vem primeiro; valor e condições ficam como segundo botão, em linha. Unidade vendida segue sem o pedido de valor (o css/unidade.css esconde o .btn-copper, que agora é a visita)
   $css += $nl + '<style>.u-vendida .u-acoes .u-visita{display:inline-flex}.u-vendida .u-valor{display:none}</style>'
+  # no celular a foto da capa fica em 4/3 (as fotos são paisagem, o corte fica menor) e o título sobe para a primeira tela,
+  # acima do botão do WhatsApp (58 px + margem), que assim aparece desde o início sem cobrir o H1 (conferido de 360x780 a 412x915)
+  $css += $nl + '<style>@media (max-width:899px){.u-foto img{aspect-ratio:4/3}.u-abre .wrap{gap:2rem}}</style>'
   # na 302 do Reserva Mariscal, que é o decorado, o convite é para conhecer a própria cobertura
   $visitaTxt = if ($u.emp -eq 'mariscal' -and $u.un -eq '302') { $UI.visita302 } else { $UI.visita }
   $pgEmp = Pg $B.page
@@ -745,7 +748,7 @@ $lugarBloco
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=19" defer></script>
+<script src="js/rodape.js?v=20" defer></script>
 
 <button class="wa-fab" data-wa="$(A (T $UI.waInfo))"><span>$(T $UI.fale)</span><i>$WA_SVG</i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -767,12 +770,12 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=53"></script>
-<script src="js/videos.js?v=12"></script>
+<script src="js/dados.js?v=54"></script>
+<script src="js/videos.js?v=13"></script>
 <script src="js/unidade.js?v=5"></script>
-<script src="js/menu.js?v=23"></script>
+<script src="js/menu.js?v=24"></script>
 <script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=33"></script>
+<script src="js/i18n-emp.js?v=36"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

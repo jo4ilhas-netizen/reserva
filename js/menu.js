@@ -25,7 +25,8 @@ window.rmVoltar=window.rmVoltar||(function(){
   };
 })();
 (function(){
-  const home = /^(index\.html)?$/.test(location.pathname.split("/").pop());
+  /* página inicial nos três idiomas: / ou index.html (pt), es.html e en.html */
+  const home = /^((index|es|en)\.html)?$/.test(location.pathname.split("/").pop());
   const L=()=>({es:"es",en:"en"}[(document.documentElement.lang||"pt").slice(0,2)]||"pt");
   const HOME=[
     ["#empreendimentos",{pt:"Empreendimentos",es:"Proyectos",en:"Residences"}],
@@ -102,22 +103,26 @@ window.rmVoltar=window.rmVoltar||(function(){
      ("Disponível", "Vendido" e a nota "Disponibilidade de ...") e a nota do painel ("Valores e condições ..."), que ficam na altura dos botões no computador.
      Também os títulos e números em <b> e <strong> (títulos das fotos do ensaio, pilares, "75 a 151", "R$ 16.554" do m² de referência, "Sob consulta")
      e o link "Escolher minha unidade" dos cartões da página inicial: no computador o balão aberto cortava a primeira letra deles. */
-  const SEL="main :is(h1,h2,h3,label,button,.btn,input,select,textarea,#panel dt,#panel dd,#panel p,.legend span,.legend+.note,b,strong,.emp-go span)";
+  /* Também as perguntas do FAQ (summary) e os links (a), no conteúdo e no rodapé (footer), que ficava de fora (24/12). */
+  const SEL=":is(main,footer) :is(h1,h2,h3,label,button,.btn,input,select,textarea,#panel dt,#panel dd,#panel p,.legend span,.legend+.note,b,strong,.emp-go span,summary,a[href])";
   const html=document.documentElement, rg=document.createRange(); let pend=0, itens=[], lido=0;
   const lista=()=>{ const t=Date.now(); if(t-lido>1000){ lido=t; itens=[...document.querySelectorAll(SEL)].filter(e=>!e.closest(".wa-fab,.vdock,.modal,#lb,[aria-hidden=true]")); } return itens; };
   const caixa=f=>{ const cs=getComputedStyle(f), w=f.offsetWidth, h=f.offsetHeight; if(!w||cs.position!=="fixed") return null;
     const b=parseFloat(cs.bottom), r=parseFloat(cs.right), l=parseFloat(cs.left), top=innerHeight-(isNaN(b)?0:b)-h, left=cs.right!=="auto"&&!isNaN(r)?innerWidth-r-w:(isNaN(l)?0:l);
     return {top:top-8,bottom:top+h+8,left:left-8,right:left+w+8, c0:{top,bottom:top+h,left,right:left+w}}; };
-  const linhas=el=>{ const out=[], tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  const linhas=(el,sem)=>{ const out=[], tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
     while(tw.nextNode()){ if(!tw.currentNode.nodeValue.trim()) continue; rg.selectNodeContents(tw.currentNode); for(const r of rg.getClientRects()) if(r.width&&r.height) out.push(r); }
-    el.querySelectorAll("img").forEach(i=>out.push(i.getBoundingClientRect())); return out; };
+    if(!sem) el.querySelectorAll("img").forEach(i=>out.push(i.getBoundingClientRect())); return out; };
   const bate=(c,r)=>r.bottom>c.top&&r.top<c.bottom&&r.right>c.left&&r.left<c.right;
   const texto=/^(H1|H2|H3|LABEL|DT|DD|SPAN|P|B|STRONG)$/;
+  /* link grande (cartão com foto inteira dentro do <a>) conta só onde há letra: pela caixa, o botão sumia em cima de cada foto */
   const cobre=(c,e)=>{ const b=e.getBoundingClientRect(); if(!b.width||!b.height||!bate(c,b)) return false;
+    if(e.tagName==="A"&&b.height>90) return linhas(e,1).some(r=>bate(c,r));
     return texto.test(e.tagName)?linhas(e).some(r=>bate(c,r)):bate(c.c0,b); };
   /* Os balões de vídeo esmaecem só por cima de um controle que se toca (botão, campo). Por cima de título e texto
      eles ficavam sumindo e voltando a cada rolagem, e no celular quase nunca apareciam (23/12). */
-  const ctrl=e=>/^(BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.tagName)||e.classList.contains("btn");
+  /* contam como controle também a pergunta do FAQ (summary) e os links (a), inclusive os do rodapé (24/12) */
+  const ctrl=e=>/^(BUTTON|INPUT|SELECT|TEXTAREA|SUMMARY|A)$/.test(e.tagName)||e.classList.contains("btn");
   const ver=()=>{ pend=0; const L=lista();
     [[".wa-fab","rm-cobre-wa",L],[".vdock","rm-cobre-vd",L.filter(ctrl)]].forEach(([s,k,LL])=>{ const f=document.querySelector(s), c=f&&caixa(f);
       html.classList.toggle(k,!!c&&LL.some(e=>cobre(c,e))); }); };
