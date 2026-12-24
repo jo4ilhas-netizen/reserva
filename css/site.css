@@ -1158,3 +1158,11 @@ html.a11y-contraste .mnav-a11y{color:#34312D}
 /* item do rodapé: igual aos links do Atendimento */
 .ft nav .ft-a11y{display:block;width:100%;min-height:44px;margin:-.7rem 0;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit;line-height:1.3;color:var(--ink)}
 .ft nav .ft-a11y:hover{color:#A35C2A}
+/* links de texto para a página de cada unidade (espelho e guia) */
+.un-links{display:flex;flex-wrap:wrap;gap:.4rem 1.15rem;align-items:baseline;margin-top:1.1rem;font-size:.84rem;line-height:1.5}
+.un-links .un-l-t{flex-basis:100%;font-size:.68rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.un-links a{color:var(--navy);text-decoration:none;border-bottom:1px solid var(--copper-soft);padding-bottom:1px;transition:color .2s,border-color .2s}
+.un-links a:hover,.un-links a:focus-visible{color:var(--copper);border-color:var(--copper)}
+.un-links a.un-l-g{flex-basis:100%;margin-top:.3rem;color:var(--copper);border-bottom:0;padding-bottom:0}
+.un-links a.un-l-g span{border-bottom:1px solid var(--copper);padding-bottom:1px}
+.un-links a[hidden]{display:none}

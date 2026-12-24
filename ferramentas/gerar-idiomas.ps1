@@ -70,6 +70,8 @@ foreach ($b in $pages) {
       $nm = [regex]::Match($m.Value, "href=`"($names)\.html").Groups[1].Value
       'href="' + (FileOf $nm $l) + $m.Groups[1].Value + '"'
     })
+    $h = [regex]::Replace($h, "href=`"((?:apartamento|cobertura|flat|garden)-\d+-reserva-(?:mariscal|araucaria))\.html`"", { param($m) "href=`"" + $m.Groups[1].Value + "-$l.html`"" })
+    $h = [regex]::Replace($h, "<a class=`"un-l-g`" href=`"comprar-apartamento-canto-grande\.html`">.*?</a>", "")
     $h = $h.Replace('href="/"', 'href="' + (FileOf 'index' $l) + '"')
     $dest = Join-Path $root (FileOf $b $l)
     $old = if (Test-Path $dest) { [IO.File]::ReadAllText($dest, $enc) } else { '' }

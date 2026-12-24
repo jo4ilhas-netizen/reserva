@@ -77,6 +77,7 @@ const D = {
   "Espelho de disponibilidade":["Mapa de disponibilidad","Availability chart"],"Escolha a sua unidade.":["Elige tu unidad.","Choose your unit."],"Espelho":["Mapa","Chart"],"Lista":["Lista","List"],
   "Todas":["Todas","All"],"Só disponíveis":["Solo disponibles","Available only"],"Unid.":["Unid.","Unit"],"Tipo":["Tipo","Type"],"Privativa":["Privada","Private"],"Vagas":["Cocheras","Parking"],"Status":["Estado","Status"],"Total":["Total","Total"],
   "Disponível":["Disponible","Available"],"Decorado à venda":["Decorado a la venta","Decorated, for sale"],"Decorado · à venda":["Decorado · a la venta","Decorated · for sale"],"Vendido":["Vendido","Sold"],"Reservado":["Reservado","Reserved"],
+  "Página de cada unidade":["Página de cada unidad","Page for each unit"],"Como comprar na Praia de Mariscal":["Cómo comprar en la Playa de Mariscal","How to buy at Mariscal Beach"],"Como comprar no Canto Grande":["Cómo comprar en Canto Grande","How to buy in Canto Grande"],
   "Disponibilidade de dezembro/2026. Sujeita a alteração sem aviso.":["Disponibilidad de diciembre/2026. Sujeta a cambios sin aviso.","Availability as of December 2026. Subject to change without notice."],
   "Toque em uma unidade para ver os detalhes.":["Toca una unidad para ver los detalles.","Tap a unit to see the details."],
   "Ver a página completa da unidade":["Ver la página completa de la unidad","See the full unit page"],

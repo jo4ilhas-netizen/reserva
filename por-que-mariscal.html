@@ -29,7 +29,7 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=138">
+<link rel="stylesheet" href="css/site.css?v=139">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <style>
 /* Vídeo da praia (só nesta página): o cartão vertical da home, centralizado */
@@ -301,6 +301,7 @@ html.a11y-calmo .wy-s img{animation:none!important;transform:none!important}
       <p class="lead" data-i18n="cpUL">Valores e condições vão na tabela do mês, direto pelo WhatsApp.</p>
     </div>
     <div class="ulist rv" id="unitList"></div>
+    <nav class="un-links" aria-label="Páginas das unidades" style="margin-top:1.4rem"><span class="un-l-t">Página de cada unidade</span><a href="cobertura-302-reserva-mariscal.html" data-un="302"><span>Cobertura</span> 302</a><a href="cobertura-304-reserva-mariscal.html" data-un="304"><span>Cobertura</span> 304</a><a href="apartamento-203-reserva-mariscal.html" data-un="203"><span>Apartamento</span> 203</a><a href="garden-102-reserva-mariscal.html" data-un="102"><span>Garden</span> 102</a></nav>
     <a class="emp-go" href="mariscal.html#espelho" style="margin-top:1.8rem" data-i18n-html="cpUG">Ver plantas e fotos no espelho de vendas<i aria-hidden="true"></i></a>
   </div>
 </section>
@@ -385,6 +386,7 @@ document.querySelectorAll(".pq-vid .vcard").forEach(b=>b.addEventListener("click
 /* Unidades disponíveis do Reserva Mariscal, lidas do espelho de vendas (js/dados.js). Sem valores. */
 (function(){
   var E=(window.EMPREENDIMENTOS||{}).mariscal, box=document.getElementById("unitList"); if(!E||!box) return;
+  [].forEach.call(document.querySelectorAll(".un-links a[data-un]"),function(a){var x=(E.unidades||[]).filter(function(u){return String(u.un)===a.getAttribute("data-un");})[0]; if(x&&x.status==="vendido") a.hidden=true;});
   var l=(document.documentElement.lang||"pt").slice(0,2); if(l!=="es"&&l!=="en") l="pt";
   var T={pt:{dec:" · decorada",su:" suítes",bt:"Receber a tabela",wa:function(u){return "a tabela da unidade "+u+" do Reserva Mariscal";},loc:"pt-BR",tipo:{}},
          es:{dec:" · decorado",su:" suites",bt:"Recibir la tabla",wa:function(u){return "la tabla de la unidad "+u+" de Reserva Mariscal";},loc:"es",tipo:{"Cobertura duplex":"Penthouse dúplex","Duplex":"Dúplex"}},
@@ -402,7 +404,7 @@ document.querySelectorAll(".pq-vid .vcard").forEach(b=>b.addEventListener("click
 <script src="js/menu.js?v=22"></script>
 <script src="js/ampliar.js?v=4" data-sel=".aerial figure img, .prov figure img, .laz figure img"></script>
 <script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=32"></script>
+<script src="js/i18n-emp.js?v=33"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

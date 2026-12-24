@@ -72,6 +72,7 @@ $("#difs").innerHTML = (E.diferenciais||[]).map(d=>`<li>${d}</li>`).join("");
 
 /* espelho */
 const U = E.unidades;
+document.querySelectorAll(".un-links a[data-un]").forEach(a=>{const x=U.find(u=>String(u.un)===a.dataset.un); if(x&&x.status==="vendido") a.hidden=true;});
 const livres = U.filter(u=>u.status!=="vendido").length;
 $("#counter").innerHTML = `<b>${livres}</b> de ${U.length} unidades disponíveis`;
 const tipos = [...new Set(U.map(u=>u.tipo))];
