@@ -226,6 +226,7 @@ html.js .rv.in{opacity:1;transform:none}
 .sl-bt a{flex:1;display:inline-flex;justify-content:center;align-items:center;gap:.45rem;font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;padding:.85rem .6rem;border-radius:999px;border:1px solid rgba(163,92,44,.45);color:var(--navy);transition:background .3s}
 .sl-bt a:hover{background:var(--s2)}
 .sl-bt a .arr{font-size:.8rem}
+@media (max-width:760px){.sl .sl-bt{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}.sl.cur .sl-bt{opacity:1;visibility:visible}}
 .gal-ft{display:flex;align-items:center;justify-content:space-between;margin-top:1.2rem}
 .gal-n{font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
 .gal-nx{position:relative;font:500 .6rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--navy);background:none;border:0;border-bottom:1px solid rgba(163,92,44,.45);padding:.5rem 0;cursor:pointer}
@@ -717,7 +718,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   <div class="lb-in">
     <div class="lb-top"><span class="lb-n" id="lbN"></span><button class="lb-x" type="button" aria-label="Fechar">×</button></div>
     <div class="lb-fig"><img id="lbI" src="/img/logo-rm-simbolo.png" alt=""></div>
-    <div class="lb-ft"><p class="lb-cap" id="lbC"></p><div class="lb-bt"><a id="lbA" href="#" target="_blank" rel="noopener">Em alta <span class="arr">→</span></a><button type="button" class="nx" id="lbNx">Próxima <span class="arr">→</span></button></div></div>
+    <div class="lb-ft"><p class="lb-cap" id="lbC"></p><div class="lb-bt"><a id="lbA" href="#" target="_blank" rel="noopener">Ver em alta no Drive <span class="arr">→</span></a><button type="button" class="nx" id="lbNx">Próxima <span class="arr">→</span></button></div></div>
   </div>
 </dialog>
 
@@ -793,7 +794,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 
   /* ---------- visualizador em tela cheia ---------- */
   var lb=$("lb"),lst=[],li=0;
-  function lbShow(){var it=lst[li];$("lbI").src=it.src;$("lbI").alt=it.alt||"";$("lbC").innerHTML=it.cap;$("lbN").textContent=(li+1<10?"0":"")+(li+1)+" / "+(lst.length<10?"0":"")+lst.length;$("lbA").href=it.hi||it.src;$("lbA").innerHTML=(it.lbl||"Em alta")+" <span class='arr'>→</span>";$("lbNx").hidden=lst.length<2}
+  function lbShow(){var it=lst[li];$("lbI").src=it.src;$("lbI").alt=it.alt||"";$("lbC").innerHTML=it.cap;$("lbN").textContent=(li+1<10?"0":"")+(li+1)+" / "+(lst.length<10?"0":"")+lst.length;$("lbA").href=it.hi||it.src;$("lbA").innerHTML=(it.lbl||"Ver em alta no Drive")+" <span class='arr'>→</span>";$("lbNx").hidden=lst.length<2}
   function lbOpen(l,i){lst=l;li=i;lbShow();if(lb.showModal)lb.showModal();else lb.setAttribute("open","")}
   function lbNext(s){li=(li+(s||1)+lst.length)%lst.length;lbShow()}
   $("lbNx").addEventListener("click",function(){lbNext(1)});
@@ -809,14 +810,14 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   var SITE={m:"Reserva Mariscal, a 150 metros da Praia de Mariscal, em Bombinhas. https://reservamariscal.com.br/mariscal",a:"Reserva Araucária, no Canto Grande, em Bombinhas. Entrega prevista para o 2º semestre de 2028. https://reservamariscal.com.br/araucaria",l:"Bombinhas, SC. https://reservamariscal.com.br/bombinhas"};
   var gal=$("gal"),sls=[].slice.call(gal.querySelectorAll(".sl"));
   sls.forEach(function(s){
-    var g=s.getAttribute("data-g"),img=s.querySelector("img"),cap=s.querySelector("figcaption b").textContent,hi=DR[g]||img.getAttribute("src"),lbl=DR[g]?"Em alta":"Abrir foto";
-    s.querySelector(".sl-bt").innerHTML="<a href='"+hi+"' target='_blank' rel='noopener'>"+lbl+" <span class='arr'>→</span></a><a href='https://wa.me/?text="+encodeURIComponent(cap+". "+SITE[g])+"' target='_blank' rel='noopener'>Link no WhatsApp <span class='arr'>→</span></a>";
+    var g=s.getAttribute("data-g"),img=s.querySelector("img"),cap=s.querySelector("figcaption b").textContent,hi=DR[g]||img.getAttribute("src"),lbl=DR[g]?"Ver em alta no Drive":"Abrir a foto";
+    s.querySelector(".sl-bt").innerHTML="<a href='"+hi+"' target='_blank' rel='noopener'>"+lbl+" <span class='arr'>→</span></a><a href='https://wa.me/?text="+encodeURIComponent(cap+". "+SITE[g])+"' target='_blank' rel='noopener'>Enviar no WhatsApp <span class='arr'>→</span></a>";
     s._it={src:img.getAttribute("src"),alt:img.alt,cap:cap+(s.querySelector("figcaption i")?"<small>Perspectiva ilustrativa</small>":""),hi:hi,lbl:lbl};
     s.querySelector(".sl-ph").addEventListener("click",function(){var vis=sls.filter(function(x){return!x.hidden});lbOpen(vis.map(function(x){return x._it}),vis.indexOf(s))});
   });
   function vis(){return sls.filter(function(x){return!x.hidden})}
   function pos(){var v=vis();if(!v.length)return 0;var w=v[0].offsetWidth+16;return Math.min(v.length-1,Math.round(gal.scrollLeft/w))}
-  function cnt(){var v=vis(),i=pos()+1,n=v.length,f=function(x){return(x<10?"0":"")+x};$("galN").textContent=f(i)+" / "+f(n)}
+  function cnt(){var v=vis(),i=pos()+1,n=v.length,f=function(x){return(x<10?"0":"")+x};$("galN").textContent=f(i)+" / "+f(n);v.forEach(function(s,j){s.classList.toggle("cur",j===i-1)})}
   var ct;gal.addEventListener("scroll",function(){clearTimeout(ct);ct=setTimeout(cnt,60)},{passive:true});
   $("galNx").addEventListener("click",function(){var v=vis(),i=pos()+1;if(i>=v.length||gal.scrollLeft+gal.clientWidth>=gal.scrollWidth-4)i=0;gal.scrollTo({left:v[i].offsetLeft-v[0].offsetLeft,behavior:RM?"auto":"smooth"})});
   [].forEach.call(document.querySelectorAll(".gf button"),function(b,_,all){b.addEventListener("click",function(){var f=b.getAttribute("data-f");[].forEach.call(document.querySelectorAll(".gf button"),function(x){x.setAttribute("aria-pressed",x===b)});sls.forEach(function(s){s.hidden=f!=="all"&&s.getAttribute("data-g")!==f});gal.scrollLeft=0;cnt()})});
