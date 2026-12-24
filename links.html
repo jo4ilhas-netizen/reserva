@@ -468,6 +468,26 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .lb-bt a,.lb-bt button{padding:.85rem .9rem;letter-spacing:.16em}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* evolução da obra do Araucária (lê window.OBRA de /js/dados.js) */
+.obr{display:grid;grid-template-columns:1fr 13rem;margin-top:1rem;border-radius:6px;overflow:hidden;background:var(--bg);color:var(--tx);transition:box-shadow .5s var(--ease)}
+.obr:hover{box-shadow:0 18px 40px rgba(14,20,32,.1)}
+.obr .tx{padding:1.8rem 1.8rem 1.6rem;display:flex;flex-direction:column;justify-content:center}
+.obr small{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--ac)}
+.obr .pc{display:flex;align-items:baseline;gap:.8rem;margin-top:.5rem}
+.obr .pc b{font-family:var(--hd);font-weight:400;font-size:clamp(2.6rem,5vw,3.4rem);line-height:1}
+.obr .pc span{font-size:.85rem;color:rgba(79,82,67,.82)}
+.obr .br{position:relative;height:3px;border-radius:3px;background:rgba(79,82,67,.14);margin:1.1rem 0 .5rem}
+.obr .br i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ac)}
+.obr .bl{display:flex;justify-content:space-between;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(79,82,67,.7)}
+.obr em{font-style:normal;font-size:.9rem;line-height:1.55;color:rgba(79,82,67,.86);margin-top:1rem;max-width:34rem}
+.obr .go{margin-top:1.2rem;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;display:inline-flex;gap:.6rem;align-items:center}
+.obr .go .arr{color:var(--ac);transition:transform .4s var(--ease)}
+.obr:hover .go .arr{transform:translateX(5px)}
+.obr .th{position:relative;overflow:hidden;background:var(--s3)}
+.obr .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.obr .th span{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .9rem .8rem;background:linear-gradient(transparent,rgba(20,22,18,.72));color:#fff;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+.obr:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media (max-width:760px){.obr{grid-template-columns:1fr}.obr .th{aspect-ratio:4/3;order:-1}.obr .th img{object-position:50% 40%}.obr .tx{padding:1.4rem 1.3rem 1.3rem}}
 </style>
 </head>
 <body>
@@ -569,6 +589,10 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         <a class="tl" href="/video/araucaria-whatsapp.mp4" download="Reserva Araucaria.mp4" data-share="Reserva Araucária"><span class="th"><img src="/img/hero-araucaria-poster-m.jpg" alt="" width="1080" height="1350" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M10.4 9.4v5.2l4.3-2.6Z"/></svg></span></span><span class="tx"><small>Vídeo</small><b data-lbl>Vídeo para WhatsApp</b></span><span class="arr">→</span></a>
         <a class="tl" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Arauc%C3%A1ria%2C%20192%2C%20Canto%20Grande%2C%20Bombinhas%20-%20SC" target="_blank" rel="noopener"><span class="th"><img src="/img/praias/canto-grande.jpg" alt="" width="1600" height="1067" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg></span></span><span class="tx"><small>Av. Araucária, 192</small><b>Como chegar</b></span><span class="arr">→</span></a>
       </nav>
+      <a class="obr" id="obrA" href="/araucaria.html#evolucao" hidden>
+        <span class="tx"><small>Evolução da obra</small><span class="pc"><b id="obrP"></b><span id="obrM"></span></span><span class="br"><i id="obrB"></i></span><span class="bl"><span>Início em jul/2025</span><span id="obrC"></span></span><em id="obrD"></em><span class="go">Ver a obra mês a mês <span class="arr">→</span></span></span>
+        <span class="th"><img id="obrI" alt="" width="1080" height="1920" loading="lazy"><span id="obrV"></span></span>
+      </a>
       <p class="adr"><span><small>Endereço</small>Avenida Araucária, 192, Canto Grande, Bombinhas, SC <button type="button" class="cp" data-copy="Avenida Araucária, 192, Canto Grande, Bombinhas, SC">Copiar</button></span><span><small>Incorporação</small>R2-46.545 <button type="button" class="cp" data-copy="R2-46.545">Copiar</button></span></p>
     </div>
   </section>
@@ -580,6 +604,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     </div>
     <div class="gal" id="gal" tabindex="0" aria-label="Galeria de fotos, deslize para o lado">
       <figure class="sl" data-g="m"><button class="sl-ph" type="button"><img src="/img/mariscal-cond/13-predio-mar.jpg" alt="Prédio do Reserva Mariscal com o mar da Praia de Mariscal ao fundo" width="2000" height="1125" loading="lazy"></button><figcaption><small>Reserva Mariscal</small><b>O prédio e o mar de Mariscal</b></figcaption><div class="sl-bt"></div></figure>
+      <figure class="sl" data-g="m"><button class="sl-ph" type="button"><img src="/img/mariscal-cond/pino-mar.jpg" style="object-position:80% 50%" alt="Vista aérea do Reserva Mariscal marcado com o logo, a 150 metros da Praia de Mariscal, com o mar ao fundo" width="2976" height="1984" loading="lazy"></button><figcaption><small>Reserva Mariscal</small><b>A 150 metros da Praia de Mariscal</b></figcaption><div class="sl-bt"></div></figure>
       <figure class="sl" data-g="m"><button class="sl-ph" type="button"><img src="/img/mariscal-cond/09-piscina.jpg" alt="Piscina com parede de pedra e deck de madeira no Reserva Mariscal" width="2000" height="1333" loading="lazy"></button><figcaption><small>Reserva Mariscal</small><b>Piscina com parede de pedra e deck de madeira</b></figcaption><div class="sl-bt"></div></figure>
       <figure class="sl" data-g="m"><button class="sl-ph" type="button"><img src="/img/ensaio/02-jantar-terraco.jpg" alt="Living e jantar da cobertura 302 do Reserva Mariscal abertos para o terraço" width="2000" height="1333" loading="lazy"></button><figcaption><small>Reserva Mariscal</small><b>Cobertura 302, o jantar aberto para o terraço</b></figcaption><div class="sl-bt"></div></figure>
       <figure class="sl" data-g="m"><button class="sl-ph" type="button"><img src="/img/ensaio/04-terraco.jpg" alt="Terraço da cobertura 302 com mesa externa, hidromassagem e vista para a mata" width="2000" height="1333" loading="lazy"></button><figcaption><small>Reserva Mariscal</small><b>Terraço da cobertura 302 com hidromassagem</b></figcaption><div class="sl-bt"></div></figure>
@@ -593,7 +618,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       <figure class="sl" data-g="l"><button class="sl-ph" type="button"><img src="/img/praias/mariscal.jpg" alt="Praia do Mariscal vista do alto, com a faixa longa de areia, as ondas e os morros ao fundo" width="1200" height="1500" loading="lazy"></button><figcaption><small>Bombinhas</small><b>Praia de Mariscal vista do alto</b></figcaption><div class="sl-bt"></div></figure>
       <figure class="sl" data-g="l"><button class="sl-ph" type="button"><img src="/img/praias/canto-grande.jpg" alt="Canto Grande visto do morro, com a baía dos barcos de um lado e o mar aberto do outro" width="1600" height="1067" loading="lazy"></button><figcaption><small>Bombinhas</small><b>Canto Grande, a baía dos barcos e o mar aberto</b></figcaption><div class="sl-bt"></div></figure>
     </div>
-    <div class="gal-ft"><span class="gal-n" id="galN" aria-live="polite">01 / 13</span><button type="button" class="gal-nx" id="galNx">Próxima <span class="arr">→</span></button></div>
+    <div class="gal-ft"><span class="gal-n" id="galN" aria-live="polite">01 / 14</span><button type="button" class="gal-nx" id="galNx">Próxima <span class="arr">→</span></button></div>
   </section>
 
   <section id="textos" aria-labelledby="t-txt">
@@ -758,6 +783,22 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   [].forEach.call(els,function(el){io.observe(el)});
 })()</script>
 <script src="/js/corretor-mes.js"></script>
+<script src="/js/dados.js"></script>
+<script>(function(){
+  var O=window.OBRA, a=document.getElementById("obrA"); if(!O||!a) return;
+  var c=O.curva.filter(function(x){return x[0]===O.atual})[0]; if(!c) return;
+  var M={jan:"janeiro",fev:"fevereiro",mar:"março",abr:"abril",mai:"maio",jun:"junho",jul:"julho",ago:"agosto",set:"setembro",out:"outubro",nov:"novembro",dez:"dezembro"};
+  var p=O.atual.split("/"), v=Math.round(c[1]);
+  document.getElementById("obrP").textContent=v+"%";
+  document.getElementById("obrM").textContent="concluído em "+M[p[0]]+" de 20"+p[1];
+  document.getElementById("obrB").style.width=v+"%";
+  document.getElementById("obrC").textContent="Chaves em "+O.chaves;
+  document.getElementById("obrD").textContent=O.destaque||"";
+  var L=((window.VIDEOS||{}).obra||[]).filter(function(x){return /·/.test(x.t)}), u=L[L.length-1];
+  if(u){ document.getElementById("obrI").src="/"+u.poster; document.getElementById("obrV").textContent="Última concretagem, "+u.t.replace(" · ",", "); }
+  else a.querySelector(".th").remove();
+  a.hidden=false;
+})();</script>
 <script>(function(){
   var $=function(i){return document.getElementById(i)};
   var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -828,12 +869,12 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   $("cMes").textContent=C.mes;if(C.variacao)$("cVar").textContent=C.variacao;else{$("cVarP").remove();$("cub").style.gridTemplateColumns="1fr 1fr"}$("cAt").textContent=C.atualizada;$("cProx").textContent="Próxima em "+C.proxima;$("cub").hidden=false;
   [].forEach.call(document.querySelectorAll(".tMes"),function(b){b.textContent="Tabela de "+C.mesCurto});
   var P={
-    mariscal:{nome:"Reserva Mariscal",logo:"/img/logo-rm-simbolo.png",ce:{"203":"https://drive.google.com/file/d/19xhflcXl_PgAQ121W7lYjQizfxRzR-m_/view"},
+    mariscal:{nome:"Reserva Mariscal",slug:"reserva-mariscal",site:"/mariscal.html#espelho",logo:"/img/logo-rm-simbolo.png",ce:{"203":"https://drive.google.com/file/d/19xhflcXl_PgAQ121W7lYjQizfxRzR-m_/view"},
       tab:"https://drive.google.com/file/d/1djjOVfCUfvSmbClYKSiKhiQajZ3pENbQ/view",
-      un:C.mariscal.map(function(u){return{n:u[0],t:u[1]+" · "+u[3].replace(/ Decorado$/,""),a:u[2],s:u[4],su:u[1]}})},
-    araucaria:{nome:"Reserva Araucária",logo:"/img/logos/araucaria-simbolo-cobre.png",ara:1,ce:{"301":"https://drive.google.com/file/d/16395MJIMDw1-29-c4WOnCJ1r6uc27g44/view"},
+      un:C.mariscal.map(function(u){return{n:u[0],t:u[1]+" · "+u[3].replace(/ Decorado$/,""),a:u[2],s:u[4],su:u[1],pg:/Duplex/.test(u[3])?"cobertura":/Garden/.test(u[3])?"garden":"apartamento"}})},
+    araucaria:{nome:"Reserva Araucária",slug:"reserva-araucaria",site:"/araucaria.html#espelho",logo:"/img/logos/araucaria-simbolo-cobre.png",ara:1,ce:{"301":"https://drive.google.com/file/d/16395MJIMDw1-29-c4WOnCJ1r6uc27g44/view"},
       tab:"https://drive.google.com/file/d/1gbnuY4CfRJB6JFLbzMv8Nq6BqnkHK7I1/view",pdf:"https://drive.google.com/file/d/1VsFuFdlFo7gZEw78lGGH6e8hyQrq6fgR/view",
-      un:C.araucaria.map(function(u){return{n:u[0],g:u[1],t:["1 dormitório · flat","2 suítes","Cobertura"][u[1]],a:u[2],s:u[3]}})}
+      un:C.araucaria.map(function(u){return{n:u[0],g:u[1],t:["1 dormitório · flat","2 suítes","Cobertura"][u[1]],a:u[2],s:u[3],pg:["flat","apartamento","cobertura"][u[1]]}})}
   };
   function floors(p){var fl={},max=0;p.un.forEach(function(u){var f=u.n.slice(0,-2),c=+u.n.slice(-2);(fl[f]=fl[f]||[]).push(u);if(c>max)max=c});return{fl:fl,max:max}}
   function nDisp(p){return p.un.filter(function(u){return u.s!=="V"}).length}
@@ -881,6 +922,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     var h="<b>Apto "+u.n+"</b><p>"+u.t+" · "+u.a+" m² privativos · "+st(u.s)+"</p>";
     if(u.s!=="V"){h+="<div class='bt'><a target='_blank' rel='noopener' href='https://wa.me/"+WA+"?text="+encodeURIComponent("Olá! Sou corretor parceiro e quero consultar o apto "+u.n+" do "+p.nome+".")+"'>Consultar no WhatsApp</a>"+(p.ce[u.n]?"<a target='_blank' rel='noopener' href='"+p.ce[u.n]+"'>Condição especial</a>":"")+"</div>"}
     h+=midia(p,u);$("espD").innerHTML=h;
+    if(u.s!=="V"&&u.pg&&window.fetch){var url="/"+u.pg+"-"+u.n+"-"+p.slug+".html";fetch(url,{method:"HEAD"}).then(function(r){var bt=$("espD").querySelector(".bt");if(r.ok&&bt&&b.getAttribute("aria-pressed")==="true"){var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Página da unidade";bt.appendChild(a)}}).catch(function(){})}
   }
   function open(k){
     var p=P[k];dlg.className="esp"+(p.ara?" ara":"");
@@ -898,7 +940,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         b.addEventListener("click",function(){show(p,u,b)});r.appendChild(b)});
       g.appendChild(r)});
     $("espD").innerHTML="<p>Toque em uma unidade para ver os detalhes.</p>";
-    $("espF").innerHTML="<a target='_blank' rel='noopener' href='"+p.tab+"'>Valores na tabela de "+C.mesCurto+" →</a>"+(p.pdf?"<a target='_blank' rel='noopener' href='"+p.pdf+"'>Espelho com vagas em PDF →</a>":"");
+    $("espF").innerHTML="<a target='_blank' rel='noopener' href='"+p.site+"'>Espelho completo no site →</a><a target='_blank' rel='noopener' href='"+p.tab+"'>Valores na tabela de "+C.mesCurto+" →</a>"+(p.pdf?"<a target='_blank' rel='noopener' href='"+p.pdf+"'>Espelho com vagas em PDF →</a>":"");
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
   }
   [].forEach.call(document.querySelectorAll("[data-esp]"),function(a){a.addEventListener("click",function(e){e.preventDefault();open(a.getAttribute("data-esp"))})});
