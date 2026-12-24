@@ -34,8 +34,8 @@ window.rmRevelar=window.rmRevelar||(function(){
     "Concreto da hélice":["Hormigón de pilotes","Pile foundations"],"Concretagem do baldrame":["Hormigonado de las vigas de fundación","Ground beam pour"],
     "Concretagem":["Hormigonado","Concrete pour"],"O que falta para a entrega":["Lo que falta para la entrega","What is left before delivery"],
     "Ver o vídeo":["Ver el video","Watch the video"],
-    "Cada concretagem registrada em vídeo desde julho de 2025, com entrega prevista para setembro de 2028.":
-      ["Cada hormigonado registrado en video desde julio de 2025, con entrega prevista para septiembre de 2028.","Every concrete pour on video since July 2025, with delivery expected in September 2028."]
+    "Cada concretagem registrada em vídeo desde julho de 2025, com entrega prevista para setembro de 2028. A laje reduzida, que forma o teto da cobertura, foi concretada em 18/12/2026 e o vídeo entra aqui em breve.":
+      ["Cada hormigonado registrado en video desde julio de 2025, con entrega prevista para septiembre de 2028. La losa reducida, que forma el techo de la cubierta, se hormigonó el 18/12/2026 y el video llega aquí pronto.","Every concrete pour on video since July 2025, with delivery expected in September 2028. The reduced slab that forms the penthouse roof was poured on 18 Dec 2026, and its video is coming soon."]
   };
   const tr=s=>{ if(k<0||!s) return s; if(D[s]) return D[s][k];
     const m=s.match(/^Laje tipo (\d+)$/); if(m) return [`Losa tipo ${m[1]}`,`Floor slab ${m[1]}`][k];

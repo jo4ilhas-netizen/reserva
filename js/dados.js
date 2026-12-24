@@ -241,9 +241,9 @@ window.VIDEOS = {
    Fonte: cronograma físico-financeiro da obra (percentual acumulado, sem valores em reais). */
 window.OBRA = {
   atual: "dez/26",
-  data: "12/12/2026",
+  data: "18/12/2026",
   chaves: "set/2028",
-  destaque: "O tipo 02 está com a alvenaria concluída e o tipo 01 já tem as instalações feitas. A laje reduzida da cobertura será concretada em 18/12/2026, e em janeiro começa a estrutura da caixa d’água.",
+  destaque: "A laje reduzida, que forma o teto da cobertura, foi concretada em 18/12/2026. O tipo 02 está com a alvenaria concluída, o tipo 01 já tem as instalações feitas e em janeiro começa a estrutura da caixa d’água.",
   curva: [
     ["mai/25",0.6],["jun/25",0.6],["jul/25",2.2],["ago/25",4.4],["set/25",5.9],["out/25",8.3],["nov/25",9.5],["dez/25",11.9],
     ["jan/26",12.9],["fev/26",14.1],["mar/26",15.4],["abr/26",17.6],["mai/26",18.9],["jun/26",21.2],["jul/26",22.9],["ago/26",25.2],["set/26",27.3],["out/26",29.8],["nov/26",32.1],["dez/26",37],
@@ -252,7 +252,7 @@ window.OBRA = {
   ],
   etapas: [
     ["Canteiro, terraplanagem e fundações", 100, "mai a out/2025"],
-    ["Estrutura", 94, "ago/2025 a fev/2027 · laje reduzida em 18/12"],
+    ["Estrutura", 94, "ago/2025 a fev/2027 · laje reduzida concretada em 18/12"],
     ["Alvenaria", null, "abr/2026 a abr/2027 · tipo 02 concluído"],
     ["Instalações e reboco interno", null, "jun/2026 a mai/2027 · instalações do tipo 01 concluídas"],
     ["Impermeabilização e contrapiso", 0, "jan a ago/2027"],

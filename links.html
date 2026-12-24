@@ -797,7 +797,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   document.getElementById("obrC").textContent="Chaves em "+O.chaves;
   document.getElementById("obrD").textContent=O.destaque||"";
   var L=((window.VIDEOS||{}).obra||[]).filter(function(x){return /·/.test(x.t)}), u=L[L.length-1];
-  if(u){ document.getElementById("obrI").src="/"+u.poster; document.getElementById("obrV").textContent="Última concretagem, "+u.t.replace(" · ",", "); }
+  if(u){ document.getElementById("obrI").src="/"+u.poster; document.getElementById("obrV").textContent="Vídeo mais recente, "+u.t.replace(" · ",", "); }
   else a.querySelector(".th").remove();
   a.hidden=false;
 })();</script>

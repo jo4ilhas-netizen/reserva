@@ -207,9 +207,9 @@
   /* Andamento da obra (dados.js muda todo mês): frases conhecidas traduzidas aqui; meses sempre traduzidos.
      Ao trocar o "destaque" ou a nota de uma etapa em dados.js, acrescente a tradução em OBT. Sem tradução, fica em português. */
   const OBT = {
-    "O tipo 02 está com a alvenaria concluída e o tipo 01 já tem as instalações feitas. A laje reduzida da cobertura será concretada em 18/12/2026, e em janeiro começa a estrutura da caixa d’água.":
-      ["El piso tipo 02 tiene la mampostería terminada y el tipo 01 ya tiene las instalaciones hechas. La losa reducida de la cubierta se hormigona el 18/12/2026, y en enero empieza la estructura del tanque de agua.",
-       "Masonry on standard floor 02 is finished and floor 01 already has its installations in place. The reduced roof slab will be poured on 18 Dec 2026, and work on the water tank structure starts in January."],
+    "A laje reduzida, que forma o teto da cobertura, foi concretada em 18/12/2026. O tipo 02 está com a alvenaria concluída, o tipo 01 já tem as instalações feitas e em janeiro começa a estrutura da caixa d’água.":
+      ["La losa reducida, que forma el techo de la cubierta, se hormigonó el 18/12/2026. El piso tipo 02 tiene la mampostería terminada, el tipo 01 ya tiene las instalaciones hechas y en enero empieza la estructura del tanque de agua.",
+       "The reduced slab that forms the penthouse roof was poured on 18 Dec 2026. Masonry on standard floor 02 is finished, floor 01 already has its installations in place, and work on the water tank structure starts in January."],
     "Canteiro, terraplanagem e fundações": ["Obrador, movimiento de suelos y fundaciones", "Site setup, earthworks and foundations"],
     "Estrutura": ["Estructura", "Structure"], "Alvenaria": ["Mampostería", "Masonry"],
     "Instalações e reboco interno": ["Instalaciones y revoque interior", "Installations and interior plaster"],
@@ -219,7 +219,7 @@
     "Portas e vasos sanitários": ["Puertas e inodoros", "Doors and toilets"],
     "Paisagismo, mobiliário da área social e limpeza final": ["Paisajismo, mobiliario de las áreas comunes y limpieza final", "Landscaping, common-area furniture and final cleaning"],
     "Entrega das chaves": ["Entrega de llaves", "Key handover"],
-    "laje reduzida em 18/12": ["losa reducida el 18/12", "reduced slab on 18 Dec"],
+    "laje reduzida concretada em 18/12": ["losa reducida hormigonada el 18/12", "reduced slab poured on 18 Dec"],
     "tipo 02 concluído": ["tipo 02 terminado", "floor 02 finished"],
     "instalações do tipo 01 concluídas": ["instalaciones del tipo 01 terminadas", "floor 01 installations finished"],
     "Início da obra": ["Inicio de la obra", "Construction start"], "Baldrame": ["Viga de fundación", "Ground beam"],
