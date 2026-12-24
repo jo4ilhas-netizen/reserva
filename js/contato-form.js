@@ -12,7 +12,7 @@ const EMAIL="contato@reservamariscal.com.br";
 
 const T={
   pt:{
-    eyebrow:"Contato", titulo:"Entre em contato", apoio:"Conte o que você procura. Respondemos pelo canal que preferir.", menu:"Contato",
+    eyebrow:"Contato", titulo:"Conte o que você procura.", apoio:"Respondemos pelo canal que preferir. Se você já tem corretor, seguimos com ele.", menu:"Contato",
     nome:"Seu nome", faixa:"Quanto pretende investir", tipo:"O imóvel é para", canal:"Como prefere o contato",
     F:["Até R$ 1,5 milhão","R$ 1,5 a 2,5 milhões","R$ 2,5 a 4 milhões","Acima de R$ 4 milhões"],
     P:["Morar","Veraneio","Renda com aluguel","Revenda"],
@@ -30,7 +30,7 @@ const T={
     assunto:n=>`Interesse no ${EMP}, ${n}`
   },
   es:{
-    eyebrow:"Contacto", titulo:"Contáctenos", apoio:"Cuéntenos qué busca. Le respondemos por el canal que prefiera.", menu:"Contacto",
+    eyebrow:"Contacto", titulo:"Cuéntenos qué busca.", apoio:"Le respondemos por el canal que prefiera. Si ya tiene corredor, seguimos con él.", menu:"Contacto",
     nome:"Su nombre", faixa:"Cuánto piensa invertir", tipo:"El inmueble es para", canal:"Cómo prefiere el contacto",
     F:["Hasta R$ 1,5 millones","R$ 1,5 a 2,5 millones","R$ 2,5 a 4 millones","Más de R$ 4 millones"],
     P:["Vivir","Veraneo","Renta con alquiler","Reventa"],
@@ -48,7 +48,7 @@ const T={
     assunto:n=>`Interés en el ${EMP}, ${n}`
   },
   en:{
-    eyebrow:"Contact", titulo:"Get in touch", apoio:"Tell us what you are looking for. We reply the way you prefer.", menu:"Contact",
+    eyebrow:"Contact", titulo:"Tell us what you are looking for.", apoio:"We reply the way you prefer. If you already have a broker, we carry on with them.", menu:"Contact",
     nome:"Your name", faixa:"How much do you plan to invest", tipo:"The property is for", canal:"How should we reach you",
     F:["Up to R$ 1.5 million","R$ 1.5 to 2.5 million","R$ 2.5 to 4 million","Over R$ 4 million"],
     P:["Living","Holidays","Rental income","Resale"],

@@ -39,6 +39,20 @@
 <link rel="stylesheet" href="css/mariscal-id.css?v=4">
 <link rel="stylesheet" href="css/contato-form.css?v=1">
 <style>/* o movimento das fotos (Praia de Mariscal, ensaio, descida para a praia) e a cortina de entrada ficam no bloco "Movimento das fotos" no fim de css/site.css */</style>
+<style>/* abertura: a entrega antes do prazo e o selo do Google (mesmo desenho do .hprova da /bio) entre o slogan e o botão.
+   A capa cresce se o conteúdo passar da altura da tela, em vez de cortar. */
+.rm-abre{height:auto;min-height:100svh}
+@media (max-width:700px){.rm-abre{min-height:max(100svh,620px)}}
+.rm-prova{font-size:.84rem;line-height:1.55;letter-spacing:.02em;color:#364868;max-width:32ch;margin:1.5rem auto 0;text-wrap:balance}
+.rm-hprova{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;margin:1.1rem auto 0;padding:9px 16px;min-height:44px;border-radius:999px;background:rgba(232,224,213,.75);font-size:.86rem;color:#6B6763;text-decoration:none;transition:background .3s}
+.rm-hprova:hover{background:#E8E0D5}
+.rm-hprova .st{display:flex;gap:2px;color:#A35C2C}.rm-hprova .st svg{width:13px;height:13px}
+.rm-hprova b{font-family:var(--serif);font-weight:500;font-size:1.1rem;line-height:1;color:#364868}
+.rm-hprova i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
+.rm-hprova:focus-visible{outline:2px solid #A35C2C;outline-offset:3px}
+.rm-abre-in .abre-escolha{display:flex;width:max-content;margin-top:1.6rem}
+@media (prefers-reduced-motion:reduce){.rm-hprova{transition:none}}
+</style>
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo e da faixa de atalhos (.subnav, 78 + 55 px, sem fresta da seção de cima) */:where([id]){scroll-margin-top:133px}/* bloco que ainda vai subir 18px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:151px}</style>
 </head>
 <body data-emp="mariscal">
@@ -66,6 +80,8 @@
     <h1>Reserva Mariscal</h1>
     <p class="rm-lugar">Praia de Mariscal · Bombinhas</p>
     <p class="rm-frase">Seu refúgio para chamar de lar, perto do mar.</p>
+    <p class="rm-prova">Entregue antes do prazo, com habite⁠-⁠se e matrícula individualizada.</p>
+    <a class="rm-hprova" href="https://g.page/r/CbQLmdb4nRajEBM" target="_blank" rel="noopener" aria-label="Nota 5,0 nas avaliações do Google. Construtora e incorporadora desde 2021"><span class="st" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg></span><b>5,0</b><span>no Google</span><i aria-hidden="true"></i><span>desde 2021</span></a>
     <a class="abre-escolha" href="#espelho">Escolher minha unidade</a>
   </div>
 </section>
@@ -178,7 +194,7 @@
       <iframe id="mapFrame" data-q="-27.17341,-48.50142" title="Mapa do Reserva Mariscal" loading="lazy"></iframe>
     </div>
     <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
-      <button class="btn btn-copper" data-wa="visita ao Reserva Mariscal">Agendar visita</button>
+      <button class="btn btn-copper" data-wa="visita ao Reserva Mariscal">Agendar minha visita</button>
       <a class="btn btn-line" style="border-color:#fff;color:#fff" href="index.html#corretor">Sou corretor</a>
       <a class="btn btn-line" style="border-color:#fff;color:#fff" href="bombinhas.html">Conheça Bombinhas</a>
     </div>
@@ -190,8 +206,8 @@
     <div class="ct-intro rv">
       <img class="ct-simb" src="img/logo-rm-simbolo.png" alt="" width="449" height="449" loading="lazy">
       <p class="eyebrow" data-ct="eyebrow">Contato</p>
-      <h2 id="ctTitulo" data-ct="titulo">Entre em contato</h2>
-      <p class="ct-apoio" data-ct="apoio">Conte o que você procura. Respondemos pelo canal que preferir.</p>
+      <h2 id="ctTitulo" data-ct="titulo">Conte o que você procura.</h2>
+      <p class="ct-apoio" data-ct="apoio">Respondemos pelo canal que preferir. Se você já tem corretor, seguimos com ele.</p>
     </div>
     <div class="ct-box rv" id="ctBox"><noscript><p>Fale com o comercial pelo <a href="https://wa.me/554797326550">WhatsApp</a> ou pelo e-mail <a href="mailto:contato@reservamariscal.com.br">contato@reservamariscal.com.br</a>.</p></noscript></div>
   </div>
@@ -251,8 +267,8 @@ window.VBUBBLES=[
 <script src="js/vbubble.js?v=14"></script>
 <script src="js/menu.js?v=22"></script>
 <script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=33"></script>
-<script src="js/contato-form.js?v=1"></script>
+<script src="js/i18n-emp.js?v=34"></script>
+<script src="js/contato-form.js?v=2"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

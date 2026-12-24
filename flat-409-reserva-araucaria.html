@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="css/araucaria-id.css?v=4">
 <link rel="stylesheet" href="css/unidade.css?v=6">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<style>.u-vendida .u-acoes .u-visita{display:inline-flex}.u-vendida .u-valor{display:none}</style>
 </head>
 <body data-emp="araucaria" data-un="409" data-nome="o flat 409 do Reserva Araucária">
 
@@ -79,8 +80,8 @@
 <div><b>3 min</b><span>a pé da praia</span></div>
       </div>
       <div class="u-acoes">
-        <button class="btn btn-copper" data-wa="quero receber o valor e as condições">Receber valor e condições</button>
-        <button class="btn btn-line" data-wa="quero agendar uma visita">Agendar visita</button>
+        <button class="btn btn-copper u-visita" data-wa="quero agendar uma visita">Agendar minha visita</button>
+        <button class="btn btn-line u-valor" data-wa="quero receber o valor e as condições">Receber valor e condições</button>
       </div>
       <div class="u-mais"><button type="button" data-wa="quero uma visita por videochamada">Visita por videochamada, para quem está longe</button></div>
       <p class="u-nota" id="uNota">Valores e condições são enviados pelo WhatsApp, pelo comercial ou pelo seu corretor.</p>
@@ -188,7 +189,7 @@
     <img class="ara-simb" src="img/logos/araucaria-simbolo-cobre.png" alt="" width="329" height="283" loading="lazy">
     <h2>Conheça o Reserva Araucária de perto.</h2>
     <p>Valores e condições são enviados pelo WhatsApp, pelo comercial ou pelo seu corretor.</p>
-    <div class="u-fim-acoes"><button class="btn btn-copper" data-wa="quero receber o valor e as condições">Receber valor e condições</button><button class="btn btn-line" data-wa="quero agendar uma visita">Agendar visita</button></div>
+    <div class="u-fim-acoes"><button class="btn btn-copper u-visita" data-wa="quero agendar uma visita">Agendar minha visita</button><button class="btn btn-line u-valor" data-wa="quero receber o valor e as condições">Receber valor e condições</button></div>
   </div>
 </section>
 

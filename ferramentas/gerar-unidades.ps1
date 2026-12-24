@@ -48,7 +48,8 @@ $UI = @{
   mVideo   = P 'Vídeo' 'Video' 'Video'
   mPlanta  = P 'Planta' 'Plano' 'Floor plan'
   valor    = P 'Receber valor e condições' 'Recibir precio y condiciones' 'Get price and terms'
-  visita   = P 'Agendar visita' 'Agendar visita' 'Book a visit'
+  visita   = P 'Agendar minha visita' 'Agendar mi visita' 'Book my visit'
+  visita302 = P 'Visitar a 302 decorada' 'Visitar el 302 decorado' 'Visit the decorated 302'
   vcall    = P 'Visita por videochamada, para quem está longe' 'Visita por videollamada, para quien está lejos' 'Video call tour, for those far away'
   nota     = P 'Valores e condições são enviados pelo WhatsApp, pelo comercial ou pelo seu corretor.' 'Precios y condiciones se envían por WhatsApp, por ventas o por tu corredor.' 'Prices and terms are sent on WhatsApp by our sales team or your broker.'
   waValor  = P 'quero receber o valor e as condições' 'quiero recibir el precio y las condiciones' "I'd like to receive the price and terms"
@@ -116,7 +117,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=138','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/mariscal-id.css?v=4','css/unidade.css?v=6')
+    css  = @('css/site.css?v=139','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/mariscal-id.css?v=4','css/unidade.css?v=6')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -144,7 +145,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=138','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/araucaria-id.css?v=4','css/unidade.css?v=6')
+    css  = @('css/site.css?v=139','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/araucaria-id.css?v=4','css/unidade.css?v=6')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -530,6 +531,10 @@ function Page($u) {
   $css = ($B.css | ForEach-Object { "<link rel=`"stylesheet`" href=`"$_`">" }) -join $nl
   # troca de página suave: a adesão vai no próprio HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar
   $css += $nl + '<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>'
+  # agendar a visita vem primeiro; valor e condições ficam como segundo botão, em linha. Unidade vendida segue sem o pedido de valor (o css/unidade.css esconde o .btn-copper, que agora é a visita)
+  $css += $nl + '<style>.u-vendida .u-acoes .u-visita{display:inline-flex}.u-vendida .u-valor{display:none}</style>'
+  # na 302 do Reserva Mariscal, que é o decorado, o convite é para conhecer a própria cobertura
+  $visitaTxt = if ($u.emp -eq 'mariscal' -and $u.un -eq '302') { $UI.visita302 } else { $UI.visita }
   $pgEmp = Pg $B.page
 
   # dados para o Google (sem preço)
@@ -673,8 +678,8 @@ $css
 $specs
       </div>
       <div class="u-acoes">
-        <button class="btn btn-copper" data-wa="$(A (T $UI.waValor))">$(T $UI.valor)</button>
-        <button class="btn btn-line" data-wa="$(A (T $UI.waVisita))">$(T $UI.visita)</button>
+        <button class="btn btn-copper u-visita" data-wa="$(A (T $UI.waVisita))">$(T $visitaTxt)</button>
+        <button class="btn btn-line u-valor" data-wa="$(A (T $UI.waValor))">$(T $UI.valor)</button>
       </div>
       <div class="u-mais"><button type="button" data-wa="$(A (T $UI.waVcall))">$(T $UI.vcall)</button></div>
       <p class="u-nota" id="uNota">$(T $UI.nota)</p>
@@ -734,7 +739,7 @@ $lugarBloco
     $($B.simb)
     <h2>$(T $u.fim)</h2>
     <p>$(T $UI.nota)</p>
-    <div class="u-fim-acoes"><button class="btn btn-copper" data-wa="$(A (T $UI.waValor))">$(T $UI.valor)</button><button class="btn btn-line" data-wa="$(A (T $UI.waVisita))">$(T $UI.visita)</button></div>
+    <div class="u-fim-acoes"><button class="btn btn-copper u-visita" data-wa="$(A (T $UI.waVisita))">$(T $visitaTxt)</button><button class="btn btn-line u-valor" data-wa="$(A (T $UI.waValor))">$(T $UI.valor)</button></div>
   </div>
 </section>
 
@@ -762,12 +767,12 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=52"></script>
+<script src="js/dados.js?v=53"></script>
 <script src="js/videos.js?v=12"></script>
 <script src="js/unidade.js?v=5"></script>
 <script src="js/menu.js?v=22"></script>
 <script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=30"></script>
+<script src="js/i18n-emp.js?v=33"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

@@ -54,6 +54,18 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 .ara-quem b{font-weight:400;font-size:.95rem;letter-spacing:0;text-transform:none;color:#4F5243;margin-left:.6rem}
 @media (max-width:600px){.ara-quem{flex-direction:column;gap:.7rem}.ara-quem span{display:flex;flex-direction:column;gap:.2rem}.ara-quem b{margin-left:0}}
 </style>
+<style>/* abertura: convite do decorado (flat 302) logo abaixo de Escolher minha unidade, nas cores da marca do Araucária.
+   A capa cresce se o conteúdo passar da altura da tela, em vez de cortar. */
+.ara-abre{height:auto;min-height:100svh}
+@media (max-width:700px){.ara-abre{min-height:max(100svh,620px)}}
+.ara-deco{max-width:340px;margin:1.6rem auto 0;padding:1.05rem 1.3rem 1.25rem;background:rgba(241,238,233,.86);border:1px solid rgba(79,82,67,.16);border-top:2px solid #A8683C;border-radius:3px;font-family:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;color:#4F5243}
+.ara-deco-tag{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#86512D;margin:0;line-height:1.6;text-wrap:balance}
+.ara-deco-tx{font-size:1.02rem;line-height:1.45;margin:.5rem 0 0;text-wrap:balance}
+.ara-deco-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.9rem;padding:0 1.4rem;border:0;border-radius:2px;background:#4F5243;color:#F1EEE9;font-family:inherit;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.ara-deco-btn:hover{background:#86512D}
+.ara-deco-btn:focus-visible{outline:2px solid #A8683C;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ara-deco-btn{transition:none}}
+</style>
 <link rel="preload" as="image" href="img/araucaria/id-linho.jpg">
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo e da faixa de atalhos (.subnav, 78 + 55 px, sem fresta da seção de cima) */:where([id]){scroll-margin-top:133px}/* bloco que ainda vai subir 18px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:151px}</style>
 </head>
@@ -82,6 +94,12 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
     <h1><img class="ara-logo" src="img/logos/araucaria-logo-cobre.png" alt="Reserva Araucária" width="854" height="634"></h1>
     <p class="ara-frase">Eu sou o tempo vivo nas coisas quietas.</p>
     <a class="abre-escolha" href="#espelho">Escolher minha unidade</a>
+    <div class="ara-deco">
+      <p class="ara-deco-tag" id="araDecoTag">Flat 302 decorado · visitas a partir de 28/12</p>
+      <p class="ara-deco-tx">Sente no sofá antes de escolher o seu.</p>
+      <button class="ara-deco-btn" data-wa="visita ao flat 302 decorado do Reserva Araucária">Agendar minha visita</button>
+    </div>
+    <script>/* decorado: a partir de 28/12/2026 o selo deixa de falar em data (roda aqui, antes de pintar, sem salto) */if(Date.now()>=new Date(2026,11,28).getTime()){var araQ=document.getElementById("araDecoTag");if(araQ)araQ.textContent="Flat 302 decorado · aberto para visitas";}</script>
   </div>
 </section>
 
@@ -185,7 +203,7 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
     <h2>Avenida Araucária, 192. Entre dois mares.</h2>
     <iframe id="mapFrame" title="Mapa do Reserva Araucária" loading="lazy"></iframe>
     <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
-      <button class="btn btn-copper" data-wa="visita ao Reserva Araucária">Agendar visita</button>
+      <button class="btn btn-copper" data-wa="visita ao Reserva Araucária">Agendar minha visita</button>
       <a class="btn btn-line" style="border-color:#fff;color:#fff" href="index.html#corretor">Sou corretor</a>
       <a class="btn btn-line" style="border-color:#fff;color:#fff" href="bombinhas.html">Conheça Bombinhas</a>
     </div>
@@ -197,8 +215,8 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
     <div class="ct-intro rv">
       <img class="ct-simb" src="img/logos/araucaria-simbolo-cobre.png" alt="" width="329" height="283" loading="lazy">
       <p class="eyebrow" data-ct="eyebrow">Contato</p>
-      <h2 id="ctTitulo" data-ct="titulo">Entre em contato</h2>
-      <p class="ct-apoio" data-ct="apoio">Conte o que você procura. Respondemos pelo canal que preferir.</p>
+      <h2 id="ctTitulo" data-ct="titulo">Conte o que você procura.</h2>
+      <p class="ct-apoio" data-ct="apoio">Respondemos pelo canal que preferir. Se você já tem corretor, seguimos com ele.</p>
     </div>
     <div class="ct-box rv" id="ctBox"><noscript><p>Fale com o comercial pelo <a href="https://wa.me/554797326550">WhatsApp</a> ou pelo e-mail <a href="mailto:contato@reservamariscal.com.br">contato@reservamariscal.com.br</a>.</p></noscript></div>
   </div>
@@ -259,8 +277,8 @@ window.VBUBBLES=[
 <script src="js/vbubble.js?v=14"></script>
 <script src="js/menu.js?v=22"></script>
 <script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=33"></script>
-<script src="js/contato-form.js?v=1"></script>
+<script src="js/i18n-emp.js?v=34"></script>
+<script src="js/contato-form.js?v=2"></script>
 <script src="js/diario-obra.js?v=3"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>

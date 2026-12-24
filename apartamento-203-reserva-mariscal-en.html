@@ -42,6 +42,7 @@
 <link rel="stylesheet" href="css/mariscal-id.css?v=4">
 <link rel="stylesheet" href="css/unidade.css?v=6">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<style>.u-vendida .u-acoes .u-visita{display:inline-flex}.u-vendida .u-valor{display:none}</style>
 </head>
 <body data-emp="mariscal" data-un="203" data-nome="apartment 203 at Reserva Mariscal">
 
@@ -79,8 +80,8 @@
 <div><b>2 min</b><span>walk to the beach</span></div>
       </div>
       <div class="u-acoes">
-        <button class="btn btn-copper" data-wa="I'd like to receive the price and terms">Get price and terms</button>
-        <button class="btn btn-line" data-wa="I'd like to book a visit">Book a visit</button>
+        <button class="btn btn-copper u-visita" data-wa="I'd like to book a visit">Book my visit</button>
+        <button class="btn btn-line u-valor" data-wa="I'd like to receive the price and terms">Get price and terms</button>
       </div>
       <div class="u-mais"><button type="button" data-wa="I'd like a video call tour">Video call tour, for those far away</button></div>
       <p class="u-nota" id="uNota">Prices and terms are sent on WhatsApp by our sales team or your broker.</p>
@@ -186,7 +187,7 @@
     <img class="rm-simb" src="img/logo-rm-simbolo.png" alt="" width="449" height="449" loading="lazy">
     <h2>Apartment 203 is ready and open for visits.</h2>
     <p>Prices and terms are sent on WhatsApp by our sales team or your broker.</p>
-    <div class="u-fim-acoes"><button class="btn btn-copper" data-wa="I'd like to receive the price and terms">Get price and terms</button><button class="btn btn-line" data-wa="I'd like to book a visit">Book a visit</button></div>
+    <div class="u-fim-acoes"><button class="btn btn-copper u-visita" data-wa="I'd like to book a visit">Book my visit</button><button class="btn btn-line u-valor" data-wa="I'd like to receive the price and terms">Get price and terms</button></div>
   </div>
 </section>
 
