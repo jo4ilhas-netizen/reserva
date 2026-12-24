@@ -78,11 +78,13 @@ window.rmVoltar=window.rmVoltar||(function(){
   new MutationObserver(()=>{ lbl(); if(ov.classList.contains("open")) render(); }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();
 /* No celular, os botões flutuantes (WhatsApp, acessibilidade e balões de vídeo) saem da frente
-   enquanto a pessoa rola para baixo lendo, e voltam assim que ela rola um pouco para cima. */
+   enquanto a pessoa rola para baixo lendo, e voltam assim que ela rola um pouco para cima
+   ou para de rolar por quase 1 segundo (sem isso, quem só desce nunca via os balões de vídeo). */
 (function(){
   if(!matchMedia("(max-width:900px)").matches) return;
-  let y=scrollY, up=0;
+  let y=scrollY, up=0, parado;
   addEventListener("scroll",()=>{ const n=scrollY, d=n-y; y=n;
+    clearTimeout(parado); parado=setTimeout(()=>document.documentElement.classList.remove("rm-down"),900);
     if(n<300){ document.documentElement.classList.remove("rm-down"); up=0; return; }
     if(d>0){ up=0; document.documentElement.classList.add("rm-down"); }
     else { up-=d; if(up>40) document.documentElement.classList.remove("rm-down"); }

@@ -117,7 +117,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=139','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/mariscal-id.css?v=4','css/unidade.css?v=6')
+    css  = @('css/site.css?v=140','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/mariscal-id.css?v=4','css/unidade.css?v=6')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -145,7 +145,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=139','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/araucaria-id.css?v=4','css/unidade.css?v=6')
+    css  = @('css/site.css?v=140','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/araucaria-id.css?v=4','css/unidade.css?v=6')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -770,7 +770,7 @@ $lugarBloco
 <script src="js/dados.js?v=53"></script>
 <script src="js/videos.js?v=12"></script>
 <script src="js/unidade.js?v=5"></script>
-<script src="js/menu.js?v=22"></script>
+<script src="js/menu.js?v=23"></script>
 <script src="js/acessibilidade.js?v=9" defer></script>
 <script src="js/i18n-emp.js?v=33"></script>
 <script src="js/medicao.js?v=11" defer></script>

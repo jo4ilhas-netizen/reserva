@@ -1166,3 +1166,12 @@ html.a11y-contraste .mnav-a11y{color:#34312D}
 .un-links a.un-l-g{flex-basis:100%;margin-top:.3rem;color:var(--copper);border-bottom:0;padding-bottom:0}
 .un-links a.un-l-g span{border-bottom:1px solid var(--copper);padding-bottom:1px}
 .un-links a[hidden]{display:none}
+
+/* Botão do WhatsApp na cor da marca (marinho), dez/2026. No celular fica só a bolinha, sem a borda branca. */
+.wa-fab i{background:#364868}
+@media (max-width:900px){
+  .wa-fab{background:transparent;box-shadow:none;padding:0}
+  .wa-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .wa-fab i{width:58px;height:58px;box-shadow:0 14px 30px -12px rgba(0,0,0,.55)}
+  .wa-fab i svg{width:27px;height:27px}
+}

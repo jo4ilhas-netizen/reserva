@@ -46,7 +46,7 @@
   applyZ();
   const show=()=>{ const on=scrollY > (hero?hero.offsetHeight*.6:400); dock.classList.toggle("on", on);
     if(on||scrollY>40) boot(); /* já no primeiro toque de rolagem, para chegarem prontos */
-    if(on&&!intro){ intro=true; setTimeout(()=>expand(bubs[0].b,5000),600); }
+    if(on&&!intro){ intro=true; const H=document.documentElement; const vai=()=>{ if(H.classList.contains("rm-down")||H.classList.contains("rm-cobre-vd")) return setTimeout(vai,400); expand(bubs[0].b,5000); }; setTimeout(vai,600); } /* o balão só abre quando está visível de fato */
     const rh=(rib&&rib.classList.contains("show")&&getComputedStyle(rib).display!=="none")?rib.offsetHeight:0;
     dock.style.bottom=(rh+(innerWidth<600?12:18))+"px"; };
   addEventListener("resize",show); addEventListener("scroll",show,{passive:true}); show();
