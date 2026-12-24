@@ -871,7 +871,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   $("cMes").textContent=C.mes;if(C.variacao)$("cVar").textContent=C.variacao;else{$("cVarP").remove();$("cub").style.gridTemplateColumns="1fr 1fr"}$("cAt").textContent=C.atualizada;$("cProx").textContent="Próxima em "+C.proxima;$("cub").hidden=false;
   [].forEach.call(document.querySelectorAll(".tMes"),function(b){b.textContent="Tabela de "+C.mesCurto});
   var P={
-    mariscal:{nome:"Reserva Mariscal",slug:"reserva-mariscal",site:"/mariscal.html#espelho",logo:"/img/logo-rm-simbolo.png",ce:{"203":"https://drive.google.com/file/d/19xhflcXl_PgAQ121W7lYjQizfxRzR-m_/view"},
+    mariscal:{nome:"Reserva Mariscal",slug:"reserva-mariscal",dr:{"102":"1FmRCZJ3Hs__GuV73xltWmIwAOWwNXWXX","203":"1-pjDtaB8YBBb948uq6tIkiIlNUAyLspN","302":"1rA8PSm4EYIsIVhi3bTYZfBPm0E9-8ayN","304":"1uXYeHRAGCZKNRUE9uobMOqIiRuOP5Dgd"},site:"/mariscal.html#espelho",logo:"/img/logo-rm-simbolo.png",ce:{"203":"https://drive.google.com/file/d/19xhflcXl_PgAQ121W7lYjQizfxRzR-m_/view"},
       tab:"https://drive.google.com/file/d/1djjOVfCUfvSmbClYKSiKhiQajZ3pENbQ/view",
       un:C.mariscal.map(function(u){return{n:u[0],t:u[1]+" · "+u[3].replace(/ Decorado$/,""),a:u[2],s:u[4],su:u[1],pg:/Duplex/.test(u[3])?"cobertura":/Garden/.test(u[3])?"garden":"apartamento"}})},
     araucaria:{nome:"Reserva Araucária",slug:"reserva-araucaria",site:"/araucaria.html#espelho",logo:"/img/logos/araucaria-simbolo-cobre.png",ara:1,ce:{"301":"https://drive.google.com/file/d/16395MJIMDw1-29-c4WOnCJ1r6uc27g44/view"},
@@ -924,6 +924,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     var h="<b>Apto "+u.n+"</b><p>"+u.t+" · "+u.a+" m² privativos · "+st(u.s)+"</p>";
     if(u.s!=="V"){h+="<div class='bt'><a target='_blank' rel='noopener' href='https://wa.me/"+WA+"?text="+encodeURIComponent("Olá! Sou corretor parceiro e quero consultar o apto "+u.n+" do "+p.nome+".")+"'>Consultar no WhatsApp</a>"+(p.ce[u.n]?"<a target='_blank' rel='noopener' href='"+p.ce[u.n]+"'>Condição especial</a>":"")+"</div>"}
     h+=midia(p,u);$("espD").innerHTML=h;
+    if(u.s!=="V"&&p.dr&&p.dr[u.n]){var bt0=$("espD").querySelector(".bt");if(bt0){var a0=document.createElement("a");a0.href="https://drive.google.com/drive/folders/"+p.dr[u.n];a0.target="_blank";a0.rel="noopener";a0.textContent="Fotos em alta no Drive";bt0.appendChild(a0)}}
     if(u.s!=="V"&&u.pg&&window.fetch){var url="/"+u.pg+"-"+u.n+"-"+p.slug+".html";fetch(url,{method:"HEAD"}).then(function(r){var bt=$("espD").querySelector(".bt");if(r.ok&&bt&&b.getAttribute("aria-pressed")==="true"){var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Página da unidade";bt.appendChild(a)}}).catch(function(){})}
   }
   function open(k){
