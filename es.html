@@ -37,16 +37,11 @@
 <link rel="preload" as="image" href="img/abertura-familia.jpg?v=2" media="(min-width:1101px), (min-width:701px) and (orientation:landscape)">
 <style>/* pôr do sol do Canto Grande: no celular a foto inteira passa devagar da esquerda para a direita; no computador, zoom bem leve para caber quase inteira */@keyframes pdsPan{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100vw - 100%),0,0)}}@keyframes pdsZoom{from{transform:scale(1)}to{transform:scale(1.05)}}.hero .hero-bg.hb-pds.hb-pds{animation-name:pdsZoom}@media (max-width:700px){.hero .hero-bg.hb-pds.hb-pds{right:auto;width:auto;aspect-ratio:4096/2381;background-size:100% 100%;background-position:0 0;animation:pdsPan 20s ease-in-out both}}/* capa: cada foto se aproxima de forma visível logo que entra (capaZoom, em css/site.css) e para no fim dos 9 s, quando a próxima foto entra; a foto que sai fica parada no ponto em que estava, sem salto na troca. O script da capa reinicia o zoom a cada troca */.hero .hero-bg,.hero .hero-bg.on{animation:capaZoom 9s cubic-bezier(.3,.1,.3,1) both}/* faixa 150 metros: foto do livro presa na própria moldura, andando com a rolagem (bloco "Movimento das fotos" em css/site.css) */.sb-ph{position:absolute;inset:0;overflow:hidden;overflow:clip}@media (min-width:900px){.sb-ph{left:50%}.sb-ph .sb-bg.sb-pool{left:0;width:100%}}/* Mar de Dentro e Mar de Fora fora do zoom da capa: surgem e somem com a foto da península, sem crescer junto */.hero-sea{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.6s ease}.hero .hb-pen.on~.hero-sea{opacity:1}.hero-sea .sea{position:absolute;z-index:1;display:flex;align-items:center;gap:9px;font-size:9.5px;line-height:1;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.74);text-shadow:0 0 14px rgba(10,20,35,.55),0 1px 3px rgba(10,20,35,.45);white-space:nowrap;pointer-events:none}.hero-sea .sea-in{left:4.5%;top:57%}.hero-sea .sea-out{right:4.5%;top:57%}@media (max-width:700px){.hero-sea .sea{display:block;max-width:66px;white-space:normal;font-size:.5625rem;line-height:1.6;letter-spacing:.2em}.hero-sea .sea-in{left:8%;top:71%}.hero-sea .sea-out{right:8%;top:71%;text-align:right}}html.a11y-escuro .hero-sea{filter:invert(1) hue-rotate(180deg)}</style>
 <style>/* um dia em Bombinhas: foto maior, revelada ao rolar e andando com a rolagem (bloco "Movimento das fotos" em css/site.css), presa na própria moldura */.tz-in{grid-template-columns:1.25fr 1fr}.tz-ph{position:relative;overflow:hidden;overflow:clip;border-radius:4px;background:#E8E0D5;isolation:isolate}.tz-ph img{aspect-ratio:5/4}.tz-ph.rv{transform:none;clip-path:inset(16% 0 0 0 round 4px);transition:opacity 1.4s var(--ease),clip-path 1.8s var(--ease)}.tz-ph.rv.in{clip-path:inset(0 0 0 0 round 4px)}@media (max-width:800px){.tz-in{grid-template-columns:1fr}.tz-ph img{aspect-ratio:4/3}}@media (prefers-reduced-motion:reduce){.tz-ph.rv{clip-path:none}}@media (scripting:none){.tz-ph.rv{clip-path:none}}</style>
-<style>/* capa (24/12): linha do lugar acima do slogan, selo do Google abaixo do botão e fio que desce convidando a rolar. A capa mantém a mesma altura */
+<style>/* capa (24/12): linha do lugar acima do slogan e fio que desce convidando a rolar. A capa mantém a mesma altura. A nota do Google fica nos depoimentos (.dq-nota) */
 .hero .hero-lugar{margin:0 auto 1.1rem;max-width:none;font-size:.625rem;line-height:1.7;letter-spacing:.32em;text-transform:uppercase;opacity:1;color:rgba(255,255,255,.94);text-wrap:balance;text-shadow:0 1px 3px rgba(8,12,20,.6),0 0 14px rgba(8,12,20,.45)}
-.hero-prova{display:flex;width:max-content;max-width:100%;align-items:center;justify-content:center;gap:7px;margin:1.3rem auto 0;padding:7px 14px;min-height:40px;border-radius:999px;background:rgba(245,240,234,.92);color:#6E6662;font-size:.75rem;line-height:1.2;white-space:nowrap;text-decoration:none;transition:background .3s}
-.hero-prova:hover{background:#F5F0EA}
-.hero-prova .st{display:flex;gap:2px;color:#A35C2C}.hero-prova .st svg{width:12px;height:12px}
-.hero-prova b{font-family:var(--serif);font-weight:500;font-size:1.05rem;line-height:1;color:#364868}
-.hero-prova i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
 .hero-fio{position:absolute;z-index:1;left:50%;bottom:0;width:1px;height:calc(clamp(1.4rem,4vh,2.4rem) - 4px);background:rgba(255,255,255,.5);overflow:hidden;pointer-events:none}
 .hero-fio i{position:absolute;left:0;top:0;width:1px;height:100%;background:#F2C9A6;box-shadow:0 0 6px rgba(242,201,166,.8)}
-@media (max-width:380px){.hero .hero-lugar{letter-spacing:.22em}.hero-prova{gap:6px;padding:7px 12px;font-size:.7rem}}
+@media (max-width:380px){.hero .hero-lugar{letter-spacing:.22em}}
 @media (prefers-reduced-motion:no-preference){.hero-fio i{transform:translateY(-100%);animation:heroFio 2.8s cubic-bezier(.45,0,.25,1) 1.6s infinite}}
 @keyframes heroFio{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 html.a11y-calmo .hero-fio i{animation:none;transform:none}
@@ -57,7 +52,11 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
 .emp-tab{background:none;border:0;padding:.4rem 0;min-height:44px;font:inherit;font-size:.8rem;letter-spacing:.04em;color:#364868;text-decoration:underline;text-decoration-color:rgba(54,72,104,.35);text-underline-offset:5px;cursor:pointer;transition:text-decoration-color .3s}
 .emp-tab:hover{text-decoration-color:#A35C2C}
 /* depoimentos logo depois dos empreendimentos */
-.dq-g{margin:0 0 2.2rem}.dq-g .teaser-go{margin-top:0}
+/* nota do Google discreta, ao lado do link das avaliações */
+.dq-g{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.4rem;margin:0 0 2.2rem}.dq-g .teaser-go{margin-top:0}
+.dq-nota{display:flex;align-items:center;gap:.75rem;margin:0;font-size:.85rem;letter-spacing:.02em;color:#6b6259}
+.dq-nota .st{display:flex;gap:3px;color:#A35C2C}.dq-nota .st svg{width:10px;height:10px}
+.dq-nota b{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1;color:var(--navy);margin-right:.15em}
 /* botão do WhatsApp no celular: aparece desde a capa com "Agendar minha visita" por uns 4 s e depois fica só o ícone */
 @media (max-width:900px){
   .wa-fab{gap:0}
@@ -108,7 +107,6 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
       <p class="hero-lugar" data-i18n="heroLugar">Praia de Mariscal e Canto Grande · Bombinhas</p>
       <h1 data-i18n-html="heroH">Seu refúgio para chamar de lar, <em>perto do mar.</em></h1>
       <a href="#empreendimentos" class="hero-go" data-i18n="heroB1">Conhecer os empreendimentos</a>
-      <a class="hero-prova" href="https://g.page/r/CbQLmdb4nRajEBM" target="_blank" rel="noopener"><span class="st" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg></span><b data-i18n="provaN">5,0</b> <span data-i18n="provaG">no Google</span> <i aria-hidden="true"></i> <span data-i18n="provaD">desde 2021 em Bombinhas</span></a>
     </div>
   </div>
 <aside class="now rv" aria-live="polite">
@@ -208,7 +206,7 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
         <button type="button" class="dq-play" data-vfile="video/depoimento-cliente.mp4" data-vt="Depoimento · Elvis Bubans" data-i18n="dqB">Ver o depoimento em vídeo</button>
       </div>
     </div>
-    <p class="dq-g rv"><a class="teaser-go" href="https://g.page/r/CbQLmdb4nRajEBM" target="_blank" rel="noopener" data-i18n="dpG">Ler as avaliações no Google</a></p>
+    <div class="dq-g rv"><p class="dq-nota"><span class="st" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.7l-5.4 3 1.2-6-4.5-4.2 6.1-.7Z"/></svg></span><span data-i18n-html="dpN"><b>5,0</b> nas avaliações do Google</span></p><a class="teaser-go" href="https://g.page/r/CbQLmdb4nRajEBM" target="_blank" rel="noopener" data-i18n="dpG">Ler as avaliações</a></div>
     <div class="vgrid rv" data-videos="depo"></div>
   </div>
 </section>
@@ -1102,8 +1100,8 @@ Object.assign(EN,{ae1:"Mariscal Beach, between the sea and the forest. Land near
 Object.assign(ES,{c4H:"Pieza por pieza, ambiente por ambiente.",c4P:"Abre la curaduría y recorre los decorados y las áreas comunes que 4 Elementos amuebló en Reserva Mariscal, del comedor a la terraza del penthouse.",c4B:"Ver la curaduría",c4T:"Curaduría en los emprendimientos Reserva",c4X:"Cerrar"});
 Object.assign(EN,{c4H:"Piece by piece, room by room.",c4P:"Open the collection and walk through the show units and common areas that 4 Elementos furnished at Reserva Mariscal, from the dining room to the penthouse terrace.",c4B:"See the collection",c4T:"Curated for Reserva developments",c4X:"Close"});
 /* capa, botão do WhatsApp e depoimentos (24/12) */
-Object.assign(ES,{fabVisit:"Agendar mi visita",heroLugar:"Playa de Mariscal y Canto Grande · Bombinhas",provaN:"5,0",provaG:"en Google",provaD:"desde 2021 en Bombinhas",dpG:"Leer las reseñas en Google"});
-Object.assign(EN,{fabVisit:"Book my visit",heroLugar:"Mariscal Beach and Canto Grande · Bombinhas",provaN:"5.0",provaG:"on Google",provaD:"in Bombinhas since 2021",dpG:"Read our Google reviews"});
+Object.assign(ES,{fabVisit:"Agendar mi visita",heroLugar:"Playa de Mariscal y Canto Grande · Bombinhas",dpN:"<b>5,0</b> en las reseñas de Google",dpG:"Leer las reseñas"});
+Object.assign(EN,{fabVisit:"Book my visit",heroLugar:"Mariscal Beach and Canto Grande · Bombinhas",dpN:"<b>5.0</b> in Google reviews",dpG:"Read the reviews"});
 /* Aplica de novo o idioma: as traduções acima entram depois da primeira chamada */
 Object.assign(PT,{rM1:"75 a 151",rM2:"2 a 3",rA1:"42 a 108",rA2:"1 a 2",entA:"entrega set/2028"});
 Object.assign(ES,{rM1:"75 a 151",rM2:"2 a 3",rA1:"42 a 108",rA2:"1 a 2",entA:"entrega sep/2028"});

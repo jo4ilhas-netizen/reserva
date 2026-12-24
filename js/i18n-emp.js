@@ -311,9 +311,7 @@ const D = {
   "Fachada de dia, perspectiva ilustrativa":["Fachada de día, perspectiva ilustrativa","Façade by day, illustrative rendering"],
   /* galeria do araucaria.html: o render ao pôr do sol é o salão gourmet do rooftop, não a cobertura */
   "O salão gourmet ao pôr do sol":["El salón gourmet al atardecer","The gourmet lounge at sunset"],
-  /* abertura do Reserva Mariscal (selo do Google) e do Reserva Araucária (convite do decorado), botões de visita (dez/2026) */
-  "5,0":["5,0","5.0"],"no Google":["en Google","on Google"],"desde 2021":["desde 2021","since 2021"],
-  "Nota 5,0 nas avaliações do Google. Construtora e incorporadora desde 2021":["Nota 5,0 en las reseñas de Google. Constructora y desarrolladora desde 2021","Rated 5.0 in Google reviews. Builder and developer since 2021"],
+  /* abertura do Reserva Araucária (convite do decorado) e botões de visita (dez/2026) */
   "Flat 302 decorado · visitas a partir de 28/12":["Flat 302 decorado · visitas desde el 28/12","Show flat 302 · visits from 28 Dec"],
   "Flat 302 decorado · aberto para visitas":["Flat 302 decorado · abierto para visitas","Show flat 302 · open for visits"],
   "Sente no sofá antes de escolher o seu.":["Siéntate en el sofá antes de elegir el tuyo.","Sit on the sofa before you choose yours."],
