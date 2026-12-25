@@ -946,14 +946,36 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     if(u.s!=="V"&&p.dr&&p.dr[u.n]){var bt0=$("espD").querySelector(".bt");if(bt0){var a0=document.createElement("a");a0.href="https://drive.google.com/drive/folders/"+p.dr[u.n];a0.target="_blank";a0.rel="noopener";a0.textContent="Fotos em alta no Drive";bt0.appendChild(a0)}}
     if(u.s!=="V"&&u.pg&&window.fetch){var url="/"+u.pg+"-"+u.n+"-"+p.slug+".html";fetch(url,{method:"HEAD"}).then(function(r){var bt=$("espD").querySelector(".bt");if(r.ok&&bt&&b.getAttribute("aria-pressed")==="true"){var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Página da unidade";bt.appendChild(a)}}).catch(function(){})}
   }
+  /* o Voltar do celular fecha a tela cheia da maquete (o mesmo de js/ampliar.js) */
+  window.rmVoltar=window.rmVoltar||(function(){
+  var P=[], ign=0, meu=function(){ return history.state&&history.state.rmov; };
+  addEventListener("popstate",function(){ if(ign){ ign--; return; } var f=P.pop(); if(f) f(); });
+  /* Link clicado com janela aberta: o passo extra vira o próprio destino, para o Voltar não precisar de dois toques */
+  document.addEventListener("click",function(e){
+    if(!P.length||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    var a=e.target.closest&&e.target.closest("a[href]"); if(!a||(a.target&&a.target!=="_self")||a.hasAttribute("download")||a.hasAttribute("data-wa")) return;
+    var u=new URL(a.href,location.href); if(u.origin!==location.origin) return;
+    P.length=0;
+    if(u.pathname===location.pathname&&u.search===location.search){ if(meu()) history.replaceState(null,"",u.href); return; }
+    if(meu()){ e.preventDefault(); location.replace(u.href); }
+  },true);
+  /* Fechar uma janela e abrir outra no mesmo toque (menu e depois WhatsApp) reaproveita o passo, sem voltar e avançar */
+  var n=0, tm=0;
+  return function(fechar){
+    var it=function(){ fechar(); }; P.push(it);
+    if(n){ n--; if(!n){ clearTimeout(tm); tm=0; } } else history.pushState({rmov:1},"");
+    return function(){ var i=P.indexOf(it); if(i<0) return; P.splice(i,1); if(!meu()) return; n++;
+      if(!tm) tm=setTimeout(function(){ var k=n; n=0; tm=0; if(k&&meu()){ ign++; history.go(-k); } },0); };
+  };
+})();
   /* Araucária: maquete 3D (a mesma da página do empreendimento) e espelho. js/maquete.js só carrega ao abrir. Se falhar, fica o espelho. */
   var maqP=0;
   function vista(v){
     var m=v==="maq";$("espM").hidden=!m;[".esp-leg","#espG","#espD"].forEach(function(s){dlg.querySelector(s).hidden=m});
     [].forEach.call($("espV").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});
     if(!m||maqP)return;maqP=1;
-    var falha=function(){maqP=0;if(!$("espM").hidden)vista("esp")},c=document.createElement("link");c.rel="stylesheet";c.href="/css/maquete.css?v=2";c.onerror=falha;
-    c.onload=function(){var s=document.createElement("script");s.src="/js/maquete.js?v=2";s.onerror=falha;s.onload=function(){if(!$("espM").classList.contains("mq"))falha()};document.body.appendChild(s)};document.head.appendChild(c);
+    var falha=function(){maqP=0;if(!$("espM").hidden)vista("esp")},c=document.createElement("link");c.rel="stylesheet";c.href="/css/maquete.css?v=3";c.onerror=falha;
+    c.onload=function(){var s=document.createElement("script");s.src="/js/maquete.js?v=3";s.onerror=falha;s.onload=function(){if(!$("espM").classList.contains("mq"))falha()};document.body.appendChild(s)};document.head.appendChild(c);
   }
   $("espV").addEventListener("click",function(e){var b=e.target.closest("button");if(b)vista(b.getAttribute("data-v"))});
   function open(k){
