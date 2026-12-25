@@ -30,18 +30,18 @@ window.rmVoltar=window.rmVoltar||(function(){
   const L=()=>({es:"es",en:"en"}[(document.documentElement.lang||"pt").slice(0,2)]||"pt");
   const HOME=[
     ["#empreendimentos",{pt:"Empreendimentos",es:"Proyectos",en:"Residences"}],
-    ["#decorados",{pt:"Decorados",es:"Decorados",en:"Furnished units"}],
+    ["#decorados",{pt:"Decorados",es:"Decorados",en:"Show units"}],
     ["por-que-mariscal.html",{pt:"Por que Mariscal",es:"Por qué Mariscal",en:"Why Mariscal"}],
     ["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}],
     ["#videos",{pt:"Vídeos",es:"Videos",en:"Videos"}],
-    ["#corretor",{pt:"Para corretores",es:"Para agentes inmobiliarios",en:"For brokers"}],
+    ["#corretor",{pt:"Para corretores",es:"Para corredores",en:"For brokers"}],
     ["#localizacao",{pt:"Localização",es:"Ubicación",en:"Location"}],
     ["#historia",{pt:"Nossa história",es:"Nuestra historia",en:"Our story"}],
-    ["bombinhas.html",{pt:"Conheça Bombinhas",es:"Conozca Bombinhas",en:"Discover Bombinhas"}],
+    ["bombinhas.html",{pt:"Conheça Bombinhas",es:"Conoce Bombinhas",en:"Discover Bombinhas"}],
     ["um-dia-em-bombinhas.html",{pt:"Um dia em Bombinhas",es:"Un día en Bombinhas",en:"A day in Bombinhas"}],
     ["#depoimentos",{pt:"Depoimentos",es:"Testimonios",en:"Testimonials"}]
   ];
-  const T={pt:["Menu","Fechar","Falar com o comercial","Início","Residências","Atendimento","Explore","Acessibilidade"],es:["Menú","Cerrar","Hablar con ventas","Inicio","Residencias","Atención","Explore","Accesibilidad"],en:["Menu","Close","Talk to sales","Home","Residences","Concierge","Explore","Accessibility"]};
+  const T={pt:["Menu","Fechar","Falar com o comercial","Início","Residências","Atendimento","Explore","Acessibilidade"],es:["Menú","Cerrar","Hablar con ventas","Inicio","Residencias","Atención","Explora","Accesibilidad"],en:["Menu","Close","Talk to sales","Home","Residences","Concierge","Explore","Accessibility"]};
   /* item "Acessibilidade" no pé do menu: abre o mesmo painel da aba lateral (js/acessibilidade.js), que no celular sai da tela */
   const A11Y_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.4" r="2" class="f"/><path d="M4.6 8.3 12 9.9l7.4-1.6M12 9.9v4.4m0 0-3.1 6.2M12 14.3l3.1 6.2"/></svg>';
   const here=location.pathname.split("/").pop()||"index.html";
@@ -55,7 +55,7 @@ window.rmVoltar=window.rmVoltar||(function(){
     const base=here.replace(/-(es|en)\.html$/,".html");
     const GR=[[{pt:"Residências",es:"Residencias",en:"Residences"},[["mariscal.html","Reserva Mariscal"],["araucaria.html","Reserva Araucária"]]],[{pt:"O lugar",es:"El lugar",en:"The place"},[["por-que-mariscal.html",{pt:"Praia de Mariscal",es:"Playa de Mariscal",en:"Mariscal Beach"}],["bombinhas.html",{pt:"Bombinhas",es:"Bombinhas",en:"Bombinhas"}]]],[{pt:"A empresa",es:"La empresa",en:"The company"},[["construtora.html",{pt:"A construtora",es:"La constructora",en:"The developer"}]]]];
     let k=0; const prim=[]; const one=GR.map(([g,its])=>`<div class="mnav-g"><p class="mnav-gt" style="--d:${k*45}ms">${g[l]}</p>${its.map(([h,n])=>{const cur=h===base; prim.push(h); k++; return `<a href="${cur?"#top":h}"${cur?' class="cur" aria-current="page"':""} style="--d:${k*45}ms">${typeof n==="string"?n:n[l]}</a>`;}).join("")}</div>`).join("");
-    const BRK=[home?"#corretor":"index.html#corretor",{pt:"Área do corretor",es:"Área del agente",en:"Broker area"}[l]];
+    const BRK=[home?"#corretor":"index.html#corretor",{pt:"Área do corretor",es:"Área del corredor",en:"Broker area"}[l]];
     let sec;
     if(home) sec=["#decorados","#localizacao","#videos","#historia","#depoimentos","um-dia-em-bombinhas.html"].map(k=>HOME.find(([h])=>h===k)).map(([h,n])=>[h,n[l]]);
     else sec=[["index.html",t[3]]].concat([...document.querySelectorAll("nav.menu a")].filter(a=>!/\.html/.test(a.getAttribute("href"))).map(a=>[a.getAttribute("href"),a.textContent.trim()]).slice(0,5));

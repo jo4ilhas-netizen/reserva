@@ -8,6 +8,8 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $enc = New-Object System.Text.UTF8Encoding($false)
 $TXT = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'idiomas.json'), $enc) | ConvertFrom-Json
+# Descricoes de fotos e rotulos (alt, aria-label, title): [portugues, espanhol, ingles]. Foto nova = linha nova aqui.
+$FOTOS = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'idiomas-fotos.json'), $enc) | ConvertFrom-Json
 $site = 'https://reservamariscal.com.br/'
 $pages = @('index','mariscal','araucaria','construtora','por-que-mariscal','um-dia-em-bombinhas','bombinhas')
 $names = $pages -join '|'
@@ -50,6 +52,11 @@ foreach ($b in $pages) {
   $ptNew = $out -join $nl
   if ($ptNew -ne $pt) { [IO.File]::WriteAllText($ptPath, $ptNew, $enc); $changed += (FileOf $b 'pt') }
 
+  # avisa quando uma foto nova entrou sem linha em idiomas-fotos.json
+  foreach ($m in [regex]::Matches($ptNew, '<img[^>]* alt="([^"]{12,})"')) {
+    $orig = [Net.WebUtility]::HtmlDecode($m.Groups[1].Value)
+    if ($orig -notmatch '^(Reserva (Mariscal|Arauc.ria)|Voo Arquitetura e Engenharia)$' -and -not ($FOTOS | Where-Object { $_[0] -ceq $orig })) { Write-Output "Foto sem traducao em $(FileOf $b 'pt'): $orig" }
+  }
   foreach ($l in @('es','en')) {
     $t = $TXT.$b.$l
     $h = $ptNew
@@ -72,6 +79,10 @@ foreach ($b in $pages) {
     })
     $h = [regex]::Replace($h, "href=`"((?:apartamento|cobertura|flat|garden)-\d+-reserva-(?:mariscal|araucaria))\.html`"", { param($m) "href=`"" + $m.Groups[1].Value + "-$l.html`"" })
     $h = [regex]::Replace($h, "<a class=`"un-l-g`" href=`"comprar-apartamento-canto-grande\.html`">.*?</a>", "")
+    foreach ($f in $FOTOS) {
+      $v = Attr $(if ($l -eq 'es') { $f[1] } else { $f[2] })
+      foreach ($a in @('alt','aria-label','title')) { $h = $h.Replace(" $a=`"$(Attr $f[0])`"", " $a=`"$v`"") }
+    }
     $h = $h.Replace('href="/"', 'href="' + (FileOf 'index' $l) + '"')
     $dest = Join-Path $root (FileOf $b $l)
     $old = if (Test-Path $dest) { [IO.File]::ReadAllText($dest, $enc) } else { '' }

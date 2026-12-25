@@ -8,7 +8,7 @@
   const lg=()=>{const l=(h.lang||"pt").slice(0,2).toLowerCase();return l==="es"||l==="en"?l:"pt"};
   const T={
     pt:{t:"Acessibilidade",sz:"Tamanho do texto",ct:"Contraste reforçado",dk:"Modo escuro",mv:"Pausar movimentos",rd:"Ler ao tocar",rdS:"Toque em um texto para ouvir",lb:"Libras",lbS:"Tradução pelo VLibras",x:"Fechar",rs:"Restaurar padrão"},
-    es:{t:"Accesibilidad",sz:"Tamaño del texto",ct:"Contraste reforzado",dk:"Modo oscuro",mv:"Pausar movimientos",rd:"Leer al tocar",rdS:"Toque un texto para escucharlo",lb:"Libras",lbS:"",x:"Cerrar",rs:"Restablecer"},
+    es:{t:"Accesibilidad",sz:"Tamaño del texto",ct:"Contraste reforzado",dk:"Modo oscuro",mv:"Pausar movimientos",rd:"Leer al tocar",rdS:"Toca un texto para escucharlo",lb:"Libras",lbS:"",x:"Cerrar",rs:"Restablecer"},
     en:{t:"Accessibility",sz:"Text size",ct:"Stronger contrast",dk:"Dark mode",mv:"Pause motion",rd:"Read on tap",rdS:"Tap any text to hear it",lb:"Libras",lbS:"",x:"Close",rs:"Reset"}
   };
   const SZ=["",112.5,125];

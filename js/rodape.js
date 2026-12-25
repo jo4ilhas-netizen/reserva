@@ -20,7 +20,7 @@
     en:{hist:"Our story",cons:"The developer",decoL:"See the furnished units",slogan:"A place to call home, <em>close to the sea.</em>",emps:"Developments",mar:"Reserva Mariscal",marS:"Ready to move in",buy:"Buy in Mariscal",buyS:"Guide and available residences",ara:"Reserva Araucária",araS:"Under construction · Sep 2028",deco:"Show units",cob:"Penthouse 302",at:"Contact",wa:"Sales WhatsApp",mail:"Email",visita:"Book a visit",parc:"Partner brokers",siga:"Follow",
       empresa:"Reserva Mariscal Empreendimentos",cnpj:"CNPJ (company ID)",
       marL:"Rua Andaluzita, 439 · Mariscal Beach, Bombinhas, SC · Title 46.957",
-      araL:"Av. Araucária, 192 · Canto Grande, Bombinhas, SC · Incorporation registry R2-46.545 · Ring-fenced project fund",
+      araL:"Av. Araucária, 192 · Canto Grande, Bombinhas, SC · Development registration R2-46.545 · Ring-fenced project fund",
       corretor:"Broker Jonatan Veríssimo · CRECI-SC 69362",
       aviso:"Images, renderings and show units are illustrative. Furniture, objects and decoration are not part of the unit unless stated in the contract. Availability and terms may change without notice. Reserva Araucária is filed at the Property Registry under number R2-46.545.",
       dir:"All rights reserved."}

@@ -102,7 +102,7 @@ $COMPRA = @{
     @{ b = P 'Pronto para morar' 'Listo para vivir' 'Ready to move in'; p = P 'O prédio foi entregue em 2023, antes do prazo. Você visita a unidade que vai comprar.' 'El edificio se entregó en 2023, antes del plazo. Visitas la unidad que vas a comprar.' 'The building was completed in 2023, ahead of schedule. You visit the very unit you are buying.' },
     @{ b = P 'Obra com capital próprio' 'Obra con capital propio' 'Built with our own capital'; p = P 'O Reserva Mariscal foi erguido com recursos da própria construtora, do início à entrega.' 'El Reserva Mariscal se construyó con recursos de la propia constructora, del inicio a la entrega.' "Reserva Mariscal was built with the builder's own funds, from groundbreaking to handover." },
     @{ b = P 'Financiamento bancário' 'Financiamiento bancario' 'Bank financing'; p = P 'Aceitamos financiamento bancário para a compra.' 'Aceptamos financiamiento bancario para la compra.' 'We accept bank financing for the purchase.' },
-    @{ b = P 'Consórcio' 'Consórcio' 'Consórcio'; p = P 'Também aceitamos consórcio imobiliário como forma de pagamento.' 'También aceptamos consórcio inmobiliario como forma de pago.' 'We also accept a Brazilian real estate consórcio (pooled purchase plan) as payment.' }
+    @{ b = P 'Consórcio' 'Consorcio' 'Consórcio'; p = P 'Também aceitamos consórcio imobiliário como forma de pagamento.' 'También aceptamos consorcio inmobiliario (sistema brasileño de compra en grupo) como forma de pago.' 'We also accept a Brazilian real estate consórcio (pooled purchase plan) as payment.' }
   )
   araucaria = @(
     @{ b = P 'Incorporação registrada' 'Desarrollo registrado' 'Registered development'; p = P 'O prédio está registrado no Registro de Imóveis sob o R2-46.545. É esse registro que autoriza a venda das unidades na planta.' 'El edificio está inscrito en el Registro de la Propiedad con el número R2-46.545. Es esa inscripción la que autoriza la venta de las unidades en preventa.' 'The building is registered at the Property Registry under R2-46.545. That registration is what allows the units to be sold off-plan.' },
@@ -193,7 +193,7 @@ $marQuem302 = @(
   @{ dt = P 'Mobiliário' 'Mobiliario' 'Furniture'; dd = P 'Curadoria 4 Elementos' 'Curaduría 4 Elementos' 'Curated by 4 Elementos' },
   $marObra
 )
-$marAcab = @{ dt = P 'Acabamento' 'Terminaciones' 'Finishes'; dd = P 'Piso vinílico nas áreas íntimas e persiana integrada' 'Piso vinílico en las áreas íntimas y persiana integrada' 'Vinyl flooring in the bedrooms and built-in blinds' }
+$marAcab = @{ dt = P 'Acabamento' 'Terminaciones' 'Finishes'; dd = P 'Piso vinílico nas áreas íntimas e persiana integrada' 'Piso vinílico en los dormitorios y persiana integrada' 'Vinyl flooring in the bedrooms and built-in blinds' }
 $marMat = @{ dt = P 'Matrícula' 'Matrícula' 'Property title'; dd = P 'Individualizada, já no Registro de Imóveis' 'Individual, ya inscrita en el Registro de la Propiedad' 'Individual, already at the Property Registry' }
 function MarFim($q) { return @($marAcab, 'entrega', $marMat) + $q + @('praia', 'end') }
 $marCompraT = P 'Segurança da compra' 'Seguridad de la compra' 'A secure purchase'
@@ -206,9 +206,9 @@ $marPredio = @{
     @{ b = P 'Hall de entrada' 'Hall de entrada' 'Entrance lobby'; p = P 'Madeira e pedra na porta de entrada. No hall, um estar para receber quem chega.' 'Madera y piedra en la puerta de entrada. En el hall, un estar para recibir a quien llega.' 'Timber and stone at the front door. In the lobby, a sitting area to welcome guests.' },
     @{ b = P 'Piscina e deck' 'Piscina y deck' 'Pool and deck'; p = P 'No térreo, a piscina tem deck de madeira e parede de pedra. O mesmo deck leva ao salão gourmet.' 'En la planta baja, la piscina tiene deck de madera y muro de piedra. El mismo deck lleva al salón gourmet.' 'On the ground floor, the pool has a timber deck and a stone wall. The same deck leads to the gourmet lounge.' },
     @{ b = P 'Salão gourmet' 'Salón gourmet' 'Gourmet lounge'; p = P 'Mesa longa com banco estofado, ilha de madeira e cozinha com churrasqueira. O salão se abre para o deck da piscina.' 'Mesa larga con banco tapizado, isla de madera y cocina con parrilla. El salón se abre al deck de la piscina.' 'A long table with an upholstered bench, a timber island and a kitchen with barbecue. The lounge opens onto the pool deck.' },
-    @{ b = P 'Salão de jogos e espaço kids' 'Salón de juegos y espacio kids' "Games room and kids' area"; p = P 'Mesa de sinuca e cozinha integrada no salão de jogos. O espaço kids é um canto só das crianças.' 'Mesa de billar y cocina integrada en el salón de juegos. El espacio kids es un rincón solo para los niños.' "A pool table and an open kitchen in the games room. The kids' area is a corner of their own." },
+    @{ b = P 'Salão de jogos e espaço kids' 'Salón de juegos y espacio kids' "Games room and kids' area"; p = P 'Mesa de sinuca e cozinha integrada no salão de jogos. O espaço kids é um canto só das crianças.' 'Mesa de pool y cocina integrada en el salón de juegos. El espacio kids es un rincón solo para los niños.' "A pool table and an open kitchen in the games room. The kids' area is a corner of their own." },
     @{ b = P 'Box de praia' 'Box de playa' 'Beach storage'; p = P 'Um box de praia espaçoso para cadeiras e guarda-sol. A areia fica a 2 minutos a pé.' 'Un box de playa amplio para sillas y sombrilla. La arena está a 2 minutos a pie.' 'Generous storage for beach chairs and umbrellas. The sand is a 2-minute walk away.' },
-    @{ b = P 'Elevador e garagem' 'Ascensor y garaje' 'Elevator and parking'; p = P 'Elevador inteligente integrado à Alexa. As vagas têm ponto para carro elétrico.' 'Ascensor inteligente integrado a Alexa. Las cocheras tienen toma para auto eléctrico.' 'A smart elevator integrated with Alexa. Parking spaces have charging points for electric cars.' }
+    @{ b = P 'Elevador e garagem' 'Ascensor y garaje' 'Lift and parking'; p = P 'Elevador inteligente integrado à Alexa. As vagas têm ponto para carro elétrico.' 'Ascensor inteligente integrado a Alexa. Las cocheras tienen toma para auto eléctrico.' 'A smart lift integrated with Alexa. Parking spaces have charging points for electric cars.' }
   )
 }
 
@@ -231,10 +231,10 @@ $UNIDADES = @(
     hero = @{ src = 'img/ensaio/04-terraco.jpg'; w = 2000; h = 1333; pos = '62% 50%'; alt = P 'Terraço da cobertura 302 com mesa externa, hidromassagem e vista para a mata' 'Terraza del penthouse 302 con mesa exterior, hidromasaje y vista a la vegetación' 'Terrace of penthouse 302 with outdoor table, hot tub and view of the greenery'; cap = P 'O terraço da 302' 'La terraza de la 302' 'The terrace of 302' }
     amb = @{
       h2 = P 'Fotografada como está hoje.' 'Fotografiado tal como está hoy.' 'Photographed as it is today.'
-      lead = P 'A cobertura foi decorada pelo escritório da arquiteta Fernanda Consonni, com mobiliário de curadoria da 4 Elementos. Quem compra recebe a chave com tudo no lugar.' 'El penthouse fue decorado por el estudio de la arquitecta Fernanda Consonni, con mobiliario curado por 4 Elementos. Quien compra recibe la llave con todo en su lugar.' "The penthouse was decorated by architect Fernanda Consonni's studio, with furniture curated by 4 Elementos. The buyer receives the keys with everything in place."
+      lead = P 'A cobertura foi decorada pelo escritório da arquiteta Fernanda Consonni, com mobiliário de curadoria da 4 Elementos. Quem compra recebe a chave com tudo no lugar.' 'El penthouse fue decorado por el estudio de la arquitecta Fernanda Consonni, con mobiliario de la curaduría de 4 Elementos. Quien compra recibe la llave con todo en su lugar.' "The penthouse was decorated by architect Fernanda Consonni's studio, with furniture curated by 4 Elementos. The buyer receives the keys with everything in place."
       items = @(
         @{ cls = 'full'; src = 'img/ensaio/02-jantar-terraco.jpg'; w = 2000; h = 1333; alt = P 'Mesa redonda de jantar da cobertura 302 com a porta aberta para o terraço' 'Mesa redonda de comedor del penthouse 302 con la puerta abierta a la terraza' 'Round dining table in penthouse 302 with the door open to the terrace'; sm = P 'Living e jantar' 'Living y comedor' 'Living and dining'; b = P 'A mesa diante da mata' 'La mesa frente a la vegetación' 'The table facing the forest'; p = P 'Living, jantar e cozinha num só ambiente. Quando a esquadria de alumínio se abre por inteiro, a mesa passa a fazer parte do terraço.' 'Living, comedor y cocina en un solo ambiente. Cuando la carpintería de aluminio se abre por completo, la mesa pasa a formar parte de la terraza.' 'Living, dining and kitchen in a single space. When the aluminium doors open fully, the table becomes part of the terrace.' },
-        @{ cls = 's-l'; src = 'img/ensaio/03-suite.jpg'; w = 1600; h = 1067; alt = P 'Suíte da cobertura 302 com cabeceira de palhinha' 'Suite del penthouse 302 con cabecero de rejilla' 'Suite in penthouse 302 with a cane headboard'; sm = P 'Suíte' 'Suite' 'Suite'; b = P 'A suíte' 'La suite' 'The suite'; p = P 'Cabeceira de palhinha, piso vinílico amadeirado e armário com nichos abertos.' 'Cabecero de rejilla, piso vinílico amaderado y armario con nichos abiertos.' 'Cane headboard, wood-look vinyl flooring and a wardrobe with open niches.' },
+        @{ cls = 's-l'; src = 'img/ensaio/03-suite.jpg'; w = 1600; h = 1067; alt = P 'Suíte da cobertura 302 com cabeceira de palhinha' 'Suite del penthouse 302 con cabecera de esterilla' 'Suite in penthouse 302 with a cane headboard'; sm = P 'Suíte' 'Suite' 'Suite'; b = P 'A suíte' 'La suite' 'The suite'; p = P 'Cabeceira de palhinha, piso vinílico amadeirado e armário com nichos abertos.' 'Cabecera de esterilla, piso vinílico símil madera y placard con nichos abiertos.' 'Cane headboard, wood-look vinyl flooring and a wardrobe with open niches.' },
         @{ cls = 's-r'; src = "$($fMar)302-61.jpg"; w = 1600; h = 1067; alt = P 'Hidromassagem do terraço da cobertura 302 com deck de madeira e o morro ao fundo' 'Hidromasaje de la terraza del penthouse 302 con deck de madera y el cerro al fondo' 'Hot tub on the terrace of penthouse 302 with timber deck and the hillside behind'; sm = P 'Terraço' 'Terraza' 'Terrace'; b = P 'O spa' 'El spa' 'The spa'; p = P 'Hidromassagem com deck de madeira, a céu aberto.' 'Hidromasaje con deck de madera, a cielo abierto.' 'Hot tub with a timber deck, open to the sky.' },
         @{ cls = 'l'; src = "$($fMar)302-57.jpg"; w = 1600; h = 1067; alt = P 'Churrasqueira e cozinha do terraço da cobertura 302, ao lado da mesa externa' 'Parrilla y cocina de la terraza del penthouse 302, junto a la mesa exterior' 'Barbecue and kitchen on the terrace of penthouse 302, next to the outdoor table'; sm = P 'Terraço' 'Terraza' 'Terrace'; b = P 'A cozinha ao ar livre' 'La cocina al aire libre' 'The outdoor kitchen'; p = P 'Churrasqueira, cooktop e pia no terraço, ao lado da mesa.' 'Parrilla, anafe y bacha en la terraza, junto a la mesa.' 'Barbecue, cooktop and sink on the terrace, next to the table.' }
       )
@@ -413,22 +413,22 @@ foreach ($a in $ARA) {
       $u.nome  = Fill (P 'o apartamento {un} do Reserva Araucária' 'el departamento {un} del Reserva Araucária' 'apartment {un} at Reserva Araucária') $v
       $u.crumb = Fill (P 'Apartamento {un}' 'Departamento {un}' 'Apartment {un}') $v
       $u.title = Fill (P 'Apartamento {un} com 2 suítes no Canto Grande, Bombinhas | Reserva Araucária' 'Departamento {un} con 2 suites en Canto Grande, Bombinhas | Reserva Araucária' 'Apartment {un} with 2 suites in Canto Grande, Bombinhas | Reserva Araucária') $v
-      $u.desc  = Fill (P 'Apartamento de 2 suítes com {priv} m² privativos e 2 vagas, no {n}º andar do Reserva Araucária, a 3 minutos a pé da praia no Canto Grande, Bombinhas, SC. Entrega em setembro de 2028.' 'Departamento de 2 suites con {priv} m² privados y 2 cocheras, en el {n}.º piso del Reserva Araucária, a 3 minutos a pie de la playa en Canto Grande, Bombinhas, Brasil. Entrega en septiembre de 2028.' 'Two-suite apartment with {privEn} m² of private area and 2 parking spaces, on the {nth} floor of Reserva Araucária, a 3-minute walk from the beach in Canto Grande, Bombinhas, Brazil. Completion in September 2028.') $v
+      $u.desc  = Fill (P 'Apartamento de 2 suítes com {priv} m² privativos e 2 vagas, no {n}º andar do Reserva Araucária, a 3 minutos a pé da praia no Canto Grande, Bombinhas, SC. Entrega em setembro de 2028.' 'Departamento de 2 suites con {priv} m² privados y 2 cocheras, en el piso {n} del Reserva Araucária, a 3 minutos a pie de la playa en Canto Grande, Bombinhas, Brasil. Entrega en septiembre de 2028.' 'Two-suite apartment with {privEn} m² of private area and 2 parking spaces, on the {nth} floor of Reserva Araucária, a 3-minute walk from the beach in Canto Grande, Bombinhas, Brazil. Completion in September 2028.') $v
       $u.ogt   = Fill (P 'Apartamento {un} | Reserva Araucária' 'Departamento {un} | Reserva Araucária' 'Apartment {un} | Reserva Araucária') $v
       $u.ogd   = Fill (P 'Apartamento de 2 suítes no Canto Grande, a 3 minutos a pé da praia, em Bombinhas, SC.' 'Departamento de 2 suites en Canto Grande, a 3 minutos a pie de la playa, en Bombinhas, Brasil.' 'Two-suite apartment in Canto Grande, a 3-minute walk from the beach, in Bombinhas, Brazil.') $v
       $u.h1    = Fill (P 'Apartamento {un},' 'Departamento {un},' 'Apartment {un},') $v
       $u.specs = @('priv','suites','vagas','praia')
       $u.hero  = @{ src = "$($fA)2s-living.jpg"; w = 1600; h = 1166; pos = '50% 50%'; alt = P 'Living do apartamento de 2 suítes, perspectiva ilustrativa' 'Living del departamento de 2 suites, perspectiva ilustrativa' 'Living room of the two-suite apartment, illustrative rendering'; cap = P 'Living, perspectiva ilustrativa' 'Living, perspectiva ilustrativa' 'Living room, illustrative rendering' }
-      $andar2 = @{ dt = $UI.dAndar; dd = Fill (P '{n}º andar' '{n}.º piso' '{nth} floor') $v }
+      $andar2 = @{ dt = $UI.dAndar; dd = Fill (P '{n}º andar' '{n}' '{nth} floor') $v }
       $dAmb = P 'Ambientes' 'Ambientes' 'Rooms'
       if ($a.t -eq '2s01') {
-        $u.h1em  = Fill (P 'duas suítes no {n}º andar.' 'dos suites en el {n}.º piso.' 'two suites on the {nth} floor.') $v
+        $u.h1em  = Fill (P 'duas suítes no {n}º andar.' 'dos suites en el piso {n}.' 'two suites on the {nth} floor.') $v
         $u.texto = Fill (P '{priv} m² privativos, com living, jantar e cozinha integrados e abertos para a sacada. Duas vagas de garagem e entrega em setembro de 2028.' '{priv} m² privados, con living, comedor y cocina integrados y abiertos al balcón. Dos cocheras y entrega en septiembre de 2028.' '{privEn} m² of private area, with open-plan living, dining and kitchen leading to the balcony. Two parking spaces and completion in September 2028.') $v
         $ambRow = @{ dt = $dAmb; dd = P '2 suítes e living, jantar e cozinha integrados, com sacada' '2 suites y living, comedor y cocina integrados, con balcón' '2 suites and open-plan living, dining and kitchen, with balcony' }
-        $u.planta = @{ src = "$($fA)2s-planta-final01.jpg"; w = 1600; h = 1973; note = P 'Planta humanizada das unidades de final 01, com mobiliário ilustrativo.' 'Plano humanizado de las unidades de final 01, con mobiliario ilustrativo.' 'Furnished floor plan of the 01-line units. Furniture is illustrative.' }
+        $u.planta = @{ src = "$($fA)2s-planta-final01.jpg"; w = 1600; h = 1973; note = P 'Planta humanizada das unidades de final 01, com mobiliário ilustrativo.' 'Plano amueblado de las unidades de final 01, con mobiliario ilustrativo.' 'Furnished floor plan of the 01-line units. Furniture is illustrative.' }
       } else {
         $u.h1em  = P 'duas suítes e living de 31&nbsp;m².' 'dos suites y living de 31&nbsp;m².' 'two suites and a 31&nbsp;m² living room.'
-        $u.texto = Fill (P '{priv} m² privativos no {n}º andar, com duas suítes e lavabo. O living de 31,75 m² se abre para a sacada. Duas vagas de garagem e entrega em setembro de 2028.' '{priv} m² privados en el {n}.º piso, con dos suites y toilette. El living de 31,75 m² se abre al balcón. Dos cocheras y entrega en septiembre de 2028.' '{privEn} m² of private area on the {nth} floor, with two suites and a guest washroom. The 31.75 m² living room opens onto the balcony. Two parking spaces and completion in September 2028.') $v
+        $u.texto = Fill (P '{priv} m² privativos no {n}º andar, com duas suítes e lavabo. O living de 31,75 m² se abre para a sacada. Duas vagas de garagem e entrega em setembro de 2028.' '{priv} m² privados en el piso {n}, con dos suites y toilette. El living de 31,75 m² se abre al balcón. Dos cocheras y entrega en septiembre de 2028.' '{privEn} m² of private area on the {nth} floor, with two suites and a guest washroom. The 31.75 m² living room opens onto the balcony. Two parking spaces and completion in September 2028.') $v
         $ambRow = @{ dt = $dAmb; dd = P '2 suítes, lavabo e living de 31,75 m² com sacada' '2 suites, toilette y living de 31,75 m² con balcón' '2 suites, guest washroom and a 31.75 m² living room with balcony' }
         $u.planta = @{ src = "$($fA)2s-planta-final06.jpg"; w = 1286; h = 1262; note = P 'Planta da unidade 306, ilustrativa.' 'Plano de la unidad 306, ilustrativo.' 'Floor plan of unit 306, illustrative.' }
       }
@@ -440,16 +440,16 @@ foreach ($a in $ARA) {
       $u.nome  = Fill (P 'o flat {un} do Reserva Araucária' 'el flat {un} del Reserva Araucária' 'flat {un} at Reserva Araucária') $v
       $u.crumb = Fill (P 'Flat {un}' 'Flat {un}' 'Flat {un}') $v
       $u.title = Fill (P 'Flat {un} a 3 minutos da praia no Canto Grande, Bombinhas | Reserva Araucária' 'Flat {un} a 3 minutos de la playa en Canto Grande, Bombinhas | Reserva Araucária' 'Flat {un} a 3-minute walk from the beach in Canto Grande, Bombinhas | Reserva Araucária') $v
-      $u.desc  = Fill (P 'Flat com {priv} m² privativos e 1 vaga, no {n}º andar do Reserva Araucária, a 3 minutos a pé da praia no Canto Grande, Bombinhas, SC. Rooftop com piscina climatizada. Entrega em setembro de 2028.' 'Flat con {priv} m² privados y 1 cochera, en el {n}.º piso del Reserva Araucária, a 3 minutos a pie de la playa en Canto Grande, Bombinhas, Brasil. Rooftop con piscina climatizada. Entrega en septiembre de 2028.' 'Flat with {privEn} m² of private area and 1 parking space, on the {nth} floor of Reserva Araucária, a 3-minute walk from the beach in Canto Grande, Bombinhas, Brazil. Rooftop with heated pool. Completion in September 2028.') $v
+      $u.desc  = Fill (P 'Flat com {priv} m² privativos e 1 vaga, no {n}º andar do Reserva Araucária, a 3 minutos a pé da praia no Canto Grande, Bombinhas, SC. Rooftop com piscina climatizada. Entrega em setembro de 2028.' 'Flat con {priv} m² privados y 1 cochera, en el piso {n} del Reserva Araucária, a 3 minutos a pie de la playa en Canto Grande, Bombinhas, Brasil. Rooftop con piscina climatizada. Entrega en septiembre de 2028.' 'Flat with {privEn} m² of private area and 1 parking space, on the {nth} floor of Reserva Araucária, a 3-minute walk from the beach in Canto Grande, Bombinhas, Brazil. Rooftop with heated pool. Completion in September 2028.') $v
       $u.ogt   = Fill (P 'Flat {un} | Reserva Araucária' 'Flat {un} | Reserva Araucária' 'Flat {un} | Reserva Araucária') $v
       $u.ogd   = P 'Flat no Canto Grande, a 3 minutos a pé da praia, em Bombinhas, SC.' 'Flat en Canto Grande, a 3 minutos a pie de la playa, en Bombinhas, Brasil.' 'Flat in Canto Grande, a 3-minute walk from the beach, in Bombinhas, Brazil.'
       $u.h1    = Fill (P 'Flat {un},' 'Flat {un},' 'Flat {un},') $v
       $u.h1em  = P 'a três minutos da praia.' 'a tres minutos de la playa.' 'three minutes from the beach.'
-      $u.texto = Fill (P 'Quarto, living e cozinha integrados em {priv} m² privativos, no {n}º andar. Uma vaga de garagem e entrega em setembro de 2028.' 'Dormitorio, living y cocina integrados en {priv} m² privados, en el {n}.º piso. Una cochera y entrega en septiembre de 2028.' 'Bedroom, living area and kitchen together in {privEn} m² of private area, on the {nth} floor. One parking space and completion in September 2028.') $v
+      $u.texto = Fill (P 'Quarto, living e cozinha integrados em {priv} m² privativos, no {n}º andar. Uma vaga de garagem e entrega em setembro de 2028.' 'Dormitorio, living y cocina integrados en {priv} m² privados, en el piso {n}. Una cochera y entrega en septiembre de 2028.' 'Bedroom, living area and kitchen together in {privEn} m² of private area, on the {nth} floor. One parking space and completion in September 2028.') $v
       $u.specs = @('priv','vagas','praia')
       $u.hero  = @{ src = "$($fA)flat-living.jpg"; w = 1600; h = 1216; pos = '50% 50%'; alt = P 'Living do flat, perspectiva ilustrativa' 'Living del flat, perspectiva ilustrativa' 'Flat living area, illustrative rendering'; cap = P 'Living, perspectiva ilustrativa' 'Living, perspectiva ilustrativa' 'Living area, illustrative rendering' }
-      $u.planta = @{ src = "$($fA)flat-planta.jpg"; w = 1600; h = 770; note = P 'Planta humanizada do flat, com mobiliário ilustrativo.' 'Plano humanizado del flat, con mobiliario ilustrativo.' 'Furnished floor plan of the flat. Furniture is illustrative.' }
-      $u.ficha = @{ h2 = Fill (P 'Flat {un}.' 'Flat {un}.' 'Flat {un}.') $v; rows = @(@{ dt = $UI.dAndar; dd = Fill (P '{n}º andar' '{n}.º piso' '{nth} floor') $v }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P 'Quarto, living e cozinha integrados' 'Dormitorio, living y cocina integrados' 'Open-plan bedroom, living area and kitchen' }) + $araFichaFim }
+      $u.planta = @{ src = "$($fA)flat-planta.jpg"; w = 1600; h = 770; note = P 'Planta humanizada do flat, com mobiliário ilustrativo.' 'Plano amueblado del flat, con mobiliario ilustrativo.' 'Furnished floor plan of the flat. Furniture is illustrative.' }
+      $u.ficha = @{ h2 = Fill (P 'Flat {un}.' 'Flat {un}.' 'Flat {un}.') $v; rows = @(@{ dt = $UI.dAndar; dd = Fill (P '{n}º andar' '{n}' '{nth} floor') $v }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P 'Quarto, living e cozinha integrados' 'Dormitorio, living y cocina integrados' 'Open-plan bedroom, living area and kitchen' }) + $araFichaFim }
       $u.amb = & $araAmb
     }
     { $_ -like 'cob*' } {
@@ -748,7 +748,7 @@ $lugarBloco
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=20" defer></script>
+<script src="js/rodape.js?v=21" defer></script>
 
 <button class="wa-fab" data-wa="$(A (T $UI.waInfo))"><span>$(T $UI.fale)</span><i>$WA_SVG</i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -771,11 +771,11 @@ $lugarBloco
 
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=54"></script>
-<script src="js/videos.js?v=13"></script>
-<script src="js/unidade.js?v=5"></script>
-<script src="js/menu.js?v=24"></script>
-<script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=36"></script>
+<script src="js/videos.js?v=14"></script>
+<script src="js/unidade.js?v=6"></script>
+<script src="js/menu.js?v=25"></script>
+<script src="js/acessibilidade.js?v=10" defer></script>
+<script src="js/i18n-emp.js?v=37"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

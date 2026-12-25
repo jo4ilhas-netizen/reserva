@@ -217,8 +217,9 @@ const modal=$("#waModal"); let subj="";
 const waOpen=(f,t)=>window.open("https://wa.me/"+f+"?text="+encodeURIComponent(t),"_blank","noopener");
 const L=()=>window.RM_LANG||"pt";
 const msg=s=>{
+  if(L()==="es") s=s.replace(/^visita ao flat (\d+) decorado do /,"una visita al flat $1 decorado del ").replace(/^visita ao /,"una visita al ").replace(/^visita à unidade (\w+) do /,"una visita a la unidad $1 del ").replace(/^unidades disponíveis do /,"las unidades disponibles del ").replace(/^unidade (\w+) do /,"la unidad $1 del ");
   if(L()==="es") return `¡Hola! Vi el sitio de Reserva Mariscal y quiero más información${s?" sobre "+s:""}.`;
-  if(L()==="en") return `Hello! I saw the Reserva Mariscal website and would like more information${s?" about "+s:""}.`;
+  if(L()==="en") return `Hello! I saw the Reserva Mariscal website and would like more information${s?" about "+s.replace(/^unidades disponíveis do /,"the available units at ").replace(/^visita à unidade (\w+) do /,"a visit to unit $1 at ").replace(/^unidade (\w+) do /,"unit $1 at ").replace(/^visita ao flat 302 decorado do /,"a visit to show flat 302 at ").replace(/^visita ao /,"a visit to "):""}.`;
   return `Olá! Vi o site da Reserva Mariscal e quero mais informações${s?" sobre a "+s:""}.`.replace("sobre a unidades","sobre as unidades").replace("sobre a visita","sobre uma visita");
 };
 document.addEventListener("click",e=>{

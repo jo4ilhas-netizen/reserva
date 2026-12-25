@@ -335,7 +335,7 @@ html.a11y-calmo .wy-s img{animation:none!important;transform:none!important}
   </div>
 </section>
 <footer></footer>
-<script src="js/rodape.js?v=20" defer></script>
+<script src="js/rodape.js?v=21" defer></script>
 <button class="wa-fab" data-wa=""><span>Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="modal" id="waModal" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -355,10 +355,10 @@ html.a11y-calmo .wy-s img{animation:none!important;transform:none!important}
 </div>
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=54"></script>
-<script src="js/i18n-comprar.js?v=12"></script>
+<script src="js/i18n-comprar.js?v=13"></script>
 <script>/* Textos extras desta página em espanhol e inglês (lidos pelo pagina.js) */
 window.RM_I18N=window.RM_I18N||{};
-window.RM_I18N.es=Object.assign(window.RM_I18N.es||{},{pqvE:"En video",pqvT:"¿Qué te trajo a Mariscal?",pqvD:"Les preguntamos a quienes estaban en la arena",pqBb:"Conozca Bombinhas",wyC1:"Canto Grande al atardecer",wyC2:"Península del Canto Grande entre los dos mares"});
+window.RM_I18N.es=Object.assign(window.RM_I18N.es||{},{pqvE:"En video",pqvT:"¿Qué te trajo a Mariscal?",pqvD:"Les preguntamos a quienes estaban en la arena",pqBb:"Conoce Bombinhas",wyC1:"Canto Grande al atardecer",wyC2:"Península de Canto Grande entre los dos mares"});
 window.RM_I18N.en=Object.assign(window.RM_I18N.en||{},{pqvE:"On video",pqvT:"What brought you to Mariscal?",pqvD:"We asked people on the beach",pqBb:"Discover Bombinhas",wyC1:"Canto Grande at sunset",wyC2:"Canto Grande peninsula between the two seas"});</script>
 <script>/* Abertura "Entre dois mares": troca a cada 5 s, setas, pontos e arrasto. Para quando a seção sai da tela ou a aba fica escondida. */
 (function(){
@@ -378,8 +378,8 @@ window.RM_I18N.en=Object.assign(window.RM_I18N.en||{},{pqvE:"On video",pqvT:"Wha
   document.addEventListener("visibilitychange",function(){document.hidden?stop():play()});
   play();
 })();</script>
-<script src="js/pagina.js?v=12"></script>
-<script src="js/videos.js?v=13"></script>
+<script src="js/pagina.js?v=13"></script>
+<script src="js/videos.js?v=14"></script>
 <script>/* Cartão do vídeo da praia: abre o vídeo grande só no toque, com o título no idioma da página */
 document.querySelectorAll(".pq-vid .vcard").forEach(b=>b.addEventListener("click",()=>window.openVideo&&window.openVideo({file:b.dataset.file,poster:b.dataset.poster,t:b.querySelector("b").textContent,vertical:true})));</script>
 <script>
@@ -390,7 +390,7 @@ document.querySelectorAll(".pq-vid .vcard").forEach(b=>b.addEventListener("click
   var l=(document.documentElement.lang||"pt").slice(0,2); if(l!=="es"&&l!=="en") l="pt";
   var T={pt:{dec:" · decorada",su:" suítes",bt:"Receber a tabela",wa:function(u){return "a tabela da unidade "+u+" do Reserva Mariscal";},loc:"pt-BR",tipo:{}},
          es:{dec:" · decorado",su:" suites",bt:"Recibir la tabla",wa:function(u){return "la tabla de la unidad "+u+" de Reserva Mariscal";},loc:"es",tipo:{"Cobertura duplex":"Penthouse dúplex","Duplex":"Dúplex"}},
-         en:{dec:" · furnished",su:" suites",bt:"Get the price list",wa:function(u){return "the price list for unit "+u+" at Reserva Mariscal";},loc:"en-US",tipo:{"Tipo":"Standard","Cobertura duplex":"Duplex penthouse","Duplex":"Duplex"}}}[l];
+         en:{dec:" · furnished",su:" suites",bt:"Get the price list",wa:function(u){return "the price list for unit "+u+" at Reserva Mariscal";},loc:"en-US",tipo:{"Tipo":"Apartment","Cobertura duplex":"Duplex penthouse","Duplex":"Duplex"}}}[l];
   var m2=function(n){ return n.toLocaleString(T.loc,{minimumFractionDigits:2,maximumFractionDigits:2})+" m²"; };
   E.unidades.filter(function(u){ return u.status==="disponivel"||u.status==="decorado"; }).forEach(function(u){
     var dec=u.status==="decorado", el=document.createElement("div");
@@ -401,10 +401,10 @@ document.querySelectorAll(".pq-vid .vcard").forEach(b=>b.addEventListener("click
   });
 })();
 </script>
-<script src="js/menu.js?v=24"></script>
+<script src="js/menu.js?v=25"></script>
 <script src="js/ampliar.js?v=5" data-sel=".aerial figure img, .prov figure img, .laz figure img"></script>
-<script src="js/acessibilidade.js?v=9" defer></script>
-<script src="js/i18n-emp.js?v=36"></script>
+<script src="js/acessibilidade.js?v=10" defer></script>
+<script src="js/i18n-emp.js?v=37"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

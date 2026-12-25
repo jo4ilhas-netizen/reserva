@@ -1,6 +1,6 @@
 /* Evolução da obra: percentual acumulado mês a mês (dados em window.OBRA, js/dados.js) */
 (()=>{
-  const O=window.OBRA, box=document.getElementById("evolucao"); if(!O||!box) return;
+  const MT={es:{jan:"ene",fev:"feb",mai:"may",set:"sep",out:"oct",dez:"dic"},en:{jan:"Jan",fev:"Feb",mar:"Mar",abr:"Apr",mai:"May",jun:"Jun",jul:"Jul",ago:"Aug",set:"Sep",out:"Oct",nov:"Nov",dez:"Dec"}}[(document.documentElement.lang||"pt").slice(0,2)], tm=s=>MT?s.replace(/^[a-z]{3}/,m=>MT[m]||m):s, O0=window.OBRA, O=O0&&Object.assign({},O0,{atual:tm(O0.atual),curva:O0.curva.map(c=>[tm(c[0]),c[1]])}), box=document.getElementById("evolucao"); if(!O||!box) return;
   const C=O.curva, n=C.length, ai=Math.max(0,C.findIndex(c=>c[0]===O.atual));
   const $=id=>document.getElementById(id);
   const W=800,H=250,L=34,R=14,T=14,B=30, x=i=>L+i*(W-L-R)/(n-1), y=v=>T+(100-v)*(H-T-B)/100;
@@ -9,7 +9,10 @@
   const idx=[...Array(n).keys()], feito=idx.slice(0,ai+1), prev=idx.slice(ai);
   const grid=[25,50,75,100].map(g=>`<line x1="${L}" x2="${W-R}" y1="${y(g)}" y2="${y(g)}" class="g"/><text x="${L-6}" y="${y(g)+4}" class="ty">${g}%</text>`).join("");
   const anos=["25","26","27","28"].map(a=>{const i=C.findIndex(c=>c[0].endsWith("/"+a)); return `<text x="${x(i)}" y="${H-8}" class="tx">20${a}</text><line x1="${x(i)}" x2="${x(i)}" y1="${H-B}" y2="${H-B+5}" class="g"/>`;}).join("");
-  $("evoChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Percentual acumulado da obra, de ${C[0][0]} a ${C[n-1][0]}. Em ${O.atual}, ${fmt(C[ai][1])}%.">
+  /* leitura de tela do gráfico no idioma da página */
+  const lg=(document.documentElement.lang||"pt").slice(0,2), de=C[0][0], ate=C[n-1][0], pc=fmt(C[ai][1]);
+  const rotulo=lg==="es"?`Avance acumulado de la obra, de ${de} a ${ate}. En ${O.atual}, ${pc}%.`:lg==="en"?`Cumulative construction progress, from ${de} to ${ate}. In ${O.atual}, ${pc}%.`:`Percentual acumulado da obra, de ${de} a ${ate}. Em ${O.atual}, ${pc}%.`;
+  $("evoChart").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${rotulo}">
     ${grid}<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" class="base"/>${anos}
     <polygon class="area" points="${x(0)},${y(0)} ${pts(feito)} ${x(ai)},${y(0)}"/>
     <polyline class="prev" points="${pts(prev)}"/>

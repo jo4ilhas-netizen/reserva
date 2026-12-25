@@ -18,7 +18,7 @@
   /* Página de um empreendimento só (corretor-mariscal.html, corretor-araucaria.html) ou dos dois (corretor.html) */
   const pick = window.HS_E || q.get("e") || "";
   const ONE = (pick === "mariscal" || pick === "araucaria") ? pick : "";
-  const NOME = ONE ? E[ONE].nome : "Reserva Mariscal e Reserva Araucária";
+  const NOME = ONE ? E[ONE].nome : "Reserva Mariscal " + T("e", "y", "and") + " Reserva Araucária";
   document.title = (isB ? b.nome + " · " : "") + NOME;
   const DO = nm => T("do " + nm, "del " + nm, "at " + nm);
   const MSG0 = T("vi a sua página " + (ONE ? "do " + E[ONE].nome : "da Reserva Mariscal") + " e quero mais informações.",
@@ -32,7 +32,7 @@
   const hi = isB ? T("Olá ", "Hola ", "Hi ") + first + ", " : T("Olá, ", "Hola, ", "Hi, ");
   document.querySelectorAll("[data-wa]").forEach(x => x.onclick = () => wa(hi + MSG0));
   const topWa = document.getElementById("topWa");
-  if (topWa) topWa.textContent = isB ? T("Falar com ", "Hablar con ", "Talk to ") + first : T("Falar com o corretor", "Hablar con el agente", "Talk to the agent");
+  if (topWa) topWa.textContent = isB ? T("Falar com ", "Hablar con ", "Talk to ") + first : T("Falar com o corretor", "Hablar con el corredor", "Talk to the broker");
 
   /* Quais empreendimentos mostrar: ?e=mariscal, ?e=araucaria ou os dois */
   const keys = ONE ? [ONE] : ["araucaria", "mariscal"];
@@ -57,16 +57,16 @@
   const SEC = {
     "": [T("Primeiro a obra, <em>depois a venda.</em>", "Primero la obra, <em>después la venta.</em>", "We build first, <em>then we sell.</em>"),
          T("O Reserva Mariscal foi erguido com capital próprio e entregue com habite⁠-⁠se e matrícula individual em cada unidade. O Reserva Araucária, no Canto Grande, tem incorporação registrada (R2-46.545) e patrimônio de afetação, que mantém o dinheiro da obra separado.",
-           "El Reserva Mariscal se construyó con capital propio y se entregó con certificado de habitabilidad (habite⁠-⁠se) y escritura individual para cada unidad. El Reserva Araucária, en Canto Grande, tiene el emprendimiento registrado (R2-46.545) y patrimonio de afectación, que mantiene el dinero de la obra separado.",
-           "Reserva Mariscal was built with our own capital and delivered with an occupancy permit and an individual title deed for every unit. Reserva Araucária, in Canto Grande, is a registered development (R2-46.545) with a ring-fenced trust, which keeps the construction money separate.")],
+           "El Reserva Mariscal se construyó con capital propio y se entregó con certificado de habitabilidad (habite⁠-⁠se) y matrícula individual para cada unidad. El Reserva Araucária, en Canto Grande, tiene el emprendimiento registrado (R2-46.545) y patrimonio de afectación, que mantiene el dinero de la obra separado.",
+           "Reserva Mariscal was built with our own capital and delivered with an occupancy permit and an individual title deed for every unit. Reserva Araucária, in Canto Grande, is a registered development (R2-46.545) with ring-fenced project assets, which keep the construction money separate.")],
     mariscal: [T("Primeiro a obra, <em>depois a venda.</em>", "Primero la obra, <em>después la venta.</em>", "We build first, <em>then we sell.</em>"),
          T("O Reserva Mariscal foi erguido com capital próprio e entregue com habite⁠-⁠se e matrícula individual em cada unidade, a 150 metros da Praia de Mariscal.",
-           "El Reserva Mariscal se construyó con capital propio y se entregó con certificado de habitabilidad (habite⁠-⁠se) y escritura individual para cada unidad, a 150 metros de la Playa de Mariscal.",
+           "El Reserva Mariscal se construyó con capital propio y se entregó con certificado de habitabilidad (habite⁠-⁠se) y matrícula individual para cada unidad, a 150 metros de la Playa de Mariscal.",
            "Reserva Mariscal was built with our own capital and delivered with an occupancy permit and an individual title deed for every unit, 150 metres from Mariscal Beach.")],
     araucaria: [T("Obra registrada, <em>dinheiro protegido.</em>", "Obra registrada, <em>dinero protegido.</em>", "A registered build, <em>your money protected.</em>"),
          T("O Reserva Araucária tem incorporação registrada (R2-46.545) e patrimônio de afetação, que mantém o dinheiro da obra separado das outras contas da construtora.",
            "El Reserva Araucária tiene el emprendimiento registrado (R2-46.545) y patrimonio de afectación, que mantiene el dinero de la obra separado de las demás cuentas de la constructora.",
-           "Reserva Araucária is a registered development (R2-46.545) with a ring-fenced trust, which keeps the construction money apart from the developer's other accounts.")]
+           "Reserva Araucária is a registered development (R2-46.545) with ring-fenced project assets, which keep the construction money apart from the developer's other accounts.")]
   }[ONE];
   const EQ = isB ? first : T("a equipe", "el equipo", "our team");
 
@@ -81,7 +81,7 @@
         <h1>${HERO.h1}</h1>
       </div>
       <div class="hs-card">
-        <small>${isB ? T("Seu corretor", "Tu agente inmobiliario", "Your real estate agent") : T("Atendimento", "Atención", "Contact")}</small>
+        <small>${isB ? T("Seu corretor", "Tu corredor", "Your broker") : T("Atendimento", "Atención", "Contact")}</small>
         <p class="nm">${esc(b.nome)}</p>
         <p class="cr">${b.creci ? "CRECI " + esc(b.creci) + " · " : ""}+${b.fone.slice(0,2)} (${b.fone.slice(2,4)}) ${b.fone.slice(4,-4)}-${b.fone.slice(-4)}</p>
         <div class="acts">
@@ -199,20 +199,20 @@
 
   /* Pisos, tipos e status no idioma escolhido */
   const ANDAR = { "Garden": T("Garden", "Garden", "Garden"), "Tipo": T("Tipo", "Planta tipo", "Standard floor"), "Duplex": T("Duplex", "Dúplex", "Duplex") };
-  const andarTr = s => ANDAR[s] || (LG === "pt" ? s : s.replace(/^(\d+)º andar$/, T("", "$1º piso", "Floor $1")).replace(/^(\d+)º · coberturas e rooftop$/, T("", "$1º · penthouses y rooftop", "Floor $1 · penthouses and rooftop")));
+  const andarTr = s => ANDAR[s] || (LG === "pt" ? s : s.replace(/^(\d+)º andar$/, T("", "Piso $1", "Floor $1")).replace(/^(\d+)º · coberturas e rooftop$/, T("", "$1º · penthouses y rooftop", "Floor $1 · penthouses and rooftop")));
   const TIPO = { "duplex": T("duplex", "dúplex", "duplex"), "Flat": "Flat", "Cobertura": T("Cobertura", "Penthouse", "Penthouse"), "Garden": "Garden", "Tipo": T("Tipo", "Planta tipo", "Standard"), "Duplex": T("Duplex", "Dúplex", "Duplex") };
-  const tipoTr = s => LG === "pt" ? s : s.split(" ").map(w => TIPO[w] || w).join(" ").replace(/suítes?/, T("", "suites", "suites")).replace(/cobertura/i, T("", "penthouse", "penthouse"));
+  const tipoTr = s => LG === "pt" ? s : LG === "en" && s === "Cobertura duplex" ? "Duplex penthouse" : s.split(" ").map(w => TIPO[w] || w).join(" ").replace(/suítes?/, T("", "suites", "suites")).replace(/cobertura/i, T("", "penthouse", "penthouse"));
   const pl = (nr, one, many) => nr + " " + (nr > 1 ? many : one);
 
   /* Andamento da obra (dados.js muda todo mês): frases conhecidas traduzidas aqui; meses sempre traduzidos.
      Ao trocar o "destaque" ou a nota de uma etapa em dados.js, acrescente a tradução em OBT. Sem tradução, fica em português. */
   const OBT = {
     "A laje reduzida, que forma o teto da cobertura, foi concretada em 18/12/2026. O tipo 02 está com a alvenaria concluída, o tipo 01 já tem as instalações feitas e em janeiro começa a estrutura da caixa d’água.":
-      ["La losa reducida, que forma el techo de la cubierta, se hormigonó el 18/12/2026. El piso tipo 02 tiene la mampostería terminada, el tipo 01 ya tiene las instalaciones hechas y en enero empieza la estructura del tanque de agua.",
-       "The reduced slab that forms the penthouse roof was poured on 18 Dec 2026. Masonry on standard floor 02 is finished, floor 01 already has its installations in place, and work on the water tank structure starts in January."],
+      ["La losa reducida, que forma el techo del penthouse, se hormigonó el 18/12/2026. El piso tipo 02 tiene la mampostería terminada, el tipo 01 ya tiene las instalaciones hechas y en enero empieza la estructura del tanque de agua.",
+       "The reduced slab that forms the penthouse roof was poured on 18 Dec 2026. Masonry on standard floor 02 is finished, floor 01 already has its building services in place, and work on the water tank structure starts in January."],
     "Canteiro, terraplanagem e fundações": ["Obrador, movimiento de suelos y fundaciones", "Site setup, earthworks and foundations"],
     "Estrutura": ["Estructura", "Structure"], "Alvenaria": ["Mampostería", "Masonry"],
-    "Instalações e reboco interno": ["Instalaciones y revoque interior", "Installations and interior plaster"],
+    "Instalações e reboco interno": ["Instalaciones y revoque interior", "Building services and interior plaster"],
     "Impermeabilização e contrapiso": ["Impermeabilización y contrapiso", "Waterproofing and screed"],
     "Revestimentos, gesso e pintura interna": ["Revestimientos, yeso y pintura interior", "Finishes, plaster and interior paint"],
     "Fachadas, esquadrias e telhado": ["Fachadas, aberturas y techo", "Façades, windows and roof"],
@@ -221,14 +221,14 @@
     "Entrega das chaves": ["Entrega de llaves", "Key handover"],
     "laje reduzida concretada em 18/12": ["losa reducida hormigonada el 18/12", "reduced slab poured on 18 Dec"],
     "tipo 02 concluído": ["tipo 02 terminado", "floor 02 finished"],
-    "instalações do tipo 01 concluídas": ["instalaciones del tipo 01 terminadas", "floor 01 installations finished"],
-    "Início da obra": ["Inicio de la obra", "Construction start"], "Baldrame": ["Viga de fundación", "Ground beam"],
+    "instalações do tipo 01 concluídas": ["instalaciones del tipo 01 terminadas", "floor 01 services finished"],
+    "Início da obra": ["Inicio de la obra", "Construction start"], "Baldrame": ["Vigas de fundación", "Ground beam"],
     "Laje da garagem": ["Losa del garaje", "Garage slab"], "Rampa e pilares": ["Rampa y columnas", "Ramp and columns"],
     "Laje tipo 01": ["Losa tipo 01", "Floor 01 slab"], "Laje tipo 02": ["Losa tipo 02", "Floor 02 slab"], "Laje tipo 03": ["Losa tipo 03", "Floor 03 slab"],
     "Rooftop e piscina": ["Rooftop y piscina", "Rooftop and pool"], "O decorado": ["El decorado", "The show unit"],
-    "Concreto da hélice": ["Hormigón de los pilotes", "Pile concrete"], "Concretagem do baldrame": ["Hormigonado de la viga de fundación", "Ground beam pour"],
+    "Concreto da hélice": ["Hormigón de los pilotes", "Pile concrete"], "Concretagem do baldrame": ["Hormigonado de las vigas de fundación", "Ground beam pour"],
     "Concretagem": ["Hormigonado", "Concrete pour"], "O decorado, pela Voo Arquitetura": ["El decorado, por Voo Arquitetura", "The show unit, by Voo Arquitetura"], "Como o projeto de interiores foi pensado": ["Cómo se pensó el proyecto de interiores", "How the interior design was conceived"], "O que falta para a entrega": ["Lo que falta para la entrega", "What's left before handover"],
-    "unidades no prédio": ["unidades en el edificio", "units in the building"], "O olhar das arquitetas": ["La mirada de las arquitectas", "The architects' view"], "Como os interiores do Reserva Mariscal foram pensados": ["Cómo se pensaron los interiores del Reserva Mariscal", "How the Reserva Mariscal interiors were conceived"], "Praia de Mariscal vista de drone": ["Playa de Mariscal desde el drone", "Mariscal Beach by drone"]
+    "unidades no prédio": ["unidades en el edificio", "units in the building"], "O olhar das arquitetas": ["La mirada de las arquitectas", "The architects' view"], "Como os interiores do Reserva Mariscal foram pensados": ["Cómo se pensaron los interiores del Reserva Mariscal", "How the Reserva Mariscal interiors were conceived"], "Praia de Mariscal vista de drone": ["Playa de Mariscal desde el dron", "Mariscal Beach by drone"]
   };
   const MES = { jan: ["ene", "Jan"], fev: ["feb", "Feb"], mar: ["mar", "Mar"], abr: ["abr", "Apr"], mai: ["may", "May"], jun: ["jun", "Jun"], jul: ["jul", "Jul"], ago: ["ago", "Aug"], set: ["sep", "Sep"], out: ["oct", "Oct"], nov: ["nov", "Nov"], dez: ["dic", "Dec"] };
   const ki = LG === "es" ? 0 : 1;
@@ -257,9 +257,9 @@
     const andarNome = a => andarTr((D.andares && D.andares[a]) || (a == 1 ? "Térreo · garden" : a + "º andar"));
     const cardU = u => `<div class="hs-u"><div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">${T("Decorado", "Decorado", "Show unit")}</i>` : `<i>${T("Disponível", "Disponible", "Available")}</i>`}</div>
       <p>${/\d/.test(andarNome(u.andar)) ? esc(andarNome(u.andar)) + " · " : ""}${esc(tipoTr(u.tipo))}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + pl(u.suites, T("suíte", "suite", "suite"), T("suítes", "suites", "suites"))} · ${numFmt(u.priv.toFixed(2))} ${T("m² privativos", "m² privados", "m² private area")}${u.vagas ? " · " + pl(u.vagas, T("vaga", "cochera", "parking space"), T("vagas", "cocheras", "parking spaces")) : ""}</p>
-      <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">${T("Ver fotos e planta", "Ver fotos y planta", "See photos and floor plan")}</button>` : ""}<button type="button" data-un="${u.un}">${T("Pedir valor desta unidade", "Pedir el precio de esta unidad", "Ask for this unit's price")}</button></div></div>`;
+      <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">${T("Ver fotos e planta", "Ver fotos y plano", "See photos and floor plan")}</button>` : ""}<button type="button" data-un="${u.un}">${T("Pedir valor desta unidade", "Pedir el precio de esta unidad", "Ask for this unit's price")}</button></div></div>`;
     const andares = [...new Set(D.unidades.map(u => u.andar))].sort((a, b) => b - a);
-    const ST2 = { disponivel: T("Disponível", "Disponible", "Available"), decorado: T("Decorado à venda", "Decorado en venta", "Show unit for sale"), vendido: T("Vendida", "Vendida", "Sold"), reservado: T("Reservada", "Reservada", "Reserved") };
+    const ST2 = { disponivel: T("Disponível", "Disponible", "Available"), decorado: T("Decorado à venda", "Decorado a la venta", "Show unit for sale"), vendido: T("Vendida", "Vendida", "Sold"), reservado: T("Reservada", "Reservada", "Reserved") };
     document.getElementById("unBox").innerHTML = L.length ? `<p class="hs-cnt"><b>${L.length}</b> ${T("de " + D.unidades.length + " unidades disponíveis. Toque numa unidade clara para ver os detalhes.", "de " + D.unidades.length + " unidades disponibles. Toca una unidad clara para ver los detalles.", "of " + D.unidades.length + " units available. Tap a light-coloured unit to see the details.")}</p>
       <div class="hs-esp"><div class="building">${andares.map(a => `<div class="floor"><div class="floor-label">${esc(andarNome(a))}</div><div class="units">${D.unidades.filter(u => u.andar === a).map(u => `<button type="button" class="unit ${u.status}" data-pick="${u.un}" ${u.status === "vendido" ? "disabled" : ""} aria-label="${T("Unidade", "Unidad", "Unit")} ${u.un}, ${ST2[u.status] || u.status}">${u.un}<small>${esc(tipoTr(/^\d/.test(u.tipo) ? u.tipo : u.tipo.split(" ")[0]))}</small></button>`).join("")}</div></div>`).join("")}</div>
       <div class="legend"><span><i style="background:#fff;border:1px solid var(--navy)"></i>${ST2.disponivel}</span><span><i style="background:var(--copper)"></i>${ST2.decorado}</span><span><i style="background:#d9d4cc"></i>${ST2.vendido}</span></div>
@@ -285,7 +285,7 @@
                   araucaria: ["cibeli-arquiteta", "plantas-araucaria", "voo-arq", "construtor-araucaria"] };
     const FALAR = T("Falar com ", "Hablar con ", "Talk to ") + (isB ? first : T("o comercial", "ventas", "our sales team"));
     const cards = (box, L) => { box.innerHTML = L.map((v, i) => `<button class="vcard" data-i="${i}"><span class="vthumb"${v.poster ? ` style="background-image:url(${v.poster})"` : ""}><i></i></span><b>${esc(v.t)}</b><small>${esc(v.d || "")}</small></button>`).join("");
-      box.onclick = e => { const c = e.target.closest(".vcard"); if (!c) return; const v = L[c.dataset.i]; window.openVideo && openVideo(Object.assign({}, v, { wa: v.t, waT: FALAR })); }; };
+      box.onclick = e => { const c = e.target.closest(".vcard"); if (!c) return; const v = L[c.dataset.i]; window.openVideo && openVideo(Object.assign({}, v, { wa: window.rmTr ? window.rmTr(v.t) : v.t, waT: FALAR })); }; };
     cards(document.getElementById("vidBox"), SEL[k].map(pega).filter(Boolean).map(v => Object.assign({}, v, { t: trO(v.t), d: trO(v.d) })));
 
     /* Andamento da obra do Araucária, com o percentual do cronograma e os vídeos das concretagens */
@@ -314,7 +314,7 @@
 
   /* Salvar contato (vCard) */
   document.getElementById("vcf").onclick = () => {
-    const v = ["BEGIN:VCARD","VERSION:3.0","FN:" + b.nome, "ORG:" + (isB ? T("Corretor parceiro", "Agente asociado", "Partner agent") + " · Reserva Mariscal" : "Reserva Mariscal Empreendimentos"), "TEL;TYPE=CELL:+" + b.fone, b.creci ? "NOTE:CRECI " + b.creci : "", "URL:" + location.href, "END:VCARD"].filter(Boolean).join("\r\n");
+    const v = ["BEGIN:VCARD","VERSION:3.0","FN:" + b.nome, "ORG:" + (isB ? T("Corretor parceiro", "Corredor asociado", "Partner broker") + " · Reserva Mariscal" : "Reserva Mariscal Empreendimentos"), "TEL;TYPE=CELL:+" + b.fone, b.creci ? "NOTE:CRECI " + b.creci : "", "URL:" + location.href, "END:VCARD"].filter(Boolean).join("\r\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = b.nome.replace(/[^\wÀ-ú ]/g,"") + ".vcf"; a.click();
   };
 
@@ -335,11 +335,11 @@
     setT("#ftBig", ONE === "araucaria" ? T("", "¿Quieres visitar la obra o recibir la tabla?", "Would you like to visit the site or get the price list?") : T("", "¿Quieres visitar el decorado o recibir la tabla?", "Would you like to see the show unit or get the price list?"));
     setT("#ftWa", T("", "Escribir por WhatsApp", "Message on WhatsApp"));
     const lg = document.querySelectorAll(".legal2 p");
-    if (lg[0]) lg[0].textContent = T("", "Página del agente asociado, hecha a partir del sitio de Reserva Mariscal Empreendimentos (CNPJ 40.059.576/0001-49). La atención la brinda el agente indicado arriba.",
-      "Partner agent page, built from the Reserva Mariscal Empreendimentos website (CNPJ 40.059.576/0001-49). You will be served by the agent shown above.");
+    if (lg[0]) lg[0].textContent = T("", "Página del corredor asociado, hecha a partir del sitio de Reserva Mariscal Empreendimentos (CNPJ 40.059.576/0001-49). La atención la brinda el corredor indicado arriba.",
+      "Partner broker page, built from the Reserva Mariscal Empreendimentos website (CNPJ 40.059.576/0001-49). You will be assisted by the broker shown above.");
     if (lg[1]) lg[1].textContent = T("", "Imágenes, perspectivas y decorados son ilustrativos. Muebles y objetos de decoración no forman parte de la unidad, salvo cuando lo prevé el contrato. Disponibilidad y condiciones sujetas a cambios sin aviso." + (ONE === "mariscal" ? "" : " Reserva Araucária con el emprendimiento registrado bajo el R2-46.545 y patrimonio de afectación."),
-      "Images, renderings and show units are for illustration only. Furniture and decor are not part of the unit unless stated in the contract. Availability and terms may change without notice." + (ONE === "mariscal" ? "" : " Reserva Araucária is a registered development under R2-46.545 with a ring-fenced trust."));
-    if (lg[2]) { const a = lg[2].querySelectorAll("a"); if (a[0]) a[0].textContent = T("", "Política de privacidad", "Privacy policy"); if (a[1]) a[1].textContent = T("", "Preferencias de cookies", "Cookie preferences"); }
+      "Images, renderings and show units are for illustration only. Furniture and decor are not part of the unit unless stated in the contract. Availability and terms may change without notice." + (ONE === "mariscal" ? "" : " Reserva Araucária is a registered development under R2-46.545 with ring-fenced project assets."));
+    if (lg[2]) { const a = lg[2].querySelectorAll("a"); if (a[0]) a[0].textContent = T("", "Política de privacidad", "Privacy policy"); if (a[1]) a[1].textContent = T("", "Preferencias de cookies", "Cookie settings"); }
   }
   if (ONE) {
     document.getElementById("ftSite").textContent = T("Ver a página completa do ", "Ver la página completa del ", "See the full page for ") + E[ONE].nome;
