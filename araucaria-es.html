@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="css/site.css?v=142">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <link rel="stylesheet" href="css/empreendimento.css?v=22">
-<link rel="stylesheet" href="css/revista-obra.css?v=2">
+<link rel="stylesheet" href="css/revista-obra.css?v=3">
 <link rel="stylesheet" href="css/araucaria-id.css?v=4">
 <link rel="stylesheet" href="css/contato-form.css?v=1">
 <style>/* A capa (zoom que se percebe logo ao abrir) e a mata de araucárias (foto que anda com a rolagem) seguem o bloco
@@ -177,6 +177,14 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
       <p class="eyebrow">Evolução da obra</p>
       <h2 style="margin:.6rem 0 1.4rem">Onde a obra está.</h2>
       <p class="lead" style="max-width:62ch;margin:-.4rem 0 1.8rem">A incorporação está registrada sob o R2-&#8288;46.545 no Registro de Imóveis, e a obra tem patrimônio de afetação. O dinheiro pago pelos compradores fica separado do caixa da construtora e só pode ser usado aqui.</p>
+      <div class="evo-fotos">
+        <figure><img src="img/araucaria/obra-out26-mar.jpg" srcset="img/araucaria/obra-out26-mar-m.jpg 1400w, img/araucaria/obra-out26-mar.jpg 2400w" sizes="(max-width:1240px) 92vw, 1180px" width="2400" height="1350" loading="lazy" decoding="async" alt="Obra del Reserva Araucária vista desde un dron el 19 de octubre de 2026, con el mar al fondo"><figcaption><b>19 de outubro de 2026</b> <span>Concretagem do rooftop e da piscina, com o mar ao fundo.</span></figcaption></figure>
+        <div class="evo-tres" role="group" tabindex="0" aria-label="Fotos de la obra en octubre de 2026">
+          <figure><img src="img/araucaria/obra-out26-esquina.jpg" srcset="img/araucaria/obra-out26-esquina-m.jpg 1400w, img/araucaria/obra-out26-esquina.jpg 2400w" sizes="(max-width:760px) 82vw, 380px" width="2400" height="1350" loading="lazy" decoding="async" alt="Obra del Reserva Araucária en la esquina con la Avenida Amendoeira, vista desde un dron"><figcaption><span>O prédio na esquina com a Avenida Amendoeira.</span></figcaption></figure>
+          <figure><img src="img/araucaria/obra-out26-avenida.jpg" srcset="img/araucaria/obra-out26-avenida-m.jpg 1400w, img/araucaria/obra-out26-avenida.jpg 2400w" sizes="(max-width:760px) 82vw, 380px" width="2400" height="1350" loading="lazy" decoding="async" alt="Obra del Reserva Araucária junto a la Avenida Araucária, vista desde un dron"><figcaption><span>A Avenida Araucária vista do alto, ao lado do prédio.</span></figcaption></figure>
+          <figure><img src="img/araucaria/obra-out26-laje.jpg" srcset="img/araucaria/obra-out26-laje-m.jpg 1400w, img/araucaria/obra-out26-laje.jpg 2400w" sizes="(max-width:760px) 82vw, 380px" width="2400" height="1350" loading="lazy" decoding="async" alt="Losa del rooftop del Reserva Araucária antes del hormigón, vista desde un dron"><figcaption><span>De manhã, a laje do rooftop pronta para o concreto.</span></figcaption></figure>
+        </div>
+      </div>
       <div class="evo-num"><b id="evoPct">0%</b><span id="evoLab"></span></div>
       <p class="evo-dest" id="evoDest"></p>
       <div class="evo-chart" id="evoChart"></div>
@@ -278,9 +286,10 @@ window.VBUBBLES=[
 <script src="js/vbubble.js?v=17"></script>
 <script src="js/menu.js?v=25"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=39"></script>
+<script src="js/i18n-emp.js?v=40"></script>
 <script src="js/contato-form.js?v=4"></script>
 <script src="js/diario-obra.js?v=4"></script>
+<script src="js/ampliar.js?v=5" data-sel=".evo-fotos img"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>
