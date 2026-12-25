@@ -83,7 +83,9 @@
     '<div class="mq-esc"><div class="mq-ch" role="group"></div></div></div>' +
     '<p class="mq-ob">' + T("Maquete e plantas ilustrativas. Disponibilidade sujeita a alteração sem aviso.", "Maqueta y planos ilustrativos. Disponibilidad sujeta a cambios sin aviso.", "Illustrative model and floor plans. Availability subject to change without notice.") + " " + T("Horários de sol calculados para 21 de dezembro e 21 de junho, sem contar a sombra dos prédios vizinhos.", "Horarios de sol calculados para el 21 de diciembre y el 21 de junio, sin contar la sombra de los edificios vecinos.", "Sun times calculated for 21 December and 21 June, not counting shade from neighbouring buildings.") + "</p></div>";
 
-  const $ = q => host.querySelector(q), cv = $(".mq-cv"), gT = cv.getContext("2d"), gN = document.createElement("canvas").getContext("2d"), pn = $(".mq-pn"), ch = $(".mq-ch"), faixa = $(".mq-sol input"), hora = $(".mq-hora"), volta = $(".mq-volta"), ir = $(".mq-ir"), rt = $(".mq-rt"), tit = $(".mq-st"), res = $(".mq-res");
+  // com a imagem realista por cima, o desenho serve só para calcular etiquetas e toque. Este "papel" aceita tudo e não pinta nada
+  function mudo(real) { const o = {}, nada = () => { }; for (const n in real) if (typeof real[n] === "function") o[n] = nada; o.createLinearGradient = o.createRadialGradient = () => ({ addColorStop: nada }); o.measureText = t => { real.font = o.font || real.font; return real.measureText(t) }; return o }
+  const $ = q => host.querySelector(q), cv = $(".mq-cv"), gT = cv.getContext("2d"), gN = mudo(gT), pn = $(".mq-pn"), ch = $(".mq-ch"), faixa = $(".mq-sol input"), hora = $(".mq-hora"), volta = $(".mq-volta"), ir = $(".mq-ir"), rt = $(".mq-rt"), tit = $(".mq-st"), res = $(".mq-res");
   let g = gT;   // gN recebe o desenho quando a imagem realista está por cima, só para calcular etiquetas e toque
   const parado = matchMedia("(prefers-reduced-motion:reduce)"), calmo = () => parado.matches || html.classList.contains("a11y-calmo");
 
@@ -130,21 +132,47 @@
      60 imagens do prédio, uma a cada 6 graus, feitas no computador com a mesma câmera da maquete (17 graus de altura, 130 m de distância).
      Entre uma imagem e outra, a mais próxima é ajustada ao ângulo do dedo. Quando a pessoa para, a imagem encaixa no ângulo exato.
      Se as imagens não carregarem, ou se a pessoa mexer no sol, aparece a maquete desenhada. */
-  const FP = 17, FD = 130, FW = 84, FZ = 8.045, FT = 24.01, PASTA = "img/araucaria/volta/", VO = { m: {}, g: {}, on: false, ruim: 0, indo: 0, quer: false, tudo: false, av: 0, ng: [] };
+  const FP = 17, FD = 130, FW = 84, FZ = 8.045, FT = 24.01, PASTA = "img/araucaria/volta/", VO = { m: {}, g: {}, b: {}, aqui: true, abrindo: 0, rumo: 1, lim: 0, on: false, ruim: 0, indo: 0, quer: false, tudo: false, av: 0, ng: [] };
   const angulo = i => 2 + 6 * (((i % 60) + 60) % 60), snap = y => Math.round((y - 2) / 6) * 6 + 2, qual = y => ((Math.round((y - 2) / 6) % 60) + 60) % 60, dif = (i, y) => ((angulo(i) - y) % 360 + 540) % 360 - 180;
   const eco = () => !!(navigator.connection && navigator.connection.saveData), foto = () => VO.on && !meuSol, PB = () => foto() ? FP : 23;
   function traz(i, t) {
     const o = VO[t]; if (o[i] || VO.ruim > 3 && !VO.on) return; if (t === "g") { VO.ng.push(i); if (VO.ng.length > 3) delete o[VO.ng.shift()] } o[i] = { ok: 0 }; VO.indo++; const im = new Image(); im.decoding = "async";
-    im.onload = () => { VO.indo--; if (!o[i]) return; o[i].i = im; o[i].ok = 1; VO.ruim = 0; if (!VO.on) { VO.on = true; geral() } comeca(); traMais(); pede() };
+    im.onload = () => { VO.indo--; if (!o[i]) return; o[i].i = im; VO.ruim = 0; if (t === "g") { const q = o[i], f = () => { q.ok = 1; pede() }; im.decode ? im.decode().then(f, f) : f(); return } o[i].ok = 1; abreImgs(); if (!VO.on) { VO.on = true; geral() } comeca(); traMais(); pede() };
     im.onerror = () => { delete o[i]; VO.indo--; if (t === "g") return; VO.ruim++; if (VO.ruim < 4 || VO.on) setTimeout(traMais, Math.min(30000, 1500 * VO.ruim)) };
     im.src = BASE + PASTA + t + "/v" + String(angulo(i)).padStart(3, "0") + ".webp";
   }
   // primeiro a imagem da tela, depois as vizinhas, sempre a partir do ângulo em que a pessoa está
   // no celular, quem ainda não chegou à maquete baixa só as imagens da frente; o resto vem quando ela aparece na tela
   function traMais() { if (!VO.tudo) return; const a = qual(st.yaw), ate = toqueTela && !(visto && !sel) ? 12 : 30; for (let d = 0; d <= ate && VO.indo < 4; d++) [a + d, a - d].forEach(j => { j = (j + 60) % 60; if (VO.indo < 4 && !VO.m[j]) traz(j, "m") }) }
+  /* Imagens abertas na memória antes de aparecer. O celular abre o arquivo na hora de pintar e isso travava o giro.
+     Ficam abertas só as vizinhas do ângulo atual, primeiro as do lado para onde a pessoa gira. As de trás são fechadas. */
+  const PERTO = toqueTela ? 9 : 13, pronta = i => VO.b[i] && VO.b[i].i, longe = (i, a) => { const d = Math.abs(i - a) % 60; return Math.min(d, 60 - d) };
+  function fecha(j) { const x = VO.b[j]; delete VO.b[j]; if (x && x.i && x.i.close) x.i.close() }
+  function abreImgs() {
+    if (!VO.aqui || document.hidden) return; const a = qual(st.yaw), falta = al.yaw - st.yaw, sg = Math.abs(falta) > .5 ? Math.sign(falta) : VO.rumo, F = [a];
+    Object.keys(VO.b).forEach(j => { if (longe(+j, a) > PERTO + 2) fecha(j) });
+    if (Math.abs(falta) > 15) { for (let d = 1; d <= PERTO; d++) F.push(a + sg * d); for (let d = 1; d <= PERTO; d++) F.push(a - sg * d) } else for (let d = 1; d <= PERTO; d++) F.push(a + sg * d, a - sg * d);
+    for (const n of F) { if (VO.abrindo > 2) return; const i = (n + 120) % 60; if (tem(i) && !VO.b[i]) abreUma(i) }
+  }
+  // quem abre é um ajudante em paralelo (Worker), para não disputar com o dedo. Sem ele, a própria página abre
+  let AJ = null, nAJ = 0; const pede1 = {};
+  function ajudante() {
+    if (AJ !== null) return AJ; AJ = false; if (!window.Worker || !window.createImageBitmap || !window.URL) return AJ;
+    try {
+      const u = URL.createObjectURL(new Blob(["const B={};onmessage=async e=>{const[n,u]=e.data;try{const b=B[u]||(B[u]=await(await fetch(u,{cache:'force-cache'})).blob());const m=await createImageBitmap(b);postMessage([n,m],[m])}catch(x){delete B[u];postMessage([n])}}"], { type: "text/javascript" })), w = new Worker(u);
+      const cai = () => { AJ = false; Object.keys(pede1).forEach(n => { pede1[n](null); delete pede1[n] }) };
+      w.onmessage = e => { const [n, m] = e.data, f = pede1[n]; delete pede1[n]; if (f) f(m || null); else if (m) m.close() }; w.onerror = cai; w.onmessageerror = cai; AJ = w;
+    } catch (x) { AJ = false }
+    return AJ;
+  }
+  const noAjudante = u => new Promise(ok => { const w = ajudante(); if (!w) return ok(null); const n = ++nAJ; pede1[n] = ok; setTimeout(() => { if (pede1[n]) { delete pede1[n]; ok(null) } }, 4000); w.postMessage([n, u]) });
+  function abreUma(i) {
+    const im = VO.m[i].i, x = VO.b[i] = {}; VO.abrindo++; const copia = () => { const o = document.createElement("canvas"); o.width = im.naturalWidth; o.height = im.naturalHeight; o.getContext("2d").drawImage(im, 0, 0); return o };
+    noAjudante(im.src).then(b => b || (im.decode ? im.decode() : Promise.resolve()).then(() => window.createImageBitmap ? createImageBitmap(im).catch(copia) : copia())).then(b => { VO.abrindo--; if (VO.b[i] !== x) { if (b.close) b.close() } else { x.i = b; comeca(); if (longe(i, qual(st.yaw)) < 3) pede() } abreImgs() }, () => { VO.abrindo--; setTimeout(() => { if (VO.b[i] === x) { delete VO.b[i]; abreImgs(); pede() } }, 4000); abreImgs() });
+  }
   function poeReal() { $(".mq-real").hidden = !(VO.on && meuSol && modo === "apt" && !al.gav) }
   function geral() { if (modo === "apt" && !al.gav) al.pit = sel && !foto() ? 26 : PB(); poeReal(); pede() }
-  const pertoOk = () => { const a = qual(st.yaw); for (let d = -4; d <= 4; d++) { const o = VO.m[(a + d + 60) % 60]; if (!o || !o.ok) return false } return true };
+  const pertoOk = () => { const a = qual(st.yaw); for (let d = -4; d <= 4; d++) { if (!pronta((a + d + 60) % 60)) return false } return true };
   function comeca() { if (VO.quer && pertoOk()) { VO.quer = false; if (!calmo() && foto() && modo === "apt" && !sel && !host.classList.contains("mexeu")) { intro = 0; pede() } } }
   function chegaPerto() { if (VO.tudo || !W) return; traz(qual(al.yaw), "m"); if (!eco()) { VO.tudo = true; setTimeout(traMais, 60) } }
   const proj = (y, q) => { const t = y * RAD, a = Math.sin(t), b = Math.cos(t), p = FP * RAD, x = q[0] - 27, w = q[1] - 5, z = q[2] - FZ, f1 = x * a + w * b, e = z * Math.sin(p) - f1 * Math.cos(p), f = FD / (FD - e); return [(x * b - w * a) * f, (z * Math.cos(p) + f1 * Math.sin(p)) * f, e] };
@@ -157,15 +185,18 @@
     return [X[0], Y[0], X[1], Y[1], X[2], Y[2]];
   }
   function cola(i, alfa) {
-    const px = FW * k * D, G = VO.g[i], im = (G && G.ok && px > 1450 ? G : VO.m[i]).i, w = im.naturalWidth, h = im.naturalHeight, e = FW / w;
+    const px = FW * k * D, G = VO.g[i], im = G && G.ok && px > 1450 && !VO.gira ? G.i : pronta(i) || VO.m[i].i, w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, e = FW / w;
     g.save(); g.globalAlpha = alfa; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.translate(OX, OY - FZ * cz * k); g.scale(k, -k); g.transform(...ajuste(i, st.yaw)); g.translate(0, FT - h * e / 2); g.scale(e, -e); g.drawImage(im, -w / 2, -h / 2); g.restore();
   }
   const tem = i => VO.m[i] && VO.m[i].ok;
   // as duas imagens vizinhas do ângulo atual. No meio do caminho uma se dissolve na outra
-  function vizinhas() { const a = qual(st.yaw), d = dif(a, st.yaw), b = (a + (d > 0 ? -1 : 1) + 60) % 60; if (tem(a)) { const t = (Math.abs(d) - 1.8) / 2.4; return t > 0 && tem(b) ? [a, b, t] : [a, a, 0] } return tem(b) ? [b, b, 0] : null }
+  function vizinhas() { const a = qual(st.yaw), d = dif(a, st.yaw), b = (a + (d > 0 ? -1 : 1) + 60) % 60; if (pronta(a)) { const t = (Math.abs(d) - 1.8) / 2.4; return t > 0 && pronta(b) ? [a, b, t] : [a, a, 0] } for (const n of [b, 2 * a - b, 2 * b - a]) { const j = (n + 120) % 60; if (pronta(j)) return [j, j, 0] } return tem(a) ? [a, a, 0] : tem(b) ? [b, b, 0] : null }
+  // a sombra é um borrão: calculada em um quinto do tamanho fica igual e não pesa no giro
+  const gS = document.createElement("canvas").getContext("2d");
+  function sombra(b) { const q = .2, w = Math.ceil(W * q), h = Math.ceil(H * q), o = g; if (gS.canvas.width !== w || gS.canvas.height !== h) { gS.canvas.width = w; gS.canvas.height = h } gS.setTransform(1, 0, 0, 1, 0, 0); gS.clearRect(0, 0, w, h); gS.shadowColor = "rgba(70,60,40,.26)"; gS.shadowBlur = 26 * q; gS.shadowOffsetX = 8 * w; gS.shadowOffsetY = 14 * q; gS.setTransform(q, 0, 0, q, -8 * w, 0); g = gS; caminho(b); g.fillStyle = "#000"; g.fill(); g = o; g.drawImage(gS.canvas, 0, 0, w / q, h / q) }
   function realista(f) {
     const v = vizinhas(); if (!v) return; g.save(); g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = f; if (f < 1) { g.globalCompositeOperation = "destination-out"; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over" }
-    const [a, b, c1, d] = BL(); g.shadowColor = "rgba(70,60,40,.26)"; g.shadowBlur = 26 * D; g.shadowOffsetY = 14 * D; caminho([[a + .4, c1 + .4, -.8], [b - .4, c1 + .4, -.8], [b - .4, d - .4, -.8], [a + .4, d - .4, -.8]]); g.fillStyle = "#CFC6B8"; g.fill(); g.restore();
+    const [a, b, c1, d] = BL(); const base = [[a + .4, c1 + .4, -.8], [b - .4, c1 + .4, -.8], [b - .4, d - .4, -.8], [a + .4, d - .4, -.8]]; sombra(base); caminho(base); g.fillStyle = "#CFC6B8"; g.fill(); g.restore();
     cola(v[0], f); if (v[2] > 0) cola(v[1], f * v[2]);
   }
   const LONGE = { o: .04, l: .04, s: .217, n: .217 }, vis = l => NOR[l][0] * s + NOR[l][1] * c < -1e-4 - LONGE[l] * st.ft;
@@ -356,11 +387,11 @@
     for (let n = 0; n < 40; n++) { for (let i = 0; i < es.length; i++) for (let j = i + 1; j < es.length; j++) { const a = es[i], b = es[j], f = Math.min(1, Math.max(0, (h + (st.ft > .5 ? .5 : 3) - Math.abs(a[1][1] - b[1][1])) / 4)); if (!f) continue; const q = a[1][0] - b[1][0] || i - j, s = q > 0 ? 1 : -1, falta = ((a.w + b.w) / 2 + 3) * f - s * (a.x - b.x) - (1 - f) * Math.abs(q); if (falta <= 0) continue; a.x += s * falta / 2; b.x -= s * falta / 2 } es.forEach(dentro) }
   }
   function pilula(x, y, t, cor, txt, tam, borda, tp) { const w = larg(t, tam, tp), h = tam * 1.62; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - h / 2, w, h, h / 2); else g.rect(x - w / 2, y - h / 2, w, h); g.fillStyle = cor; g.fill(); if (borda) { g.lineWidth = 1.5; g.strokeStyle = borda; g.stroke() } g.fillStyle = txt; if (tp) { g.textAlign = "left"; g.font = FN(700, tam); const a = x - w / 2 + tam * .52; g.fillText(t, a, y + tam * .04); const n = g.measureText(t).width; g.font = FN(400, tam * .96); g.fillText(tp, a + n + tam * .5, y + tam * .04); g.textAlign = "center" } else { g.font = FN(700, tam); g.fillText(t, x, y + tam * .04) } return w }
-    // vista limpa: vendido não leva etiqueta, disponível e decorado viram um ponto. O número sai no toque, sob o mouse e quando a pessoa aproxima
-  const ehAp = e => !!e[0] && /^\d/.test(e[0]), ponto = e => ehAp(e) && e[3] && st.zm < 1.6 && e[0] !== pairo;
+    // vista limpa: vendido não leva etiqueta. Disponível e decorado levam só o número, branco e pequeno, no mesmo traço do nome das avenidas. O tipo aparece no escolhido e sob o mouse
+  const ehAp = e => !!e[0] && /^\d/.test(e[0]), ponto = e => ehAp(e) && e[3] && e[0] !== pairo;
   function escreve() {
-    g.textAlign = "center"; g.textBaseline = "middle"; const pq = W < 560, tam = pq ? (st.ft > .5 && st.zm < 1.3 ? 9.6 : 10.5) : 14; etiq = etiq.filter(e => !(ehAp(e) && e[3] === 0)); const comTipo = etiq.filter(e => e[3] && UN[e[0]] && !ponto(e)); comTipo.forEach(e => { e.tp = e[0] === pairo ? tipoEt(e[0]) : ""; e.w = larg(e[2], tam, e.tp) }); afasta(comTipo, tam * 1.62); ocup = etiq.filter(e => e[3]).map(e => [e.w ? e.x : e[1][0], e[1][1], e.w || (ponto(e) ? 14 : tam * 2.1), ponto(e) ? 14 : tam * 1.6]);
-    etiq.sort((a, b) => a[3] - b[3]).forEach(e => { if (e[3] === 0) { if (e[4] < 30 || ocup.some(o => Math.abs(o[0] - e[1][0]) < o[2] / 2 + tam && Math.abs(o[1] - e[1][1]) < tam * 1.35)) return; if (st.ft > .5) { pilula(e[1][0], e[1][1], e[2], "rgba(214,209,201,.86)", "#3A3832", pq ? 8.8 : 11.5); return } g.font = "700 " + (pq ? 10.5 : 12.5) + "px Lato,system-ui,sans-serif"; g.lineWidth = 2.4; g.strokeStyle = "rgba(226,221,211,.5)"; g.lineJoin = "round"; g.strokeText(e[2], e[1][0], e[1][1]); g.fillStyle = "#2F2E29"; g.fillText(e[2], e[1][0], e[1][1]) } else if (pq && /^[GT]/.test(e[0]) && e[3] === 1) { g.font = "700 " + (st.q > .5 ? 13 : 10) + "px Lato,system-ui,sans-serif"; g.fillStyle = "#4F5243"; g.fillText(e[2], e[1][0], e[1][1]) } else { const fora = modo === "apt" && !passa(e[0]); if (fora) g.globalAlpha = .28; if (ponto(e)) { const R = pq ? 4.4 : 6; g.beginPath(); g.arc(e[1][0], e[1][1], R + 1.7, 0, 7); g.fillStyle = "#FFFFFF"; g.fill(); g.beginPath(); g.arc(e[1][0], e[1][1], R, 0, 7); g.fillStyle = e[3] === 2 ? "#9A5A30" : e[3] === 3 ? "#C08A2E" : "#4F5243"; g.fill(); if (fora) g.globalAlpha = 1; return } pilula(e.w ? e.x : e[1][0], e[1][1], e[2], e[3] === 2 ? "#9A5A30" : e[3] === 3 ? "#866019" : "#4F5243", "#FFFFFF", modo === "apt" || modo === "roof" ? tam : pq ? 9.5 : 12.5, "#FFFFFF", e.tp); if (fora) g.globalAlpha = 1 } });
+    g.textAlign = "center"; g.textBaseline = "middle"; const pq = W < 560, tam = pq ? (st.ft > .5 && st.zm < 1.3 ? 9.6 : 10.5) : 14; etiq = etiq.filter(e => !(ehAp(e) && e[3] === 0)); const tn = pq ? 9.8 : 13, comTipo = etiq.filter(e => e[3] && UN[e[0]]); comTipo.forEach(e => { e.tp = e[0] === pairo ? tipoEt(e[0]) : ""; e.w = ponto(e) ? larg(e[2], tn, "") * .92 : larg(e[2], tam, e.tp) }); afasta(comTipo, tam * 1.62); ocup = etiq.filter(e => e[3]).map(e => [e.w ? e.x : e[1][0], e[1][1], e.w || tam * 2.1, tam * 1.6]);
+    etiq.sort((a, b) => a[3] - b[3]).forEach(e => { if (e[3] === 0) { if (e[4] < 30 || ocup.some(o => Math.abs(o[0] - e[1][0]) < o[2] / 2 + tam && Math.abs(o[1] - e[1][1]) < tam * 1.35)) return; if (st.ft > .5) { pilula(e[1][0], e[1][1], e[2], "rgba(214,209,201,.86)", "#3A3832", pq ? 8.8 : 11.5); return } g.font = "700 " + (pq ? 10.5 : 12.5) + "px Lato,system-ui,sans-serif"; g.lineWidth = 2.4; g.strokeStyle = "rgba(226,221,211,.5)"; g.lineJoin = "round"; g.strokeText(e[2], e[1][0], e[1][1]); g.fillStyle = "#2F2E29"; g.fillText(e[2], e[1][0], e[1][1]) } else if (pq && /^[GT]/.test(e[0]) && e[3] === 1) { g.font = "700 " + (st.q > .5 ? 13 : 10) + "px Lato,system-ui,sans-serif"; g.fillStyle = "#4F5243"; g.fillText(e[2], e[1][0], e[1][1]) } else { const fora = modo === "apt" && !passa(e[0]); if (fora) g.globalAlpha = .28; if (ponto(e)) { const dec = e[3] === 3; g.font = FN(700, tn); g.lineJoin = "round"; g.lineWidth = tn * .3; g.strokeStyle = dec ? "rgba(58,42,14,.78)" : "rgba(47,46,41,.55)"; g.strokeText(e[2], e.x, e[1][1]); g.fillStyle = dec ? "#F6D08A" : "#FFFFFF"; g.fillText(e[2], e.x, e[1][1]); if (fora) g.globalAlpha = 1; return } pilula(e.w ? e.x : e[1][0], e[1][1], e[2], e[3] === 2 ? "#9A5A30" : e[3] === 3 ? "#866019" : "#4F5243", "#FFFFFF", modo === "apt" || modo === "roof" ? tam : pq ? 9.5 : 12.5, "#FFFFFF", e.tp); if (fora) g.globalAlpha = 1 } });
     if (aberta && st.gav > .3) { const m = sai(aberta), r = andar(aberta) === 6 ? (PLANTA[aberta] && PLANTA[aberta].a || COB[aberta]) : TIPO[fin(aberta)], z = andar(aberta) === 6 ? 17 : 7.7 + (andar(aberta) - 3) * 3.1 + 1.35, l = andar(aberta) === 6 ? (vis("o") ? "o" : "l") : ladosDe(r)[0] || "o", f = plano(l, r); [dx, dy, dz] = m; const p = P(...f(l === "o" || l === "l" ? (r[0] + r[1]) / 2 : 5, z, 0)); dx = dy = dz = 0; g.globalAlpha = Math.min(1, (st.gav - .3) * 3); const tp = tipoEt(aberta), wa = larg(aberta, tam + 1.5, tp); pilula(Math.max(wa / 2 + 4, Math.min(W - wa / 2 - 4, p[0])), p[1], aberta, "#9A5A30", "#FFFFFF", tam + 1.5, "#FFFFFF", tp); g.globalAlpha = 1 }
     rotulos.forEach(r => { const t = pq ? 9.5 : 12.5; g.font = "700 " + t + "px Lato,system-ui,sans-serif"; if (!cabe(r[1][0], r[1][1], g.measureText(r[0]).width + t, t * 1.62)) return; g.globalAlpha = Math.max(0, Math.min(1, r[2])); pilula(r[1][0], r[1][1], r[0], "rgba(251,249,246,.94)", "#4F5243", pq ? 9.5 : 12.5); g.globalAlpha = 1 });
     // nomes das avenidas acompanham a direção da rua
@@ -392,10 +423,10 @@
   }
   function anda(t) {
     raf = 0; const dt = Math.max(0, Math.min(.05, ult ? (t - ult) / 1000 : .016)); ult = t; let vivo = false;
-    const TAU = { ft: st.ft > al.ft ? .1 : .16, yaw: .3, pit: .3, luz: .28, op1: .32, op0: .32, q: .34, gav: .3, topo: .3, zm: .2, ox: .2, oy: .2 };
+    const TAU = { ft: st.ft > al.ft ? .1 : .16, yaw: .24, pit: .3, luz: .28, op1: .32, op0: .32, q: .34, gav: .3, topo: .3, zm: .2, ox: .2, oy: .2 };
     // abertura: um giro lento, uma vez só, para mostrar que o prédio se mexe
     if (intro !== null) { intro = Math.min(1, intro + dt / 4.6); const p = intro * intro * (3 - 2 * intro); st.yaw = al.yaw = (W < 560 ? YM : -34) + 24 * Math.sin(p * 2 * Math.PI); if (intro === 1) intro = null; vivo = true }
-    const mexe = !!(ini && giro); if (foto() && intro === null && !mexe && modo === "apt" && !al.gav) al.yaw = snap(al.yaw);
+    const mexe = !!(ini && giro); VO.gira = mexe || intro !== null || !calmo() && Math.abs(al.yaw - st.yaw) > .06; { const i = qual(st.yaw); if (i !== VO.lim) { VO.rumo = ((i - VO.lim + 90) % 60) - 30 < 0 ? -1 : 1; VO.lim = i; abreImgs() } } if (foto() && intro === null && !mexe && modo === "apt" && !al.gav) al.yaw = snap(al.yaw);
     const quieto = al.pit === FP && modo === "apt" && !al.gav && !al.op0 && !al.op1 && foto(); al.ft = quieto && (st.ft > .5 || Math.abs(st.pit - FP) < 1.2 && st.gav < .02 && st.op0 < .02 && st.op1 < .02) ? 1 : 0; if (quieto && !al.ft) vivo = true;
     Object.keys(TAU).forEach(n => { const d = al[n] - st[n], fim = n === "yaw" || n === "pit" ? .05 : n === "ox" || n === "oy" ? .2 : .002; if (Math.abs(d) < fim || calmo()) st[n] = al[n]; else { st[n] += d * (1 - Math.exp(-dt / TAU[n])); vivo = true } });
     { const q = VO.on && vizinhas() ? 1 : 0; if (Math.abs(q - VO.av) < .01 || calmo()) VO.av = q; else { VO.av += (q - VO.av) * (1 - Math.exp(-dt / .12)); vivo = true } if (al.ft && !tem(qual(st.yaw)) && VO.tudo) traMais(); if (al.ft && !mexe && intro === null && Math.abs(al.yaw - st.yaw) < .06) { const i = qual(st.yaw); if (eco()) traz(i, "m"); else if (FW * k * D > 1450 && !(toqueTela && W < 560 && st.zm < 1.15)) traz(i, "g") } }
@@ -412,7 +443,7 @@
   const YM = -52, vira = l => { para(); giraAte(l === "o" ? (W < 560 ? YM : -34) : W < 560 ? 220 : 212); if (!meuSol) al.luz = l === "o" ? .76 : .22 };
   const giraAte = a => { al.yaw = st.yaw + (((a - st.yaw) % 360) + 540) % 360 - 180 };
   const VEND = T("Vendido", "Vendido", "Sold"), DECOR = T("Decorado", "Decorado", "Show apartment");
-  const LG = { apt: '<span><i style="background:#4F5243"></i>' + T("Disponível", "Disponible", "Available") + '</span><span><i style="background:#C08A2E"></i>' + DECOR + "</span>", roof: "", g1: '<span><i style="background:#C3C7B4;box-shadow:inset 0 0 0 1.5px #4F5243"></i>' + T("Vaga livre", "Cochera libre", "Available space") + '</span><span><i style="background:#8D8B85"></i>' + T("Vaga reservada", "Cochera reservada", "Reserved space") + "</span>" }; LG.ter = LG.g1; LG.roof = LG.apt;
+  const LG = { apt: '<span><i style="background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #4F5243"></i>' + T("Disponível", "Disponible", "Available") + '</span><span><i style="background:#F6D08A;box-shadow:inset 0 0 0 1.5px #8A5F12"></i>' + DECOR + "</span>", roof: "", g1: '<span><i style="background:#C3C7B4;box-shadow:inset 0 0 0 1.5px #4F5243"></i>' + T("Vaga livre", "Cochera libre", "Available space") + '</span><span><i style="background:#8D8B85"></i>' + T("Vaga reservada", "Cochera reservada", "Reserved space") + "</span>" }; LG.ter = LG.g1; LG.roof = LG.apt;
   const nLivres = Object.keys(UN).filter(livre);
   const naFrenteAp = u => andar(u) === 6 || +fin(u) < 7, nFr = nLivres.filter(naFrenteAp).length, nFu = nLivres.length - nFr;
   // tipo curto e filtro
@@ -422,7 +453,7 @@
   const diz = h => { rt.innerHTML = h; pn.innerHTML = ""; pn.hidden = true };
   const POS = '<p class="mq-onde">' + T("Posição das vagas em 08/12/2026.", "Posición de las cocheras al 08/12/2026.", "Parking status as of 8 December 2026.") + "</p>";   // atualizar junto com VAGAS_LIVRES
   const ABRE = {
-    apt: "<b>" + T(nLivres.length + " apartamentos disponíveis", nLivres.length + " departamentos disponibles", nLivres.length + " apartments available") + "</b><p>" + (nFr && nFu ? T(nFr + " de frente e " + nFu + " nos fundos. ", nFr + " al frente y " + nFu + " en la parte de atrás. ", nFr + " at the front and " + nFu + " at the back. ") : "") + T("Toque em um ponto para ver a planta.", "Toca un punto para ver el plano.", "Tap a dot to see the floor plan.") + "</p>",
+    apt: "<b>" + T(nLivres.length + " apartamentos disponíveis", nLivres.length + " departamentos disponibles", nLivres.length + " apartments available") + "</b><p>" + (nFr && nFu ? T(nFr + " de frente e " + nFu + " nos fundos. ", nFr + " al frente y " + nFu + " en la parte de atrás. ", nFr + " at the front and " + nFu + " at the back. ") : "") + T("Toque em um número para ver a planta.", "Toca un número para ver el plano.", "Tap a number to see the floor plan.") + "</p>",
     roof: "<b>Rooftop</b><p>" + T("Piscina climatizada com prainha, spa e salão gourmet no 6º andar, o mesmo das coberturas.", "Piscina climatizada con playita, spa y salón gourmet en el 6.º piso, el mismo de los penthouses.", "Heated pool with a children's splash area, spa and gourmet lounge on the 6th floor, the same floor as the penthouses.") + "</p>",
     g1: "<b>" + T("Garagem G1", "Cocheras G1", "Garage G1") + "</b><p>" + T("Fica no 2º pavimento, logo abaixo dos apartamentos. Toque em uma vaga livre.", "Está en el 2.º nivel, justo debajo de los departamentos. Toca una cochera libre.", "On the 2nd level, just below the apartments. Tap an available space.") + "</p>" + POS,
     ter: "<b>" + T("Térreo", "Planta baja", "Ground floor") + "</b><p>" + T("Recepção, minimercado 24h só para moradores, três salas comerciais e vagas. No térreo, as vagas A e B ficam em fila, uma atrás da outra.", "Recepción, minimercado 24 h solo para residentes, tres locales comerciales y cocheras. En la planta baja, las cocheras A y B quedan en fila, una detrás de la otra.", "Reception, 24-hour residents-only mini market, three commercial units and parking. On the ground floor, spaces A and B are in line, one behind the other.") + "</p>" + POS
@@ -532,7 +563,7 @@
   function dentro(p, a) { return emPol(p, a) }
   const emPol = (p, a) => { let r = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if (a[i][1] > p[1] !== a[j][1] > p[1] && p[0] < (a[j][0] - a[i][0]) * (p[1] - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) r = !r; return r };
   function acha(x, y, dedo) { if (aberta && st.gav > .5 && solta.some(p => dentro([x, y], p))) return aberta; const e = etiq.filter(e => e[3]).map(e => [e[0], Math.hypot(e[1][0] - x, (e[1][1] - y) * 1.4)]).sort((a, b) => a[1] - b[1])[0]; if (e && e[1] < (dedo ? 20 : 13)) return e[0]; for (let i = alvosToque.length - 1; i >= 0; i--) if (dentro([x, y], alvosToque[i][1])) return alvosToque[i][0]; return null }
-  let ini = null, mov = 0, giro = false, rato = true, pinca = null; const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] };
+  let ini = null, mov = 0, giro = false, rasto = [], rato = true, pinca = null; const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] };
   const dedos = new Map(), par = () => { const [a, b] = [...dedos.values()]; return { d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 } }, solto = e => { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; ini = null; pede() };
   cv.addEventListener("pointerdown", e => {
     if (e.isPrimary) { rato = e.pointerType === "mouse"; dedos.clear(); pinca = null } if (e.pointerType !== "mouse") dedos.set(e.pointerId, pos(e));
@@ -543,10 +574,12 @@
     if (dedos.has(e.pointerId)) dedos.set(e.pointerId, pos(e));
     if (pinca && dedos.size === 2) { const n = par(); al.ox += n.x - pinca.x; al.oy += n.y - pinca.y; zoom(n.d / pinca.d, n.x, n.y, true); pinca = n; return }
     if (!ini) { if (e.pointerType === "mouse") { const a = acha(...pos(e)); cv.style.cursor = a ? "pointer" : "grab"; const n = UN[a] ? a : ""; if (n !== pairo) { pairo = n; pede() } } return } if (e.pointerType === "mouse" && !e.buttons) { ini = null; return }
-    const d = e.clientX - ini[0], v = e.clientY - ini[2], lim = e.pointerType === "mouse" ? 4 : 9; mov = Math.max(mov, Math.hypot(d, v)); if (Math.abs(d) > lim || al.zm > 1 && mov > lim) giro = true; if (!giro) return;
+    const d = e.clientX - ini[0], v = e.clientY - ini[2], lim = e.pointerType === "mouse" ? 4 : 6; mov = Math.max(mov, Math.hypot(d, v)); if (!giro) { if (Math.abs(d) > lim || al.zm > 1 && mov > lim) { giro = true; ini = [e.clientX, st.yaw, e.clientY, al.ox, al.oy]; rasto = [[e.timeStamp, e.clientX]] } return } rasto.push([e.timeStamp, e.clientX]); if (rasto.length > 6) rasto.shift();
     host.classList.add("mexeu"); try { cv.setPointerCapture(e.pointerId) } catch (x) { }
     if (al.zm > 1) { al.ox = ini[3] + d; al.oy = ini[4] + v; prende(); segue() } else al.yaw = st.yaw = ini[1] + d * (W < 560 ? .5 : .32); pede()
   });
+  // ao soltar, o prédio segue um pouco na velocidade do dedo e assenta
+  cv.addEventListener("pointerup", e => { if (!ini || !giro || al.zm > 1 || calmo() || rasto.length < 2) return; const R = rasto.filter(r => e.timeStamp - r[0] < 110); if (R.length < 2) return; const dt = Math.max(16, e.timeStamp - R[0][0]) / 1000, v = (R[R.length - 1][1] - R[0][1]) / dt * (W < 560 ? .5 : .32); al.yaw = st.yaw + Math.max(-45, Math.min(45, v * .16)) });
   cv.addEventListener("pointerup", solto); cv.addEventListener("pointercancel", solto);
   ["touchstart", "touchmove"].forEach(n => cv.addEventListener(n, e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault() }, { passive: false })); cv.addEventListener("gesturestart", e => e.preventDefault());
   // a roda do mouse continua rolando a página. Só aproxima na tela cheia, com Ctrl ou com a pinça do touchpad
@@ -558,6 +591,9 @@
   poeEst(est); diz(ABRE.apt); poeTela(); lista(); if (window.ResizeObserver) new ResizeObserver(mede).observe($(".mq-palco")); else addEventListener("resize", mede); mede(); if (document.fonts && document.fonts.load) document.fonts.load("700 14px Lato").then(pede, () => { });
   // as imagens começam a chegar quando a maquete está perto da tela
   if ("IntersectionObserver" in window) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { io.disconnect(); chegaPerto() } }, { rootMargin: "900px 0px" }); io.observe(cv) } else chegaPerto();
+  // longe da tela, as imagens abertas são fechadas para não ocupar a memória do celular
+  if ("IntersectionObserver" in window) new IntersectionObserver(x => { VO.aqui = x[x.length - 1].isIntersecting; if (VO.aqui) abreImgs(); else Object.keys(VO.b).forEach(j => fecha(j)) }, { rootMargin: "1200px 0px" }).observe(cv);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) Object.keys(VO.b).forEach(j => fecha(j)); else { abreImgs(); pede() } });
   // ?apto=308 abre já com o apartamento fora do prédio, depois que as luzes acendem
   const QA = PARC ? "" : new URLSearchParams(location.search).get("apto") || "", chega = () => { if (UN[QA] && !sel && !fila) setTimeout(() => { if (!sel && !fila) escolhe(QA) }, calmo() ? 0 : 1300) };
   if ("IntersectionObserver" in window && !visto) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { visto = true; io.disconnect(); traMais(); if (!UN[QA] && !calmo() && modo === "apt" && !sel && !host.classList.contains("mexeu")) { if (VO.ruim && !VO.on) intro = 0; else if (!eco()) { VO.quer = true; comeca(); setTimeout(() => { VO.quer = false }, 9000) } } pede(); chega() } }, { threshold: .35 }); io.observe(cv) } else { visto = true; chega() }
