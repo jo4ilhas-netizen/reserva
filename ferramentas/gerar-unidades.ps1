@@ -117,7 +117,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=141','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/mariscal-id.css?v=4','css/unidade.css?v=6')
+    css  = @('css/site.css?v=142','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/mariscal-id.css?v=4','css/unidade.css?v=6')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -145,7 +145,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=141','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/araucaria-id.css?v=4','css/unidade.css?v=6')
+    css  = @('css/site.css?v=142','css/revista-mariscal.css?v=5','css/empreendimento.css?v=20','css/araucaria-id.css?v=4','css/unidade.css?v=6')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -201,7 +201,7 @@ $marCompraT = P 'Segurança da compra' 'Seguridad de la compra' 'A secure purcha
 $marPredio = @{
   ey = P 'Áreas comuns' 'Áreas comunes' 'Shared spaces'
   h2 = P 'No mesmo prédio.' 'En el mismo edificio.' 'In the same building.'
-  lead = P 'Quatorze apartamentos na Rua Andaluzita, a 150 metros da Praia de Mariscal. A fachada é de tijolo aparente, vidro e jardim vertical. A área de lazer foi entregue equipada, com mobiliário da 4&nbsp;Elementos.' 'Catorce departamentos en la Rua Andaluzita, a 150 metros de Playa de Mariscal. La fachada es de ladrillo visto, vidrio y jardín vertical. El área de ocio se entregó equipada, con mobiliario de 4&nbsp;Elementos.' 'Fourteen apartments on Rua Andaluzita, 150 metres from Mariscal Beach. The facade is exposed brick, glass and a vertical garden. The leisure area was handed over fully equipped, with furniture by 4&nbsp;Elementos.'
+  lead = P 'Quatorze apartamentos na Rua Andaluzita, a 150 metros da Praia de Mariscal. A fachada é de tijolo aparente, vidro e jardim vertical. A área de lazer foi entregue equipada, com salões mobiliados pela 4&nbsp;Elementos.' 'Catorce departamentos en la Rua Andaluzita, a 150 metros de Playa de Mariscal. La fachada es de ladrillo visto, vidrio y jardín vertical. El área de ocio se entregó equipada, con salones amueblados por 4&nbsp;Elementos.' 'Fourteen apartments on Rua Andaluzita, 150 metres from Mariscal Beach. The facade is exposed brick, glass and a vertical garden. The leisure area was handed over fully equipped, with lounges furnished by 4&nbsp;Elementos.'
   items = @(
     @{ b = P 'Hall de entrada' 'Hall de entrada' 'Entrance lobby'; p = P 'Madeira e pedra na porta de entrada. No hall, um estar para receber quem chega.' 'Madera y piedra en la puerta de entrada. En el hall, un estar para recibir a quien llega.' 'Timber and stone at the front door. In the lobby, a sitting area to welcome guests.' },
     @{ b = P 'Piscina e deck' 'Piscina y deck' 'Pool and deck'; p = P 'No térreo, a piscina tem deck de madeira e parede de pedra. O mesmo deck leva ao salão gourmet.' 'En la planta baja, la piscina tiene deck de madera y muro de piedra. El mismo deck lleva al salón gourmet.' 'On the ground floor, the pool has a timber deck and a stone wall. The same deck leads to the gourmet lounge.' },
@@ -775,7 +775,7 @@ $lugarBloco
 <script src="js/unidade.js?v=6"></script>
 <script src="js/menu.js?v=25"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=37"></script>
+<script src="js/i18n-emp.js?v=38"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

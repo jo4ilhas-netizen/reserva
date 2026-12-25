@@ -179,7 +179,7 @@ const D = {
   "A obra foi feita com recursos da própria empresa.":["La obra se hizo con recursos de la propia empresa.","The build was funded with the company's own resources."],
   "Cada apartamento saiu com a sua própria matrícula no cartório, pronto para escritura.":["Cada departamento salió con su propia matrícula en el registro, listo para escriturar.","Each apartment came with its own registry title, ready for the deed."],
   "Lazer entregue pronto":["Áreas de ocio entregadas listas","Leisure areas delivered ready"],
-  "Área de lazer equipada e decorada com mobiliário da 4\u00a0Elementos, elevador integrado à Alexa e vagas preparadas para carro elétrico.":["Área de ocio equipada y decorada con mobiliario de 4 Elementos, ascensor integrado con Alexa y cocheras preparadas para auto eléctrico.","Leisure area equipped and furnished by 4 Elementos, a lift integrated with Alexa and parking ready for electric cars."],
+  "Área de lazer equipada, salões mobiliados pela 4\u00a0Elementos, elevador integrado à Alexa e vagas preparadas para carro elétrico.":["Área de ocio equipada, salones amueblados por 4 Elementos, ascensor integrado con Alexa y cocheras preparadas para auto eléctrico.","Leisure area fully equipped, lounges furnished by 4 Elementos, a lift integrated with Alexa and parking ready for electric cars."],
   "Onde estamos":["Dónde estamos","Where we are"],
   "Escritório no Reserva Mariscal.":["Oficina en el Reserva Mariscal.","Office at Reserva Mariscal."],
   "Rua Andaluzita 439, Mariscal":["Rua Andaluzita 439, Mariscal","Rua Andaluzita 439, Mariscal"],

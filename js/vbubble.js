@@ -20,9 +20,10 @@
     dock.appendChild(b);
     const vid=b.querySelector("video");
     vid.addEventListener("timeupdate",()=>{ if(!V.prev&&vid.currentTime>V.to) vid.currentTime=V.from; });
-    b.querySelector(".vb-open").onclick=()=>{ const l=L(); vid.pause();
+    b.querySelector(".vb-open").onclick=()=>{ const l=L(); shrink(); vid.pause();
       window.openVideo&&window.openVideo(V.file?{file:V.file,t:V.T[l][0],vertical:true,sound:V.sound,wa:V.wa,waT:V.cta[l]}:{drive:V.drive,t:V.T[l][0],wa:V.wa,waT:V.cta[l]}); };
-    b.addEventListener("mouseenter",()=>expand(b,0)); b.addEventListener("mouseleave",()=>shrink());
+    /* só o mouse abre o balão ao passar por cima. No toque o celular simulava essa passagem: o balão ficava preso aberto e o outro sumia */
+    b.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") expand(b,0); }); b.addEventListener("pointerleave",e=>{ if(e.pointerType==="mouse") shrink(); });
     return {b,vid,V};
   });
   const x=document.createElement("button"); x.className="vb-x"; x.setAttribute("aria-label",AR[L()][1]); x.textContent="×"; dock.appendChild(x);

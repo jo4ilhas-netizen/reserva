@@ -400,7 +400,8 @@ footer.ft{background:#E8E0D5;color:#5C5752;padding:9vh 0 3.5vh;font-size:.88rem}
 .vdock .vb-x{position:absolute;top:-8px;right:-8px;z-index:2;width:22px;height:22px;border-radius:50%;background:#fff;color:#1d2229;font-size:14px;line-height:20px;border:0;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
 .vdock.exp .vb-x{opacity:0;pointer-events:none}
 .vb-snd{position:absolute;top:10px;right:10px;z-index:1;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z'/%3E%3C/svg%3E") center/14px no-repeat}
-.vbub.mini .vb-snd{top:auto;right:-2px;bottom:-2px;width:20px;height:20px;background-size:12px;background-color:#A35C2A}
+/* na bolinha o ícone de som saía cortado pela borda redonda; ele aparece só no balão aberto */
+.vbub.mini .vb-snd{display:none}
 @media (max-width:600px){.vdock{left:12px}}
 /* Botão de som no vídeo aberto */
 .vsnd{display:inline-flex;align-items:center;gap:.4rem;margin:.6rem auto 0;padding:.5rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:.78rem;letter-spacing:.08em;cursor:pointer}
@@ -833,8 +834,12 @@ html.hv .hero .hero-content,html.hv .hero .hero-cap,html.hv .hero .hero-dots{opa
 @media (min-width:900px){.pt-grid{grid-template-columns:5fr 6fr;column-gap:5.5rem}}
 @media (max-width:700px){.pt-cartao{width:58%;right:-.3rem}}
 /* Corretor: ações num bloco só, mesmo alinhamento e mesma linha fina entre elas */
-.blink{margin:.4rem 0 2rem}
+.blink{margin:.4rem 0 2.4rem;padding:1.7rem 1.4rem 1.5rem;background:#FBF9F6;border:1px solid rgba(163,92,42,.28);border-top:3px solid #A35C2A;border-radius:4px;scroll-margin-top:7rem}
+.blink-h{font:italic 500 1.9rem/1.1 var(--serif);color:#364868;margin:0 0 .6rem}
+.blink-p{margin:0 0 1.3rem;color:#4A5568;font-size:.95rem;line-height:1.7}
+@media (min-width:900px){.blink{padding:2rem 2rem 1.8rem}}
 .blink-open.btn{text-decoration:none;color:#fff}
+.blink-form .btn{justify-content:center}
 .pt-acoes{display:flex;flex-direction:column;border-top:1px solid rgba(54,72,104,.16);max-width:none}
 .pt-acao{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;padding:1.05rem 0;border:0;border-bottom:1px solid rgba(54,72,104,.16);background:none;font:inherit;text-align:left;color:#364868;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;text-decoration:none}
 .pt-acao i{font-style:normal;color:#A35C2C;font-size:1rem;letter-spacing:0;transition:transform .3s}
@@ -929,6 +934,11 @@ html.a11y-escuro :is(.hero-bg,.vthumb,.u-gal button,.dob-ph,.nf-img,.vb-open){fi
 .a11y-x{display:grid}
 .a11y-rs{position:relative}
 .vdock .vb-x::after,.vb-x::after,.a11y-rs::after{content:"";position:absolute;inset:-11px}
+/* a área de toque do X cresce para fora, para não pegar o toque de quem quer abrir o balão de cima */
+.vdock .vb-x::after{inset:-16px -16px -3px -3px}
+/* iPhone: o vídeo respeita o recorte redondo durante a animação, e o botão de play do próprio aparelho não aparece por cima */
+.vdock .vb-open{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(#fff,#000)}
+.vb-open video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 /* contraste: rótulos pequenos em cobre e cinzas sobre as areias mais escuras */
 .ft h5,.ft-wm small,.map .eyebrow,.pt-txt .eyebrow{color:#8D4E22}
 .ft-legal,.ft nav a small{color:#5F5B57}
