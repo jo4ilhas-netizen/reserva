@@ -30,7 +30,7 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=143">
+<link rel="stylesheet" href="css/site.css?v=144">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <style>.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(15,20,30,.5);color:#fff;font-size:2rem;line-height:1;padding:0 0 .2rem;display:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.lightbox.multi .lb-nav{display:block}.lightbox .prev{left:max(10px,2vw)}.lightbox .next{right:max(10px,2vw)}.lightbox.multi img{max-height:78vh}.lightbox .lb-cap{position:absolute;left:1.2rem;right:1.2rem;bottom:max(3vh,env(safe-area-inset-bottom));margin:0;text-align:center;color:#F5F0EA;font-size:.9rem;line-height:1.45}.lightbox .lb-cap:empty{display:none}.lightbox .lb-cap small{display:block;margin-top:.3rem;font-size:.72rem;letter-spacing:.14em;opacity:.7}</style>
 <link rel="preload" as="image" href="img/abertura-familia-m.jpg?v=1" media="(max-width:700px), (max-width:1100px) and (orientation:portrait)">
@@ -41,7 +41,7 @@
 .hero .hero-lugar{margin:0 auto 1.1rem;max-width:none;font-size:.625rem;line-height:1.7;letter-spacing:.32em;text-transform:uppercase;opacity:1;color:rgba(255,255,255,.94);text-wrap:balance;text-shadow:0 1px 3px rgba(8,12,20,.6),0 0 14px rgba(8,12,20,.45)}
 .hero-fio{position:absolute;z-index:1;left:50%;bottom:0;width:1px;height:calc(clamp(1.4rem,4vh,2.4rem) - 4px);background:rgba(255,255,255,.5);overflow:hidden;pointer-events:none}
 .hero-fio i{position:absolute;left:0;top:0;width:1px;height:100%;background:#F2C9A6}
-@media (max-width:380px){.hero .hero-lugar{letter-spacing:.22em}}
+@media (max-width:700px){.hero .hero-lugar{font-size:.5625rem;letter-spacing:.13em;white-space:nowrap}}
 @media (prefers-reduced-motion:no-preference){.hero-fio i{animation:heroFio 2.8s cubic-bezier(.45,0,.25,1) 1.6s 2 both}}/* desce duas vezes e descansa: fica só o fio branco */
 @keyframes heroFio{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 html.a11y-calmo .hero-fio i{animation:none;transform:none}
@@ -60,8 +60,8 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
 .dq-nota .st{display:flex;gap:3px;color:#A35C2C}.dq-nota .st svg{width:10px;height:10px}
 .dq-nota b{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1;color:var(--navy);margin-right:.15em}
 /* botão do WhatsApp no celular: aparece desde a capa só como bolinha, sem texto por cima da foto */
-/* no celular o botão do WhatsApp fica na capa, então a pílula do tempo sai de baixo dele: sem a hora local e centrada no espaço à esquerda do botão */
-@media (max-width:600px){.hero .now{left:calc(50% - 43px)}.hero .now #nowTime{display:none}}
+/* no celular a previsão do tempo fica numa linha só, no centro, sem a hora local (posição em css/site.css) */
+@media (max-width:600px){.hero .now #nowTime{display:none}}
 </style>
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo */:where([id]){scroll-margin-top:84px}/* bloco que ainda vai subir 40px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:124px}</style>
 </head>
@@ -253,7 +253,7 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
       <div class="dcard next photo rv" style="transition-delay:.24s"><div class="dc-img"><img loading="lazy" decoding="async" src="img/deco/flat302-render.jpg" alt="Living room of show apartment 302, illustrative image of the project" width="1600" height="900"><em data-i18n="dcIlu">Imagem ilustrativa do projeto</em></div><div class="dc-b"><small>Reserva Araucária · 28/12</small><b data-i18n="dc4">Apartamento 302 decorado</b><span class="dc-s" data-i18n="dc4s">Tipo 01 · 41,50 m² · 1 vaga. Entre, sente no sofá e confira cada metro quadrado do apartamento antes de escolher o seu. Visitas a partir de 28 de dezembro.</span><div class="credits sm inv"><span><small data-i18n="crP">Projeto</small><img loading="lazy" decoding="async" src="img/logos/voo.png" alt="Voo Arquitetura e Engenharia"></span><span><small data-i18n="crM">Curadoria</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div></div></div>
     </div>
     <div class="cur4 rv">
-      <div class="cur4-vid"><video id="cur4Vid" muted playsinline preload="none" poster="img/curadoria/cabeceira.jpg" aria-hidden="true" data-src="video/curadoria-loop.mp4"></video></div>
+      <div class="cur4-vid"><img src="img/curadoria/cabeceira.jpg" alt="" width="1050" height="1400" loading="lazy" decoding="async"><video id="cur4Vid" muted playsinline preload="none" aria-hidden="true" data-src="video/curadoria-loop.mp4"></video></div>
       <div class="cur4-txt">
         <a class="logo4" href="https://www.instagram.com/4elementosoficial" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"><small data-i18n="p4s">Mobiliário selecionado desde 2004 · Balneário Camboriú</small></a>
         <h3 data-i18n="c4H">Peça por peça, ambiente por ambiente.</h3>
@@ -439,7 +439,6 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
         <li><b>Reserva Mariscal</b><span>Rua Andaluzita 439 · Bombinhas</span><small data-i18n="paM1">Assinatura Fernanda Consonni · Entregue em 2023</small><small data-i18n="paM2">Decorado com móveis assinados e curadoria da 4&nbsp;Elementos</small></li>
         <li><b>Reserva Araucária</b><span>Avenida Araucária 192 · Canto Grande</span><small data-i18n="paA1">Arquitetura Cibeli Spolti · Interiores VOO</small><small data-i18n="paA2">Curadoria de móveis da 4&nbsp;Elementos · Entrega em setembro de 2028</small></li>
       </ul>
-      <figure class="pt-302"><img loading="lazy" decoding="async" src="img/mariscal-cond/07-gourmet-luz.jpg" alt="Wooden table and cane chairs in the Reserva Mariscal gourmet lounge, in late afternoon light" width="1500" height="2000"><figcaption data-i18n="paFoto">Salão gourmet do Reserva Mariscal</figcaption></figure>
       <dl class="pt-list">
         <div><dt data-i18n="pt2t">Área do corretor</dt><dd data-i18n="pt2">Tabela do dia, condições e comissão.</dd></div>
         <div><dt data-i18n="pt3t">Visita com hora marcada</dt><dd data-i18n="pt3">Ao decorado no Mariscal e à obra do Araucária.</dd></div>
@@ -1136,14 +1135,17 @@ Object.assign(EN,{ae1:"<b>Mariscal Beach</b><span>A seafront with building heigh
   tk.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
   addEventListener("keydown",e=>{ if(ov.hidden) return; if(e.key==="Escape") close(); if(e.key==="ArrowRight"||e.key==="ArrowLeft") ov.querySelector(`.cur4-arr[data-d="${e.key==="ArrowRight"?1:-1}"]`).click(); });
   /* O vídeo só toca quando aparece na tela, uma vez, e para. O arquivo original tem letreiros ("82 m²", "2 suítes" e outros),
-     então toca só o trecho sem nenhum, de DE a ATE segundos: a suíte com a cabeceira de palhinha. Termina parado no último quadro.
+     então toca só o trecho sem nenhum, de DE a ATE segundos: a suíte com a cabeceira de palhinha. Ao terminar, volta a foto.
      Se o servidor não deixar começar no meio do arquivo, fica a capa. */
   if(v && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection||{}).saveData){
     const DE=21.2, ATE=24.1; let pronto=false, fim=false, visto=false;
     const toca=()=>{ if(pronto&&visto&&!fim&&!document.documentElement.classList.contains("a11y-calmo")) v.play().catch(()=>{}); };
     v.addEventListener("loadedmetadata",()=>{ const s=v.seekable; if(s.length&&s.end(s.length-1)>=ATE) v.currentTime=DE; });
     v.addEventListener("seeked",()=>{ if(!pronto&&v.currentTime>=DE-.1){ pronto=true; v.playbackRate=.75; toca(); } });
-    v.addEventListener("timeupdate",()=>{ if(v.currentTime>=ATE){ fim=true; v.pause(); } });
+    /* A foto fica sempre por baixo. O vídeo só aparece quando já está andando de verdade e some ao parar, então o quadro nunca fica vazio
+       (no iPhone, com pouca bateria ou internet lenta, o vídeo pode não começar). */
+    v.addEventListener("timeupdate",()=>{ if(pronto&&!v.paused&&v.currentTime>DE+.05) v.classList.add("on"); if(v.currentTime>=ATE){ fim=true; v.pause(); } });
+    v.addEventListener("pause",()=>v.classList.remove("on"));
     /* baixa um pouco antes de aparecer, para a troca da capa pelo primeiro quadro não ser vista */
     const perto=new IntersectionObserver(es=>{ if(!es.some(e=>e.isIntersecting)) return; perto.disconnect(); v.preload="auto"; v.src=v.dataset.src; },{rootMargin:"900px 0px"}); perto.observe(v);
     new IntersectionObserver(es=>{ visto=es[es.length-1].isIntersecting; if(visto) toca(); else v.pause(); },{threshold:.25}).observe(v);

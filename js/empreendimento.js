@@ -110,8 +110,8 @@ let maqPedida=false;
 function carregaMaquete(){
   if(maqPedida) return; maqPedida=true;
   const falha=()=>{ maqPedida=false; const b=document.querySelector('.view-toggle [data-v="mapa"]'); if(!$("#viewMaquete").hidden&&b) b.click(); };
-  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=4"; css.onerror=falha;
-  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=5"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=5"; css.onerror=falha;
+  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=6"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
   document.head.appendChild(css);
 }
 if($("#viewMaquete")){

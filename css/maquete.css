@@ -73,7 +73,7 @@
 @media(hover:hover){.mq-ch button[aria-pressed=false]:hover{border-color:var(--ol)}}
 .mq-ob{font-size:.82rem;line-height:1.6;color:#5F6054;margin:1.4rem 0 0}
 .mq-lat{display:flex;flex-direction:column}.mq-col{display:contents}
-.mq-lg,.mq-fi{order:1}.mq-res{order:2}.mq-pn{order:4}.mq-sol{order:3}.mq-esc{order:5}.mq-ob{order:6}
+.mq-lg,.mq-fi{order:1}.mq-esc{order:2}.mq-res{order:3}.mq-pn{order:4}.mq-sol{order:5}.mq-ob{order:6}
 .mq-esc{margin-top:.9rem}
 @media(min-width:900px){
 .mq:not(.mq-cheia):not([data-corretor]) .mq-lat{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem clamp(2.5rem,6vw,5.5rem)}
@@ -102,3 +102,14 @@
 }
 @media(prefers-reduced-motion:reduce){.mq *{transition:none!important}}
 .mq-real{margin:.55rem 0 0;padding:0;min-height:44px;border:0;background:none;color:#86512D;font-size:.92rem;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+/* celular: os disponíveis em duas linhas só de números, logo abaixo da maquete; o tipo fica no filtro e na etiqueta do apartamento escolhido */
+@media(max-width:640px){
+.mq-esc{border-top:0;margin-top:.5rem;padding-top:0}
+.mq-ch{grid-template-columns:repeat(6,1fr);gap:0}
+.mq-ch button{min-height:46px;padding:0;border:0;border-radius:0;font-size:1.05rem;letter-spacing:.02em}
+.mq-ch button[data-un] small{display:none}
+.mq-ch button[data-u="302"]{color:#7D5A17}
+.mq-ch button[data-un][aria-pressed=true]{background:none;color:var(--ol);font-weight:700;box-shadow:inset 0 -1px 0 #A5653A}
+.mq-ch:not(:has([data-un])){grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:.6rem}
+.mq-ch button:not([data-un]){min-height:52px;border:1px solid var(--fio);border-radius:4px}
+}
