@@ -12,7 +12,7 @@
 .u-abre h1 em{display:block;font-style:italic;font-weight:400;color:#6B6763}
 .u-assina{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,1.6vw,1.35rem);color:#364868;margin:1.3rem 0 0;line-height:1.4}
 .u-texto{color:#5F5A55;max-width:44ch;line-height:1.7;margin:1.1rem 0 0}
-.u-st{display:inline-block;margin-top:1.1rem;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;padding:.42rem .85rem;border-radius:99px;background:#A35C2A;color:#fff}
+.u-st{display:inline-block;margin-top:1.1rem;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;padding:.42rem .85rem;border-radius:2px;background:#A35C2A;color:#fff}
 .u-st.disponivel{background:#E3F2E9;color:#2C6B47}.u-st.vendido{background:#E7E2DC;color:#6B6763}.u-st.reservado{background:#F1E3C8;color:#7A5A1C}
 .u-specs{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:1.2rem 2.2rem;border-top:1px solid rgba(54,72,104,.14);border-bottom:1px solid rgba(54,72,104,.14);padding:1rem 0;margin:1.5rem 0 1.6rem}
 .u-specs b{display:block;font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1;color:#364868}
@@ -22,9 +22,9 @@
 .u-mais button{background:none;border:0;padding:0;font:inherit;font-size:.86rem;color:#364868;text-decoration:underline;text-decoration-color:rgba(166,106,63,.55);text-underline-offset:.3em;cursor:pointer;min-height:44px}
 .u-mais button:hover{color:#8D4E22}
 .u-nota{font-size:.8rem;color:#6B6763;margin:.6rem 0 0;max-width:46ch}
-.u-foto{margin:0;position:relative;border-radius:6px;overflow:hidden;cursor:pointer;box-shadow:0 40px 80px -60px rgba(54,72,104,.55)}
+.u-foto{margin:0;position:relative;border-radius:6px;overflow:hidden;cursor:pointer;border:1px solid rgba(54,72,104,.16)}
 .u-foto img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 50%}
-.u-foto figcaption{position:absolute;left:1rem;bottom:1rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(28,38,56,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem .8rem;border-radius:99px}
+.u-foto figcaption{position:absolute;left:1rem;bottom:1rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(28,38,56,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem .8rem;border-radius:2px}
 .u-vendida .u-acoes .btn-copper,.u-vendida .u-mais,.u-vendida .u-fim-acoes .btn-copper{display:none}
 
 /* Ensaio por ambiente: reaproveita .ens/.amb da página do prédio, sem a capitular */
@@ -62,7 +62,7 @@
 .u-video .wrap{display:grid;gap:2.6rem;align-items:center}
 .u-video h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.2rem);margin:.6rem 0 1rem}
 .u-video p{color:#5F5A55;max-width:40ch;line-height:1.7}
-.u-play{position:relative;display:block;width:min(100%,360px);aspect-ratio:9/16;border:0;padding:0;border-radius:6px;overflow:hidden;background:#E8E0D5 center/cover;cursor:pointer;justify-self:center;box-shadow:0 40px 80px -60px rgba(54,72,104,.6)}
+.u-play{position:relative;display:block;width:min(100%,360px);aspect-ratio:9/16;border:1px solid rgba(54,72,104,.16);padding:0;border-radius:6px;overflow:hidden;background:#E8E0D5 center/cover;cursor:pointer;justify-self:center}
 .u-play i{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(251,249,246,.92);transition:transform .4s var(--ease)}
 .u-play i::after{content:"";position:absolute;left:29px;top:23px;border-left:18px solid #A35C2A;border-top:13px solid transparent;border-bottom:13px solid transparent}
 .u-play:hover i{transform:scale(1.08)}
@@ -95,14 +95,42 @@
   .u-video .wrap{grid-template-columns:6fr 5fr}
 }
 @media (max-width:899px){
-  .u-abre .wrap > figure{order:-1}
-  .u-abre{padding-top:calc(78px + 1.2rem)}
-  .u-foto img{aspect-ratio:4/5}
-  .u-crumb{margin-bottom:1.6rem}
   .u-cards{grid-template-columns:1fr;gap:2.2rem}
 }
+/* Abertura no celular e no tablet: a foto primeiro, de ponta a ponta, com cerca de metade da altura da tela; depois o nome com a frase,
+   as medidas e o botão, e só então o texto, a videochamada e o link "Outras unidades". O caminho da página some só aqui, e os créditos
+   ficam na ficha técnica, que já traz os mesmos nomes. Só a ordem na tela muda; o HTML é o mesmo do computador.
+   A altura da foto respeita o tamanho de cada arquivo (altura em px dividida por 3 no celular e por 2 no tablet), para não perder nitidez. */
+@media (max-width:899px){
+  .u-abre{padding-top:78px;padding-bottom:clamp(3rem,8vh,5rem)}
+  .u-abre .wrap{width:100%;max-width:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .u-abre .u-foto{order:-1;border-radius:0;border:0}
+  .u-abre .u-foto img{aspect-ratio:auto;height:min(50vh,444px);height:min(50svh,444px)}
+  .u-abre .u-foto img[height="1067"]{height:min(50svh,356px)}
+  .u-abre .u-foto img[height="1166"]{height:min(50svh,389px)}
+  .u-abre .u-foto img[height="1216"]{height:min(50svh,405px)}
+  .u-abre .u-txt{display:flex;flex-direction:column;align-items:flex-start;padding:1.7rem 4vw 0}
+  .u-abre .u-txt>*{order:6}
+  .u-abre .u-lugar{order:1;letter-spacing:.14em}
+  .u-abre .u-txt>h1{order:2;margin-top:.7rem}
+  .u-abre .u-st{order:3}
+  .u-abre .u-st{margin-top:.9rem}
+  .u-abre .u-specs{order:4;align-self:stretch;margin:1rem 0 1.2rem}
+  .u-abre .u-acoes{order:5;align-self:stretch}
+  .u-abre .u-texto{margin-top:1.5rem;max-width:60ch}
+  .u-abre .u-quem,.u-abre .u-crumb{display:none}
+  .u-abre .u-back span{display:inline-block;margin-right:.45rem}
+  .u-abre .u-back{order:7;display:inline-block;line-height:44px;margin:.9rem 0 0;padding:0;border:0;background:none;font-size:.86rem;font-weight:400;letter-spacing:0;text-transform:none;text-decoration:underline;text-decoration-color:rgba(166,106,63,.55);text-underline-offset:.3em}
+  .u-abre .u-back:hover{background:none;color:#8D4E22}
+}
+@media (min-width:600px) and (max-width:899px){
+  .u-abre .u-foto img{height:min(50svh,600px)}
+  .u-abre .u-foto img[height="1067"]{height:min(50svh,533px)}
+  .u-abre .u-foto img[height="1166"]{height:min(50svh,583px)}
+}
 @media (max-width:600px){
-  .u-specs{grid-template-columns:repeat(2,auto);gap:1rem 2.4rem}
+  .u-specs{justify-content:space-between;gap:1rem}
+  .u-specs span{display:block;line-height:1.35}
   .u-strip{grid-template-columns:repeat(2,1fr)}
   .u-strip button:nth-child(n+7){display:none}
   .u-dl,.u-compra{grid-template-columns:1fr}
@@ -113,7 +141,7 @@
 
 /* Planta da unidade (Araucária): a imagem inteira, sem corte, sobre papel claro */
 .u-planta{padding:clamp(4.5rem,10vh,7rem) 0}
-.u-pl{margin:0;background:#FBF9F6;border-radius:6px;padding:clamp(1rem,3vw,2.6rem);text-align:center;cursor:pointer;box-shadow:0 30px 70px -60px rgba(54,72,104,.5)}
+.u-pl{margin:0;background:#FBF9F6;border-radius:6px;padding:clamp(1rem,3vw,2.6rem);text-align:center;cursor:pointer;border:1px solid rgba(54,72,104,.16)}
 .u-pl img{display:block;width:auto;max-width:100%;max-height:78svh;height:auto;margin:0 auto}
 .u-pl figcaption{font-size:.8rem;color:#6B6763;margin-top:1.1rem}
 
@@ -147,7 +175,7 @@ body[data-emp="araucaria"] .u-pn b{font-family:"Lato","Jost Fallback Segoe",syst
 /* Muitas unidades à venda: um cartão por tipologia, com o número de cada unidade */
 .u-grupos .u-card span{margin-bottom:.4rem}
 .u-nums{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 0}
-.u-nums a{display:inline-flex;align-items:center;justify-content:center;min-width:3.4rem;min-height:44px;padding:0 .8rem;border:1px solid rgba(54,72,104,.35);border-radius:99px;font-size:.9rem;letter-spacing:.04em;color:#364868;transition:background .3s,color .3s}
+.u-nums a{display:inline-flex;align-items:center;justify-content:center;min-width:3.4rem;min-height:44px;padding:0 .8rem;border:1px solid rgba(54,72,104,.35);border-radius:2px;font-size:.9rem;letter-spacing:.04em;color:#364868;transition:background .3s,color .3s}
 .u-nums a:hover{background:#364868;color:#fff}
 
 /* Reserva Araucária: a identidade do próprio prédio (oliva, linho, cobre e Lato). Sem blocos escuros. */
@@ -171,7 +199,7 @@ body[data-emp="araucaria"] .u-nums a{border-color:rgba(79,82,67,.35);color:#4F52
 body[data-emp="araucaria"] .u-nums a:hover{background:#4F5243;color:#fff}
 body[data-emp="araucaria"] .u-fim{color:#4F5243}
 body[data-emp="araucaria"] .u-fim .ara-simb{width:40px}
-body[data-emp="araucaria"] .u-pl{box-shadow:0 30px 70px -60px rgba(79,82,67,.5)}
+body[data-emp="araucaria"] :is(.u-foto,.u-play,.u-pl){border-color:rgba(79,82,67,.16)}
 body[data-emp="araucaria"] .u-play i::after{border-left-color:#A5653A}
 body[data-emp="araucaria"] .u-todas-h{border-color:rgba(79,82,67,.16)}
 body[data-emp="araucaria"] .u-strip button:not(.pl){background:#E1DDD8}
@@ -179,10 +207,10 @@ body[data-emp="araucaria"] .u-strip button:not(.pl){background:#E1DDD8}
 @media (min-width:900px){body[data-emp="araucaria"] .u-strip button:nth-child(n+9){display:none}}
 body[data-emp="araucaria"] .ens-head h2,body[data-emp="araucaria"] .u-todas-h h2,body[data-emp="araucaria"] .u-video h2,body[data-emp="araucaria"] .u-fim h2{font-style:normal}
 
-/* Caminho de volta ao espelho (dez/2026): pílula discreta "Outras unidades" acima da trilha, com 44 px de altura,
+/* Caminho de volta ao espelho (dez/2026): botão discreto "Outras unidades" acima da trilha, com 44 px de altura,
    e a trilha agora leva ao espelho do prédio (#espelho). Os links da trilha ganham área de toque maior
    sem mudar o desenho (a área extra é invisível, por ::after). */
-.u-back{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;margin:0 0 .9rem;padding:0 1.1rem;border:1px solid rgba(54,72,104,.3);border-radius:99px;background:rgba(251,249,246,.5);font-size:.64rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#364868;transition:background .3s,color .3s,border-color .3s}
+.u-back{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;margin:0 0 .9rem;padding:0 1.1rem;border:1px solid rgba(54,72,104,.3);border-radius:2px;background:rgba(251,249,246,.5);font-size:.64rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#364868;transition:background .3s,color .3s,border-color .3s}
 .u-back span{font-size:.9rem;letter-spacing:0;line-height:1}
 .u-back:hover{background:#364868;border-color:#364868;color:#F5F0EA}
 .u-crumb a{position:relative}

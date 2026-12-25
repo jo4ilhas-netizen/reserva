@@ -41,7 +41,7 @@
     f.className="ft";
     f.innerHTML=`
     <div class="wrap ft-top">
-      <div class="ft-brand"><div class="ft-wm">Reserva Mariscal<small>Empreendimentos</small></div><p>${t.slogan}</p>
+      <div class="ft-brand"><div class="ft-wm">Reserva Mariscal<small>${{pt:"Empreendimentos",es:"Emprendimientos",en:"Residences"}[L()]}</small></div><p>${t.slogan}</p>
         <a class="ft-ig" href="https://www.instagram.com/reservamariscal" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@reservamariscal</a>
         <a class="ft-ig" href="https://www.youtube.com/@ReservaMariscal" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg>YouTube</a></div>
       <nav><h5 aria-level="2">${t.emps}</h5><a href="mariscal.html">${t.mar}<small>${t.marS}</small></a><a href="por-que-mariscal.html#comprar">${t.buy}<small>${t.buyS}</small></a><a href="araucaria.html">${t.ara}<small>${t.araS}</small></a>${t.buyC?`<a href="comprar-apartamento-canto-grande.html">${t.buyC}<small>${t.buyCS}</small></a>`:""}${t.moc?`<a href="mariscal-ou-canto-grande.html">${t.moc}</a><a href="comprar-apartamento-na-planta.html">${t.npl}</a>`:""}${t.arg?`<a href="comprar-en-bombinhas-siendo-argentino.html">${t.arg}<small>${t.argS}</small></a>`:""}<a href="construtora.html">${t.cons}</a></nav>

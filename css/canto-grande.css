@@ -19,9 +19,9 @@ body[data-emp="araucaria"] .cg-abre h1 em{display:block;color:#6E705F}
 .cg-specs b{display:block;font-size:1.45rem;font-weight:400;line-height:1;color:#4F5243}
 .cg-specs span{font-size:.78rem;color:#5F6054}
 .cg-acoes{display:flex;flex-wrap:wrap;gap:.8rem}
-.cg-foto{margin:0;position:relative;border-radius:6px;overflow:hidden;background:#E1DDD8;box-shadow:0 40px 80px -60px rgba(79,82,67,.55)}
+.cg-foto{margin:0;position:relative;border-radius:6px;overflow:hidden;background:#E1DDD8;border:1px solid rgba(79,82,67,.16)}
 .cg-foto img{display:block;width:100%;height:auto;aspect-ratio:2.3/1;max-height:66svh;object-fit:cover;object-position:50% 60%}
-.cg-foto figcaption{position:absolute;left:1rem;bottom:1rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(40,42,32,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem .85rem;border-radius:99px}
+.cg-foto figcaption{position:absolute;left:1rem;bottom:1rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(40,42,32,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem .85rem;border-radius:2px}
 
 /* Seções */
 .cg-sec{padding:clamp(4.5rem,12vh,8rem) 0}

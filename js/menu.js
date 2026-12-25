@@ -101,10 +101,11 @@ window.rmVoltar=window.rmVoltar||(function(){
 (function(){
   /* além dos títulos e controles: as medidas do painel da unidade (dt/dd do #panel) e a legenda do espelho
      ("Disponível", "Vendido" e a nota "Disponibilidade de ...") e a nota do painel ("Valores e condições ..."), que ficam na altura dos botões no computador.
+     A frase em itálico do Reserva Mariscal (p.rm-frase, "Da porta do prédio à areia...") também conta, só para o botão do WhatsApp.
      Também os títulos e números em <b> e <strong> (títulos das fotos do ensaio, pilares, "75 a 151", "R$ 16.554" do m² de referência, "Sob consulta")
      e o link "Escolher minha unidade" dos cartões da página inicial: no computador o balão aberto cortava a primeira letra deles. */
   /* Também as perguntas do FAQ (summary) e os links (a), no conteúdo e no rodapé (footer), que ficava de fora (24/12). */
-  const SEL=":is(main,footer) :is(h1,h2,h3,label,button,.btn,input,select,textarea,#panel dt,#panel dd,#panel p,.legend span,.legend+.note,b,strong,.emp-go span,summary,a[href])";
+  const SEL=":is(main,footer) :is(h1,h2,h3,label,button,.btn,input,select,textarea,#panel dt,#panel dd,#panel p,.legend span,.legend+.note,b,strong,.rm-frase,.emp-go span,summary,a[href])";
   const html=document.documentElement, rg=document.createRange(); let pend=0, itens=[], lido=0;
   const lista=()=>{ const t=Date.now(); if(t-lido>1000){ lido=t; itens=[...document.querySelectorAll(SEL)].filter(e=>!e.closest(".wa-fab,.vdock,.modal,#lb,[aria-hidden=true]")); } return itens; };
   const caixa=f=>{ const cs=getComputedStyle(f), w=f.offsetWidth, h=f.offsetHeight; if(!w||cs.position!=="fixed") return null;

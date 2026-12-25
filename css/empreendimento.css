@@ -25,68 +25,75 @@
 .esp{padding:12vh 0}
 .esp-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem}
 .filters{display:flex;gap:.5rem;flex-wrap:wrap}
-.filters button{border:1px solid #d9d0c6;padding:.55rem 1rem;border-radius:99px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:.3s}
+.filters button{border:1px solid #d9d0c6;min-height:44px;padding:.55rem 1rem;border-radius:2px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:.3s}
 .filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.view-toggle{display:flex;border:1px solid #d9d0c6;border-radius:99px;overflow:hidden}
-.view-toggle button{min-height:44px;padding:.55rem 1.1rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
-.view-toggle button.on{background:var(--copper);color:#fff}
+/* Maquete, Espelho e Lista: palavras simples, com um traço de cobre de 1 px na vista aberta */
+.view-toggle{display:flex;margin:0 -.9rem}
+.view-toggle button{min-height:44px;padding:0 .9rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.view-toggle button::after{content:"";display:block;height:1px;margin-top:.45rem;background:transparent;transition:background .3s}
+.view-toggle button:hover::after{background:#d9d0c6}
+.view-toggle button.on::after{background:var(--copper)}
+.view-toggle button:focus-visible,.filters button:focus-visible,.unit:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
 .esp-grid{display:grid;grid-template-columns:1fr 380px;gap:2.4rem;align-items:start}
 .esp-grid[hidden],.filters[hidden]{display:none}
 #viewMaquete{--mq-sangria:4vw;scroll-margin-top:140px;min-height:min(1130px,calc(57vw + 440px))}@media(max-width:640px){#viewMaquete{min-height:1080px}}
-.building{background:linear-gradient(180deg,#EAF1F5,#F5F0EA);border-radius:22px;padding:2.4rem 2rem 0;position:relative;overflow:hidden}
-.building::after{content:"";display:block;height:14px;margin:0 -2rem;background:#d9cbb6}
-.floor{display:grid;grid-template-columns:110px 1fr;gap:1rem;align-items:center;margin-bottom:.6rem}
-.floor-label{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:right}
+/* espelho sem caixa: um andar por linha, separados por um fio de 1 px */
+.building{border-top:1px solid #e3ddd6}
+.floor{display:grid;grid-template-columns:132px 1fr;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid #e3ddd6}
+.floor-label{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .units{display:flex;gap:.5rem;flex-wrap:wrap}
-.unit{flex:1 1 64px;min-width:58px;height:64px;border-radius:10px;background:#fff;border:1px solid #e1d8cd;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.2rem;position:relative;transition:transform .25s var(--ease),box-shadow .25s,opacity .3s}
+.unit{flex:1 1 58px;min-width:58px;height:64px;border-radius:2px;background:#fff;border:1px solid #e1d8cd;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.2rem;position:relative;transition:border-color .3s,opacity .3s}
 .unit small{font-family:var(--sans);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
-.unit:hover{transform:translateY(-3px);box-shadow:0 14px 24px -14px rgba(28,38,56,.5)}
+.unit:hover{border-color:var(--copper)}
 .unit.disponivel{background:#fff;border-color:var(--navy);color:var(--navy)}
-.unit.disponivel::after{content:"";position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:#3FA36B}
 .unit.decorado{background:var(--copper);border-color:var(--copper);color:#fff}
 .unit.reservado{background:#F1E3C8;border-color:#E0C79A}
 .unit.vendido{background:#E7E2DC;border-color:#E7E2DC;color:#A39D96}
-.unit.sel{outline:3px solid var(--ink);outline-offset:2px}
+.unit.sel{outline:1px solid var(--ink);outline-offset:3px}
 .unit.dim{opacity:.18;pointer-events:none}
 .legend{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin:1.4rem 0 0}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:.4rem;vertical-align:-1px}
-.panel{position:sticky;top:100px;background:#fff;border-radius:22px;padding:2rem;box-shadow:0 30px 60px -40px rgba(28,38,56,.45);min-height:360px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:.4rem;vertical-align:-1px}
+.panel{position:sticky;top:100px;background:#fff;border:1px solid #e3ddd6;border-radius:4px;padding:2rem;min-height:360px}
 .panel .empty{color:var(--muted);font-size:.95rem}
 .panel h3{font-size:2.6rem}
-.panel .st{display:inline-block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;padding:.35rem .7rem;border-radius:99px;margin:.4rem 0 1.2rem;font-weight:500}
-.st.disponivel{background:#E3F2E9;color:#2C7A50}.st.decorado{background:var(--copper);color:#fff}.st.vendido{background:#eee;color:#888}.st.reservado{background:#F1E3C8;color:#8a6420}
+.panel .st{display:inline-block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;padding:.35rem .7rem;border-radius:2px;margin:.4rem 0 1.2rem;font-weight:500}
+.st.disponivel{background:none;box-shadow:inset 0 0 0 1px var(--navy);color:var(--navy)}.st.decorado{background:var(--copper);color:#fff}.st.vendido{background:#eee;color:#888}.st.reservado{background:#F1E3C8;color:#8a6420}
 .panel dl{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem;margin-bottom:1.6rem}
 .panel dt{font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .panel dd{font-family:var(--serif);font-size:1.35rem;color:var(--navy)}
 .panel .btn{width:100%;justify-content:center;margin-bottom:.6rem}
 .panel .note{font-size:.78rem;color:var(--muted);margin-top:.6rem}
-.list{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border-radius:18px;overflow:hidden}
+.list{width:100%;border-collapse:collapse;font-size:.92rem;border-top:1px solid #e3ddd6}
 .list th{text-align:left;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:1rem;border-bottom:1px solid #eee7e0}
-.list td{padding:.9rem 1rem;border-bottom:1px solid #f3eee8}
+.list td{padding:.9rem 1rem;border-bottom:1px solid #e9e2da}
 .list tr{cursor:pointer;transition:background .2s}
 .list tbody tr:hover{background:#FBF6F0}
 .list tr.vendido td{color:#aaa}
+/* na lista, a situação é só a palavra, sem etiqueta */
+.list .st{background:none;box-shadow:none}
+.list .st.decorado{color:var(--copper)}
+/* no celular a tabela cabe inteira na tela */
+@media (max-width:600px){.list th{padding:1rem .45rem;letter-spacing:.1em}.list td{padding:.9rem .45rem}.list :is(th,td):first-child{padding-left:0}.list :is(th,td):last-child{padding-right:0}.list td:nth-child(4){white-space:nowrap}}
 .counter{font-family:var(--serif);font-size:1.1rem;color:var(--muted)}
 .counter b{color:var(--copper);font-weight:500;font-size:1.6rem}
 
 /* galeria */
 .gal{padding:0 0 12vh}
 .gal-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
-.gal-track figure{flex:0 0 min(70vw,720px);scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative;cursor:pointer}
+.gal-track figure{flex:0 0 min(70vw,720px);scroll-snap-align:start;border-radius:4px;overflow:hidden;position:relative;cursor:pointer}
 .gal-track img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .gal-track figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.92);font-size:.78rem;padding:.4rem .8rem;border-radius:99px}
 .loc{background:var(--navy-deep);color:#fff;padding:12vh 0}
-.loc iframe{width:100%;aspect-ratio:21/9;border:0;border-radius:22px;margin-top:2rem}
+.loc iframe{width:100%;aspect-ratio:21/9;border:0;border-radius:4px;margin-top:2rem}
 
 @media (max-width:900px){
   .facts{grid-template-columns:1fr 1fr}
   .facts div:nth-child(2n){border-right:0}
   .esp-grid{grid-template-columns:1fr}
-  .panel{position:fixed;left:0;right:0;bottom:0;top:auto;border-radius:22px 22px 0 0;z-index:115;transform:translateY(110%);transition:transform .45s var(--ease);min-height:0;max-height:80vh;max-height:80svh;overflow:auto}
+  .panel{position:fixed;left:0;right:0;bottom:0;top:auto;border-width:1px 0 0;border-radius:4px 4px 0 0;z-index:115;transform:translateY(110%);transition:transform .45s var(--ease);min-height:0;max-height:80vh;max-height:80svh;overflow:auto}
   .panel.open{transform:none}
   .lightbox{z-index:118} /* a foto ampliada abre por cima da ficha da unidade */
-  .floor{grid-template-columns:1fr}
-  .floor-label{text-align:left}
+  .floor{grid-template-columns:1fr;gap:.7rem;padding:1.1rem 0}
   .loc iframe{aspect-ratio:4/3}
   .list .hide-m{display:none}
 }
@@ -94,19 +101,20 @@
 .difs li{padding:.9rem 0;border-bottom:1px solid #e3ddd6;font-size:.95rem}
 .difs li::before{content:"—";color:var(--copper);margin-right:.7rem}
 .panel .pclose{position:absolute;top:1rem;right:1.2rem;z-index:3;font-size:1.5rem;color:var(--muted);display:none}
-@media (max-width:900px){.panel .pclose{display:flex;align-items:center;justify-content:center;width:40px;height:40px;top:.8rem;right:.8rem;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.15);line-height:1}}
+@media (max-width:900px){.panel .pclose{display:flex;align-items:center;justify-content:center;width:44px;height:44px;top:.8rem;right:.8rem;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);border:1px solid #e3ddd6;line-height:1}}
 .buy{padding:10vh 0 4vh}
 .buy h2{font-size:clamp(2rem,3.6vw,3rem);margin:.6rem 0 2.4rem;max-width:22ch}
 .buy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem}
-.buy-grid div{background:#fff;border-radius:18px;padding:1.6rem;border-top:2px solid var(--copper)}
+/* sem caixa: só um fio de cobre em cima de cada item */
+.buy-grid div{padding:1.3rem 0 .6rem;border-top:1px solid var(--copper)}
 .buy-grid b{display:block;font-family:var(--serif);font-weight:600;font-size:1.45rem;color:var(--navy);line-height:1.15;margin-bottom:.6rem}
 .buy-grid p{font-size:.95rem;color:var(--muted);line-height:1.55}
 @media (max-width:900px){.buy-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.buy-grid{grid-template-columns:1fr}}
-.u-gal{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin:0 0 1.4rem;border-radius:14px;overflow:hidden}
+.u-gal{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin:0 0 1.4rem;border-radius:4px;overflow:hidden}
 .u-gal button{background-size:cover;background-position:center;border:0;cursor:pointer;position:relative}
 .u-main{aspect-ratio:4/3}
-.u-main span{position:absolute;left:10px;bottom:10px;background:rgba(15,20,30,.7);color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.08em;padding:.3rem .6rem;border-radius:99px}
+.u-main span{position:absolute;left:10px;bottom:10px;background:rgba(15,20,30,.7);color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.08em;padding:.3rem .6rem;border-radius:2px}
 .u-thumbs{display:grid;grid-template-rows:repeat(2,1fr);grid-template-columns:1fr 1fr;gap:6px}
 /* planta ou desenho (classe pl, js/empreendimento.js): inteiro, sobre papel claro, sem corte */
 .u-gal button.pl{background-color:#FBF9F6;background-size:contain;background-repeat:no-repeat;background-origin:content-box;background-blend-mode:multiply;padding:6px}
@@ -121,6 +129,14 @@
 .loc .btn-line{border-color:var(--ink)!important;color:var(--ink)!important}
 .loc .btn-line:hover{background:var(--ink);color:#fff!important}
 .filters button.on{background:#A35C2A;border-color:#A35C2A;color:#fff}
+/* Reserva Mariscal: só "Todas" e "Só disponíveis", em texto, com o mesmo traço de cobre (js/empreendimento.js) */
+body[data-emp="mariscal"] .filters{gap:0;margin-inline:-.9rem}
+body[data-emp="mariscal"] .filters button{padding:0 .9rem;border:0;background:none;color:var(--ink)}
+body[data-emp="mariscal"] .filters button::after{content:"";display:block;height:1px;margin-top:.45rem;background:transparent;transition:background .3s}
+body[data-emp="mariscal"] .filters button:hover::after{background:#d9d0c6}
+body[data-emp="mariscal"] .filters button.on::after{background:var(--copper)}
+/* respiro de 10 px entre a linha pequena e o título */
+.esp-head h2,.loc h2{margin-top:10px}
 .num{border-left-color:rgba(28,38,56,.15)}
 .num b{color:var(--navy)}
 .num i{color:var(--copper)}
@@ -133,7 +149,6 @@
 .gal-track figcaption small{display:flex;align-items:center;gap:.6rem;font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:#F2C9A6;margin-bottom:.3rem}
 .gal-track figcaption small::before{content:"";width:18px;height:1px;background:currentColor;opacity:.8}
 .gal-track figcaption b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1rem,1.4vw,1.25rem);line-height:1.3}
-.gal-track figure{border-radius:6px}
 /* planta ou desenho na galeria do prédio (classe pl, js/empreendimento.js): inteiro, sobre papel claro, sem a sombra escura, legenda em oliva */
 .gal-track figure.pl{background:#FBF9F6}
 .gal-track figure.pl img{object-fit:contain;padding:1rem 1.4rem 4.6rem;box-sizing:border-box;mix-blend-mode:multiply}
@@ -144,8 +159,8 @@ body[data-emp="araucaria"] .gal-track figure.pl figcaption small{color:#A8683C}
 /* Localização: foto da descida para a praia ao lado do mapa, mesma altura e mesmos cantos */
 .loc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.2rem;margin-top:2rem;height:clamp(420px,38vw,560px)}
 .loc-grid>*{height:100%;min-height:0}
-.loc-grid iframe{margin-top:0;aspect-ratio:auto;width:100%;border-radius:6px}
-.loc-foto{position:relative;margin:0;border-radius:6px;overflow:hidden}
+.loc-grid iframe{margin-top:0;aspect-ratio:auto;width:100%}
+.loc-foto{position:relative;margin:0;border-radius:4px;overflow:hidden}
 .loc-foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%;cursor:pointer}
 .loc-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;background:linear-gradient(180deg,rgba(12,18,28,0),rgba(12,18,28,.6));color:#fff;font-family:var(--serif);font-style:italic;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.35;pointer-events:none}
 @media (max-width:900px){
@@ -157,7 +172,7 @@ body[data-emp="araucaria"] .gal-track figure.pl figcaption small{color:#A8683C}
 /* Conheça também: um empreendimento leva ao outro */
 .rm-irmao{background:#EFE8DE;padding:12vh 0}
 .rm-irmao .wrap{display:grid;gap:2.4rem;align-items:center}
-.rm-irmao figure{margin:0;border-radius:6px;overflow:hidden}
+.rm-irmao figure{margin:0;border-radius:4px;overflow:hidden}
 .rm-irmao img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform 1.2s ease}
 .rm-irmao a:hover img{transform:scale(1.03)}
 .rm-irmao h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.05;margin:.6rem 0 1rem}
@@ -174,31 +189,35 @@ body[data-emp="araucaria"] .gal-track figure.pl figcaption small{color:#A8683C}
       A linha fina da seta continua só como enfeite.
    2) Faixa de atalhos (Unidades, Fotos, Vídeos, Localização, Contato) logo depois da foto da capa.
       Fica presa logo abaixo do cabeçalho enquanto a pessoa rola; no celular arrasta para o lado.
-      Pílulas discretas em fundo areia translúcido; a do trecho que está na tela fica marinho no Mariscal
-      e oliva no Araucária (js/empreendimento.js põe a classe .on). Área de toque de 44 px de altura.
+      Palavras simples em fundo areia translúcido; a do trecho que está na tela ganha um traço de cobre de 1 px
+      (js/empreendimento.js põe a classe .on). Área de toque de 44 px de altura.
    3) Painel da unidade no espelho: "Ver a página completa" vira botão de linha, logo abaixo do número. */
 .abre-escolha{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:2.2rem auto 0;padding:0 1.6rem;border:1px solid rgba(54,72,104,.45);border-radius:2px;background:rgba(245,240,234,.55);color:#364868;font-family:var(--sans);font-size:.66rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
 .abre-escolha:hover{background:#364868;border-color:#364868;color:#F5F0EA}
-.ara-abre .abre-escolha{border-color:rgba(79,82,67,.42);background:rgba(241,238,233,.6);color:#4F5243;font-family:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;font-weight:700}
-.ara-abre .abre-escolha:hover{background:#4F5243;border-color:#4F5243;color:#F1EEE9}
-.subnav{position:sticky;top:78px;z-index:45;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:.3rem 1rem;background:rgba(245,240,234,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #e4dcd2}
+/* Araucária: o único botão da abertura é o da visita; aqui é só um link com fio fino */
+.ara-abre .abre-escolha{min-height:44px;margin-top:1rem;padding:0;border:0;background:none;color:#4F5243;text-decoration:underline 1px rgba(79,82,67,.5);text-underline-offset:8px;font-family:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;font-weight:700}
+.ara-abre .abre-escolha:hover{background:none;color:#4F5243;text-decoration-color:#A8683C}
+.subnav{position:sticky;top:78px;z-index:45;display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:.3rem 1rem;background:rgba(245,240,234,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #e4dcd2}
 .subnav::-webkit-scrollbar{display:none}
 html.and .subnav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(245,240,234,.985)}
-.subnav a{flex:none;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#364868}
+.subnav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 1.3rem;text-decoration:none;color:#364868}
 .subnav a:first-child{margin-left:auto}
 .subnav a:last-child{margin-right:auto}
-.subnav span{display:block;padding:.5rem .95rem;border:1px solid #d9d0c5;border-radius:99px;font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:.14em;line-height:1.3;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
-.subnav a:hover span{border-color:#364868}
-.subnav a.on span{background:#364868;border-color:#364868;color:#F5F0EA}
+.subnav span{display:block;padding:.45rem 0 .4rem;border-bottom:1px solid transparent;font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:.14em;line-height:1.3;text-transform:uppercase;white-space:nowrap;transition:border-color .3s}
+.subnav a:hover span{border-color:rgba(54,72,104,.35)}
+.subnav a.on span{border-color:#A35C2A}
 .subnav a:focus-visible{outline:0}
-.subnav a:focus-visible span{outline:2px solid #A35C2A;outline-offset:2px}
+.subnav a:focus-visible span{outline:2px solid #A35C2A;outline-offset:4px}
 body[data-emp="araucaria"] .subnav{background:rgba(241,238,233,.94)}
 html.and body[data-emp="araucaria"] .subnav{background:rgba(241,238,233,.985)}
 body[data-emp="araucaria"] .subnav a{color:#4F5243}
-body[data-emp="araucaria"] .subnav span{border-color:#D6D1C8;font-weight:700}
-body[data-emp="araucaria"] .subnav a:hover span{border-color:#4F5243}
-body[data-emp="araucaria"] .subnav a.on span{background:#4F5243;border-color:#4F5243;color:#F1EEE9}
-@media (max-width:400px){.subnav{gap:.3rem;padding:.3rem .75rem}.subnav span{padding:.5rem .8rem;letter-spacing:.1em}}
+body[data-emp="araucaria"] .subnav span{font-weight:700}
+body[data-emp="araucaria"] .subnav a:hover span{border-color:rgba(79,82,67,.35)}
+body[data-emp="araucaria"] .subnav a.on span{border-color:#A8683C}
+/* no celular as palavras (seis no Araucária, cinco no Mariscal) se espalham pela largura da tela, sem nenhuma cortada */
+@media (max-width:600px){.subnav{padding:.3rem 2.4vw;justify-content:space-between}.subnav a{padding:0 .3rem}.subnav a:is(:first-child,:last-child){margin-inline:0}.subnav span{letter-spacing:.05em}.unit small{letter-spacing:.04em}}
+/* telas estreitas (360 px): letras um pouco mais juntas, para as seis caberem também em inglês */
+@media (max-width:380px){.subnav a{padding:0 .2rem}.subnav span{letter-spacing:.02em}}
 @media (prefers-reduced-motion:reduce){.subnav span,.abre-escolha{transition:none}}
 .panel .p-pg.btn{display:flex;width:100%;min-height:48px;justify-content:center;margin:0 0 1.4rem;padding:.8rem 1rem;border:1px solid rgba(54,72,104,.55);color:#364868;letter-spacing:.18em}
 .panel .p-pg.btn:hover{background:#364868;border-color:#364868;color:#fff}

@@ -313,8 +313,8 @@ const D = {
   /* galeria do araucaria.html: o render ao pôr do sol é o salão gourmet do rooftop, não a cobertura */
   "O salão gourmet ao pôr do sol":["El salón gourmet al atardecer","The gourmet lounge at sunset"],
   /* abertura do Reserva Araucária (convite do decorado) e botões de visita (dez/2026) */
-  "Apartamento 302 decorado · visitas a partir de 28/12":["Departamento 302 decorado · visitas desde el 28/12","Show apartment 302 · visits from 28 Dec"],
-  "Apartamento 302 decorado · aberto para visitas":["Departamento 302 decorado · abierto para visitas","Show apartment 302 · open for visits"],
+  "Apartamento 302 decorado\u00a0· visitas a partir de 28/12":["Departamento 302 decorado\u00a0· visitas desde el 28/12","Show apartment 302\u00a0· visits from 28 Dec"],
+  "Apartamento 302 decorado\u00a0· aberto para visitas":["Departamento 302 decorado\u00a0· abierto para visitas","Show apartment 302\u00a0· open for visits"],
   "Sente no sofá antes de escolher o seu.":["Siéntate en el sofá antes de elegir el tuyo.","Sit on the sofa before you choose yours."],
   "Agendar minha visita":["Agendar mi visita","Book my visit"],
   /* título do mapa (iframe), lido por leitor de tela */

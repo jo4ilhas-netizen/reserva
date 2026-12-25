@@ -31,20 +31,20 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=142">
+<link rel="stylesheet" href="css/site.css?v=143">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <style>.lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(15,20,30,.5);color:#fff;font-size:2rem;line-height:1;padding:0 0 .2rem;display:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.lightbox.multi .lb-nav{display:block}.lightbox .prev{left:max(10px,2vw)}.lightbox .next{right:max(10px,2vw)}.lightbox.multi img{max-height:78vh}.lightbox .lb-cap{position:absolute;left:1.2rem;right:1.2rem;bottom:max(3vh,env(safe-area-inset-bottom));margin:0;text-align:center;color:#F5F0EA;font-size:.9rem;line-height:1.45}.lightbox .lb-cap:empty{display:none}.lightbox .lb-cap small{display:block;margin-top:.3rem;font-size:.72rem;letter-spacing:.14em;opacity:.7}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quanto custa o condomínio?","acceptedAnswer":{"@type":"Answer","text":"O valor muda conforme a unidade e o rateio de cada prédio. O comercial envia o demonstrativo mais recente do Reserva Mariscal e a estimativa do Reserva Araucária junto com a tabela."}},{"@type":"Question","name":"E o IPTU?","acceptedAnswer":{"@type":"Answer","text":"No Reserva Mariscal cada unidade tem matrícula própria, então o IPTU é individual. Informamos o valor do último carnê da unidade que você escolher."}},{"@type":"Question","name":"Posso alugar o apartamento?","acceptedAnswer":{"@type":"Answer","text":"As regras de locação estão na convenção de cada condomínio. Enviamos o documento para você ler antes de decidir."}},{"@type":"Question","name":"Os prédios aceitam animais de estimação?","acceptedAnswer":{"@type":"Answer","text":"A convenção define as regras para pets. Pergunte ao comercial e mandamos o trecho que trata do assunto."}},{"@type":"Question","name":"Como funciona o pagamento na planta, no Reserva Araucária?","acceptedAnswer":{"@type":"Answer","text":"A condição é montada para cada compra, com entrada e parcelas ao longo da obra. A tabela é atualizada todo mês pelo CUB, o índice que acompanha o custo da construção em Santa Catarina. O comercial ou o seu corretor faz a simulação para a unidade escolhida."}},{"@type":"Question","name":"Qual o prazo de entrega e onde vejo o acabamento?","acceptedAnswer":{"@type":"Answer","text":"A entrega do Reserva Araucária está prevista para setembro de 2028, com a tolerância de 180 dias que a lei permite. O memorial descritivo, que lista cada acabamento, faz parte do registro da incorporação e enviamos a versão completa."}},{"@type":"Question","name":"Sou estrangeiro. Posso comprar?","acceptedAnswer":{"@type":"Answer","text":"Pode. É preciso ter CPF, que se pede no consulado do Brasil, e o dinheiro entra por remessa bancária registrada. A compra pode ser feita por procuração, sem estar aqui na assinatura. O aeroporto de Navegantes fica a cerca de 1h20 de carro e o de Florianópolis a cerca de 1h40."}},{"@type":"Question","name":"Quais custos tenho além do valor do imóvel?","acceptedAnswer":{"@type":"Answer","text":"O ITBI, imposto pago à prefeitura de Bombinhas, e as taxas de escritura e registro no cartório. Quem financia paga também a avaliação e as tarifas do banco. Na simulação, o comercial mostra esses valores para a sua unidade."}}]}</script>
 <link rel="preload" as="image" href="img/abertura-familia-m.jpg?v=1" media="(max-width:700px), (max-width:1100px) and (orientation:portrait)">
 <link rel="preload" as="image" href="img/abertura-familia.jpg?v=2" media="(min-width:1101px), (min-width:701px) and (orientation:landscape)">
-<style>/* pôr do sol do Canto Grande: no celular a foto inteira passa devagar da esquerda para a direita; no computador, zoom bem leve para caber quase inteira */@keyframes pdsPan{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100vw - 100%),0,0)}}@keyframes pdsZoom{from{transform:scale(1)}to{transform:scale(1.05)}}.hero .hero-bg.hb-pds.hb-pds{animation-name:pdsZoom}@media (max-width:700px){.hero .hero-bg.hb-pds.hb-pds{right:auto;width:auto;aspect-ratio:4096/2381;background-size:100% 100%;background-position:0 0;animation:pdsPan 20s ease-in-out both}}/* capa: cada foto se aproxima de forma visível logo que entra (capaZoom, em css/site.css) e para no fim dos 9 s, quando a próxima foto entra; a foto que sai fica parada no ponto em que estava, sem salto na troca. O script da capa reinicia o zoom a cada troca */.hero .hero-bg,.hero .hero-bg.on{animation:capaZoom 9s cubic-bezier(.3,.1,.3,1) both}/* faixa 150 metros: foto do livro presa na própria moldura, andando com a rolagem (bloco "Movimento das fotos" em css/site.css) */.sb-ph{position:absolute;inset:0;overflow:hidden;overflow:clip}@media (min-width:900px){.sb-ph{left:50%}.sb-ph .sb-bg.sb-pool{left:0;width:100%}}/* Mar de Dentro e Mar de Fora fora do zoom da capa: surgem e somem com a foto da península, sem crescer junto */.hero-sea{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.6s ease}.hero .hb-pen.on~.hero-sea{opacity:1}.hero-sea .sea{position:absolute;z-index:1;display:flex;align-items:center;gap:9px;font-size:9.5px;line-height:1;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.74);text-shadow:0 0 14px rgba(10,20,35,.55),0 1px 3px rgba(10,20,35,.45);white-space:nowrap;pointer-events:none}.hero-sea .sea-in{left:4.5%;top:57%}.hero-sea .sea-out{right:4.5%;top:57%}@media (max-width:700px){.hero-sea .sea{display:block;max-width:66px;white-space:normal;font-size:.5625rem;line-height:1.6;letter-spacing:.2em}.hero-sea .sea-in{left:8%;top:71%}.hero-sea .sea-out{right:8%;top:71%;text-align:right}}html.a11y-escuro .hero-sea{filter:invert(1) hue-rotate(180deg)}</style>
+<style>/* pôr do sol do Canto Grande: no celular a foto inteira passa devagar da esquerda para a direita; no computador, zoom bem leve para caber quase inteira */@keyframes pdsPan{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100vw - 100%),0,0)}}@keyframes pdsZoom{from{transform:scale(1)}to{transform:scale(1.05)}}.hero .hero-bg.hb-pds.hb-pds{animation-name:pdsZoom}@media (max-width:700px){.hero .hero-bg.hb-pds.hb-pds{right:auto;width:auto;aspect-ratio:4096/2381;background-size:100% 100%;background-position:0 0;animation:pdsPan 20s ease-in-out both}}/* capa: cada foto se aproxima de forma visível logo que entra (capaZoom, em css/site.css) e para no fim dos 9 s, quando a próxima foto entra; a foto que sai fica parada no ponto em que estava, sem salto na troca. O script da capa reinicia o zoom a cada troca */.hero .hero-bg,.hero .hero-bg.on{animation:capaZoom 9s cubic-bezier(.3,.1,.3,1) both}/* faixa 150 metros: foto do livro presa na própria moldura, andando com a rolagem (bloco "Movimento das fotos" em css/site.css) */.sb-ph{overflow:hidden;overflow:clip}/* Mar de Dentro e Mar de Fora fora do zoom da capa: surgem e somem com a foto da península, sem crescer junto */.hero-sea{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.6s ease}.hero .hb-pen.on~.hero-sea{opacity:1}.hero-sea .sea{position:absolute;z-index:1;display:flex;align-items:center;gap:9px;font-size:9.5px;line-height:1;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.74);text-shadow:0 0 14px rgba(10,20,35,.55),0 1px 3px rgba(10,20,35,.45);white-space:nowrap;pointer-events:none}.hero-sea .sea-in{left:4.5%;top:57%}.hero-sea .sea-out{right:4.5%;top:57%}@media (max-width:700px){.hero-sea .sea{display:block;max-width:66px;white-space:normal;font-size:.5625rem;line-height:1.6;letter-spacing:.2em}.hero-sea .sea-in{left:8%;top:71%}.hero-sea .sea-out{right:8%;top:71%;text-align:right}}html.a11y-escuro .hero-sea{filter:invert(1) hue-rotate(180deg)}</style>
 <style>/* um dia em Bombinhas: foto maior, revelada ao rolar e andando com a rolagem (bloco "Movimento das fotos" em css/site.css), presa na própria moldura */.tz-in{grid-template-columns:1.25fr 1fr}.tz-ph{position:relative;overflow:hidden;overflow:clip;border-radius:4px;background:#E8E0D5;isolation:isolate}.tz-ph img{aspect-ratio:5/4}.tz-ph.rv{transform:none;clip-path:inset(16% 0 0 0 round 4px);transition:opacity 1.4s var(--ease),clip-path 1.8s var(--ease)}.tz-ph.rv.in{clip-path:inset(0 0 0 0 round 4px)}@media (max-width:800px){.tz-in{grid-template-columns:1fr}.tz-ph img{aspect-ratio:4/3}}@media (prefers-reduced-motion:reduce){.tz-ph.rv{clip-path:none}}@media (scripting:none){.tz-ph.rv{clip-path:none}}</style>
 <style>/* capa (24/12): linha do lugar acima do slogan e fio que desce convidando a rolar. A capa mantém a mesma altura. A nota do Google fica nos depoimentos (.dq-nota) */
 .hero .hero-lugar{margin:0 auto 1.1rem;max-width:none;font-size:.625rem;line-height:1.7;letter-spacing:.32em;text-transform:uppercase;opacity:1;color:rgba(255,255,255,.94);text-wrap:balance;text-shadow:0 1px 3px rgba(8,12,20,.6),0 0 14px rgba(8,12,20,.45)}
 .hero-fio{position:absolute;z-index:1;left:50%;bottom:0;width:1px;height:calc(clamp(1.4rem,4vh,2.4rem) - 4px);background:rgba(255,255,255,.5);overflow:hidden;pointer-events:none}
-.hero-fio i{position:absolute;left:0;top:0;width:1px;height:100%;background:#F2C9A6;box-shadow:0 0 6px rgba(242,201,166,.8)}
+.hero-fio i{position:absolute;left:0;top:0;width:1px;height:100%;background:#F2C9A6}
 @media (max-width:380px){.hero .hero-lugar{letter-spacing:.22em}}
-@media (prefers-reduced-motion:no-preference){.hero-fio i{transform:translateY(-100%);animation:heroFio 2.8s cubic-bezier(.45,0,.25,1) 1.6s infinite}}
+@media (prefers-reduced-motion:no-preference){.hero-fio i{animation:heroFio 2.8s cubic-bezier(.45,0,.25,1) 1.6s 2 both}}/* desce duas vezes e descansa: fica só o fio branco */
 @keyframes heroFio{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 html.a11y-calmo .hero-fio i{animation:none;transform:none}
 /* cartões dos empreendimentos: "Escolher minha unidade" é o único botão cobre cheio; "Receber tabela" vira link discreto */
@@ -53,6 +53,8 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
 .emp-body .emp-cta i{width:28px}.emp-body .emp-cta:hover i,.emp:hover .emp-body .emp-cta i{width:40px}
 .emp-tab{background:none;border:0;padding:.4rem 0;min-height:44px;font:inherit;font-size:.8rem;letter-spacing:.04em;color:#364868;text-decoration:underline;text-decoration-color:rgba(54,72,104,.35);text-underline-offset:5px;cursor:pointer;transition:text-decoration-color .3s}
 .emp-tab:hover{text-decoration-color:#A35C2C}
+/* 10 px entre a linha pequena e o título onde os dois estavam colados */
+:is(.emps-head,.deco-head,.why-hero,.walk,.map,.faq) .eyebrow+h2{margin-top:10px}
 /* depoimentos logo depois dos empreendimentos */
 /* nota do Google discreta, ao lado do link das avaliações */
 .dq-g{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.4rem;margin:0 0 2.2rem}.dq-g .teaser-go{margin-top:0}
@@ -69,7 +71,7 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
 
 <header id="hdr">
   <div class="wrap nav">
-    <a href="#top" class="brand"><img src="img/logo-rm.png" alt="Reserva Mariscal"><span>Reserva Mariscal<small>Empreendimentos</small></span></a>
+    <a href="#top" class="brand"><img src="img/logo-rm.png" alt="Reserva Mariscal"><span>Reserva Mariscal<small data-i18n="nav1">Empreendimentos</small></span></a>
     <nav class="menu">
       <a href="#empreendimentos" data-i18n="nav1">Empreendimentos</a>
       <a href="#decorados" data-i18n="navD">Decorados</a>
@@ -78,7 +80,6 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
       <a href="#corretor" data-i18n="nav4">Corretor</a>
     </nav>
     <div class="tools">
-      <button class="fav-pill" id="favPill" title="Enviar favoritos pelo WhatsApp" data-i18n-a="title:favT">♥ <span id="favCount">0</span></button>
       <div class="lang"><button data-lang="pt" class="on"><span>PT</span></button><button data-lang="es"><span>ES</span></button><button data-lang="en"><span>EN</span></button></div>
       <button class="btn btn-copper" data-wa data-i18n="talk">Falar com o comercial</button>
     </div>
@@ -137,7 +138,6 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
           <a class="emp-hit" href="mariscal.html" aria-label="Ver o empreendimento" data-i18n-a="aria-label:goSee"><span data-i18n="goSee">Ver o empreendimento</span></a>
           <img loading="lazy" decoding="async" src="img/mariscal-card.jpg" alt="Fachada do Reserva Mariscal, na Praia de Mariscal em Bombinhas" width="900" height="1125">
           <span class="badge" data-i18n="ready">Pronto para morar</span>
-          <button class="heart" aria-label="Salvar nos favoritos" data-i18n-a="aria-label:aFav"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
         </div>
         <div class="emp-body">
           <h3>Reserva Mariscal</h3>
@@ -160,7 +160,6 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
           <a class="emp-hit" href="araucaria.html" aria-label="Ver o empreendimento" data-i18n-a="aria-label:goSee"><span data-i18n="goSee">Ver o empreendimento</span></a>
           <img loading="lazy" decoding="async" src="img/araucaria-fachada-card.jpg" alt="Fachada do Reserva Araucária" width="1040" height="1330"><img loading="lazy" decoding="async" class="emp-logo" src="img/logos/araucaria-branco.png" alt="Reserva Araucária">
           <span class="badge obra" data-i18n="building">Em obras</span>
-          <button class="heart" aria-label="Salvar nos favoritos" data-i18n-a="aria-label:aFav"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></button>
         </div>
         <div class="emp-body">
           <h3>Reserva Araucária</h3>
@@ -256,7 +255,7 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
       <div class="dcard next photo rv" style="transition-delay:.24s"><div class="dc-img"><img loading="lazy" decoding="async" src="img/deco/flat302-render.jpg" alt="Living do apartamento 302 decorado, imagem ilustrativa do projeto" width="1600" height="900"><em data-i18n="dcIlu">Imagem ilustrativa do projeto</em></div><div class="dc-b"><small>Reserva Araucária · 28/12</small><b data-i18n="dc4">Apartamento 302 decorado</b><span class="dc-s" data-i18n="dc4s">Tipo 01 · 41,50 m² · 1 vaga. Entre, sente no sofá e confira cada metro quadrado do apartamento antes de escolher o seu. Visitas a partir de 28 de dezembro.</span><div class="credits sm inv"><span><small data-i18n="crP">Projeto</small><img loading="lazy" decoding="async" src="img/logos/voo.png" alt="Voo Arquitetura e Engenharia"></span><span><small data-i18n="crM">Curadoria</small><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"></span></div></div></div>
     </div>
     <div class="cur4 rv">
-      <div class="cur4-vid"><video id="cur4Vid" muted loop playsinline preload="none" poster="img/video/curadoria-loop.jpg" aria-hidden="true" data-src="video/curadoria-loop.mp4"></video></div>
+      <div class="cur4-vid"><video id="cur4Vid" muted playsinline preload="none" poster="img/curadoria/cabeceira.jpg" aria-hidden="true" data-src="video/curadoria-loop.mp4"></video></div>
       <div class="cur4-txt">
         <a class="logo4" href="https://www.instagram.com/4elementosoficial" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="img/logos/4elementos.png" alt="4 Elementos"><small data-i18n="p4s">Mobiliário selecionado desde 2004 · Balneário Camboriú</small></a>
         <h3 data-i18n="c4H">Peça por peça, ambiente por ambiente.</h3>
@@ -476,7 +475,7 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=23" defer></script>
+<script src="js/rodape.js?v=24" defer></script>
 
 <!-- WHATSAPP -->
 <button class="wa-fab" data-wa><span id="fabLabel" data-i18n="fabVisit">Agendar minha visita</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
@@ -540,8 +539,7 @@ const ES = {
   cEye:"Atención",cH:"Habla con quien conoce cada unidad.",cP:"El equipo comercial de la desarrolladora y los corredores asociados trabajan con los mismos planos, tablas y condiciones. Si ya tienes un corredor, él te acompaña en toda la atención.",cRole:"Gerente comercial",cB:"Conversar por WhatsApp",cPaulo:"Al frente de cada proyecto, del terreno a la entrega de la llave.",
   manSub:"Edificios boutique en Bombinhas, con pocas unidades, arquitectura de autor y terminaciones pensadas para quien hace de la playa su lugar para vivir.",
   st1:"a pie hasta la playa",st2:"emprendimientos en Bombinhas",st3:"entregado antes del plazo",
-  empEye:"Emprendimientos",empH:"Dos direcciones, el mismo cuidado.",empP:"Elige el tuyo, guárdalo en favoritos y recibe la tabla completa por WhatsApp.",
-  ready:"Listo para vivir",mPerks:"Matrícula individual · acepta financiamiento bancario y consorcio",aPerks:"Registro de incorporación R2-46.545 · patrimonio de afectación",building:"En obra",delivered:"entregado en ago/2023",pool:"piscina panorámica con vista al mar",
+  empEye:"Emprendimientos",empH:"Dos direcciones, el mismo cuidado.",  ready:"Listo para vivir",mPerks:"Matrícula individual · acepta financiamiento bancario y consorcio",aPerks:"Registro de incorporación R2-46.545 · patrimonio de afectación",building:"En obra",delivered:"entregado en ago/2023",pool:"piscina panorámica con vista al mar",
   dorm:"dormitorios",suites:"suites",vagas:"cocheras",from:"Desde",consult:"Consultar",getTable:"Recibir tabla",
   d1e:"06:30 · Amanecer",d1h:"El día empieza en la arena.",d1p:"Una caminata por la Playa de Mariscal antes que todos despierten. Dos minutos de casa al mar.",
   d2e:"10:00 · Mañana",d2h:"Mar abierto, mente liviana.",d2p:"Buceo, sol y la calma de una playa que conserva la naturaleza de Bombinhas.",
@@ -569,8 +567,7 @@ const EN = {
   manSub:"Boutique buildings in Bombinhas, with few units, signature architecture and finishes made for those who choose the beach as the place to live.",
   cEye:"Contact",cH:"Talk to the people who know every unit.",cP:"The developer's sales team and our partner brokers work with the same floor plans, price lists and terms. If you already have a broker, they stay with you all the way.",cRole:"Sales manager",cB:"Chat on WhatsApp",cPaulo:"Leading every project, from the land to handing over the keys.",
   st1:"walk to the beach",st2:"developments in Bombinhas",st3:"delivered ahead of schedule",
-  empEye:"Residences",empH:"Two addresses, the same care.",empP:"Pick yours, save it to favorites and get the full price list on WhatsApp.",
-  ready:"Ready to move in",mPerks:"Individual property title · bank financing and consórcio accepted",aPerks:"Development registered under R2-46.545 · ring-fenced project funds",building:"Under construction",delivered:"delivered Aug/2023",pool:"rooftop pool with sea view",
+  empEye:"Residences",empH:"Two addresses, the same care.",  ready:"Ready to move in",mPerks:"Individual property title · bank financing and consórcio accepted",aPerks:"Development registered under R2-46.545 · ring-fenced project funds",building:"Under construction",delivered:"delivered Aug/2023",pool:"rooftop pool with sea view",
   dorm:"bedrooms",suites:"suites",vagas:"parking spaces",from:"From",consult:"On request",getTable:"Get price list",
   d1e:"6:30 am · Sunrise",d1h:"The day starts on the sand.",d1p:"A walk along Mariscal Beach before everyone wakes up. Two minutes from home to the sea.",
   d2e:"10:00 am · Morning",d2h:"Open sea, clear mind.",d2p:"Diving, sunshine and the calm of a beach that keeps Bombinhas' nature intact.",
@@ -737,26 +734,6 @@ if(CONFIG.areaCorretor && CONFIG.areaCorretor!=="#") { const b=document.getEleme
   $("blinkCopy").onclick=()=>{ const u=$("blinkUrl"); (navigator.clipboard?navigator.clipboard.writeText(u.value):Promise.reject()).catch(()=>{u.select();document.execCommand("copy");}); $("blinkCopy").textContent=t()[7]; setTimeout(paint,1800); };
   $("blinkWa").onclick=()=>window.open("https://wa.me/"+fone+"?text="+encodeURIComponent($("blinkUrl").value),"_blank","noopener");
 })();
-
-/* ============ Favoritos ============ */
-const NAMES = { mariscal:"Reserva Mariscal", araucaria:"Reserva Araucária" };
-let favs = JSON.parse(store.get("rm-favs")||"[]");
-function renderFavs(){
-  document.querySelectorAll(".emp").forEach(c=>c.querySelector(".heart").classList.toggle("on", favs.includes(c.dataset.id)));
-  document.getElementById("favCount").textContent = favs.length;
-  document.getElementById("favPill").classList.toggle("show", favs.length>0);
-  store.set("rm-favs", JSON.stringify(favs));
-}
-document.querySelectorAll(".emp .heart").forEach(h=>h.onclick=()=>{
-  const id = h.closest(".emp").dataset.id;
-  favs = favs.includes(id) ? favs.filter(x=>x!==id) : [...favs, id]; renderFavs();
-});
-document.getElementById("favPill").onclick=()=>{
-  pendingSubject = favs.map(f=>NAMES[f]).join(tr(" e "," y "," and "));
-  if(corretor){ waOpen(corretor.fone, baseMsg(pendingSubject)); return; }
-  document.getElementById("stepA").classList.remove("hidden"); document.getElementById("stepB").classList.add("hidden"); abreWa();
-};
-renderFavs();
 
 /* ============ Preços "a partir de" ============ */
 function renderPrices(){
@@ -994,7 +971,6 @@ Object.assign(ES,{wyE:"Por qué Mariscal y Canto Grande",wyCG:"Canto Grande es u
 Object.assign(EN,{wyE:"Why Mariscal and Canto Grande",wyCG:"Canto Grande is a peninsula within Bombinhas, with sea on almost every side. On one side lies the surf beach of Mariscal, on the other the clear-water bay where the boats rest and the sun goes down. This is where Reserva began, in 2021, with Reserva Mariscal 150 meters from the sand. Reserva Araucária came next, in the centre of Canto Grande, a three-minute walk from the sea, with a terrace facing the sunset."});
 Object.assign(ES,{phIl:"Imagen ilustrativa del proyecto"}); Object.assign(EN,{phIl:"Illustrative image of the project"});
 Object.assign(ES,{goEmp:"Elegir mi unidad",goSee:"Ver el proyecto"}); Object.assign(EN,{goEmp:"Choose my unit",goSee:"View the residence"});
-Object.assign(ES,{dbT1:"Listo para vivir",dbS1:"Mariscal · a 150 m de la playa",dbT2:"En obra · entrega sep/2028",dbS2:"Canto Grande · a 3 min a pie del mar"}); Object.assign(EN,{dbT1:"Ready to move in",dbS1:"Mariscal · 150 m from the beach",dbT2:"Under construction · Sep 2028",dbS2:"Canto Grande · 3 min walk to the sea"});
 Object.assign(ES,{sbH:"Las arenas de Mariscal empiezan <em>150 metros después de la puerta.</em>"}); Object.assign(EN,{sbH:"The sands of Mariscal begin <em>150 metres past the door.</em>"});
 /* ============ Capa: troca de foto a cada 9 s ============
    Quem pede menos movimento no aparelho vê as fotos trocarem só em esmaecimento, sem zoom, a cada 12 s, e a capa
@@ -1098,14 +1074,14 @@ Object.assign(EN,{fabVisit:"Book my visit",heroLugar:"Mariscal Beach and Canto G
 Object.assign(PT,{rM1:"75 a 151",rM2:"2 a 3",rA1:"42 a 108",rA2:"1 a 2",entA:"entrega set/2028"});
 Object.assign(ES,{rM1:"75 a 151",rM2:"2 a 3",rA1:"42 a 108",rA2:"1 a 2",entA:"entrega sep/2028"});
 Object.assign(EN,{rM1:"75 to 151",rM2:"2 to 3",rA1:"42 to 108",rA2:"1 to 2",entA:"delivery Sep 2028"});
-Object.assign(ES,{favT:"Enviar favoritos por WhatsApp",vtElvis:"Testimonio · Elvis Bubans",a302a:"Spa de la terraza del penthouse 302, con hidromasaje, panel de madera y futón",a302b:"Suite del penthouse 302 con cabecera de esterilla y ventana hacia el cerro",a302c:"Hall de entrada del penthouse 302",vt201:"Unidad 201 decorada · Reserva Mariscal",vt201a:"Ver el video del 201",aJon:"Jonatan Veríssimo, gerente comercial, abre la puerta de un departamento del Reserva Mariscal",mapT:"Mapa",ptCdT:"Corredor asociado",ptCdN:"Tu nombre",aX:"Cerrar",aPrev:"Anterior",aNext:"Siguiente",aFav:"Guardar en favoritos",mdPh:"Ej.: Ana, inmobiliaria X",aD302:"Comedor integrado al living en el penthouse 302 decorado",aD202:"Sala del departamento 202 decorado",aD201:"Comedor del departamento 201 decorado"});
-Object.assign(EN,{favT:"Send favourites via WhatsApp",vtElvis:"Testimonial · Elvis Bubans",a302a:"Terrace spa of penthouse 302, with hot tub, wooden panel and futon",a302b:"Suite in penthouse 302 with a cane headboard and a window facing the hill",a302c:"Entrance hall of penthouse 302",vt201:"Unit 201, decorated · Reserva Mariscal",vt201a:"Watch the video of unit 201",aJon:"Jonatan Veríssimo, sales manager, opens the door of a Reserva Mariscal apartment",mapT:"Map",ptCdT:"Partner broker",ptCdN:"Your name",aX:"Close",aPrev:"Previous",aNext:"Next",aFav:"Save to favourites",mdPh:"e.g. Ana, X Realty",crFC:"Architect Fernanda Consonni",m302:"138.69",aD302:"Dining room open to the living area in the decorated penthouse 302",aD202:"Living room of the decorated apartment 202",aD201:"Dining room of the decorated apartment 201"});
+Object.assign(ES,{vtElvis:"Testimonio · Elvis Bubans",a302a:"Spa de la terraza del penthouse 302, con hidromasaje, panel de madera y futón",a302b:"Suite del penthouse 302 con cabecera de esterilla y ventana hacia el cerro",a302c:"Hall de entrada del penthouse 302",vt201:"Unidad 201 decorada · Reserva Mariscal",vt201a:"Ver el video del 201",aJon:"Jonatan Veríssimo, gerente comercial, abre la puerta de un departamento del Reserva Mariscal",mapT:"Mapa",ptCdT:"Corredor asociado",ptCdN:"Tu nombre",aX:"Cerrar",aPrev:"Anterior",aNext:"Siguiente",mdPh:"Ej.: Ana, inmobiliaria X",aD302:"Comedor integrado al living en el penthouse 302 decorado",aD202:"Sala del departamento 202 decorado",aD201:"Comedor del departamento 201 decorado"});
+Object.assign(EN,{vtElvis:"Testimonial · Elvis Bubans",a302a:"Terrace spa of penthouse 302, with hot tub, wooden panel and futon",a302b:"Suite in penthouse 302 with a cane headboard and a window facing the hill",a302c:"Entrance hall of penthouse 302",vt201:"Unit 201, decorated · Reserva Mariscal",vt201a:"Watch the video of unit 201",aJon:"Jonatan Veríssimo, sales manager, opens the door of a Reserva Mariscal apartment",mapT:"Map",ptCdT:"Partner broker",ptCdN:"Your name",aX:"Close",aPrev:"Previous",aNext:"Next",mdPh:"e.g. Ana, X Realty",crFC:"Architect Fernanda Consonni",m302:"138.69",aD302:"Dining room open to the living area in the decorated penthouse 302",aD202:"Living room of the decorated apartment 202",aD201:"Dining room of the decorated apartment 201"});
 applyLang(lang);
 </script>
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=55"></script>
 <script src="js/videos.js?v=15"></script>
-<script src="js/menu.js?v=25"></script>
+<script src="js/menu.js?v=26"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
 <script>
 /* Balões de vídeo da página inicial (institucional) */
@@ -1113,9 +1089,6 @@ window.VBUBBLES=[
   {id:"elisa",file:"video/elisa-mariscal.mp4",prev:"video/prev/elisa-mariscal.mp4",poster:"img/video/n-elisa-mariscal.jpg",sound:true,
    T:{pt:["Morar ou investir no Mariscal","Com a Elisa"],es:["Vivir o invertir en Mariscal","Con Elisa"],en:["Live or invest in Mariscal","With Elisa"]},
    cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"vídeo da Elisa no Reserva Mariscal"},
-  {id:"bandeira",file:"video/bandeira-azul.mp4",prev:"video/prev/bandeira-azul.mp4",poster:"img/video/n-bandeira-azul.jpg",sound:true,
-   T:{pt:["Praias com Bandeira Azul","O que a certificação avalia"],es:["Playas con Bandera Azul","Qué evalúa la certificación"],en:["Blue Flag beaches","What the certification checks"]},
-   cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"vídeo Praias com Bandeira Azul"},
   {id:"arq",zone:"#decorados",file:"video/arquitetas-mariscal.mp4",prev:"video/prev/arquitetas-mariscal.mp4",poster:"img/video/n-arquitetas-mariscal.jpg",sound:true,
    T:{pt:["O olhar das arquitetas","Interiores do Reserva Mariscal"],es:["La mirada de las arquitectas","Interiores del Reserva Mariscal"],en:["Through the architects' eyes","Reserva Mariscal interiors"]},
    cta:{pt:"Quero o meu assim",es:"Quiero el mío así",en:"I want mine like this"},wa:"vídeo das arquitetas sobre os interiores do Reserva Mariscal"}
@@ -1124,10 +1097,10 @@ Object.assign(PT,{ae1:"<b>Praia de Mariscal</b><span>Orla com altura limitada pe
 Object.assign(ES,{ae1:"<b>Playa de Mariscal</b><span>Costa con altura limitada por el plan director</span>",ae2:"<b>Canto Grande</b><span>Mar calmo y el sol poniéndose en el agua</span>",ae3:"<b>Verano en Mariscal</b><span>Bandera Azul por la calidad del agua</span>",ae4:"<b>Mata Atlántica</b><span>Una ciudad rodeada de cerros preservados</span>",ae5:"<b>Restinga</b><span>El camino de madera hasta el mar</span>",ae6:"<b>Reserva Mariscal</b><span>150 metros de la puerta a la arena</span>"});
 Object.assign(EN,{ae1:"<b>Mariscal Beach</b><span>A seafront with building heights capped by zoning</span>",ae2:"<b>Canto Grande</b><span>Calm water and the sun setting into the sea</span>",ae3:"<b>Summer in Mariscal</b><span>Blue Flag for water quality</span>",ae4:"<b>Atlantic Forest</b><span>A town ringed by protected hills</span>",ae5:"<b>Restinga</b><span>A boardwalk through the dunes to the sea</span>",ae6:"<b>Reserva Mariscal</b><span>150 metres from the door to the sand</span>"});
 </script>
-<script src="js/vbubble.js?v=17"></script>
-<script src="js/medicao.js?v=11" defer></script>
+<script src="js/vbubble.js?v=18"></script>
+<script src="js/medicao.js?v=12" defer></script>
 <script>
-/* Curadoria 4 Elementos: vídeo em loop e painel de fotos */
+/* Curadoria 4 Elementos: vídeo que toca uma vez e painel de fotos */
 (()=>{
   const v=document.getElementById("cur4Vid"), ov=document.getElementById("cur4Ov"), tk=document.getElementById("cur4Track"), n=document.getElementById("cur4N");
   if(!ov) return;
@@ -1164,9 +1137,18 @@ Object.assign(EN,{ae1:"<b>Mariscal Beach</b><span>A seafront with building heigh
   ov.querySelectorAll(".cur4-arr").forEach(b=>b.addEventListener("click",()=>tk.scrollTo({left:(idx()+ +b.dataset.d)*tk.clientWidth,behavior:"smooth"})));
   tk.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
   addEventListener("keydown",e=>{ if(ov.hidden) return; if(e.key==="Escape") close(); if(e.key==="ArrowRight"||e.key==="ArrowLeft") ov.querySelector(`.cur4-arr[data-d="${e.key==="ArrowRight"?1:-1}"]`).click(); });
-  /* vídeo só toca quando aparece na tela */
+  /* O vídeo só toca quando aparece na tela, uma vez, e para. O arquivo original tem letreiros ("82 m²", "2 suítes" e outros),
+     então toca só o trecho sem nenhum, de DE a ATE segundos: a suíte com a cabeceira de palhinha. Termina parado no último quadro.
+     Se o servidor não deixar começar no meio do arquivo, fica a capa. */
   if(v && !matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection||{}).saveData){
-    new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); } else v.pause(); }),{threshold:.25}).observe(v);
+    const DE=21.2, ATE=24.1; let pronto=false, fim=false, visto=false;
+    const toca=()=>{ if(pronto&&visto&&!fim&&!document.documentElement.classList.contains("a11y-calmo")) v.play().catch(()=>{}); };
+    v.addEventListener("loadedmetadata",()=>{ const s=v.seekable; if(s.length&&s.end(s.length-1)>=ATE) v.currentTime=DE; });
+    v.addEventListener("seeked",()=>{ if(!pronto&&v.currentTime>=DE-.1){ pronto=true; v.playbackRate=.75; toca(); } });
+    v.addEventListener("timeupdate",()=>{ if(v.currentTime>=ATE){ fim=true; v.pause(); } });
+    /* baixa um pouco antes de aparecer, para a troca da capa pelo primeiro quadro não ser vista */
+    const perto=new IntersectionObserver(es=>{ if(!es.some(e=>e.isIntersecting)) return; perto.disconnect(); v.preload="auto"; v.src=v.dataset.src; },{rootMargin:"900px 0px"}); perto.observe(v);
+    new IntersectionObserver(es=>{ visto=es[es.length-1].isIntersecting; if(visto) toca(); else v.pause(); },{threshold:.25}).observe(v);
   }
 })();
 </script>

@@ -14,9 +14,10 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1", meta: "2244777206
   const set = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
   const L = (document.documentElement.lang || "pt").slice(0, 2);
   const T = {
-    pt: ["Usamos cookies para medir as visitas e para mostrar nossos anúncios a quem já conhece o site. Nenhum dado é vendido.", "Aceitar", "Recusar"],
-    es: ["Usamos cookies para medir las visitas y para mostrar nuestros anuncios a quien ya conoce el sitio. Ningún dato se vende.", "Aceptar", "Rechazar"],
-    en: ["We use cookies to measure visits and to show our ads to people who already know the site. No data is sold.", "Accept", "Decline"]
+    /* no celular o trecho .c-det fica guardado em Preferências, para a faixa caber em duas linhas */
+    pt: ["Usamos cookies para medir as visitas e mostrar nossos anúncios<span class=\"c-det\"> a quem já conhece o site</span>. Nenhum dado é vendido.", "Aceitar", "Recusar"],
+    es: ["Usamos cookies para medir las visitas y mostrar nuestros anuncios<span class=\"c-det\"> a quien ya conoce el sitio</span>. Ningún dato se vende.", "Aceptar", "Rechazar"],
+    en: ["We use cookies to measure visits and show our ads<span class=\"c-det\"> to people who already know the site</span>. No data is sold.", "Accept", "Decline"]
   }[L] || null;
 
   function load(o) {
@@ -106,14 +107,20 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1", meta: "2244777206
   const bar = document.createElement("div");
   bar.className = "consent";
   bar.innerHTML = `<p>${T[0]} <a href="politica-de-privacidade.html" style="color:inherit;text-decoration:underline">${{pt:"Política de privacidade",es:"Política de privacidad",en:"Privacy policy"}[L]}</a></p><div class="c-pref" hidden><label><input type="checkbox" id="cGa" checked><span><b>${P[1]}</b> ${P[2]}</span></label><label><input type="checkbox" id="cCl" checked><span><b>${P[3]}</b> ${P[4]}</span></label><label><input type="checkbox" id="cAd" checked><span><b>${P[6]}</b> ${P[7]}</span></label></div><div class="c-btns"><button class="c-no">${T[2]}</button><button class="c-more">${P[0]}</button><button class="c-yes">${T[1]}</button></div>`;
+  bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Cookies");
   document.body.appendChild(bar);
-  bar.querySelector(".c-yes").onclick = () => { set("ga,cl,ad"); bar.remove(); load(); };
-  bar.querySelector(".c-no").onclick = () => { set("nao"); bar.remove(); };
+  /* altura da faixa em --consent-h: a bolinha do WhatsApp (css/site.css) fica logo acima enquanto a faixa está na tela */
+  const raiz = document.documentElement, mede = () => raiz.style.setProperty("--consent-h", bar.offsetHeight + "px");
+  const ro = window.ResizeObserver ? new ResizeObserver(mede) : null;
+  mede(); if (ro) ro.observe(bar);
+  const fecha = () => { if (ro) ro.disconnect(); bar.remove(); raiz.style.removeProperty("--consent-h"); };
+  bar.querySelector(".c-yes").onclick = () => { set("ga,cl,ad"); fecha(); load(); };
+  bar.querySelector(".c-no").onclick = () => { set("nao"); fecha(); };
   const more = bar.querySelector(".c-more"), pref = bar.querySelector(".c-pref");
   more.onclick = () => {
     if (pref.hidden) { pref.hidden = false; bar.classList.add("open"); more.textContent = P[5]; return; }
     const ga = bar.querySelector("#cGa").checked, cl = bar.querySelector("#cCl").checked, ad = bar.querySelector("#cAd").checked;
     const v = [ga && "ga", cl && "cl", ad && "ad"].filter(Boolean).join(",");
-    set(v || "nao"); bar.remove(); if (v) load({ ga, cl, ad });
+    set(v || "nao"); fecha(); if (v) load({ ga, cl, ad });
   };
 })();

@@ -76,7 +76,8 @@ document.querySelectorAll(".un-links a[data-un]").forEach(a=>{const x=U.find(u=>
 const livres = U.filter(u=>u.status!=="vendido").length;
 $("#counter").innerHTML = `<b>${livres}</b> de ${U.length} unidades disponíveis`;
 const tipos = [...new Set(U.map(u=>u.tipo))];
-$("#filters").innerHTML = `<button class="on" data-f="*">Todas</button><button data-f="livre">Só disponíveis</button>` + tipos.map(t=>`<button data-f="${t}">${rot(t)}</button>`).join("");
+/* No Reserva Mariscal, com 14 unidades, bastam "Todas" e "Só disponíveis"; os filtros por tipo ficam só no Araucária */
+$("#filters").innerHTML = `<button class="on" data-f="*" aria-pressed="true">Todas</button><button data-f="livre" aria-pressed="false">Só disponíveis</button>` + (id==="mariscal"?[]:tipos).map(t=>`<button data-f="${t}" aria-pressed="false">${rot(t)}</button>`).join("");
 const andares = Object.keys(E.andares).map(Number).sort((a,b)=>b-a);
 $("#building").innerHTML = andares.map(a=>`<div class="floor"><div class="floor-label">${ROTa[E.andares[a]]||E.andares[a]}</div><div class="units">${
   U.filter(u=>u.andar===a).map(u=>`<button class="unit ${u.status}" data-un="${u.un}" aria-label="Unidade ${u.un}, ${ST[u.status]}">${u.un}<small>${ROTc[u.tipo]||u.tipo.split(" ")[0]}</small></button>`).join("")
@@ -92,7 +93,7 @@ function applyFilter(){
     if(el.tagName==="TR") el.style.display = ok?"":"none";
   });
 }
-$("#filters").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; filtro=b.dataset.f; document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b)); applyFilter(); };
+$("#filters").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; filtro=b.dataset.f; document.querySelectorAll("#filters button").forEach(x=>{ x.classList.toggle("on",x===b); x.setAttribute("aria-pressed",x===b); }); applyFilter(); };
 document.querySelectorAll(".view-toggle button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll(".view-toggle button").forEach(x=>{ x.classList.toggle("on",x===b); x.setAttribute("aria-pressed",x===b); });
   mostraVista(b.dataset.v);
@@ -265,16 +266,19 @@ $('[data-ans="no"]').onclick=()=>{ fechaWa(); waOpen(C.comercial,msg(subj)); };
 $('[data-ans="yes"]').onclick=()=>{ $("#stepA").classList.add("hidden"); $("#stepB").classList.remove("hidden"); $("#brokerName").focus(); };
 $("#sendB").onclick=()=>{ const n=$("#brokerName").value.trim(); fechaWa(); waOpen(C.comercial,msg(subj)+(n?({es:` Ya me atiende el corredor ${n}.`,en:` I am already working with broker ${n}.`}[L()]||` Já sou atendido pelo corretor ${n}.`):({es:` Ya me atiende un corredor.`,en:` I am already working with a broker.`}[L()]||` Já sou atendido por um corretor.`))); };
 
-/* Faixa de atalhos (nav.subnav no HTML): a pílula do trecho que está no meio da tela fica marcada (classe on).
-   Fora desses trechos (capa, praia, pausa), nenhuma fica marcada. No celular a faixa desliza sozinha até a pílula marcada. */
+/* Faixa de atalhos (nav.subnav no HTML): a palavra do trecho que está no meio da tela ganha o traço de cobre (classe on).
+   Fora desses trechos (capa, praia, pausa), nenhuma fica marcada. Se a letra do aparelho for grande e a faixa passar da tela, ela desliza sozinha até a palavra marcada. */
 const sub=$("#subnav");
 if(sub&&"IntersectionObserver" in window){
   const links=[...sub.querySelectorAll('a[href^="#"]')], vis=new Set();
   const calmo=()=>matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.contains("a11y-calmo");
   /* "Obra" fica dentro do trecho dos vídeos: vale o atalho mais de dentro, o último. O trecho das concretagens (data-tambem) também é obra */
   const ids=a=>[a.getAttribute("href").slice(1)].concat(a.dataset.tambem||[]);
-  const marca=()=>{ let on=null; links.forEach(a=>{ if(ids(a).some(i=>vis.has(i))) on=a; }); links.forEach(a=>{ const ok=a===on; a.classList.toggle("on",ok); if(ok) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current"); });
-    /* sem pílula marcada (capa, praia, pausa entre trechos), a faixa mostra a próxima pílula do caminho; acima do primeiro trecho, volta ao começo */
+  const marca=()=>{ let on=null; links.forEach(a=>{ if(ids(a).some(i=>vis.has(i))) on=a; });
+    /* no respiro entre a evolução e as concretagens, ainda dentro dos vídeos, "Obra" continua marcada */
+    if(on){ const S=a=>document.getElementById(a.getAttribute("href").slice(1)), fora=S(on); links.forEach(a=>{ const s=S(a); if(s&&s!==fora&&fora.contains(s)&&s.getBoundingClientRect().top<innerHeight/2) on=a; }); }
+    links.forEach(a=>{ const ok=a===on; a.classList.toggle("on",ok); if(ok) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current"); });
+    /* sem palavra marcada (capa, praia, pausa entre trechos), a faixa mostra a próxima do caminho; acima do primeiro trecho, volta ao começo */
     if(!on){ const meio=innerHeight/2; on=links.find(a=>{ const s=document.getElementById(a.getAttribute("href").slice(1)); return s&&s.getBoundingClientRect().top>meio; })||links[links.length-1]; }
     if(on&&sub.scrollWidth>sub.clientWidth){ const x=on.offsetLeft-(sub.clientWidth-on.offsetWidth)/2; sub.scrollTo({left:Math.max(0,x),behavior:calmo()?"auto":"smooth"}); } };
   const so=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting) vis.add(e.target.id); else vis.delete(e.target.id); }); marca(); },{rootMargin:"-45% 0px -50% 0px"});

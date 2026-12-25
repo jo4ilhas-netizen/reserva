@@ -32,37 +32,39 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=142">
+<link rel="stylesheet" href="css/site.css?v=143">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-<link rel="stylesheet" href="css/empreendimento.css?v=23">
-<link rel="stylesheet" href="css/revista-obra.css?v=4">
-<link rel="stylesheet" href="css/araucaria-id.css?v=4">
-<link rel="stylesheet" href="css/contato-form.css?v=1">
+<link rel="stylesheet" href="css/empreendimento.css?v=24">
+<link rel="stylesheet" href="css/revista-obra.css?v=5">
+<link rel="stylesheet" href="css/araucaria-id.css?v=5">
+<link rel="stylesheet" href="css/contato-form.css?v=2">
 <style>/* A capa (zoom que se percebe logo ao abrir) e a mata de araucárias (foto que anda com a rolagem) seguem o bloco
    "Movimento das fotos" no fim de css/site.css; aqui só o ponto de onde a capa se aproxima.
-   Na galeria de arrastar para o lado, três fotos mantêm o zoom lento, sempre preso na própria moldura. */
+   Na galeria de arrastar para o lado, três fotos se aproximam devagar uma vez só, quando a galeria
+   entra na tela (o título ganha a classe in), e param. Sempre presas na própria moldura. */
 body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
-@keyframes araZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+@keyframes araZoom{from{transform:scale(1)}to{transform:scale(1.05)}}
 .gal-track figure{isolation:isolate}
-.gal-track img:is([src*="araucaria-piscina"],[src*="araucaria/terraco"],[src*="araucaria/flat-living"]){animation:araZoom 18s ease-in-out infinite alternate}
+#galeria h2.in~.gal-track img:is([src*="araucaria-piscina"],[src*="araucaria/terraco"],[src*="araucaria/flat-living"]){animation:araZoom 8s ease-out 1 both}
 .gal-track img[src*="araucaria-piscina"]{transform-origin:50% 30%}
-.gal-track img[src*="araucaria/terraco"]{transform-origin:75% 50%;animation-duration:20s}
-.gal-track img[src*="araucaria/flat-living"]{transform-origin:25% 55%;animation-duration:16s}
+.gal-track img[src*="araucaria/terraco"]{transform-origin:75% 50%}
+.gal-track img[src*="araucaria/flat-living"]{transform-origin:25% 55%}
 @media (prefers-reduced-motion:reduce){.gal-track img{animation:none!important;transform:none!important}}
 /* quem assina, além do projeto (que já está na faixa de fatos): uma linha discreta logo abaixo dela */
 .ara-quem{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.6rem;margin:0 auto;padding-block:1.1rem;border-bottom:1px solid #e3ddd6;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#86512D;text-align:center}
 .ara-quem b{font-weight:400;font-size:.95rem;letter-spacing:0;text-transform:none;color:#4F5243;margin-left:.6rem}
 @media (max-width:600px){.ara-quem{flex-direction:column;gap:.7rem}.ara-quem span{display:flex;flex-direction:column;gap:.2rem}.ara-quem b{margin-left:0}}
 </style>
-<style>/* abertura: convite do decorado (apartamento 302) logo abaixo de Escolher minha unidade, nas cores da marca do Araucária.
+<style>/* abertura: o convite para o decorado (apartamento 302) em texto direto sobre o linho, com um só botão.
+   "Escolher minha unidade" vem embaixo, como link com fio fino.
    A capa cresce se o conteúdo passar da altura da tela, em vez de cortar. */
 .ara-abre{height:auto;min-height:100svh;padding-top:78px;box-sizing:border-box}
 .ara-abre-in{padding-top:2.5rem}
 @media (max-width:700px){.ara-abre{min-height:max(100svh,620px)}}
-.ara-deco{max-width:340px;margin:1.6rem auto 0;padding:1.05rem 1.3rem 1.25rem;background:rgba(241,238,233,.86);border:1px solid rgba(79,82,67,.16);border-top:2px solid #A8683C;border-radius:3px;font-family:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;color:#4F5243}
-.ara-deco-tag{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#86512D;margin:0;line-height:1.6;text-wrap:balance}
+.ara-deco{max-width:460px;margin:2.6rem auto 0;font-family:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;color:#4F5243}
+.ara-deco-tag{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6F4122;margin:0;line-height:1.6;text-wrap:balance}
 .ara-deco-tx{font-size:1.02rem;line-height:1.45;margin:.5rem 0 0;text-wrap:balance}
-.ara-deco-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.9rem;padding:0 1.4rem;border:0;border-radius:2px;background:#4F5243;color:#F1EEE9;font-family:inherit;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.ara-deco-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:1.5rem;padding:0 1.8rem;border:0;border-radius:2px;background:#4F5243;color:#F1EEE9;font-family:inherit;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .3s}
 .ara-deco-btn:hover{background:#86512D}
 .ara-deco-btn:focus-visible{outline:2px solid #A8683C;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.ara-deco-btn{transition:none}}
@@ -94,13 +96,13 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
     <p class="crumb"><a href="index.html">Início</a> · Empreendimentos</p>
     <h1><img class="ara-logo" src="img/logos/araucaria-logo-cobre.png" alt="Reserva Araucária" width="854" height="634"></h1>
     <p class="ara-frase">Eu sou o tempo vivo nas coisas quietas.</p>
-    <a class="abre-escolha" href="#espelho">Escolher minha unidade</a>
     <div class="ara-deco">
-      <p class="ara-deco-tag" id="araDecoTag">Apartamento 302 decorado · visitas a partir de 28/12</p>
+      <p class="ara-deco-tag" id="araDecoTag">Apartamento 302 decorado&nbsp;· visitas a partir de 28/12</p>
       <p class="ara-deco-tx">Sente no sofá antes de escolher o seu.</p>
       <button class="ara-deco-btn" data-wa="visita ao apartamento 302 decorado do Reserva Araucária">Agendar minha visita</button>
     </div>
-    <script>/* decorado: a partir de 28/12/2026 o selo deixa de falar em data (roda aqui, antes de pintar, sem salto) */if(Date.now()>=new Date(2026,11,28).getTime()){var araQ=document.getElementById("araDecoTag");if(araQ)araQ.textContent="Apartamento 302 decorado · aberto para visitas";}</script>
+    <script>/* decorado: a partir de 28/12/2026 o selo deixa de falar em data (roda aqui, antes de pintar, sem salto) */if(Date.now()>=new Date(2026,11,28).getTime()){var araQ=document.getElementById("araDecoTag");if(araQ)araQ.textContent="Apartamento 302 decorado\u00a0· aberto para visitas";}</script>
+    <a class="abre-escolha" href="#espelho">Escolher minha unidade</a>
   </div>
 </section>
 
@@ -152,7 +154,7 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
         <div id="viewLista" hidden>
           <table class="list" id="list"><thead><tr><th>Unid.</th><th>Tipo</th><th class="hide-m">Suítes</th><th>Privativa</th><th class="hide-m">Vagas</th><th>Status</th></tr></thead><tbody></tbody></table>
         </div>
-        <div class="legend"><span><i style="background:#fff;border:1px solid var(--navy)"></i>Disponível</span><span><i style="background:var(--copper)"></i>Decorado à venda</span><span><i style="background:#E7E2DC"></i>Vendido</span></div>
+        <div class="legend"><span><i style="background:#fff;border:1px solid var(--navy)"></i>Disponível</span><span><i style="background:#E7E2DC"></i>Vendido</span></div>
         <p class="note" style="font-size:.78rem;color:var(--muted);margin-top:.6rem">Disponibilidade de dezembro/2026. Sujeita a alteração sem aviso.</p>
         <nav class="un-links" aria-label="Páginas das unidades"><span class="un-l-t">Página de cada unidade</span><a href="apartamento-301-reserva-araucaria.html" data-un="301"><span>Apartamento</span> 301</a><a href="apartamento-306-reserva-araucaria.html" data-un="306"><span>Apartamento</span> 306</a><a href="apartamento-401-reserva-araucaria.html" data-un="401"><span>Apartamento</span> 401</a><a href="apartamento-501-reserva-araucaria.html" data-un="501"><span>Apartamento</span> 501</a><a href="flat-308-reserva-araucaria.html" data-un="308"><span>Apartamento</span> 308</a><a href="flat-309-reserva-araucaria.html" data-un="309"><span>Apartamento</span> 309</a><a href="flat-408-reserva-araucaria.html" data-un="408"><span>Apartamento</span> 408</a><a href="flat-409-reserva-araucaria.html" data-un="409"><span>Apartamento</span> 409</a><a href="cobertura-601-reserva-araucaria.html" data-un="601"><span>Cobertura</span> 601</a><a href="cobertura-603-reserva-araucaria.html" data-un="603"><span>Cobertura</span> 603</a><a class="un-l-g" href="comprar-apartamento-canto-grande.html"><span>Como comprar no Canto Grande</span></a></nav>
       </div>
@@ -247,7 +249,7 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=23" defer></script>
+<script src="js/rodape.js?v=24" defer></script>
 
 <button class="wa-fab" data-wa="Reserva Araucária"><span>Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -271,7 +273,7 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=55"></script>
 <script src="js/fotos-unidades.js?v=1"></script>
-<script src="js/empreendimento.js?v=22"></script>
+<script src="js/empreendimento.js?v=23"></script>
 <script src="js/videos.js?v=15"></script>
 <script src="js/obra.js?v=5"></script>
 <script>
@@ -279,19 +281,16 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 window.VBUBBLES=[
   {id:"cibeli",file:"video/cibeli-arquiteta.mp4",prev:"video/prev/cibeli-arquiteta.mp4",poster:"img/video/n-cibeli-arquiteta.jpg",from:1,to:9,sound:true,
    T:{pt:["A arquiteta do projeto","Cibeli Spolti"],es:["La arquitecta del proyecto","Cibeli Spolti"],en:["The project architect","Cibeli Spolti"]},
-   cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"vídeo da arquiteta Cibeli Spolti (Reserva Araucária)"},
-  {id:"voo",file:"video/voo-arq.mp4",prev:"video/prev/voo-arq.mp4",poster:"img/video/n-voo-arq.jpg",from:2,to:10,sound:true,
-   T:{pt:["O decorado do Araucária","Pela Voo Arquitetura"],es:["El decorado del Araucária","Por Voo Arquitetura"],en:["The Araucária show unit","By Voo Arquitetura"]},
-   cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"decorado do Reserva Araucária"}
+   cta:{pt:"Quero conhecer",es:"Quiero conocer",en:"I want to visit"},wa:"vídeo da arquiteta Cibeli Spolti (Reserva Araucária)"}
 ];
 </script>
-<script src="js/vbubble.js?v=17"></script>
-<script src="js/menu.js?v=25"></script>
+<script src="js/vbubble.js?v=18"></script>
+<script src="js/menu.js?v=26"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=41"></script>
+<script src="js/i18n-emp.js?v=42"></script>
 <script src="js/contato-form.js?v=4"></script>
 <script src="js/diario-obra.js?v=5"></script>
 <script src="js/ampliar.js?v=5" data-sel=".evo-fotos img"></script>
-<script src="js/medicao.js?v=11" defer></script>
+<script src="js/medicao.js?v=12" defer></script>
 </body>
 </html>

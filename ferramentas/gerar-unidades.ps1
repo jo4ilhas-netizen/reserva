@@ -117,7 +117,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=142','css/revista-mariscal.css?v=5','css/empreendimento.css?v=23','css/mariscal-id.css?v=4','css/unidade.css?v=6')
+    css  = @('css/site.css?v=143','css/revista-mariscal.css?v=5','css/empreendimento.css?v=24','css/mariscal-id.css?v=4','css/unidade.css?v=7')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -145,7 +145,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=142','css/revista-mariscal.css?v=5','css/empreendimento.css?v=23','css/araucaria-id.css?v=4','css/unidade.css?v=6')
+    css  = @('css/site.css?v=143','css/revista-mariscal.css?v=5','css/empreendimento.css?v=24','css/araucaria-id.css?v=5','css/unidade.css?v=7')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -533,9 +533,8 @@ function Page($u) {
   $css += $nl + '<style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>'
   # agendar a visita vem primeiro; valor e condições ficam como segundo botão, em linha. Unidade vendida segue sem o pedido de valor (o css/unidade.css esconde o .btn-copper, que agora é a visita)
   $css += $nl + '<style>.u-vendida .u-acoes .u-visita{display:inline-flex}.u-vendida .u-valor{display:none}</style>'
-  # no celular a foto da capa fica em 4/3 (as fotos são paisagem, o corte fica menor) e o título sobe para a primeira tela,
-  # acima do botão do WhatsApp (58 px + margem), que assim aparece desde o início sem cobrir o H1 (conferido de 360x780 a 412x915)
-  $css += $nl + '<style>@media (max-width:899px){.u-foto img{aspect-ratio:4/3}.u-abre .wrap{gap:2rem}}</style>'
+  # no celular a ordem da abertura (foto, nome, medidas, botão) e a altura da foto ficam em css/unidade.css, que lê o height da <img>:
+  # foto de capa nova com menos de 1332 px de altura pede uma linha lá, para não ampliar além do arquivo
   # na 302 do Reserva Mariscal, que é o decorado, o convite é para conhecer a própria cobertura
   $visitaTxt = if ($u.emp -eq 'mariscal' -and $u.un -eq '302') { $UI.visita302 } else { $UI.visita }
   $pgEmp = Pg $B.page
@@ -748,7 +747,7 @@ $lugarBloco
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=23" defer></script>
+<script src="js/rodape.js?v=24" defer></script>
 
 <button class="wa-fab" data-wa="$(A (T $UI.waInfo))"><span>$(T $UI.fale)</span><i>$WA_SVG</i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -773,10 +772,10 @@ $lugarBloco
 <script src="js/dados.js?v=55"></script>
 <script src="js/videos.js?v=15"></script>
 <script src="js/unidade.js?v=7"></script>
-<script src="js/menu.js?v=25"></script>
+<script src="js/menu.js?v=26"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=41"></script>
-<script src="js/medicao.js?v=11" defer></script>
+<script src="js/i18n-emp.js?v=42"></script>
+<script src="js/medicao.js?v=12" defer></script>
 </body>
 </html>
 "@
