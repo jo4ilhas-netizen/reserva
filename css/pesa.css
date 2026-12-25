@@ -1,0 +1,18 @@
+/* Bloco "O que pesa mais para você hoje?" (por-que-mariscal.html e bombinhas.html, com es e en) */
+.pesa{padding:clamp(4.5rem,12vh,8rem) 0;border-top:1px solid rgba(54,72,104,.08)}
+.pesa-g{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(1.8rem,6vw,6rem);align-items:start}
+.pesa h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,4vw,3.2rem);line-height:1.08;color:var(--ink);margin:0;max-width:12ch}
+.pesa details{border-top:1px solid rgba(54,72,104,.18)}
+.pesa details:last-child{border-bottom:1px solid rgba(54,72,104,.18)}
+.pesa summary{list-style:none;cursor:pointer;position:relative;padding:1.35rem 3.4rem 1.35rem 0;font-family:var(--serif);font-size:clamp(1.35rem,2.1vw,1.7rem);line-height:1.25;color:var(--navy);transition:color .3s}
+.pesa summary::-webkit-details-marker{display:none}
+.pesa summary::after{content:"";position:absolute;right:.5rem;top:50%;width:9px;height:9px;margin-top:-7px;border-right:1px solid var(--copper);border-bottom:1px solid var(--copper);transform:rotate(45deg);transition:transform .35s var(--ease)}
+.pesa details[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+.pesa summary:hover,.pesa details[open] summary{color:var(--copper)}
+.pesa-r{padding:0 0 1.8rem;max-width:56ch}
+.pesa-r p{color:#4B4844;font-size:1.05rem;line-height:1.7;margin:0 0 1.3rem}
+.pesa-r .pesa-a{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem}
+.pesa-r .emp-go{margin:0}
+@media (max-width:900px){.pesa-g{grid-template-columns:1fr}.pesa h2{max-width:none}}
+@media (max-width:640px){.pesa{padding:3.6rem 0}.pesa-r .btn{flex:1 1 100%;justify-content:center;white-space:normal;text-align:center;line-height:1.5}}
+@media (prefers-reduced-motion:reduce){.pesa summary,.pesa summary::after{transition:none}}

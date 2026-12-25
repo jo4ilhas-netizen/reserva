@@ -79,6 +79,8 @@ foreach ($b in $pages) {
     })
     $h = [regex]::Replace($h, "href=`"((?:apartamento|cobertura|flat|garden)-\d+-reserva-(?:mariscal|araucaria))\.html`"", { param($m) "href=`"" + $m.Groups[1].Value + "-$l.html`"" })
     $h = [regex]::Replace($h, "<a class=`"un-l-g`" href=`"comprar-apartamento-canto-grande\.html`">.*?</a>", "")
+    # guias que so existem em portugues (classe so-pt) saem das versoes es e en
+    $h = [regex]::Replace($h, "<a class=`"emp-go so-pt`"[^>]*>.*?</a>", "")
     foreach ($f in $FOTOS) {
       $v = Attr $(if ($l -eq 'es') { $f[1] } else { $f[2] })
       foreach ($a in @('alt','aria-label','title')) { $h = $h.Replace(" $a=`"$(Attr $f[0])`"", " $a=`"$v`"") }
@@ -86,7 +88,7 @@ foreach ($b in $pages) {
     $h = $h.Replace('href="/"', 'href="' + (FileOf 'index' $l) + '"')
     $dest = Join-Path $root (FileOf $b $l)
     $old = if (Test-Path $dest) { [IO.File]::ReadAllText($dest, $enc) } else { '' }
-    if ($h -ne $old) { [IO.File]::WriteAllText($dest, $h, $enc); $changed += (FileOf $b $l) }
+    if (-not [string]::Equals($h, $old, [StringComparison]::Ordinal)) { [IO.File]::WriteAllText($dest, $h, $enc); $changed += (FileOf $b $l) }
   }
 }
 

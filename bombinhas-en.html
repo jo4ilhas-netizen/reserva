@@ -173,6 +173,7 @@
 <style>/* capa (24/12, v3): a câmera abre de perto na península do Canto Grande, à esquerda, com o mar de fora na frente e o mar de dentro atrás, e recua até a foto inteira em 9 s, o mesmo tempo e a mesma curva da capa da página inicial. Origem no centro; com escala s o translate pode ir até (s-1) x 50% para cada lado sem mostrar borda, e a posição na tela é 50 + (ponto-50) x s + translate. Computador, escala 1,8 (3840 ÷ 1,8 = 2133 px reais): península em 17% 30,7% da caixa sobe para o terço de cima da tela, acima do título, com translate +40% e +16%. Celular, escala 2 (2400 ÷ 2 = 1200 px reais): península em 13,5% 35% da foto vai para 27% 40% da tela com translate +50% e +20%. O movimento só começa quando a foto termina de carregar (classe .ok posta pelo onload da img); sem JavaScript ele roda direto. Quem pede menos movimento vê a foto parada (regras com !important no fim de css/site.css). */@keyframes bbRecuo{from{transform:translate(40%,16%) scale(1.8)}to{transform:none}}@keyframes bbRecuoM{from{transform:translate(50%,20%) scale(2)}to{transform:none}}.bb-hero picture img{transform-origin:50% 50%;animation:bbRecuo 9s cubic-bezier(.3,.1,.3,1) both}@media (max-width:700px){.bb-hero picture img{animation-name:bbRecuoM}}@media (scripting:enabled){.bb-hero picture img:not(.ok){animation-play-state:paused}}.bb-hero picture{overflow:hidden}/* foto da península em Bombinhas em números, com moldura */.bb-numph{margin:0 0 clamp(2.6rem,5vw,3.6rem)}.bb-numph .bb-nph{display:block;overflow:hidden;overflow:clip;aspect-ratio:21/9}.bb-numph picture{display:block;height:100%}.bb-numph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}.bb-numph figcaption{position:relative;z-index:1;padding:.75rem .3rem .35rem;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}@media (max-width:700px){.bb-numph .bb-nph{aspect-ratio:4/5}.bb-numph figcaption{font-size:.54rem;letter-spacing:.2em}.bb-numph img{object-position:50% 50%}}</style>
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo */:where([id]){scroll-margin-top:84px}/* bloco que ainda vai subir 40px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:124px}</style>
 <style>/* celular: texto da abertura não fica embaixo dos botões do WhatsApp e da acessibilidade */@media (max-width:700px){.why-hero .why-sub{padding-right:72px}}</style>
+<link rel="stylesheet" href="css/pesa.css?v=1">
 </head>
 <body class="pg">
 <header class="solid">
@@ -361,6 +362,19 @@
     <small class="src bb-fim-src" data-i18n="bbPqS">Fontes IBGE, Censos 2010 e 2022. Prefeitura de Bombinhas. Programa Bandeira Azul 2025/26. Plano de Manejo do Parque Costeira de Zimbros. Valorização passada não garante valorização futura.</small>
   </div>
 </section>
+<section class="pesa" id="o-que-pesa">
+  <div class="wrap pesa-g">
+    <h2 class="rv" data-i18n="psH">O que pesa mais para você hoje?</h2>
+    <div class="rv">
+      <details name="pesa"><summary data-i18n="ps1q">Quero usar já neste verão</summary><div class="pesa-r"><p data-i18n="ps1a">A cobertura 302 está mobiliada e decorada, a 150 metros da areia. Você visita e vê exatamente o que vai receber.</p><div class="pesa-a"><button class="btn btn-copper" data-wa="a cobertura 302, porque quero usar já neste verão" data-i18n-wa="ps1w" data-i18n="ps1b">Agendar uma visita</button><a class="emp-go" href="cobertura-302-reserva-mariscal-en.html"><span data-i18n="ps1g">Ver a cobertura 302</span><i aria-hidden="true"></i></a></div></div></details>
+      <details name="pesa"><summary data-i18n="ps2q">Prefiro pagar aos poucos</summary><div class="pesa-r"><p data-i18n="ps2a">No Reserva Araucária, você paga a entrada e as parcelas ao longo da obra, com entrega prevista para setembro de 2028.</p><div class="pesa-a"><button class="btn btn-copper" data-wa="o Reserva Araucária, porque prefiro pagar aos poucos" data-i18n-wa="ps2w" data-i18n="ps2b">Pedir as condições</button><a class="emp-go" href="araucaria-en.html"><span data-i18n="ps2g">Ver o Reserva Araucária</span><i aria-hidden="true"></i></a></div></div></details>
+      <details name="pesa"><summary data-i18n="ps3q">Moro longe e não consigo ir agora</summary><div class="pesa-r"><p data-i18n="ps3a">A visita pode ser por videochamada, e a compra pode ser feita por procuração.</p><div class="pesa-a"><button class="btn btn-copper" data-wa="a visita por videochamada, porque moro longe" data-i18n-wa="ps3w" data-i18n="ps3b">Marcar a videochamada</button><a class="emp-go" href="construtora-en.html"><span data-i18n="ps3g">Conhecer a construtora</span><i aria-hidden="true"></i></a></div></div></details>
+      <details name="pesa"><summary data-i18n="ps4q">Tenho receio com obra e documentação</summary><div class="pesa-r"><p data-i18n="ps4a">O Mariscal foi entregue em 2023, com habite-se e matrícula individual. O Araucária está em terreno próprio, com registro de incorporação R2-⁠46.545 e patrimônio de afetação, que mantém o dinheiro da obra separado do caixa da construtora.</p><div class="pesa-a"><button class="btn btn-copper" data-wa="a documentação e a segurança da compra" data-i18n-wa="ps4w" data-i18n="ps4b">Perguntar sobre a documentação</button></div></div></details>
+      <details name="pesa"><summary data-i18n="ps5q">Ainda estou conhecendo a região</summary><div class="pesa-r"><p data-i18n="ps5a">Comece por um dia em Bombinhas, do amanhecer ao pôr do sol.</p><div class="pesa-a"><a class="emp-go" href="um-dia-em-bombinhas-en.html"><span data-i18n="ps5g">Ver um dia em Bombinhas</span><i aria-hidden="true"></i></a></div></div></details>
+    </div>
+  </div>
+</section>
+
 <section class="bb-sec" id="empreendimentos">
   <div class="wrap">
     <div class="bb-head rv">
@@ -554,6 +568,7 @@ bbQ3q:"Which airport is closest to Bombinhas?",bbQ3a:"Navegantes, about 65 km aw
 bbQ5q:"Where are Reserva Mariscal's developments in Bombinhas?",bbQ5a:"Reserva Mariscal is at Rua Andaluzita, 439, 150 metres from Mariscal Beach, and is ready to move into. Reserva Araucária is under construction at Avenida Araucária, 192, in Canto Grande, a three-minute walk from two beaches, with completion in the second half of 2028.",
 bbEnH:"Bombinhas is best seen up close.",bbEnB:"Book a visit",bbEnW:"a visit to the developments in Bombinhas",bbEnG1:"Why Mariscal",bbEnG2:"A day in Bombinhas"
 });</script>
+<script src="js/i18n-pesa.js?v=1"></script>
 <script src="js/pagina.js?v=13"></script>
 <script src="js/menu.js?v=25"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
