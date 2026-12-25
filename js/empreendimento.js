@@ -94,9 +94,28 @@ function applyFilter(){
 }
 $("#filters").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; filtro=b.dataset.f; document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b)); applyFilter(); };
 document.querySelectorAll(".view-toggle button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".view-toggle button").forEach(x=>x.classList.toggle("on",x===b));
-  $("#viewMapa").hidden = b.dataset.v!=="mapa"; $("#viewLista").hidden = b.dataset.v!=="lista";
+  document.querySelectorAll(".view-toggle button").forEach(x=>{ x.classList.toggle("on",x===b); x.setAttribute("aria-pressed",x===b); });
+  mostraVista(b.dataset.v);
 });
+/* Vistas do espelho: maquete 3D (só no Araucária), espelho e lista. A maquete tem filtros e painel próprios e ocupa a largura toda.
+   js/maquete.js e css/maquete.css só carregam quando a pessoa chega perto da seção. Se falharem, volta para o espelho. */
+function mostraVista(v){
+  const m=$("#viewMaquete"), maq=!!m&&v==="maquete";
+  if(m){ m.hidden=!maq; $("#filters").hidden=maq; document.querySelector(".esp-grid").hidden=maq; if(maq){ fechaPainel(); carregaMaquete(); } else document.querySelectorAll("#filters,#building").forEach(x=>x.classList.add("in")); }
+  if(maq) return;
+  $("#viewMapa").hidden = v!=="mapa"; $("#viewLista").hidden = v!=="lista";
+}
+let maqPedida=false;
+function carregaMaquete(){
+  if(maqPedida) return; maqPedida=true;
+  const falha=()=>{ maqPedida=false; const b=document.querySelector('.view-toggle [data-v="mapa"]'); if(!$("#viewMaquete").hidden&&b) b.click(); };
+  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=1"; css.onerror=falha;
+  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=1"; s.onerror=falha; document.body.appendChild(s); };
+  document.head.appendChild(css);
+}
+if($("#viewMaquete")){
+  if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); if(!$("#viewMaquete").hidden) carregaMaquete(); } },{rootMargin:"900px 0px"}); io.observe($("#espelho")); } else carregaMaquete();
+}
 
 const panel=$("#panel");
 /* Unidade com página própria: o painel conta e abre as mesmas fotos da página (js/unidade.js), isto é, a foto da

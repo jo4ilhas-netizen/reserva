@@ -1,0 +1,46 @@
+/* Maquete do Reserva Araucária */
+.mq{font-family:Lato,system-ui,sans-serif;color:#34362C}
+.mq button{font-family:inherit;cursor:pointer}
+.mq-abas{display:flex;gap:1.6rem;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #D6CFC3}
+.mq-abas::-webkit-scrollbar{display:none}
+.mq-abas button{flex:none;border:0;background:none;min-height:46px;padding:0 .1rem;font-size:.98rem;color:#5F6054;border-bottom:2px solid transparent;margin-bottom:-1px}
+.mq-abas button[aria-pressed=true]{color:#4F5243;font-weight:700;border-color:#A5653A}
+.mq-palco{position:relative;margin:.8rem 0 0;border-radius:6px;background:radial-gradient(ellipse 75% 70% at 50% 42%,#FBF9F5 0,#F1EEE9 100%)}
+.mq-cv{display:block;width:100%;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.mq-cv:active{cursor:grabbing}
+.mq :focus-visible{outline:2px solid #A5653A;outline-offset:2px}
+.mq-dica{position:absolute;left:50%;top:.5rem;transform:translateX(-50%);margin:0;font-size:.82rem;color:#5F6054;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+.mexeu .mq-dica{opacity:0}
+.mq-giro{position:absolute;bottom:.5rem;width:44px;height:44px;border-radius:50%;border:1px solid #CFC7BA;background:rgba(251,249,246,.9);display:grid;place-items:center}
+.mq-giro svg{width:20px;height:20px;fill:none;stroke:#4F5243;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mq-e{left:.5rem}.mq-d{right:.5rem}
+.mq-volta{position:absolute;left:50%;top:.5rem;transform:translateX(-50%);min-height:44px;padding:0 1.2rem;border-radius:999px;border:1px solid #CFC7BA;background:rgba(251,249,246,.94);color:#4F5243;font-size:.9rem;white-space:nowrap}
+.mq-volta[hidden],.mq-ir[hidden]{display:none}
+.mq-ir{position:absolute;left:50%;bottom:.5rem;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 1.4rem;border-radius:999px;background:#9A5A30;color:#fff;font-weight:700;font-size:.95rem;white-space:nowrap;text-decoration:none;box-shadow:0 8px 20px -10px rgba(70,45,20,.6);transition:background .25s}
+.mq-ir:hover{background:#7F4825}
+.mq-linha{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1.6rem;margin:.9rem 0 1rem}
+.mq-lg{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;font-size:.88rem;color:#5F6054}
+.mq-lg i{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;vertical-align:-2px;margin-right:.45rem}
+.mq-sol{display:flex;align-items:center;gap:.7rem;font-size:.88rem;color:#5F6054;min-height:44px}
+.mq-sol input{-webkit-appearance:none;appearance:none;width:150px;height:30px;background:none;margin:0;cursor:pointer}
+.mq-sol input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#D9B98F,#A5653A)}
+.mq-sol input::-moz-range-track{height:2px;background:linear-gradient(90deg,#D9B98F,#A5653A)}
+.mq-sol input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-11px;border-radius:50%;background:radial-gradient(circle,#F6CF85 0 38%,#FBF9F6 42%);border:1px solid #A5653A}
+.mq-sol input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#F6CF85 0 38%,#FBF9F6 42%);border:1px solid #A5653A}
+.mq-ch{display:flex;flex-wrap:wrap;gap:.5rem}
+.mq-ch button{min-width:58px;min-height:44px;padding:0 .9rem;border:1px solid #66853F;background:#FBF9F6;color:#4F5243;border-radius:999px;font-weight:700;font-size:.95rem}
+.mq-ch button[data-u^=Sala]{border-color:#8D8B85;font-weight:400}
+.mq-ch button[data-u="302"]{border-color:#A67C35;font-weight:400}
+.mq-ch button[aria-pressed=true]{background:#9A5A30;border-color:#9A5A30;color:#fff}
+.mq-pn{margin-top:1rem;background:#E1DDD8;border-radius:6px;padding:1.1rem 1.3rem;min-height:5rem}
+.mq-pn b{display:block;font-size:1.2rem;color:#4F5243;margin-bottom:.15rem}.mq-pn small{font-weight:400;font-size:.9rem;color:#5F6054;margin-left:.4rem}
+.mq-pn p{margin:0}.mq-pn .mq-onde{margin-top:.35rem;color:#55564A}
+.mq-pn a{display:inline-flex;align-items:center;min-height:44px;color:#86512D;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.mq-ob{font-size:.82rem;color:#5F6054;margin:.8rem 0 0}
+@media (max-width:640px){
+.mq-ir{padding:0 .95rem;font-size:.88rem}
+.mq-abas{gap:.4rem;justify-content:space-between}.mq-abas button{font-size:.92rem}
+.mq-palco{margin:.6rem calc(-1*var(--mq-sangria,0px)) 0;border-radius:0}
+.mq-linha{margin:.6rem 0 1rem}
+.mq-ch button{padding:0 .8rem}
+}

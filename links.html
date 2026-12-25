@@ -341,6 +341,12 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 .esp-n b{color:var(--tx);font-weight:600}
 .esp-leg{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:.9rem;letter-spacing:.18em}
 .esp-leg i{display:inline-block;border:1px solid transparent;width:.85rem;height:.85rem;border-radius:2px;vertical-align:-1px;margin-right:.45rem}
+.esp-v{display:inline-flex;margin-top:1rem;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.esp-v[hidden],.esp-leg[hidden],.esp-g[hidden],.esp-d[hidden]{display:none}
+.esp-v button{min-height:44px;padding:0 1.3rem;border:0;background:none;color:var(--tx);font:700 .86rem/1 Lato,system-ui,sans-serif;cursor:pointer}
+.esp-v button[aria-pressed=true]{background:var(--tx);color:#fff}
+.esp-v button:focus-visible{outline:2px solid var(--ac);outline-offset:-4px}
+#espM{margin-top:.6rem}
 .esp-g{display:grid;gap:.35rem;margin-top:1.3rem}
 .esp-r{display:grid;grid-template-columns:2.1rem repeat(var(--c),1fr);gap:.35rem;align-items:stretch}
 .esp-fl{display:grid;place-items:center;letter-spacing:.08em;color:var(--tx)}
@@ -472,7 +478,7 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .mk{grid-template-columns:1fr;padding:1.2rem}
   .ft{grid-template-columns:1fr;gap:0}.ft>div{padding:1.3rem 0;border-top:1px solid var(--line)}.ft>div:first-child{padding-top:0;border-top:0}.ft-base{margin-top:.6rem;flex-direction:column;gap:.5rem}
   .esp{max-height:100svh;height:100svh;max-width:100%;border-radius:0}
-  .esp-in{padding:1.2rem 1rem calc(1.4rem + env(safe-area-inset-bottom))}
+  .esp-in{padding:1.2rem 1rem calc(1.4rem + env(safe-area-inset-bottom));--mq-sangria:1rem}
   .esp-top h3{font-size:1.5rem}.esp.ara .esp-top h3{font-size:1.3rem}
   .esp-r{grid-template-columns:1.6rem repeat(var(--c),1fr);gap:.22rem}.esp-g{gap:.22rem}
   .esp-u{min-height:2.7rem;font-size:.7rem}
@@ -745,6 +751,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   <div class="esp-in">
     <div class="esp-top"><img id="espL" src="/img/logo-rm-simbolo.png" alt=""><div><small>Espelho de vendas</small><h3 id="espT"></h3></div><button class="esp-x" type="button" aria-label="Fechar">×</button></div>
     <p class="esp-n" id="espN"></p>
+    <div class="esp-v" id="espV" role="group" aria-label="Como ver" hidden><button type="button" data-v="maq" aria-pressed="true">Maquete 3D</button><button type="button" data-v="esp" aria-pressed="false">Espelho</button></div>
+    <div id="espM" data-maquete data-base="/" data-alvo="_blank" hidden></div>
     <p class="esp-leg"><span><i class="k-d"></i>À venda</span><span><i class="k-v"></i>Vendido</span><span id="espLdc"><i class="k-dc"></i>Decorado à venda</span><span><i class="k-ce"></i>Condição especial</span></p>
     <div class="esp-g" id="espG"></div>
     <div class="esp-d" id="espD"><p>Toque em uma unidade para ver os detalhes.</p></div>
@@ -938,6 +946,16 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     if(u.s!=="V"&&p.dr&&p.dr[u.n]){var bt0=$("espD").querySelector(".bt");if(bt0){var a0=document.createElement("a");a0.href="https://drive.google.com/drive/folders/"+p.dr[u.n];a0.target="_blank";a0.rel="noopener";a0.textContent="Fotos em alta no Drive";bt0.appendChild(a0)}}
     if(u.s!=="V"&&u.pg&&window.fetch){var url="/"+u.pg+"-"+u.n+"-"+p.slug+".html";fetch(url,{method:"HEAD"}).then(function(r){var bt=$("espD").querySelector(".bt");if(r.ok&&bt&&b.getAttribute("aria-pressed")==="true"){var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="Página da unidade";bt.appendChild(a)}}).catch(function(){})}
   }
+  /* Araucária: maquete 3D (a mesma da página do empreendimento) e espelho. js/maquete.js só carrega ao abrir. Se falhar, fica o espelho. */
+  var maqP=0;
+  function vista(v){
+    var m=v==="maq";$("espM").hidden=!m;[".esp-leg","#espG","#espD"].forEach(function(s){dlg.querySelector(s).hidden=m});
+    [].forEach.call($("espV").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});
+    if(!m||maqP)return;maqP=1;
+    var falha=function(){maqP=0;if(!$("espM").hidden)vista("esp")},c=document.createElement("link");c.rel="stylesheet";c.href="/css/maquete.css?v=1";c.onerror=falha;
+    c.onload=function(){var s=document.createElement("script");s.src="/js/maquete.js?v=1";s.onerror=falha;document.body.appendChild(s)};document.head.appendChild(c);
+  }
+  $("espV").addEventListener("click",function(e){var b=e.target.closest("button");if(b)vista(b.getAttribute("data-v"))});
   function open(k){
     var p=P[k];dlg.className="esp"+(p.ara?" ara":"");
     $("espT").textContent=p.nome;$("espL").src=p.logo;
@@ -955,7 +973,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
       g.appendChild(r)});
     $("espD").innerHTML="<p>Toque em uma unidade para ver os detalhes.</p>";
     $("espF").innerHTML="<a target='_blank' rel='noopener' href='"+p.site+"'>Espelho completo no site →</a><a target='_blank' rel='noopener' href='"+p.tab+"'>Valores na tabela de "+C.mesCurto+" →</a>"+(p.pdf?"<a target='_blank' rel='noopener' href='"+p.pdf+"'>Espelho com vagas em PDF →</a>":"");
+    $("espV").hidden=!p.ara;
     if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+    vista(p.ara?"maq":"esp");dlg.scrollTop=0;
   }
   [].forEach.call(document.querySelectorAll("[data-esp]"),function(a){a.addEventListener("click",function(e){e.preventDefault();open(a.getAttribute("data-esp"))})});
   dlg.querySelector(".esp-x").addEventListener("click",function(){dlg.close?dlg.close():dlg.removeAttribute("open")});

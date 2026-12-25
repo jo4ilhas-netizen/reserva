@@ -1,0 +1,376 @@
+/* Maquete do Reserva Araucária. Desenho próprio em canvas, sem biblioteca e sem preço.
+   Medidas em metros, tiradas das pranchas A07 e A09 (10/03/2025) e do mapa de vagas (08/12/2026).
+   x: 0 = Avenida Amendoeira (norte), 54 = Avenida Inajá (sul). y: 0 = Avenida Araucária (oeste), 10 = fundos (leste). z: altura.
+   O status das unidades vem de js/dados.js, que segue js/corretor-mes.js, o mesmo do espelho. */
+(function () {
+  "use strict";
+  const host = document.querySelector("[data-maquete]"); if (!host || host.dataset.pronta) return; host.dataset.pronta = 1;
+  const BASE = host.dataset.base || "", html = document.documentElement;
+  // português, espanhol e inglês, no idioma da página
+  const LI = { es: 1, en: 2 }[html.getAttribute("data-lang-force") || ""] || 0, T = (...a) => a[LI];
+  const UN = {}; window.EMPREENDIMENTOS.araucaria.unidades.forEach(u => UN[u.un] = u);
+  const DECO = "302", DECO_ABRE = new Date(2026, 11, 28);   // flat decorado, inaugura em 28/12/2026
+  const livre = u => u !== DECO && !!UN[u] && UN[u].status === "disponivel", abre = u => livre(u) || u === DECO;
+  const fin = u => u.slice(1), andar = u => +u[0];
+
+  /* ---------- medidas ---------- */
+  const TIPO = { "01": [46.9, 54, 0, 10], "02": [37.29, 46.9, 0, 4.4], "03": [27.73, 37.29, 0, 4.4], "04": [18.17, 27.73, 0, 4.4], "05": [8.3, 18.17, 0, 4.4], "06": [0, 8.3, 0, 10], "07": [18.17, 27.73, 5.65, 10], "08": [27.73, 37.29, 5.65, 10], "09": [37.29, 46.9, 5.65, 10] };
+  const COB = { "601": [43.34, 51.98, 2.05, 9.95], "602": [37.29, 43.34, 2.05, 8.65], "603": [27.72, 37.29, 2.05, 8.65] };
+  // frente e fundos: j = janelas [centro, largura, alta?], s = sacadas [início, fim], r = ripado de madeira [início, fim], p = pilar
+  const FRENTE = {
+    "06": { j: [[1.7, 1.75]], s: [[3.54, 7.43]], p: [[7.5, 8.3]] },
+    "05": { r: [[8.4, 10.15]], j: [[11.15, 1.75], [14.33, 1.75]], s: [[15.84, 17.4]], p: [[17.45, 18.17]] },
+    "04": { p: [[18.17, 18.95]], s: [[19, 20.55]], j: [[22, 1.75], [25.2, 1.75]], r: [[26.75, 27.73]] },
+    "03": { r: [[27.73, 28.65]], j: [[30.25, 1.75], [33.5, 1.75]], s: [[34.9, 36.47]], p: [[36.55, 37.29]] },
+    "02": { p: [[37.29, 38.05]], s: [[38.15, 39.7]], j: [[41.15, 1.75], [44.3, 1.75]], r: [[45.25, 46.9]] },
+    "01": { p: [[46.9, 47.45]], s: [[47.55, 50.6]], j: [[52.25, 1.75]] }
+  };
+  const FUNDOS = {
+    "06": { j: [[4.74, .6, 1], [6.53, 1.2, 1]] },
+    "07": { j: [[19.82, 1.2], [21.25, 1.2], [22.85, 1, 1], [25.76, 1.8]] },
+    "08": { j: [[30.28, 1.8], [33.45, 1.75], [35.7, 1.2, 1]] },
+    "09": { j: [[38.9, 1.2, 1], [41.2, 1.75], [44.3, 1.8]] },
+    "01": { j: [[47.8, 1.2, 1], [49.2, .6, 1]] }
+  };
+  const LADO = { r: [[4.5, 6.5]], g: [[7.5, 9.3]] };
+  const VIDRO6 = { "603": [[28.6, 31], [32.3, 34], [35, 36.8]], "602": [[38.4, 40.6], [41.3, 42.9]], "601": [[44.6, 48.6], [49.6, 51.5]] };
+  // plantas já publicadas no site. r = recorte da imagem, a = área do apartamento, ia = área que a imagem cobre, x = partes que saem do retângulo (hall, área de serviço), fx/fy = espelhado
+  const PF = { f: "flat-planta.jpg", r: [19, 17, 1562, 666] };
+  const PLANTA = {
+    "01": { f: "2s-planta-final01.jpg", r: [0, 130, 1538, 1800], ia: [45.6, 54, 0, 10], x: [[45.73, 46.9, 4.29, 5.76]] }, "06": { f: "2s-planta-final06.jpg", r: [38, 27, 1232, 1197], ia: [0, 10.2, 0, 10], x: [[8.3, 10.2, 8.33, 10], [8.3, 9.53, 4.27, 5.75]] },
+    "03": PF, "05": PF, "02": { ...PF, fx: 1 }, "04": { ...PF, fx: 1 }, "08": { ...PF, fy: 1 }, "09": { ...PF, fx: 1, fy: 1 },
+    "601": { f: "cob-601-humanizada.jpg", r: [44, 60, 1481, 1265], a: [43.34, 54, 0, 10], ia: [42.305, 54, 0, 10], x: [[42.305, 43.34, 8.46, 10]] }, "603": { f: "cob-603-humanizada.jpg", r: [45, 47, 1497, 1302], a: [27.72, 37.29, 0, 8.65] }
+  };
+  // vagas [x0, x1, y0, y1]. Só livre ou reservada; de quem é cada uma não entra no site.
+  const VAGAS_G1 = { "28": [.2, 3, 6.85, 11.7], "29": [3, 5.55, 6.85, 11.7], "30": [5.55, 8.2, 6.85, 11.7], "27": [8.25, 13.2, .25, 2.65], "26": [13.2, 18.15, .25, 2.65], "13": [48.65, 53.8, 9.15, 11.6], "14A": [48.65, 53.8, 6.75, 9.1], "14B": [50.1, 52.5, .4, 5.2] };
+  for (let i = 0; i < 11; i++) VAGAS_G1[25 - i] = [21.28 + i * 2.487, 21.28 + (i + 1) * 2.487, .25, 5];
+  const VAGAS_T = { "12A": [-3.2, 1.85, 5.78, 8.2], "12B": [1.9, 6.9, 5.78, 8.2], "11A": [-3.2, 1.85, 3.3, 5.72], "11B": [1.9, 6.9, 3.3, 5.72] };
+  ["10", "9", "8", "7", "6"].forEach((v, i) => VAGAS_T[v] = [2.5 + i * 2.51, 2.5 + (i + 1) * 2.51, -3, 1.8]);
+  ["5", "4", "3", "2", "1"].forEach((v, i) => { VAGAS_T[v + "B"] = [19.2 + i * 2.51, 19.2 + (i + 1) * 2.51, 6.8, 11.7]; VAGAS_T[v + "A"] = [19.2 + i * 2.51, 19.2 + (i + 1) * 2.51, 1.95, 6.7] });
+  const VAGAS_LIVRES = ["14A", "14B", "2A", "2B", "3A", "3B", "4A", "4B", "7", "8", "9", "10", "11A", "11B", "12A", "12B"];
+  const SALAS = { "Sala 01": [42.05, 52.1, 2.9, 11.9, T("Escritório da construtora", "Oficina de la constructora", "Developer's office")], "Sala 02": [36.9, 42.05, 2.9, 11.9, T("Indisponível", "No disponible", "Not available")], "Sala 03": [31.83, 36.9, 2.9, 11.9, T("Vendida", "Vendida", "Sold")] };
+
+  /* ---------- textos ---------- */
+  const ONDE = {
+    "01": T("Na ponta direita do prédio, na esquina com a Avenida Inajá. Uma suíte e a sacada ficam para a frente e a outra suíte para a lateral.", "En el extremo derecho del edificio, en la esquina con la Avenida Inajá. Una suite y el balcón dan al frente y la otra suite al lateral.", "At the right end of the building, on the corner of Avenida Inajá. One suite and the balcony face the front and the other suite faces the side."),
+    "06": T("Na ponta esquerda do prédio, na esquina com a Avenida Amendoeira. Uma suíte e a sacada ficam para a frente e a outra suíte para a lateral.", "En el extremo izquierdo del edificio, en la esquina con la Avenida Amendoeira. Una suite y el balcón dan al frente y la otra suite al lateral.", "At the left end of the building, on the corner of Avenida Amendoeira. One suite and the balcony face the front and the other suite faces the side."),
+    f: T("De frente para a Avenida Araucária, do lado em que o sol se põe.", "Con frente a la Avenida Araucária, del lado donde se pone el sol.", "Facing Avenida Araucária, on the side where the sun sets."), b: T("Nos fundos do prédio, do lado em que o sol nasce.", "En la parte de atrás del edificio, del lado donde sale el sol.", "At the back of the building, on the side where the sun rises."),
+    "601": T("Na ponta direita do último andar, com terraço para a Avenida Araucária e para a Avenida Inajá.", "En el extremo derecho del último piso, con terraza hacia la Avenida Araucária y la Avenida Inajá.", "At the right end of the top floor, with a terrace facing Avenida Araucária and Avenida Inajá."),
+    "602": T("No último andar, entre as outras duas coberturas, com terraço para a Avenida Araucária.", "En el último piso, entre los otros dos penthouses, con terraza hacia la Avenida Araucária.", "On the top floor, between the other two penthouses, with a terrace facing Avenida Araucária."),
+    "603": T("No último andar, ao lado do salão gourmet, com terraço para a Avenida Araucária.", "En el último piso, junto al salón gourmet, con terraza hacia la Avenida Araucária.", "On the top floor, next to the gourmet lounge, with a terrace facing Avenida Araucária.")
+  };
+  const onde = u => ONDE[u] || ONDE[fin(u)] || (+fin(u) >= 7 ? ONDE.b : ONDE.f);
+  const nm = v => LI === 2 ? v.toFixed(2) : v.toFixed(2).replace(".", ",");
+  const nSu = n => n + (n > 1 ? T(" suítes", " suites", " suites") : T(" suíte", " suite", " suite")), nDo = n => n + (n > 1 ? T(" dormitórios", " dormitorios", " bedrooms") : T(" dormitório", " dormitorio", " bedroom"));
+  const tipo = d => d.un === "603" ? T("Cobertura com 1 suíte e 1 dormitório", "Penthouse con 1 suite y 1 dormitorio", "Penthouse with 1 suite and 1 bedroom") : d.tipo === "Flat" ? T("Flat de 1 dormitório", "Flat de 1 dormitorio", "1-bedroom flat") : d.tipo === "Cobertura" ? T("Cobertura com ", "Penthouse con ", "Penthouse with ") + (d.suites ? nSu(d.suites) : nDo(d.dorms || 1)) : d.suites ? nSu(d.suites) : d.tipo;
+
+  /* ---------- interface ---------- */
+  host.classList.add("mq");
+  host.innerHTML =
+    '<div class="mq-abas" role="group" aria-label="' + T("Partes do prédio", "Partes del edificio", "Parts of the building") + '">' + [["apt", T("Apartamentos", "Departamentos", "Apartments")], ["roof", "Rooftop"], ["g1", T("Garagem", "Cocheras", "Garage")], ["ter", T("Térreo", "Planta baja", "Ground floor")]].map((a, i) => '<button type="button" data-m="' + a[0] + '" aria-pressed="' + !i + '">' + a[1] + "</button>").join("") + "</div>" +
+    '<div class="mq-palco"><canvas class="mq-cv" tabindex="0" role="img"></canvas><p class="mq-dica">' + T("Arraste para girar", "Arrastra para girar", "Drag to rotate") + '</p>' +
+    '<button type="button" class="mq-giro mq-e" aria-label="' + T("Girar para a esquerda", "Girar a la izquierda", "Rotate left") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-giro mq-d" aria-label="' + T("Girar para a direita", "Girar a la derecha", "Rotate right") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+    '<button type="button" class="mq-volta" hidden></button><a class="mq-ir" hidden></a></div>' +
+    '<div class="mq-linha"><div class="mq-lg"></div><label class="mq-sol"><span>' + T("Manhã", "Mañana", "Morning") + '</span><input type="range" min="0" max="100" value="100" aria-label="' + T("Luz do sol, da manhã à tarde", "Luz del sol, de la mañana a la tarde", "Sunlight, from morning to afternoon") + '"><span>' + T("Tarde", "Tarde", "Afternoon") + '</span></label></div>' +
+    '<div class="mq-ch" role="group"></div><div class="mq-pn" aria-live="polite"></div><p class="mq-ob">' + T("Maquete e plantas ilustrativas. Disponibilidade sujeita a alteração sem aviso.", "Maqueta y planos ilustrativos. Disponibilidad sujeta a cambios sin aviso.", "Illustrative model and floor plans. Availability subject to change without notice.") + "</p>";
+  const $ = q => host.querySelector(q), cv = $(".mq-cv"), g = cv.getContext("2d"), pn = $(".mq-pn"), ch = $(".mq-ch"), faixa = $(".mq-sol input"), volta = $(".mq-volta"), ir = $(".mq-ir");
+  const parado = matchMedia("(prefers-reduced-motion:reduce)"), calmo = () => parado.matches || html.classList.contains("a11y-calmo");
+
+  /* ---------- estado ---------- */
+  const st = { yaw: -34, pit: 23, luz: 1, op1: 0, op0: 0, q: 0, gav: 0, luzes: calmo() ? 9 : 0, topo: 0 };
+  const al = { yaw: -34, pit: 23, luz: 1, op1: 0, op0: 0, q: 0, gav: 0, topo: 0 };
+  let modo = "apt", sel = null, aberta = null, fila = null, foco = null, fv = null, W = 0, H = 0, D = 1, k = 8, OX = 0, OY = 0, raf = 0, ult = 0, visto = calmo();
+  let s = 0, c = 1, cz = 1, sz = 0, dx = 0, dy = 0, dz = 0, alvosToque = [];
+  const img = {};
+  function pega(n, arq, fim) { if (img[n]) return; img[n] = { ok: 0 }; const i = new Image(); i.onerror = () => { delete img[n] }; i.onload = () => { img[n].i = fim ? fim(i) : i; img[n].ok = 1; pede() }; i.src = BASE + arq }
+  const reduz = r => i => { const o = document.createElement("canvas"), m = Math.min(1, 1000 / r[2]); o.width = Math.round(r[2] * m); o.height = Math.round(r[3] * m); const x = o.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(i, r[0], r[1], r[2], r[3], 0, 0, o.width, o.height); return o };
+  const tinge = (cor, w) => i => { const o = document.createElement("canvas"); o.width = w; o.height = Math.round(w * i.height / i.width); const x = o.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(i, 0, 0, o.width, o.height); if (cor) { x.globalCompositeOperation = "source-in"; x.fillStyle = cor; x.fillRect(0, 0, o.width, o.height) } return o };
+
+  /* ---------- cor e projeção ---------- */
+  const hx = {}, rgb = h => hx[h] || (hx[h] = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)));
+  const mix = (a, b, t) => { a = rgb(a); b = rgb(b); return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join("") };
+  const tom = (h, f) => f >= 0 ? mix(h, "#FFF0D2", Math.min(1, f)) : mix(h, "#34332E", Math.min(1, -f));
+  const LUZ = { o: () => -.15 + .3 * st.luz, l: () => .15 - .3 * st.luz, n: () => .04, s: () => -.1 };
+  const NOR = { o: [0, -1], l: [0, 1], s: [1, 0], n: [-1, 0] };
+  const vis = l => NOR[l][0] * s + NOR[l][1] * c < -1e-4;
+  const cam = (x, y, z) => { x += dx - 27; y += dy - 5; return [x * c - y * s, (z + dz) * cz + (x * s + y * c) * sz] };
+  const P = (x, y, z) => { const q = cam(x, y, z); return [OX + q[0] * k, OY - q[1] * k] };
+  function caminho(a) { g.beginPath(); for (let i = 0; i < a.length; i++) { const q = P(a[i][0], a[i][1], a[i][2]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]) } g.closePath() }
+  function pol(a, cor, traco, lw) { caminho(a); if (cor) { g.fillStyle = cor; g.fill() } g.strokeStyle = traco || cor; g.lineWidth = traco ? lw || 1 : .6; if (traco || cor.length < 8) g.stroke() }
+  // plano de cada fachada: u = ao longo dela, w = altura, d = para fora
+  const plano = (l, r) => l === "o" ? (u, w, d) => [u, r[2] - d, w] : l === "l" ? (u, w, d) => [u, r[3] + d, w] : l === "s" ? (u, w, d) => [r[1] + d, u, w] : (u, w, d) => [r[0] - d, u, w];
+  const face = (f, a, b, z0, z1, d, cor, tr, lw) => pol([f(a, z0, d), f(b, z0, d), f(b, z1, d), f(a, z1, d)], cor, tr, lw);
+  function linhas(L, cor, lw) { g.beginPath(); L.forEach(a => { const p = P(...a[0]), q = P(...a[1]); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]) }); g.strokeStyle = cor; g.lineWidth = lw; g.stroke() }
+  const passo = (a, b, p) => { const n = Math.max(1, Math.round((b - a) / p)), o = []; for (let i = 1; i < n; i++) o.push(a + (b - a) * i / n); return o };
+  function caixa(x0, x1, y0, y1, z0, z1, cor, topo) {
+    const r = [x0, x1, y0, y1];
+    ["o", "l", "s", "n"].forEach(l => { if (vis(l)) { const f = plano(l, r), e = l === "o" || l === "l"; face(f, e ? x0 : y0, e ? x1 : y1, z0, z1, 0, tom(cor, LUZ[l]())) } });
+    if (topo !== 0) pol([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], topo || tom(cor, .35));
+  }
+  // de trás para a frente: um bloco só espera por outro quando algum plano entre os dois deixa o outro mais longe
+  function ordena(L) {
+    const perto = (a, b) => { let r = 0; a = a.b; b = b.b; if (a[1] <= b[0] + .02) r |= s < 0 ? 2 : 1; else if (b[1] <= a[0] + .02) r |= s < 0 ? 1 : 2; if (a[3] <= b[2] + .02) r |= c < 0 ? 2 : 1; else if (b[3] <= a[2] + .02) r |= c < 0 ? 1 : 2; return r };
+    const resta = L.slice(), o = [];
+    while (resta.length) { let i = resta.findIndex(a => resta.every(b => a === b || perto(a, b) !== 1)); if (i < 0) i = 0; o.push(resta.splice(i, 1)[0]) }
+    return o;
+  }
+  // imagem deitada ou em pé sobre um plano: canto de origem, canto à direita e canto abaixo
+  function colaImg(i, a, b, d) { const p = P(...a), q = P(...b), r = P(...d); g.save(); g.transform((q[0] - p[0]) / i.width, (q[1] - p[1]) / i.width, (r[0] - p[0]) / i.height, (r[1] - p[1]) / i.height, p[0], p[1]); g.imageSmoothingQuality = "high"; g.drawImage(i, 0, 0); g.restore() }
+
+  /* ---------- cores da maquete ---------- */
+  const COR = { laje: "#615D55", lajeT: "#DCD5C9", mad: "#9B7759", madE: "#7C5B42", conc: "#C9C1B4", livre: "#83A262", vend: "#78756E", sel: "#C07F4E", deco: "#CDA765", caix: "#4A4842", vidroV: "#A3A7A3", noite: "#FFE0A0" };
+  const acesa = u => { if (u === DECO) return Math.max(0, Math.min(1, st.luzes)); const i = Object.keys(UN).filter(livre).indexOf(u); return Math.max(0, Math.min(1, st.luzes * 1.6 - i * .16)) };
+  const corDe = u => u === sel && aberta === u ? COR.sel : livre(u) ? COR.livre : u === DECO ? COR.deco : COR.vend;
+  const tomDe = (u, l) => { const f = LUZ[l](); return tom(corDe(u), abre(u) ? f : Math.min(.03, f * .6)) };
+  const vidro = (u, l) => abre(u) ? mix("#B9BDA8", COR.noite, acesa(u)) : tom(COR.vidroV, LUZ[l]() * .5);
+
+  function ripado(f, a, b, z0, z1, d, l, fino) { face(f, a, b, z0, z1, d, tom(COR.mad, LUZ[l]())); linhas(passo(a, b, k * D > 17 ? fino || .3 : .62).map(u => [f(u, z0, d), f(u, z1, d)]), tom(COR.madE, LUZ[l]() * .7), Math.max(.5, k * .055)) }
+  function grade(f, a, b, z0, z1, d, cor) { g.globalAlpha *= .22; face(f, a, b, z0, z1, d, cor); g.globalAlpha /= .22; linhas(passo(a, b, k * D > 17 ? .22 : .45).map(u => [f(u, z0, d), f(u, z1, d)]).concat([[f(a, z1, d), f(b, z1, d)]]), cor, Math.max(.5, k * .035)) }
+  function janela(f, u, l, a, b, z0, z1) {
+    face(f, a - .07, b + .07, z0 - .07, z1 + .07, .01, tom(COR.caix, abre(u) ? 0 : .12)); face(f, a, b, z0, z1, .02, vidro(u, l));
+    const m = (a + b) / 2, L = b - a > .9 ? [[f(m, z0, .03), f(m, z1, .03)]] : []; if (z1 - z0 > 1.3) L.push([f(a, z0 + .42, .03), f(b, z0 + .42, .03)]); if (L.length) linhas(L, COR.caix, Math.max(.6, k * .05));
+  }
+  function sacada(f, u, l, a, b, z, prof) {
+    const z0 = z + .1, z1 = z + 2.5; g.save(); caminho([f(a, z0, 0), f(b, z0, 0), f(b, z1, 0), f(a, z1, 0)]); g.clip();
+    face(f, a, b, z0, z1, 0, "#6E5644");
+    pol([f(a, z0, 0), f(b, z0, 0), f(b, z0, -prof), f(a, z0, -prof)], "#C9BBA6");
+    face(f, a, b, z0, z1, -prof, tom(COR.mad, -.12)); face(f, a + .3, b - .2, z0, z1 - .25, -prof + .01, vidro(u, l));
+    const m = (l === "o" ? s < 0 : s > 0) ? a : b; pol([f(m, z0, 0), f(m, z1, 0), f(m, z1, -prof), f(m, z0, -prof)], tom(COR.mad, -.3)); g.restore();
+    grade(f, a, b, z0, z + 1.15, .06, "#5B5850");
+  }
+  // um trecho de fachada de um apartamento, desenhado no lugar ou na gaveta aberta
+  function trecho(u, l, r, z) {
+    const n = fin(u), f = plano(l, r), e = l === "o" || l === "l", a = e ? r[0] : r[2], b = e ? r[1] : r[3], t = l === "o" ? FRENTE[n] : l === "l" ? FUNDOS[n] : LADO, base = tomDe(u, l);
+    face(f, a, b, z, z + 2.7, 0, base);
+    (t.r || []).forEach(q => ripado(f, q[0], q[1], z, z + 2.7, .04, l));
+    (t.p || []).forEach(q => face(f, q[0], q[1], z, z + 2.7, .05, tom(COR.conc, LUZ[l]())));
+    (t.s || []).forEach(q => sacada(f, u, l, q[0], q[1], z, 1.4));
+    (t.j || []).forEach(q => janela(f, u, l, q[0] - q[1] / 2, q[0] + q[1] / 2, z + (q[2] ? 1.25 : .75), z + 2.3));
+    (t.g || []).forEach(q => { janela(f, u, l, q[0], q[1], z + .12, z + 2.35); grade(f, q[0] - .1, q[1] + .1, z + .05, z + 1.1, .12, "#4F4D47") });
+    g.globalAlpha *= .15; face(f, a, b, z + 2.42, z + 2.7, .07, "#24231F"); g.globalAlpha /= .15;
+    if (l === "o" && (n === "05" || n === "03")) moita(r[1], r[2] - .3, z + .15, .55);
+    toque(u, [f(a, z, 0), f(b, z, 0), f(b, z + 2.7, 0), f(a, z + 2.7, 0)]);
+  }
+  const ladosDe = r => { const o = []; if (r[2] === 0 && vis("o")) o.push("o"); if (r[3] === 10 && vis("l")) o.push("l"); if (r[1] === 54 && vis("s")) o.push("s"); if (r[0] === 0 && vis("n")) o.push("n"); return o };
+  function vazio(r, z) {   // o lugar de onde o apartamento saiu
+    const L = ladosDe(r); if (!L.length) return; g.save(); g.beginPath();
+    L.forEach(l => { const f = plano(l, r), e = l === "o" || l === "l", a = e ? r[0] : r[2], b = e ? r[1] : r[3]; [f(a, z, 0), f(b, z, 0), f(b, z + 2.7, 0), f(a, z + 2.7, 0)].forEach((p, i) => { const q = P(...p); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]) }); g.closePath() }); g.clip("nonzero");
+    pol([[r[0], r[2], z], [r[1], r[2], z], [r[1], r[3], z], [r[0], r[3], z]], "#D9CFBE");
+    if (vis("o")) pol([[r[0], r[3], z], [r[1], r[3], z], [r[1], r[3], z + 2.7], [r[0], r[3], z + 2.7]], "#B7AC9A"); if (vis("l")) pol([[r[0], r[2], z], [r[1], r[2], z], [r[1], r[2], z + 2.7], [r[0], r[2], z + 2.7]], "#B7AC9A");
+    if (vis("s")) pol([[r[0], r[2], z], [r[0], r[3], z], [r[0], r[3], z + 2.7], [r[0], r[2], z + 2.7]], "#A39885"); if (vis("n")) pol([[r[1], r[2], z], [r[1], r[3], z], [r[1], r[3], z + 2.7], [r[1], r[2], z + 2.7]], "#A39885");
+    g.restore();
+  }
+  let tampas = [];
+  function planta(u, a, z) {
+    const p = PLANTA[u] || PLANTA[fin(u)]; a = p && p.a || a; const R = [a].concat(p && p.x || []).map(q => [[q[0], q[2], z], [q[1], q[2], z], [q[1], q[3], z], [q[0], q[3], z]]); R.forEach(q => { tampas.push(q.map(v => P(...v))); pol(q, "#FAF7F1", "#FFFFFF", Math.max(1, k * .12)) }); a = p && p.ia || a;
+    if (!p) return; const n = p.f, i = img[n]; if (!i || !i.ok) return;
+    const x0 = p.fx ? a[1] : a[0], x1 = p.fx ? a[0] : a[1], y0 = p.fy ? a[2] : a[3], y1 = p.fy ? a[3] : a[2]; g.save(); g.beginPath(); tampas.forEach(q => { q.forEach((v, j) => j ? g.lineTo(v[0], v[1]) : g.moveTo(v[0], v[1])); g.closePath() }); g.clip(); g.globalCompositeOperation = "multiply"; colaImg(i.i, [x0, y0, z], [x1, y0, z], [x0, y1, z]); g.restore();
+  }
+  const sai = u => { const n = fin(u), v = st.gav; return andar(u) === 6 ? [0, 0, 5.4 * v] : n === "01" ? [8.4 * v, 0, 0] : n === "06" ? [-9.6 * v, 0, 0] : +n >= 7 ? [0, 5.4 * v, 0] : [0, -5.6 * v, 0] };
+  function gaveta() {
+    if (!aberta || st.gav < .01) return; tampas = []; const u = aberta, m = sai(u), topo6 = andar(u) === 6, X = (PLANTA[u] || PLANTA[fin(u)] || {}).x || [];
+    [dx, dy, dz] = m;
+    if (topo6) { const r = PLANTA[u] && PLANTA[u].a || COB[u], z = 17.05; ordena([r].concat(X).map(q => ({ b: q, d: () => caixa(q[0], q[1], q[2], q[3], z, z + .35, COR.sel, "#EFE9DE") }))).forEach(q => q.d()); planta(u, r, z + .36) }
+    else { const r = TIPO[fin(u)], z = 7.7 + (andar(u) - 3) * 3.1, L = ladosDe(r), corpo = () => ["o", "l", "s", "n"].forEach(l => { if (!vis(l)) return; const f = plano(l, r), e = l === "o" || l === "l", a = e ? r[0] : r[2], b = e ? r[1] : r[3]; if (L.includes(l)) trecho(u, l, r, z); else { face(f, a, b, z, z + 2.7, 0, tom("#D8CDBB", LUZ[l]())); toque(u, [f(a, z, 0), f(b, z, 0), f(b, z + 2.7, 0), f(a, z + 2.7, 0)]) } }); ordena([{ b: r, d: corpo }].concat(X.map(q => ({ b: q, d: () => caixa(q[0], q[1], q[2], q[3], z, z + 2.7, "#D8CDBB", 0) })))).forEach(q => q.d()); planta(u, r, z + 2.71) }
+    tampas.forEach(q => alvosToque.push([u, q]));
+    dx = dy = dz = 0;
+  }
+
+  /* ---------- verde, carros, chão ---------- */
+  function bola(x, y, z, r, cor) { const p = P(x, y, z); g.beginPath(); g.arc(p[0], p[1], r * k, 0, 7); g.fillStyle = cor; g.fill() }
+  function moita(x, y, z, r) { bola(x - r * .5, y, z, r * .6, "#6E7B52"); bola(x + r * .5, y, z + r * .1, r * .6, "#75835A"); bola(x, y, z + r * .35, r * .65, "#8A9869") }
+  const FOLHA = [[0, 0, 0, 1.5], [-1.1, .3, .3, 1.1], [1.1, -.2, .2, 1.15], [-.5, -.7, .9, 1.05], [.6, .6, 1, 1.1], [0, 0, 1.6, .95]];
+  function arvore(x, y, h, e) { linhas([[[x, y, 0], [x, y, h * .62]], [[x, y, h * .4], [x + .5, y, h * .6]]], "#7B6A55", Math.max(1, k * .16)); FOLHA.forEach((f, i) => bola(x + f[0] * e, y + f[1] * e, h * .62 + f[2] * e, f[3] * e, ["#65724A", "#6E7B52", "#717F55", "#7D8B5F", "#86956A", "#95A378"][i])) }
+  const ARV = [[24.5, -4, 4.6, .85], [40.5, -2.6, 5, .95], [53.6, -3.1, 4.8, .95], [57, 4.6, 5, .95], [57, 8.6, 4.4, .85], [-1.6, -2.4, 4.2, .8]];
+  const naFrente = a => a[0] > 54 && vis("s") || a[0] < 0 && vis("n") || a[1] < 0 && vis("o") || a[1] > 12 && vis("l");
+  function carro(r, z, cor) { const h = r[1] - r[0] > r[3] - r[2], mx = (r[0] + r[1]) / 2, my = (r[2] + r[3]) / 2, a = h ? 2.1 : .87, b = h ? .87 : 2.1; caixa(mx - a, mx + a, my - b, my + b, z + .15, z + .78, cor, tom(cor, .22)); const a2 = h ? 1.15 : .74, b2 = h ? .74 : 1.15; caixa(mx - a2, mx + a2, my - b2, my + b2, z + .78, z + 1.28, "#5E615F", tom(cor, .3)) }
+  const CARRO = ["#8D8B85", "#A09D96", "#7F7E79", "#B3AFA6"];
+  function vagas(V, z, pref) { const ab = pref === "T" ? st.op0 : st.op1;
+    Object.keys(V).forEach(v => { const r = V[v], L = VAGAS_LIVRES.includes(v), on = fila === pref + v; pol([[r[0] + .06, r[2] + .06, z], [r[1] - .06, r[2] + .06, z], [r[1] - .06, r[3] - .06, z], [r[0] + .06, r[3] - .06, z]], on ? "#E3B78F" : L ? mix("#D5CEC1", "#C5D3AE", ab) : "#D5CEC1", on ? COR.sel : L ? mix("#F6F2EA", "#66853F", ab) : "#F6F2EA", Math.max(1, k * (L ? .13 : .1))); toque(pref + v, [[r[0], r[2], z], [r[1], r[2], z], [r[1], r[3], z], [r[0], r[3], z]]); if (L) etiq.push([pref + v, P((r[0] + r[1]) / 2, (r[2] + r[3]) / 2, z), v, on ? 2 : 1]) });
+  }
+  const carros = (V, z) => Object.keys(V).filter(v => !VAGAS_LIVRES.includes(v)).map((v, i) => ({ b: V[v], d: () => carro(V[v], z, CARRO[i % 4]) }));
+
+  function casco(p) { p.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const m = q => { const h = []; q.forEach(v => { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (v[1] - h[h.length - 2][1]) - (h[h.length - 1][1] - h[h.length - 2][1]) * (v[0] - h[h.length - 2][0]) <= 0) h.pop(); h.push(v) }); h.pop(); return h }; return m(p).concat(m(p.slice().reverse())) }
+  const BL = () => W < 560 ? [-7.6, 61.8, -8, 13.4] : [-9, 63.2, -9, 13.8];
+  function chao() {
+    const q = (x0, x1, y0, y1, cor) => pol([[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]], cor);
+    g.save(); g.shadowColor = "rgba(70,60,40,.22)"; g.shadowBlur = 26 * D; g.shadowOffsetY = 14 * D; const [X0, X1, Y0, Y1] = BL(); caixa(X0, X1, Y0, Y1, -1.1, 0, "#D3C8B6", "#E6DFD3"); g.restore();
+    q(X0, X1, Y0, -5.5, "#D5CDC0"); q(X0, -5.2, -5.5, Y1, "#D5CDC0"); q(59.4, X1, -5.5, Y1, "#D5CDC0");
+    linhas([[[-4.4, -4.9, 0], [58.6, -4.9, 0]], [[-4.4, -4.9, 0], [-4.4, 12, 0]], [[58.6, -4.9, 0], [58.6, 12, 0]]], "#C08A72", Math.max(1, k * .16));
+    q(-5.2, 59.4, 12, 12.7, "#A9B48C"); q(-3.2, 2.3, -3.2, -.2, "#B5BF9A"); q(41, 44.4, -3, 1.8, "#B5BF9A"); q(31.8, 32.9, -3, 1.8, "#B5BF9A"); q(49.5, 57.3, -3.1, -.2, "#B5BF9A"); q(54.2, 57.1, 1.5, 9.2, "#B5BF9A"); q(19.2, 31.7, -3.1, 1.85, "#CBCFB4");
+    // sombra do prédio, que muda de lado com o sol
+    const alt = 17 * (1 - Math.max(st.op1 * .75, st.op0)), sy = (st.luz * 2 - 1) * .62 * alt, sx = .3 * alt; if (alt > .5) { const b = [[0, 0], [54, 0], [54, 12], [0, 12]], h = casco(b.concat(b.map(p => [p[0] + sx, p[1] + sy]))); g.save(); caminho([[X0, Y0, 0], [X1, Y0, 0], [X1, Y1, 0], [X0, Y1, 0]]); g.clip(); g.globalAlpha = .17; caminho(h.map(p => [p[0], p[1], 0])); g.fillStyle = "#3A372E"; g.fill(); g.restore() }
+    g.globalAlpha = .1; q(-.6, 54.6, -.9, 12, "#3A372E"); g.globalAlpha = 1;
+  }
+
+  /* ---------- andares ---------- */
+  const ESC = T("Escada e elevador", "Escalera y ascensor", "Stairs and lift"), nSala = n => LI === 1 ? n.replace("Sala", "Local") : LI === 2 ? n.replace("Sala", "Unit") : n;
+  function terreo() {
+    const o = st.op0, h = 4 - 2.9 * o, L = [], piso = (r, cor) => pol([[r[0], r[2], .02], [r[1], r[2], .02], [r[1], r[3], .02], [r[0], r[3], .02]], cor);
+    piso([-3.3, 31.8, -3.05, 11.9], "#E2DACD"); piso([31.8, 52.1, -3.05, 2.9], "#DAD2C5"); vagas(VAGAS_T, .04, "T");
+    [[34.4, 36.9], [36.9, 39.4], [45.6, 48.1]].forEach(x => pol([[x[0], -3, .04], [x[1], -3, .04], [x[1], 1.9, .04], [x[0], 1.9, .04]], "#DAD2C5", "#F6F2EA", Math.max(1, k * .09)));
+    const sala = (r, cor) => { caixa(r[0], r[1], r[2], r[3], 0, h, "#CFC7BA", "#B7AD9E"); if (o < .02) return; const e = .17, a = [r[0] + e, r[1] - e, r[2] + e, r[3] - e], z = h - 1; g.save(); caminho([[a[0], a[2], h], [a[1], a[2], h], [a[1], a[3], h], [a[0], a[3], h]]); g.clip(); pol([[a[0], a[2], z], [a[1], a[2], z], [a[1], a[3], z], [a[0], a[3], z]], cor); const y = vis("o") ? a[3] : a[2], x = s < 0 ? a[0] : a[1]; pol([[a[0], y, z], [a[1], y, z], [a[1], y, h], [a[0], y, h]], "#D9D0C2"); pol([[x, a[2], z], [x, a[3], z], [x, a[3], h], [x, a[2], h]], "#CBC1B2"); g.restore() };
+    [[5.7, 9.5], [9.5, 11.9]].forEach(y => L.push({ b: [8.4, 17.3, ...y], d: () => sala([8.4, 17.3, ...y], "#EDE7DC") })); L.push( { b: [8.8, 12.1, 3.3, 5.6], d: () => sala([8.8, 12.1, 3.3, 5.6], "#F0DDBB") });
+    Object.keys(SALAS).forEach(n => { const r = SALAS[n]; L.push({ b: r, d: () => { sala(r, fila === n ? "#E3B78F" : "#F1ECE3"); if (vis("o")) { const f = plano("o", r); face(f, r[0] + .12, r[1] - .12, .1, h - .1, .02, "#EFD9AE"); linhas(passo(r[0], r[1], 1.7).map(u => [f(u, .1, .03), f(u, h - .1, .03)]).concat([[f(r[0], h * .72, .03), f(r[1], h * .72, .03)]]), "#6A655B", Math.max(.6, k * .05)) } if (n === "Sala 01" && vis("s")) { const f = plano("s", r); face(f, 3, 9.5, .1, h - .1, .02, "#E6CFA2"); linhas(passo(3, 9.5, 1.6).map(u => [f(u, .1, .03), f(u, h - .1, .03)]), "#6A655B", Math.max(.6, k * .05)) } toque(n, [[r[0], r[2], h], [r[1], r[2], h], [r[1], r[3], h], [r[0], r[3], h]]) } }) });
+    if (o < .6) [.6, 7.9, 18.6, 25.4, 32, 38.4, 44.6, 50.4, 53.5].forEach(x => L.push({ b: [x - .22, x + .22, .3, .75], d: () => caixa(x - .22, x + .22, .3, .75, 0, 4 * (1 - o), "#B9B1A4") }));
+    carros(VAGAS_T, .04).forEach(x => L.push(x)); ordena(L).forEach(x => x.d());
+    if (o > .5) { const e = (t, x, y, z) => rotulos.push([t, P(x, y, z), (o - .5) * 2]); Object.keys(SALAS).forEach(n => { const r = SALAS[n]; e(nSala(n), (r[0] + r[1]) / 2, 7.4, h - 1) }); e(T("Minimercado 24h", "Minimercado 24 h", "24-hour mini market"), 10.4, 4.4, h); e(T("Recepção", "Recepción", "Reception"), 15.6, 4, .1); e(ESC, 12.8, 7.7, h) }
+  }
+  function garagem() {
+    const o = st.op1, zt = 7.3 - 2.2 * o, R = [-.3, 54.3, -.3, 11.95]; caixa(R[0], R[1], R[2], R[3], 4, 4.38, COR.laje, "#E2DACD");
+    const par = l => { const f = plano(l, R), e = l === "o" || l === "l", a = e ? R[0] : R[2], b = e ? R[1] : R[3]; if (l === "l") face(f, a, b, 4.38, zt, 0, tom("#BDB4A6", LUZ[l]())); else if (l === "s") { ripado(f, a, 8.6, 4.38, zt, 0, l); face(f, 8.6, b, 4.38, zt, 0, "#C4CBC7"); linhas(passo(8.6, b, 1.1).map(u => [f(u, 4.38, .02), f(u, zt, .02)]), "#6A655B", Math.max(.6, k * .05)) } else ripado(f, a, b, 4.38, zt, 0, l); if (l === "o" && img.logo && img.logo.ok && o < .5) { const i = img.logo.i, w = 4.1, hh = w * i.height / i.width; g.save(); g.globalAlpha *= 1 - o * 2; colaImg(i, f(41.2, 5.86 + hh / 2, .06), f(41.2 + w, 5.86 + hh / 2, .06), f(41.2, 5.86 - hh / 2, .06)); g.restore() } };
+    if (o > .01) {
+      const z = 4.4; vagas(VAGAS_G1, z, "G"); const dentro = (l, a) => { if (!vis(l)) pol(a, "#D3C9B9") };
+      dentro("l", [[0, 11.95, z], [54, 11.95, z], [54, 11.95, zt], [0, 11.95, zt]]); dentro("o", [[0, 0, z], [54, 0, z], [54, 0, zt], [0, 0, zt]]); dentro("n", [[0, 0, z], [0, 11.95, z], [0, 11.95, zt], [0, 0, zt]]); dentro("s", [[54, 0, z], [54, 11.95, z], [54, 11.95, zt], [54, 0, zt]]);
+      pol([[8.35, 8.5, z + .01], [17.3, 8.5, z + .01], [18.7, 11.7, z + .01], [8.35, 11.7, z + .01]], "#B8AFA1"); linhas(passo(8.35, 17.6, .5).map(x => [[x, 8.5, z + .02], [x, 11.7, z + .02]]), "#A69C8C", 1);
+      const L = carros(VAGAS_G1, z); L.push({ b: [8.25, 17.25, 5.7, 8.43], d: () => caixa(8.25, 17.25, 5.7, 8.43, z, z + 1.3, "#CFC7BA", "#F1ECE3") }); ordena(L).forEach(x => x.d());
+      if (o > .5) { rotulos.push([T("Rampa", "Rampa", "Ramp"), P(15.2, 10.4, z), (o - .5) * 2]); rotulos.push([ESC, P(12, 6.3, z + 1.3), (o - .5) * 2]) }
+    }
+    ["o", "l", "s", "n"].forEach(l => { if (vis(l)) par(l) });
+  }
+  function apartamentos() {
+    caixa(-.35, 54.35, -.35, 12, 7.3, 7.7, COR.laje, COR.lajeT);
+    for (let a = 3; a <= 5; a++) {
+      const z = 7.7 + (a - 3) * 3.1;
+      if (vis("l")) { const f = plano("l", [0, 54, 0, 10]); g.save(); caminho([f(10.2, z, 0), f(18.17, z, 0), f(18.17, z + 2.7, 0), f(10.2, z + 2.7, 0)]); g.clip(); pol([f(10.2, z, 0), f(18.17, z, 0), f(18.17, z, -1.5), f(10.2, z, -1.5)], "#C9C1B4"); face(f, 10.2, 18.17, z, z + 2.7, -1.5, tom(COR.conc, LUZ.l() - .1)); const m = s > 0 ? 10.2 : 18.17; pol([f(m, z, 0), f(m, z + 2.7, 0), f(m, z + 2.7, -1.5), f(m, z, -1.5)], tom(COR.conc, -.2)); g.restore(); face(f, 8.3, 10.2, z, z + 2.7, 0, aberta === a + "06" ? tom(COR.conc, LUZ.l()) : tomDe(a + "06", "l")) }
+      Object.keys(TIPO).forEach(n => { const u = a + n, r = TIPO[n], L = ladosDe(r); if (!L.length) return; if (u === aberta && st.gav > .01) vazio(r, z); else L.forEach(l => trecho(u, l, r, z)); const e = L.includes("o") && !(n === "01" && s < -.8) && !(n === "06" && s > .8) ? P((r[0] + r[1]) / 2, 0, z + 1.35) : L.includes("l") && Math.abs(s) < .85 ? P((r[0] + r[1]) / 2, 10, z + 1.35) : L.includes("s") ? P(54, 5, z + 1.35) : L.includes("n") ? P(0, 5, z + 1.35) : null; if (e && !(u === aberta && st.gav > .01)) etiq.push([u, e, u, livre(u) ? 1 : u === DECO ? 3 : 0, L.includes("o") || L.includes("l") ? Math.abs(P(r[0], 0, 0)[0] - P(r[1], 0, 0)[0]) : 99]) });
+      caixa(-.35, 54.35, -.35, 10.35, z + 2.7, z + 3.1, COR.laje, COR.lajeT);
+    }
+  }
+  function rooftop() {
+    const z = 17, L = [], add = (b, d) => L.push({ b, d });
+    add([0, 7.45, 0, 10], () => {
+      const zt = z + 1.35, v = (l) => { const f = plano(l, [0, 7.45, 0, 10]), e = l === "o" || l === "l"; g.globalAlpha *= .3; face(f, 0, e ? 7.45 : 10, zt, zt + 1.05, 0, "#DCEBEA"); g.globalAlpha /= .3; linhas([[f(0, zt + 1.05, 0), f(e ? 7.45 : 10, zt + 1.05, 0)]], "rgba(255,255,255,.9)", Math.max(.8, k * .06)) };
+      caixa(0, 7.45, 0, 10, z, zt, COR.conc, "#D9C8AC"); ["o", "l", "n"].forEach(l => vis(l) || v(l));
+      const a = (x0, x1, y0, y1, cor, t) => pol([[x0, y0, zt + .01], [x1, y0, zt + .01], [x1, y1, zt + .01], [x0, y1, zt + .01]], cor, t, Math.max(1, k * .12)); a(.35, 4.35, .5, 9.6, "#7FB3B8", "#F3EFE6"); a(.35, 4.35, 7.1, 9.6, "#A5CDCC"); linhas([[[.5, 2.6, zt + .02], [2.6, 3.3, zt + .02]], [[1.6, 5.2, zt + .02], [4, 5.9, zt + .02]]], "rgba(255,255,255,.55)", Math.max(.7, k * .07)); a(5, 7, .6, 2.6, "#7FB3B8", "#F3EFE6");
+      [4.6, 5.9, 7.2, 8.5].forEach(y => { caixa(5.2, 7, y, y + .7, zt, zt + .22, "#EFEAE0", "#FBF9F5") }); ["o", "l", "n"].forEach(l => vis(l) && v(l));
+    });
+    add([8.35, 17.3, 5.6, 8.5], () => { caixa(8.35, 17.3, 5.6, 8.5, z, z + 6.4, "#D9D2C6"); if (vis("o") && img.rm && img.rm.ok) { const i = img.rm.i, w = 2.7; colaImg(i, [11.4, 5.58, z + 5.4], [11.4 + w, 5.58, z + 5.4], [11.4, 5.58, z + 5.4 - w]) } });
+    add([9.4, 43.34, 8.66, 9.95], () => caixa(9.4, 43.34, 8.66, 9.95, z, z + 2.9, COR.conc));
+    add([19.3, 27.7, 2.05, 8.65], () => { const r = [19.3, 27.7, 2.05, 8.65]; caixa(...r, z, z + 2.9, COR.conc); ["o", "n"].forEach(l => { if (!vis(l)) return; const f = plano(l, r), a = l === "o" ? 19.6 : 2.4, b = l === "o" ? 27.4 : 8.3; face(f, a, b, z + .1, z + 2.55, .02, tom("#EFD9AE", LUZ[l]() * .5)); linhas(passo(a, b, 1.55).map(u => [f(u, z + .1, .03), f(u, z + 2.55, .03)]), COR.caix, Math.max(.6, k * .06)) }); caixa(19.1, 27.7, 1.2, 8.65, z + 2.9, z + 3.2, COR.laje, "#DED7CB") });
+    Object.keys(COB).forEach(u => add([COB[u][0], COB[u][1], COB[u][2], COB[u][3]], () => {
+      const r = COB[u]; if (u === aberta && st.gav > .01) { const a = PLANTA[u] && PLANTA[u].a || r; pol([[a[0], a[2], z + .06], [a[1], a[2], z + .06], [a[1], a[3], z + .06], [a[0], a[3], z + .06]], "#C9BDA9"); return }
+      ["o", "l", "s", "n"].forEach(l => { if (!vis(l)) return; const f = plano(l, r), e = l === "o" || l === "l", a = e ? r[0] : r[2], b = e ? r[1] : r[3]; face(f, a, b, z, z + 2.9, 0, tomDe(u, l)); if (l === "o") VIDRO6[u].forEach(q => janela(f, u, l, q[0], q[1], z + .1, z + 2.4)); if (u === "601" && l === "s") { janela(f, u, l, 7.3, 9.1, z + .1, z + 2.35); janela(f, u, l, 5.6, 6.2, z + 1.3, z + 2.3) } if (u === "601" && l === "l") janela(f, u, l, 47.1, 47.7, z + 1.3, z + 2.3); toque(u, [f(a, z, 0), f(b, z, 0), f(b, z + 2.9, 0), f(a, z + 2.9, 0)]) });
+      caixa(r[0], r[1] + (u === "601" ? .5 : 0), 1.2, r[3], z + 2.9, z + 3.2, COR.laje, mix("#DED7CB", corDe(u), .42)); toque(u, [[r[0], 1.2, z + 3.2], [r[1], 1.2, z + 3.2], [r[1], r[3], z + 3.2], [r[0], r[3], z + 3.2]]);
+      etiq.push([u, vis("o") ? P((r[0] + r[1]) / 2, 2.05, z + 1.6) : P((r[0] + r[1]) / 2, (1.2 + r[3]) / 2, z + 3.2), u, livre(u) ? 1 : 0, 99]);
+    }));
+    const pilar = (x0, x1, y0, y1, h) => add([x0, x1, y0, y1], () => { caixa(x0, x1, y0, y1, z, z + h, COR.conc); [.3, .7].forEach(t => { const x = x0 + (x1 - x0) * t, y = (y0 + y1) / 2; linhas([[[x, y, z + h], [x, y, z + h + 1.3]]], "#57544C", Math.max(1.2, k * .24)); linhas([[[x, y, z + h + .95], [x, y, z + h + 1.35]]], "#4A4842", Math.max(1.6, k * .34)) }) });
+    pilar(7.5, 8.3, -.3, 0, 3.4); pilar(17.5, 18.95, -.3, .55, 3.4); pilar(36.55, 38.05, -.3, .55, 3.4); pilar(46.9, 47.6, -.3, .55, 3.4); pilar(18.2, 19.1, 9.97, 10.3, 3.4); pilar(36.5, 38.1, 9.97, 10.3, 3.4);
+    [27.72, 37.29, 43.34].forEach(x => add([x - .07, x + .07, .56, 2.04], () => caixa(x - .07, x + .07, .56, 2.04, z, z + 2.3, COR.conc)));
+    const muro = (x0, x1, y0, y1, l) => add([x0, x1, y0, y1], () => { caixa(x0, x1, y0, y1, z, z + .5, COR.conc); const r = [x0, x1, y0, y1], e = l === "o" || l === "l"; grade(plano(l, r), e ? x0 : y0, e ? x1 : y1, z + .5, z + 1.15, 0, "#6A665D") });
+    [[8.35, 17.45], [19, 36.5], [38.1, 46.85], [47.65, 54]].forEach(q => muro(q[0], q[1], -.2, 0, "o")); muro(54, 54.2, 0, 10, "s"); muro(43.4, 54, 10, 10.2, "l");
+    [[10.2, 2.6, .8], [16.6, 1.5, .65], [53.2, 9.2, .5], [53.3, .8, .45]].forEach(q => add([q[0] - .4, q[0] + .4, q[1] - .4, q[1] + .4], () => moita(q[0], q[1], z + .5, q[2])));
+    add([12.2, 14.6, 1.6, 3.4], () => { caixa(12.2, 14.6, 2.7, 3.4, z, z + .45, "#E9E3D7", "#F7F3EB"); caixa(12.9, 13.9, 1.6, 2.2, z, z + .3, "#B08D6C") });
+    ordena(L).forEach(x => x.d());
+    if (st.topo > .5) [[T("Piscina", "Piscina", "Pool"), 2.4, 4, 1.4], [T("Prainha", "Playita", "Kids' splash area"), 2.4, 8.4, 1.4], ["Spa", 6, 1.6, 1.4], [T("Terraço", "Terraza", "Terrace"), 13.4, .9, .1], [T("Salão gourmet", "Salón gourmet", "Gourmet lounge"), 23.5, 4.9, 3.2]].forEach(r => rotulos.push([r[0], P(r[1], r[2], z + r[3]), (st.topo - .5) * 2]));
+  }
+
+  /* ---------- etiquetas ---------- */
+  let etiq = [], rotulos = [], ocup = [];
+  const cabe = (x, y, w, h) => { if (ocup.some(o => Math.abs(o[0] - x) < (o[2] + w) / 2 + 2 && Math.abs(o[1] - y) < (o[3] + h) / 2 + 1)) return false; ocup.push([x, y, w, h]); return true };
+  function toque(id, a) { alvosToque.push([id, a.map(p => P(...p))]) }
+  function pilula(x, y, t, cor, txt, tam, borda) { g.font = "700 " + tam + "px Lato,system-ui,sans-serif"; const w = Math.max(tam * 2.1, g.measureText(t).width + tam * 1.05), h = tam * 1.62; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - h / 2, w, h, h / 2); else g.rect(x - w / 2, y - h / 2, w, h); g.fillStyle = cor; g.fill(); if (borda) { g.lineWidth = 1.5; g.strokeStyle = borda; g.stroke() } g.fillStyle = txt; g.fillText(t, x, y + tam * .04); return w }
+  function escreve() {
+    g.textAlign = "center"; g.textBaseline = "middle"; const pq = W < 560, tam = pq ? 10.5 : 14; ocup = etiq.filter(e => e[3]).map(e => [e[1][0], e[1][1], tam * 2.1, tam * 1.6]);
+    etiq.sort((a, b) => a[3] - b[3]).forEach(e => { if (e[3] === 0) { if (e[4] < 30) return; g.font = "700 " + (pq ? 10.5 : 12.5) + "px Lato,system-ui,sans-serif"; g.lineWidth = 2.4; g.strokeStyle = "rgba(70,68,63,.55)"; g.lineJoin = "round"; g.strokeText(e[2], e[1][0], e[1][1]); g.fillStyle = "#FFFFFF"; g.fillText(e[2], e[1][0], e[1][1]) } else if (pq && /^[GT]/.test(e[0]) && e[3] === 1) { g.font = "700 " + (st.q > .5 ? 13 : 10) + "px Lato,system-ui,sans-serif"; g.fillStyle = "#3B5623"; g.fillText(e[2], e[1][0], e[1][1]) } else pilula(e[1][0], e[1][1], e[2], e[3] === 2 ? "#9A5A30" : e[3] === 3 ? "#866019" : "#56743A", "#FFFFFF", modo === "apt" || modo === "roof" ? tam : pq ? 9.5 : 12.5, "#FFFFFF") });
+    if (aberta && st.gav > .3) { const m = sai(aberta), r = andar(aberta) === 6 ? (PLANTA[aberta] && PLANTA[aberta].a || COB[aberta]) : TIPO[fin(aberta)], z = andar(aberta) === 6 ? 17 : 7.7 + (andar(aberta) - 3) * 3.1 + 1.35, l = andar(aberta) === 6 ? (vis("o") ? "o" : "l") : ladosDe(r)[0] || "o", f = plano(l, r); [dx, dy, dz] = m; const p = P(...f(l === "o" || l === "l" ? (r[0] + r[1]) / 2 : 5, z, 0)); dx = dy = dz = 0; g.globalAlpha = Math.min(1, (st.gav - .3) * 3); pilula(p[0], p[1], aberta, "#9A5A30", "#FFFFFF", tam + 1.5, "#FFFFFF"); g.globalAlpha = 1 }
+    rotulos.forEach(r => { const t = pq ? 9.5 : 12.5; g.font = "700 " + t + "px Lato,system-ui,sans-serif"; if (!cabe(r[1][0], r[1][1], g.measureText(r[0]).width + t, t * 1.62)) return; g.globalAlpha = Math.max(0, Math.min(1, r[2])); pilula(r[1][0], r[1][1], r[0], "rgba(251,249,246,.94)", "#4F5243", pq ? 9.5 : 12.5); g.globalAlpha = 1 });
+    // nomes das avenidas acompanham a direção da rua
+    const rua = (t, a, b, l) => { if (!vis(l)) return; const p = P(...a), q = P(...b); let an = Math.atan2(q[1] - p[1], q[0] - p[0]); if (an > Math.PI / 2) an -= Math.PI; if (an < -Math.PI / 2) an += Math.PI; const comp = Math.hypot(q[0] - p[0], q[1] - p[1]); g.font = "400 " + (pq ? 10.5 : 13.5) + "px Lato,system-ui,sans-serif"; if (g.measureText(t).width > comp) return; g.save(); g.translate((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); g.rotate(an); g.fillStyle = "#57564A"; g.fillText(t, 0, 0); g.restore() };
+    rua("Avenida Araucária", [8, W < 560 ? -6.75 : -7.3, 0], [46, W < 560 ? -6.75 : -7.3, 0], "o"); rua("Avenida Inajá", [W < 560 ? 60.6 : 61.3, -8, 0], [W < 560 ? 60.6 : 61.3, 13.4, 0], "s"); rua("Avenida Amendoeira", [W < 560 ? -6.4 : -7.1, -8, 0], [W < 560 ? -6.4 : -7.1, 13.4, 0], "n");
+  }
+
+  /* ---------- quadro ---------- */
+  function limites(P8) { let a = 1e9, b = -1e9, e = 1e9, f = -1e9; P8.forEach(p => { const q = cam(...p); a = Math.min(a, q[0]); b = Math.max(b, q[0]); e = Math.min(e, q[1]); f = Math.max(f, q[1]) }); return [a, b, e, f] }
+  const cantos = b => { const o = []; for (let i = 0; i < 8; i++) o.push([b[i & 1], b[2 + (i >> 1 & 1)], b[4 + (i >> 2 & 1)]]); return o };
+  function camera() {
+    const t = st.yaw * Math.PI / 180, p = st.pit * Math.PI / 180; s = Math.sin(t); c = Math.cos(t); cz = Math.cos(p); sz = Math.sin(p);
+    const teto = 24.8 * (1 - Math.max(st.op1, st.op0)) + 5 * Math.max(st.op1, st.op0), pq = W < 560;
+    const t1 = limites(pq && !st.op0 && !st.op1 ? cantos([-2.5, 56.5, -5, 12, 0, 0]) : cantos([...BL(), -1, 0]).concat(cantos([0, 54, 0, 12, 0, 17]).slice(0, teto > 17 ? 8 : 4), teto > 17 ? cantos([8.3, 17.3, 5.6, 8.5, 0, teto]) : []));
+    const k1 = Math.min(W * .97 / (t1[1] - t1[0]), H * .95 / (t1[3] - t1[2]), W * .97 / 42), u1 = (t1[0] + t1[1]) / 2, v1 = (t1[2] + t1[3]) / 2;
+    let kk = k1, u = u1, v = v1;
+    if (fv && st.q > .001) { const t2 = limites(cantos(fv)), k2 = Math.max(k1, Math.min(W * (pq ? .88 : .6) / (t2[1] - t2[0]), H * (pq ? .72 : .6) / (t2[3] - t2[2]), k1 * (pq ? 3 : 2.1))); kk = Math.exp(Math.log(k1) + (Math.log(k2) - Math.log(k1)) * st.q); const w = k1 === k2 ? st.q : (1 / k1 - 1 / kk) / (1 / k1 - 1 / k2); u = u1 + ((t2[0] + t2[1]) / 2 - u1) * w; v = v1 + ((t2[2] + t2[3]) / 2 - v1) * w }
+    k = kk; OX = W / 2 - u * k; OY = H / 2 + v * k;
+  }
+  let solta = [];   // contorno do apartamento que está fora do prédio
+  function desenha() {
+    if (!W) return; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = "round"; dx = dy = dz = 0; alvosToque = []; etiq = []; rotulos = []; camera();
+    const some = e => Math.max(0, 1 - Math.max(0, e - .25) / .6), a0 = some(st.op0), a1 = some(st.op1) * a0, arv = .35 + .65 * (1 - Math.max(st.op0, st.op1 * .5));
+    chao(); g.globalAlpha = arv; ARV.filter(a => !naFrente(a)).forEach(a => arvore(...a)); g.globalAlpha = 1; terreo();
+    if (a0 > .01) { g.globalAlpha = a0; dz = 24 * st.op0; garagem(); g.globalAlpha = 1 }
+    if (a1 > .01) { const n = alvosToque.length; g.globalAlpha = a1; dz = 24 * Math.max(st.op0, st.op1); apartamentos(); rooftop(); g.globalAlpha = 1; if (a1 < .9) { alvosToque.length = n; etiq = etiq.filter(e => /^[GT]/.test(e[0])) } }
+    if (st.op0 < .5) etiq = etiq.filter(e => e[0][0] !== "T"), alvosToque = alvosToque.filter(e => e[0][0] !== "T" && e[0][0] !== "S"); if (st.op1 < .5) etiq = etiq.filter(e => e[0][0] !== "G"), alvosToque = alvosToque.filter(e => e[0][0] !== "G"); solta = [];
+    dz = 0; g.globalAlpha = arv; ARV.filter(naFrente).forEach(a => arvore(...a)); g.globalAlpha = 1; if (a1 > .9 && aberta && st.gav > .01) { const n = alvosToque.length; gaveta(); solta = alvosToque.slice(n).map(e => e[1]); etiq = etiq.filter(e => !solta.some(p => dentro(e[1], p))) } escreve();
+  }
+  function anda(t) {
+    raf = 0; const dt = Math.max(0, Math.min(.05, ult ? (t - ult) / 1000 : .016)); ult = t; let vivo = false;
+    const TAU = { yaw: .3, pit: .3, luz: .28, op1: .32, op0: .32, q: .34, gav: .3, topo: .3 };
+    Object.keys(TAU).forEach(n => { const d = al[n] - st[n], fim = n === "yaw" || n === "pit" ? .05 : .002; if (Math.abs(d) < fim || calmo()) st[n] = al[n]; else { st[n] += d * (1 - Math.exp(-dt / TAU[n])); vivo = true } });
+    if (foco) { if (!fv || st.q < .01 || calmo()) fv = foco.slice(); else { const f = 1 - Math.exp(-dt / .3); foco.forEach((v, i) => { if (Math.abs(v - fv[i]) < .01) fv[i] = v; else { fv[i] += (v - fv[i]) * f; vivo = true } }) } }
+    if (visto && st.luzes < 3) { st.luzes += dt; vivo = true } if (al.gav === 0 && st.gav < .01) aberta = sel && abre(sel) ? aberta : null;
+    if (!arrasta) faixa.value = Math.round(st.luz * 100); desenha(); if (vivo) pede(); else ult = 0;
+  }
+  function pede() { if (!raf) raf = requestAnimationFrame(anda) }
+  function mede() { const w = $(".mq-palco").clientWidth; if (!w) return; if (!W && w < 560) st.yaw = al.yaw = -42; W = w; H = Math.round(w < 560 ? w * 1.02 : Math.min(w * .62, 660)); D = Math.min(2.5, devicePixelRatio || 1); cv.style.height = H + "px"; cv.width = W * D; cv.height = H * D; pede() }
+
+  /* ---------- escolhas ---------- */
+  const giraAte = a => { al.yaw = st.yaw + (((a - st.yaw) % 360) + 540) % 360 - 180 };
+  const VEND = T("Vendido", "Vendido", "Sold"), DECOR = T("Decorado", "Decorado", "Show flat");
+  const LG = { apt: '<span><i style="background:#83A262"></i>' + T("Disponível, com a luz acesa", "Disponible, con la luz encendida", "Available, with the lights on") + '</span><span><i style="background:#78756E"></i>' + VEND + '</span><span><i style="background:#CDA765"></i>' + DECOR + "</span>", roof: "", g1: '<span><i style="background:#C5D3AE;box-shadow:inset 0 0 0 1.5px #66853F"></i>' + T("Vaga livre", "Cochera libre", "Available space") + '</span><span><i style="background:#8D8B85"></i>' + T("Vaga reservada", "Cochera reservada", "Reserved space") + "</span>" }; LG.ter = LG.g1; LG.roof = LG.apt;
+  const nLivres = Object.keys(UN).filter(livre);
+  const POS = '<p class="mq-onde">' + T("Posição das vagas em 08/12/2026.", "Posición de las cocheras al 08/12/2026.", "Parking status as of 8 December 2026.") + "</p>";   // atualizar junto com VAGAS_LIVRES
+  const ABRE = {
+    apt: "<p>" + T(nLivres.length + " apartamentos disponíveis. Toque em um deles e ele sai do prédio com a planta.", nLivres.length + " departamentos disponibles. Toca uno y sale del edificio con su plano.", nLivres.length + " apartments available. Tap one and it slides out of the building with its floor plan.") + "</p>",
+    roof: "<b>Rooftop</b><p>" + T("Piscina climatizada com prainha, spa e salão gourmet no 6º andar, o mesmo das coberturas.", "Piscina climatizada con playita, spa y salón gourmet en el 6.º piso, el mismo de los penthouses.", "Heated pool with a children's splash area, spa and gourmet lounge on the 6th floor, the same floor as the penthouses.") + "</p>",
+    g1: "<b>" + T("Garagem G1", "Cocheras G1", "Garage G1") + "</b><p>" + T("Fica no 2º pavimento, logo abaixo dos apartamentos. Toque em uma vaga livre.", "Está en el 2.º nivel, justo debajo de los departamentos. Toca una cochera libre.", "On the 2nd level, just below the apartments. Tap an available space.") + "</p>" + POS,
+    ter: "<b>" + T("Térreo", "Planta baja", "Ground floor") + "</b><p>" + T("Recepção, minimercado 24h só para moradores, três salas comerciais e vagas. No térreo, as vagas A e B ficam em fila, uma atrás da outra.", "Recepción, minimercado 24 h solo para residentes, tres locales comerciales y cocheras. En la planta baja, las cocheras A y B quedan en fila, una detrás de la otra.", "Reception, 24-hour residents-only mini market, three commercial units and parking. On the ground floor, spaces A and B are in line, one behind the other.") + "</p>" + POS
+  };
+  const botao = (id, t, x) => '<button type="button" data-u="' + id + (UN[id] ? '" data-un="' + id : "") + '" aria-pressed="' + (id === sel || id === fila) + '" aria-label="' + x + '">' + t + "</button>";
+  // página do apartamento, com fotos e informações
+  const PG = window.EMPREENDIMENTOS.araucaria.paginas || {}, pagina = id => livre(id) && PG[id] ? BASE + PG[id].replace(/\.html$/, ["", "-es", "-en"][LI] + ".html") : "";
+  const alvo = host.dataset.alvo ? ' target="' + host.dataset.alvo + '" rel="noopener"' : "", chama = id => T("Imagens e informações do ", "Imágenes e información del ", "Images and details of ") + id;
+  function poeLink() { const u = sel ? pagina(sel) : ""; ir.hidden = !u; if (u) { ir.href = u; ir.textContent = chama(sel); if (host.dataset.alvo) { ir.target = host.dataset.alvo; ir.rel = "noopener" } } else ir.removeAttribute("href") }
+  function lista() {
+    const L = modo === "g1" ? VAGAS_LIVRES.filter(v => VAGAS_G1[v]).map(v => botao("G" + v, v, T("Vaga " + v + ", livre", "Cochera " + v + ", libre", "Space " + v + ", available"))) : modo === "ter" ? VAGAS_LIVRES.filter(v => VAGAS_T[v]).map(v => botao("T" + v, v, T("Vaga " + v + ", livre", "Cochera " + v + ", libre", "Space " + v + ", available"))).concat(Object.keys(SALAS).map(n => botao(n, nSala(n), nSala(n) + ", " + SALAS[n][4]))) : modo === "roof" ? nLivres.filter(u => andar(u) === 6).map(u => botao(u, u, T("Cobertura " + u + ", disponível", "Penthouse " + u + ", disponible", "Penthouse " + u + ", available"))) : nLivres.map(u => botao(u, u, T("Apartamento " + u + ", disponível", "Departamento " + u + ", disponible", "Apartment " + u + ", available"))).concat(botao(DECO, DECO + " " + DECOR.toLowerCase(), T("Apartamento ", "Departamento ", "Apartment ") + DECO + ", " + DECOR.toLowerCase()));
+    ch.innerHTML = L.join(""); ch.setAttribute("aria-label", modo === "g1" ? T("Vagas livres da garagem G1", "Cocheras libres del nivel G1", "Available spaces on level G1") : modo === "ter" ? T("Vagas livres e salas do térreo", "Cocheras libres y locales de la planta baja", "Available spaces and ground floor units") : T("Apartamentos disponíveis e decorado", "Departamentos disponibles y decorado", "Available apartments and show flat")); $(".mq-lg").innerHTML = LG[modo];
+    volta.hidden = !(sel || fila); volta.textContent = modo === "g1" || modo === "ter" ? T("Ver o andar inteiro", "Ver el piso completo", "See the whole floor") : T("Ver o prédio inteiro", "Ver el edificio completo", "See the whole building"); poeLink(); host.querySelectorAll(".mq-abas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === modo));
+    cv.setAttribute("aria-label", T("Maquete do Reserva Araucária. Disponíveis ", "Maqueta del Reserva Araucária. Disponibles ", "Model of Reserva Araucária. Available ") + nLivres.join(", ") + T(". O " + DECO + " é o decorado.", ". El " + DECO + " es el decorado.", ". " + DECO + " is the show flat."));
+  }
+  function limpa() { sel = fila = null; al.q = 0; al.gav = 0 }
+  function muda(m) { if (m !== modo) host.classList.add("mexeu"); modo = m; limpa(); al.op1 = m === "g1" ? 1 : 0; al.op0 = m === "ter" ? 1 : 0; al.topo = m === "roof" ? 1 : 0; al.pit = m === "g1" || m === "ter" ? (W < 560 ? 58 : 50) : m === "roof" ? 40 : 23; giraAte(m === "roof" ? 26 : m === "apt" ? (W < 560 ? -42 : -34) : W < 560 ? -62 : -16); if (m === "roof") { foco = [0, 28, 0, 10, 17, 21]; al.q = 1 } pn.innerHTML = ABRE[m]; lista(); pede() }
+  function escolhe(id) {
+    if (/^[GT]\d/.test(id) || SALAS[id]) {
+      fila = id; sel = null; const S = SALAS[id], v = id.slice(1), G = id[0] === "G", r = S || (G ? VAGAS_G1 : VAGAS_T)[v], L = VAGAS_LIVRES.includes(v), z = G ? 4.4 : 0; foco = [r[0] - 7, r[1] + 7, r[2] - 4, r[3] + 4, z, z + 1]; al.q = 1;
+      pn.innerHTML = S ? "<b>" + nSala(id) + "</b><p>" + S[4] + T(". Fica no térreo, com vitrine para a Avenida Araucária", ". En la planta baja, con vitrina hacia la Avenida Araucária", ". On the ground floor, with a shop window facing Avenida Araucária") + (id === "Sala 01" ? T(" e para a Avenida Inajá", " y la Avenida Inajá", " and Avenida Inajá") : "") + ".</p>" : "<b>" + T("Vaga ", "Cochera ", "Space ") + v + "</b><p>" + (G ? T("Garagem G1, no 2º pavimento", "Cocheras G1, en el 2.º nivel", "Garage G1, on the 2nd level") : T("No térreo", "En la planta baja", "On the ground floor")) + ". " + (L ? T("Está livre. A escolha vale depois de confirmada por escrito.", "Está libre. La elección es válida una vez confirmada por escrito.", "Available. Your choice is valid once confirmed in writing.") : T("Já está reservada.", "Ya está reservada.", "Already reserved.")) + "</p>" + POS; lista(); pede(); return;
+    }
+    const d = UN[id]; if (!d) return; host.classList.add("mexeu"); const L = abre(id), n = fin(id), a6 = andar(id) === 6; if (modo !== "apt" && !(modo === "roof" && a6)) { modo = "apt"; al.op1 = al.op0 = 0; al.topo = 0 }
+    fila = null; if (sel !== id) { sel = id; if (L) { if (aberta !== id) st.gav = 0; aberta = id; al.gav = 1; const p = PLANTA[id] || PLANTA[n]; if (p) pega(p.f, "img/araucaria/" + p.f, reduz(p.r)) } else { al.gav = 0; } }
+    const r = a6 ? PLANTA[id] && PLANTA[id].a || COB[id] : TIPO[n], z = a6 ? 17 : 7.7 + (andar(id) - 3) * 3.1, b = !a6 && +n >= 7;
+    giraAte(a6 ? -30 : n === "01" ? -46 : n === "06" ? 46 : b ? (n === "07" ? 154 : 206) : n === "05" ? 24 : -26); al.pit = L ? 42 : 26; al.luz = b ? 0 : 1; al.topo = 0;
+    foco = L ? (a6 ? [r[0] - 1, r[1] + 1, r[2] - 1, r[3], z, z + 6] : n === "01" ? [r[0] - 3, r[1] + 8.6, 0, 10, z - 1, z + 3] : n === "06" ? [-9.8, 11, 0, 10, z - 1, z + 3] : b ? [r[0] - 1, r[1] + 1, 7, 15.6, z - 1, z + 3] : [r[0] - 1, r[1] + 1, -5.8, 3, z - 1, z + 3]) : [r[0] - 6, r[1] + 6, r[2] - 2, r[3] + 2, z - 5, z + 6]; al.q = 1;
+    const url = pagina(id), nome = "<b>" + T("Apto ", "Depto. ", "Apt. ") + id;
+    if (id === DECO) pn.innerHTML = nome + " <small>" + DECOR + "</small></b><p>" + T("Flat de 1 dormitório, com interiores da VOO Arquitetura. ", "Flat de 1 dormitorio, con interiores de VOO Arquitetura. ", "1-bedroom flat with interiors by VOO Arquitetura. ") + (d.status === "vendido" ? T("Esta unidade já foi vendida. ", "Esta unidad ya está vendida. ", "This unit has already been sold. ") : "") + (new Date() < DECO_ABRE ? T("Está pronto e abre para visitas em 28 de dezembro.", "Está listo y abre para visitas el 28 de diciembre.", "It is ready and opens for visits on 28 December.") : T("Está aberto para visitas.", "Está abierto para visitas.", "It is open for visits.")) + '</p><p class="mq-onde">' + onde(id) + "</p>"; else pn.innerHTML = nome + (L ? "" : " <small>" + (d.status === "reservado" ? T("Reservado", "Reservado", "Reserved") : VEND) + "</small>") + "</b><p>" + tipo(d) + " · " + nm(d.priv) + T(" m² privativos · ", " m² privados · ", " m² private area · ") + d.vagas + (d.vagas > 1 ? T(" vagas", " cocheras", " parking spaces") : T(" vaga", " cochera", " parking space")) + '</p><p class="mq-onde">' + onde(id) + "</p>" + (url ? '<p><a href="' + url + '"' + alvo + ">" + chama(id) + "</a></p>" : ""); lista(); pede();
+  }
+  host.querySelector(".mq-abas").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) muda(b.dataset.m) });
+  ch.addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (!b) return; const id = b.dataset.u; if (id === sel || id === fila) volta.click(); else escolhe(id); const n = ch.querySelector('[data-u="' + id + '"]'); if (n) n.focus({ preventScroll: true }) });
+  volta.addEventListener("click", () => { const era = sel || fila, tinha = document.activeElement === volta; muda(modo); if (tinha) (ch.querySelector('[data-u="' + era + '"]') || cv).focus({ preventScroll: true }) });
+  let arrasta = false; faixa.addEventListener("input", () => { arrasta = true; al.luz = st.luz = faixa.value / 100; pede() }); faixa.addEventListener("change", () => { arrasta = false });
+  $(".mq-e").addEventListener("click", () => { al.yaw = Math.round((al.yaw + 40) / 10) * 10; pede() }); $(".mq-d").addEventListener("click", () => { al.yaw = Math.round((al.yaw - 40) / 10) * 10; pede() });
+  cv.addEventListener("keydown", e => { const d = { ArrowLeft: 15, ArrowRight: -15 }[e.key]; if (d) { al.yaw += d; e.preventDefault(); pede() } else if (e.key === "Escape" && (sel || fila)) { e.preventDefault(); e.stopPropagation(); volta.click() } });
+
+  /* ---------- dedo e mouse ---------- */
+  function dentro(p, a) { return emPol(p, a) }
+  const emPol = (p, a) => { let r = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if (a[i][1] > p[1] !== a[j][1] > p[1] && p[0] < (a[j][0] - a[i][0]) * (p[1] - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) r = !r; return r };
+  function acha(x, y, dedo) { if (aberta && st.gav > .5 && solta.some(p => dentro([x, y], p))) return aberta; const e = etiq.filter(e => e[3]).map(e => [e[0], Math.hypot(e[1][0] - x, (e[1][1] - y) * 1.4)]).sort((a, b) => a[1] - b[1])[0]; if (e && e[1] < (dedo ? 20 : 13)) return e[0]; for (let i = alvosToque.length - 1; i >= 0; i--) if (dentro([x, y], alvosToque[i][1])) return alvosToque[i][0]; return null }
+  let ini = null, mov = 0, giro = false, rato = true; const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] };
+  cv.addEventListener("pointerdown", e => { if (e.isPrimary) rato = e.pointerType === "mouse"; if (!e.isPrimary || e.button) { ini = null; return } ini = [e.clientX, st.yaw, e.clientY]; mov = 0; giro = false });
+  cv.addEventListener("pointermove", e => { if (!ini) { if (e.pointerType === "mouse") cv.style.cursor = acha(...pos(e)) ? "pointer" : "grab"; return } if (e.pointerType === "mouse" && !e.buttons) { ini = null; return } const d = e.clientX - ini[0]; mov = Math.max(mov, Math.hypot(d, e.clientY - ini[2])); if (Math.abs(d) > (e.pointerType === "mouse" ? 4 : 9)) giro = true; if (giro) { if (!host.classList.contains("mexeu")) host.classList.add("mexeu"); try { cv.setPointerCapture(e.pointerId) } catch (x) { } al.yaw = st.yaw = ini[1] + d * (W < 560 ? .5 : .32); pede() } });
+  cv.addEventListener("pointerup", () => { ini = null });
+  // escolhe no clique, e não ao soltar o dedo: o botão que nasce embaixo do dedo não recebe o mesmo toque
+  cv.addEventListener("click", e => { if (mov > (rato ? 4 : 9)) return; const id = acha(...pos(e), !rato); if (!id) return; if (id === sel && id === aberta && st.gav > .9 && !ir.hidden) ir.click(); else if (id !== sel && id !== fila) { escolhe(id); if (UN[id] && window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" }) } });
+  cv.addEventListener("pointercancel", () => { ini = null });
+
+  pega("logo", "img/logos/araucaria-logo-cobre.png", tinge("#FFE3AE", 420)); pega("rm", "img/logo-rm-simbolo.png", tinge("", 260));
+  pn.innerHTML = ABRE.apt; lista(); if (window.ResizeObserver) new ResizeObserver(mede).observe($(".mq-palco")); else addEventListener("resize", mede); mede(); if (document.fonts && document.fonts.load) document.fonts.load("700 14px Lato").then(pede, () => { });
+  if ("IntersectionObserver" in window && !visto) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { visto = true; io.disconnect(); pede() } }, { threshold: .35 }); io.observe(cv) } else visto = true;
+})();
