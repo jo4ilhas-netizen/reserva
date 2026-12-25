@@ -22,6 +22,10 @@
 .mq-lg{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;font-size:.88rem;color:#5F6054}
 .mq-lg i{display:inline-block;width:.9rem;height:.9rem;border-radius:3px;vertical-align:-2px;margin-right:.45rem}
 .mq-sol{display:flex;align-items:center;gap:.7rem;font-size:.88rem;color:#5F6054;min-height:44px}
+.mq-est{display:inline-flex;border:1px solid #CFC7BA;border-radius:999px;overflow:hidden}
+.mq-est button{border:0;background:none;min-height:44px;padding:0 .85rem;font-size:.86rem;color:#5F6054}
+.mq-est button[aria-pressed=true]{background:#4F5243;color:#fff}
+.mq-hora{min-width:2.9rem;font-weight:700;color:#4F5243;font-variant-numeric:tabular-nums}
 .mq-sol input{-webkit-appearance:none;appearance:none;width:150px;height:30px;background:none;margin:0;cursor:pointer}
 .mq-sol input::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#D9B98F,#A5653A)}
 .mq-sol input::-moz-range-track{height:2px;background:linear-gradient(90deg,#D9B98F,#A5653A)}
@@ -36,6 +40,11 @@
 .mq-pn b{display:block;font-size:1.2rem;color:#4F5243;margin-bottom:.15rem}.mq-pn small{font-weight:400;font-size:.9rem;color:#5F6054;margin-left:.4rem}
 .mq-pn p{margin:0}.mq-pn .mq-onde{margin-top:.35rem;color:#55564A}
 .mq-pn a{display:inline-flex;align-items:center;min-height:44px;color:#86512D;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.mq-ac{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem;margin-top:.7rem}
+.mq-env{min-height:44px;padding:0 1.2rem;border-radius:999px;border:1px solid #A5653A;background:#FBF9F6;color:#86512D;font-weight:700;font-size:.92rem}
+.mq-cor{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:.6rem}.mq-cor p{flex:1 1 100%}
+.mq-cor input{flex:1 1 150px;min-width:0;min-height:46px;padding:0 .9rem;border:1px solid #BDB4A6;border-radius:6px;background:#FBF9F6;color:#34362C;font:inherit;font-size:1rem}
+.mq-pn .mq-av{color:#8A3B1E;font-size:.9rem}.mq-av:empty{display:none}
 .mq-ob{font-size:.82rem;color:#5F6054;margin:.8rem 0 0}
 @media (max-width:640px){
 .mq-ir{padding:0 .95rem;font-size:.88rem}

@@ -109,11 +109,18 @@ let maqPedida=false;
 function carregaMaquete(){
   if(maqPedida) return; maqPedida=true;
   const falha=()=>{ maqPedida=false; const b=document.querySelector('.view-toggle [data-v="mapa"]'); if(!$("#viewMaquete").hidden&&b) b.click(); };
-  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=1"; css.onerror=falha;
-  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=1"; s.onerror=falha; document.body.appendChild(s); };
+  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=2"; css.onerror=falha;
+  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=2"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
   document.head.appendChild(css);
 }
 if($("#viewMaquete")){
+  /* link de um apartamento (?apto=308): leva direto à maquete, que abre com ele fora do prédio */
+  const apto=new URLSearchParams(location.search).get("apto");
+  if(apto&&U.some(u=>u.un===apto)){
+    let mexeu=false; ["wheel","touchstart","keydown","pointerdown"].forEach(t=>addEventListener(t,()=>{ mexeu=true; },{once:true,passive:true}));
+    const vai=()=>{ if(!mexeu) $("#viewMaquete").scrollIntoView({behavior:"instant",block:"start"}); };
+    vai(); addEventListener("load",()=>{ vai(); setTimeout(vai,350); });
+  }
   if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); if(!$("#viewMaquete").hidden) carregaMaquete(); } },{rootMargin:"900px 0px"}); io.observe($("#espelho")); } else carregaMaquete();
 }
 

@@ -71,14 +71,14 @@
     '<div class="mq-palco"><canvas class="mq-cv" tabindex="0" role="img"></canvas><p class="mq-dica">' + T("Arraste para girar", "Arrastra para girar", "Drag to rotate") + '</p>' +
     '<button type="button" class="mq-giro mq-e" aria-label="' + T("Girar para a esquerda", "Girar a la izquierda", "Rotate left") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="mq-giro mq-d" aria-label="' + T("Girar para a direita", "Girar a la derecha", "Rotate right") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
     '<button type="button" class="mq-volta" hidden></button><a class="mq-ir" hidden></a></div>' +
-    '<div class="mq-linha"><div class="mq-lg"></div><label class="mq-sol"><span>' + T("Manhã", "Mañana", "Morning") + '</span><input type="range" min="0" max="100" value="100" aria-label="' + T("Luz do sol, da manhã à tarde", "Luz del sol, de la mañana a la tarde", "Sunlight, from morning to afternoon") + '"><span>' + T("Tarde", "Tarde", "Afternoon") + '</span></label></div>' +
-    '<div class="mq-ch" role="group"></div><div class="mq-pn" aria-live="polite"></div><p class="mq-ob">' + T("Maquete e plantas ilustrativas. Disponibilidade sujeita a alteração sem aviso.", "Maqueta y planos ilustrativos. Disponibilidad sujeta a cambios sin aviso.", "Illustrative model and floor plans. Availability subject to change without notice.") + "</p>";
-  const $ = q => host.querySelector(q), cv = $(".mq-cv"), g = cv.getContext("2d"), pn = $(".mq-pn"), ch = $(".mq-ch"), faixa = $(".mq-sol input"), volta = $(".mq-volta"), ir = $(".mq-ir");
+    '<div class="mq-linha"><div class="mq-lg"></div><div class="mq-sol"><span class="mq-est" role="group" aria-label="' + T("Estação do ano", "Estación del año", "Season") + '"><button type="button" data-e="v">' + T("Verão", "Verano", "Summer") + '</button><button type="button" data-e="i">' + T("Inverno", "Invierno", "Winter") + '</button></span><input type="range" min="0" max="100" value="76" aria-label="' + T("Hora do dia", "Hora del día", "Time of day") + '"><output class="mq-hora"></output></div></div>' +
+    '<div class="mq-ch" role="group"></div><div class="mq-pn" aria-live="polite"></div><p class="mq-ob">' + T("Maquete e plantas ilustrativas. Disponibilidade sujeita a alteração sem aviso.", "Maqueta y planos ilustrativos. Disponibilidad sujeta a cambios sin aviso.", "Illustrative model and floor plans. Availability subject to change without notice.") + " " + T("Horários de sol calculados para 21 de dezembro e 21 de junho, sem contar a sombra dos prédios vizinhos.", "Horarios de sol calculados para el 21 de diciembre y el 21 de junio, sin contar la sombra de los edificios vecinos.", "Sun times calculated for 21 December and 21 June, not counting shade from neighbouring buildings.") + "</p>";
+  const $ = q => host.querySelector(q), cv = $(".mq-cv"), g = cv.getContext("2d"), pn = $(".mq-pn"), ch = $(".mq-ch"), faixa = $(".mq-sol input"), hora = $(".mq-hora"), volta = $(".mq-volta"), ir = $(".mq-ir");
   const parado = matchMedia("(prefers-reduced-motion:reduce)"), calmo = () => parado.matches || html.classList.contains("a11y-calmo");
 
   /* ---------- estado ---------- */
-  const st = { yaw: -34, pit: 23, luz: 1, op1: 0, op0: 0, q: 0, gav: 0, luzes: calmo() ? 9 : 0, topo: 0 };
-  const al = { yaw: -34, pit: 23, luz: 1, op1: 0, op0: 0, q: 0, gav: 0, topo: 0 };
+  const st = { yaw: -34, pit: 23, luz: .76, op1: 0, op0: 0, q: 0, gav: 0, luzes: calmo() ? 9 : 0, topo: 0 };
+  const al = { yaw: -34, pit: 23, luz: .76, op1: 0, op0: 0, q: 0, gav: 0, topo: 0 };
   let modo = "apt", sel = null, aberta = null, fila = null, foco = null, fv = null, W = 0, H = 0, D = 1, k = 8, OX = 0, OY = 0, raf = 0, ult = 0, visto = calmo();
   let s = 0, c = 1, cz = 1, sz = 0, dx = 0, dy = 0, dz = 0, alvosToque = [];
   const img = {};
@@ -90,8 +90,29 @@
   const hx = {}, rgb = h => hx[h] || (hx[h] = [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)));
   const mix = (a, b, t) => { a = rgb(a); b = rgb(b); return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join("") };
   const tom = (h, f) => f >= 0 ? mix(h, "#FFF0D2", Math.min(1, f)) : mix(h, "#34332E", Math.min(1, -f));
-  const LUZ = { o: () => -.15 + .3 * st.luz, l: () => .15 - .3 * st.luz, n: () => .04, s: () => -.1 };
+  /* ---------- sol ----------
+     Posição do sol em Canto Grande (27,2 S, 48,5 O) em 21/12 e em 21/06, na hora de Brasília.
+     A frente do prédio olha para o azimute 263 (quase oeste). Medido na foto de drone de 19/10/2026, 8h15, com o sol no azimute 83 e a sombra perpendicular ao prédio. */
   const NOR = { o: [0, -1], l: [0, 1], s: [1, 0], n: [-1, 0] };
+  const RAD = Math.PI / 180, mesHoje = new Date().getMonth(); let est = mesHoje >= 9 || mesHoje <= 2 ? "v" : "i";
+  function sol(e, h) {
+    const dec = (e === "v" ? -23.44 : 23.44) * RAD, lat = -27.2 * RAD, H = (h - 12 + (45 - 48.5) / 15 + (e === "v" ? 2 : -2) / 60) * 15 * RAD;
+    const sa = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(H), leste = -Math.cos(dec) * Math.sin(H), norte = Math.cos(lat) * Math.sin(dec) - Math.sin(lat) * Math.cos(dec) * Math.cos(H);
+    const eixo = a => leste * Math.sin(a * RAD) + norte * Math.cos(a * RAD); return { alt: Math.asin(sa) / RAD, x: eixo(173), y: eixo(83) };   // x e y nos eixos do prédio
+  }
+  const DIA = {}; ["v", "i"].forEach(e => { let a = 4, b = 20; while (sol(e, a).alt < -.8) a += 1 / 60; while (sol(e, b).alt < -.8) b -= 1 / 60; DIA[e] = [a, b] });
+  const horaDe = l => DIA[est][0] + l * (DIA[est][1] - DIA[est][0]), bate = (l, s) => NOR[l][0] * s.x + NOR[l][1] * s.y;
+  const hh = h => { const m = Math.round(h * 60), a = Math.floor(m / 60), b = m % 60; return LI ? a + ":" + String(b).padStart(2, "0") : a + "h" + (b ? String(b).padStart(2, "0") : "") };
+  let SOL = sol(est, horaDe(.76));
+  const luzDe = l => { const f = bate(l, SOL); return -.12 + (f > 0 ? .28 * Math.pow(f, .7) : 0) }, LUZ = { o: () => luzDe("o"), l: () => luzDe("l"), n: () => luzDe("n"), s: () => luzDe("s") };
+  // horas de sol direto em cada fachada, de meia em meia hora
+  function horas(l, e) { const r = []; let ini = null; for (let h = DIA[e][0]; h <= DIA[e][1] + .01; h += 1 / 12) { const s = sol(e, h), on = s.alt > 0 && bate(l, s) > .04; if (on && ini === null) ini = h; if (ini !== null && (!on || h + 1 / 12 > DIA[e][1] + .01)) { if (h - ini > .4) r.push([Math.round(ini * 2) / 2, Math.round(h * 2) / 2]); ini = null } } return r }
+  const faixaH = r => r.map(p => T("das ", "de ", "from ") + hh(p[0]) + T(" às ", " a ", " to ") + hh(p[1])).join(T(" e ", " y ", " and "));
+  function solDe(id) {
+    const n = fin(id), a6 = andar(id) === 6, L = a6 || +n < 7 ? [["o", T("Sol na frente ", "Sol en el frente ", "Direct sun on the front ")]] : [["l", T("Sol nos fundos ", "Sol en la parte de atrás ", "Direct sun on the back ")]];
+    if (!a6 && (n === "01" || n === "06")) L.push([n === "01" ? "s" : "n", T("Na lateral, ", "En el lateral, ", "On the side, ")]);
+    return L.map(f => { const v = horas(f[0], "v"), i = horas(f[0], "i"); return f[1] + faixaH(v) + T(" no verão", " en verano", " in summer") + (i.length ? T(" e ", " y ", " and ") + faixaH(i) + T(" no inverno.", " en invierno.", " in winter.") : T(" e sem sol direto no inverno.", " y sin sol directo en invierno.", " and no direct sun in winter.")) }).join(" ") + (!a6 && (n === "08" || n === "09") ? T(" O prédio vizinho, logo atrás, pode fazer sombra em parte desse horário.", " El edificio vecino, justo detrás, puede dar sombra en parte de ese horario.", " The neighbouring building, just behind, may cast shade for part of that time.") : "");
+  }
   const vis = l => NOR[l][0] * s + NOR[l][1] * c < -1e-4;
   const cam = (x, y, z) => { x += dx - 27; y += dy - 5; return [x * c - y * s, (z + dz) * cz + (x * s + y * c) * sz] };
   const P = (x, y, z) => { const q = cam(x, y, z); return [OX + q[0] * k, OY - q[1] * k] };
@@ -199,7 +220,7 @@
     linhas([[[-4.4, -4.9, 0], [58.6, -4.9, 0]], [[-4.4, -4.9, 0], [-4.4, 12, 0]], [[58.6, -4.9, 0], [58.6, 12, 0]]], "#C08A72", Math.max(1, k * .16));
     q(-5.2, 59.4, 12, 12.7, "#A9B48C"); q(-3.2, 2.3, -3.2, -.2, "#B5BF9A"); q(41, 44.4, -3, 1.8, "#B5BF9A"); q(31.8, 32.9, -3, 1.8, "#B5BF9A"); q(49.5, 57.3, -3.1, -.2, "#B5BF9A"); q(54.2, 57.1, 1.5, 9.2, "#B5BF9A"); q(19.2, 31.7, -3.1, 1.85, "#CBCFB4");
     // sombra do prédio, que muda de lado com o sol
-    const alt = 17 * (1 - Math.max(st.op1 * .75, st.op0)), sy = (st.luz * 2 - 1) * .62 * alt, sx = .3 * alt; if (alt > .5) { const b = [[0, 0], [54, 0], [54, 12], [0, 12]], h = casco(b.concat(b.map(p => [p[0] + sx, p[1] + sy]))); g.save(); caminho([[X0, Y0, 0], [X1, Y0, 0], [X1, Y1, 0], [X0, Y1, 0]]); g.clip(); g.globalAlpha = .17; caminho(h.map(p => [p[0], p[1], 0])); g.fillStyle = "#3A372E"; g.fill(); g.restore() }
+    const alt = 17 * (1 - Math.max(st.op1 * .75, st.op0)), so = Math.max(6, SOL.alt), co = Math.min(3.2, 1 / Math.tan(so * RAD)) / Math.max(.01, Math.hypot(SOL.x, SOL.y)), sy = -SOL.y * co * alt, sx = -SOL.x * co * alt; if (alt > .5) { const b = [[0, 0], [54, 0], [54, 12], [0, 12]], h = casco(b.concat(b.map(p => [p[0] + sx, p[1] + sy]))); g.save(); caminho([[X0, Y0, 0], [X1, Y0, 0], [X1, Y1, 0], [X0, Y1, 0]]); g.clip(); g.globalAlpha = .17; caminho(h.map(p => [p[0], p[1], 0])); g.fillStyle = "#3A372E"; g.fill(); g.restore() }
     g.globalAlpha = .1; q(-.6, 54.6, -.9, 12, "#3A372E"); g.globalAlpha = 1;
   }
 
@@ -294,7 +315,7 @@
   }
   let solta = [];   // contorno do apartamento que está fora do prédio
   function desenha() {
-    if (!W) return; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = "round"; dx = dy = dz = 0; alvosToque = []; etiq = []; rotulos = []; camera();
+    if (!W) return; SOL = sol(est, horaDe(st.luz)); g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = "round"; dx = dy = dz = 0; alvosToque = []; etiq = []; rotulos = []; camera();
     const some = e => Math.max(0, 1 - Math.max(0, e - .25) / .6), a0 = some(st.op0), a1 = some(st.op1) * a0, arv = .35 + .65 * (1 - Math.max(st.op0, st.op1 * .5));
     chao(); g.globalAlpha = arv; ARV.filter(a => !naFrente(a)).forEach(a => arvore(...a)); g.globalAlpha = 1; terreo();
     if (a0 > .01) { g.globalAlpha = a0; dz = 24 * st.op0; garagem(); g.globalAlpha = 1 }
@@ -308,8 +329,9 @@
     Object.keys(TAU).forEach(n => { const d = al[n] - st[n], fim = n === "yaw" || n === "pit" ? .05 : .002; if (Math.abs(d) < fim || calmo()) st[n] = al[n]; else { st[n] += d * (1 - Math.exp(-dt / TAU[n])); vivo = true } });
     if (foco) { if (!fv || st.q < .01 || calmo()) fv = foco.slice(); else { const f = 1 - Math.exp(-dt / .3); foco.forEach((v, i) => { if (Math.abs(v - fv[i]) < .01) fv[i] = v; else { fv[i] += (v - fv[i]) * f; vivo = true } }) } }
     if (visto && st.luzes < 3) { st.luzes += dt; vivo = true } if (al.gav === 0 && st.gav < .01) aberta = sel && abre(sel) ? aberta : null;
-    if (!arrasta) faixa.value = Math.round(st.luz * 100); desenha(); if (vivo) pede(); else ult = 0;
+    if (!arrasta) faixa.value = Math.round(st.luz * 100); mostraHora(); desenha(); if (vivo) pede(); else ult = 0;
   }
+  function mostraHora() { const t = hh(Math.round(horaDe(st.luz) * 6) / 6); if (hora.textContent !== t) { hora.textContent = t; faixa.setAttribute("aria-valuetext", t) } }
   function pede() { if (!raf) raf = requestAnimationFrame(anda) }
   function mede() { const w = $(".mq-palco").clientWidth; if (!w) return; if (!W && w < 560) st.yaw = al.yaw = -42; W = w; H = Math.round(w < 560 ? w * 1.02 : Math.min(w * .62, 660)); D = Math.min(2.5, devicePixelRatio || 1); cv.style.height = H + "px"; cv.width = W * D; cv.height = H * D; pede() }
 
@@ -329,6 +351,25 @@
   // página do apartamento, com fotos e informações
   const PG = window.EMPREENDIMENTOS.araucaria.paginas || {}, pagina = id => livre(id) && PG[id] ? BASE + PG[id].replace(/\.html$/, ["", "-es", "-en"][LI] + ".html") : "";
   const alvo = host.dataset.alvo ? ' target="' + host.dataset.alvo + '" rel="noopener"' : "", chama = id => T("Imagens e informações do ", "Imágenes e información del ", "Images and details of ") + id;
+  /* ---------- enviar o apartamento ----------
+     O link abre a página já com o apartamento fora do prédio (?apto=308). Se a visita veio pelo link de um corretor, o nome dele segue junto.
+     Na página dos corretores (data-corretor), ele põe o nome e o WhatsApp e o cliente fala com ele. Nada fica gravado. */
+  const PARC = host.hasAttribute("data-corretor"), cor = { n: "", f: "" }; let avisou = false;
+  const acoes = a => '<div class="mq-ac">' + a + (PARC ? '<div class="mq-cor"><p>' + "Mande este apartamento ao cliente. Com o seu nome e WhatsApp, quem abrir o link fala com você." + '</p><input data-c="n" maxlength="40" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" value="' + cor.n.replace(/[&"<>]/g, "") + '"><input data-c="f" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp com DDD" aria-label="Seu WhatsApp com DDD" value="' + cor.f.replace(/[&"<>]/g, "") + '"><p class="mq-av" role="alert"></p></div>' : "") + '<button type="button" class="mq-env">' + (PARC ? "Enviar ao cliente" : T("Enviar este apartamento", "Enviar este departamento", "Share this apartment")) + "</button></div>";
+  function envia(b) {
+    const u = new URL(BASE + ["araucaria.html", "araucaria-es.html", "araucaria-en.html"][LI], location.href); u.searchParams.set("apto", sel);
+    if (PARC) {
+      const n = cor.n.trim().replace(/\s+/g, " "); let f = cor.f.replace(/\D/g, ""); if (f.length === 10 || f.length === 11) f = "55" + f; const av = pn.querySelector(".mq-av"), ok = n.length > 1 && /^55\d{10,11}$/.test(f);
+      if (!ok && (n || f)) { av.textContent = "Confira o nome e o WhatsApp com DDD."; return } if (!ok && !avisou) { avisou = true; av.textContent = "Sem os seus dados, o cliente fala com a construtora. Preencha, ou toque de novo para enviar assim."; pn.querySelector("[data-c=n]").focus({ preventScroll: true }); return }
+      if (ok) { u.searchParams.set("n", n); u.searchParams.set("f", f) }
+    } else try { const q = new URLSearchParams(location.search), x = JSON.parse(sessionStorage.getItem("rm-corretor-x") || "null"), k = q.get("c") || sessionStorage.getItem("rm-corretor"); if (k) u.searchParams.set("c", k); else if (x && x.nome && x.fone) { u.searchParams.set("n", x.nome); u.searchParams.set("f", x.fone) } } catch (e) { }
+    const t = T("Reserva Araucária, apto " + sel + ". Veja onde ele fica no prédio e a planta.", "Reserva Araucária, depto. " + sel + ". Mira dónde queda en el edificio y su plano.", "Reserva Araucária, apt. " + sel + ". See where it sits in the building and its floor plan."), era = b.textContent;
+    const feito = () => { b.textContent = T("Link copiado", "Enlace copiado", "Link copied"); setTimeout(() => { b.textContent = era }, 2200) }, copia = () => { const p = () => prompt(T("Copie o link", "Copia el enlace", "Copy the link"), u.href); if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(u.href).then(feito, p); else p() };
+    if (window.rmTrack) window.rmTrack("envia_unidade", { unidade: sel, empreendimento: "araucaria" });
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: "Reserva Araucária", text: t, url: u.href }).catch(e => { if (e && e.name !== "AbortError") copia() }); else copia();
+  }
+  pn.addEventListener("input", e => { const c = e.target.dataset.c; if (c) { cor[c] = e.target.value; pn.querySelector(".mq-av").textContent = "" } });
+  pn.addEventListener("click", e => { const b = e.target.closest(".mq-env"); if (b && sel) envia(b) });
   function poeLink() { const u = sel ? pagina(sel) : ""; ir.hidden = !u; if (u) { ir.href = u; ir.textContent = chama(sel); if (host.dataset.alvo) { ir.target = host.dataset.alvo; ir.rel = "noopener" } } else ir.removeAttribute("href") }
   function lista() {
     const L = modo === "g1" ? VAGAS_LIVRES.filter(v => VAGAS_G1[v]).map(v => botao("G" + v, v, T("Vaga " + v + ", livre", "Cochera " + v + ", libre", "Space " + v + ", available"))) : modo === "ter" ? VAGAS_LIVRES.filter(v => VAGAS_T[v]).map(v => botao("T" + v, v, T("Vaga " + v + ", livre", "Cochera " + v + ", libre", "Space " + v + ", available"))).concat(Object.keys(SALAS).map(n => botao(n, nSala(n), nSala(n) + ", " + SALAS[n][4]))) : modo === "roof" ? nLivres.filter(u => andar(u) === 6).map(u => botao(u, u, T("Cobertura " + u + ", disponível", "Penthouse " + u + ", disponible", "Penthouse " + u + ", available"))) : nLivres.map(u => botao(u, u, T("Apartamento " + u + ", disponível", "Departamento " + u + ", disponible", "Apartment " + u + ", available"))).concat(botao(DECO, DECO + " " + DECOR.toLowerCase(), T("Apartamento ", "Departamento ", "Apartment ") + DECO + ", " + DECOR.toLowerCase()));
@@ -346,14 +387,15 @@
     const d = UN[id]; if (!d) return; host.classList.add("mexeu"); const L = abre(id), n = fin(id), a6 = andar(id) === 6; if (modo !== "apt" && !(modo === "roof" && a6)) { modo = "apt"; al.op1 = al.op0 = 0; al.topo = 0 }
     fila = null; if (sel !== id) { sel = id; if (L) { if (aberta !== id) st.gav = 0; aberta = id; al.gav = 1; const p = PLANTA[id] || PLANTA[n]; if (p) pega(p.f, "img/araucaria/" + p.f, reduz(p.r)) } else { al.gav = 0; } }
     const r = a6 ? PLANTA[id] && PLANTA[id].a || COB[id] : TIPO[n], z = a6 ? 17 : 7.7 + (andar(id) - 3) * 3.1, b = !a6 && +n >= 7;
-    giraAte(a6 ? -30 : n === "01" ? -46 : n === "06" ? 46 : b ? (n === "07" ? 154 : 206) : n === "05" ? 24 : -26); al.pit = L ? 42 : 26; al.luz = b ? 0 : 1; al.topo = 0;
+    giraAte(a6 ? -30 : n === "01" ? -46 : n === "06" ? 46 : b ? (n === "07" ? 154 : 206) : n === "05" ? 24 : -26); al.pit = L ? 42 : 26; al.luz = b ? .22 : .76; al.topo = 0;
     foco = L ? (a6 ? [r[0] - 1, r[1] + 1, r[2] - 1, r[3], z, z + 6] : n === "01" ? [r[0] - 3, r[1] + 8.6, 0, 10, z - 1, z + 3] : n === "06" ? [-9.8, 11, 0, 10, z - 1, z + 3] : b ? [r[0] - 1, r[1] + 1, 7, 15.6, z - 1, z + 3] : [r[0] - 1, r[1] + 1, -5.8, 3, z - 1, z + 3]) : [r[0] - 6, r[1] + 6, r[2] - 2, r[3] + 2, z - 5, z + 6]; al.q = 1;
     const url = pagina(id), nome = "<b>" + T("Apto ", "Depto. ", "Apt. ") + id;
-    if (id === DECO) pn.innerHTML = nome + " <small>" + DECOR + "</small></b><p>" + T("Flat de 1 dormitório, com interiores da VOO Arquitetura. ", "Flat de 1 dormitorio, con interiores de VOO Arquitetura. ", "1-bedroom flat with interiors by VOO Arquitetura. ") + (d.status === "vendido" ? T("Esta unidade já foi vendida. ", "Esta unidad ya está vendida. ", "This unit has already been sold. ") : "") + (new Date() < DECO_ABRE ? T("Está pronto e abre para visitas em 28 de dezembro.", "Está listo y abre para visitas el 28 de diciembre.", "It is ready and opens for visits on 28 December.") : T("Está aberto para visitas.", "Está abierto para visitas.", "It is open for visits.")) + '</p><p class="mq-onde">' + onde(id) + "</p>"; else pn.innerHTML = nome + (L ? "" : " <small>" + (d.status === "reservado" ? T("Reservado", "Reservado", "Reserved") : VEND) + "</small>") + "</b><p>" + tipo(d) + " · " + nm(d.priv) + T(" m² privativos · ", " m² privados · ", " m² private area · ") + d.vagas + (d.vagas > 1 ? T(" vagas", " cocheras", " parking spaces") : T(" vaga", " cochera", " parking space")) + '</p><p class="mq-onde">' + onde(id) + "</p>" + (url ? '<p><a href="' + url + '"' + alvo + ">" + chama(id) + "</a></p>" : ""); lista(); pede();
+    if (id === DECO) pn.innerHTML = nome + " <small>" + DECOR + "</small></b><p>" + T("Flat de 1 dormitório, com interiores da VOO Arquitetura. ", "Flat de 1 dormitorio, con interiores de VOO Arquitetura. ", "1-bedroom flat with interiors by VOO Arquitetura. ") + (d.status === "vendido" ? T("Esta unidade já foi vendida. ", "Esta unidad ya está vendida. ", "This unit has already been sold. ") : "") + (new Date() < DECO_ABRE ? T("Está pronto e abre para visitas em 28 de dezembro.", "Está listo y abre para visitas el 28 de diciembre.", "It is ready and opens for visits on 28 December.") : T("Está aberto para visitas.", "Está abierto para visitas.", "It is open for visits.")) + '</p><p class="mq-onde">' + onde(id) + "</p>" + (L ? '<p class="mq-onde">' + solDe(id) + "</p>" : "") + acoes(""); else pn.innerHTML = nome + (L ? "" : " <small>" + (d.status === "reservado" ? T("Reservado", "Reservado", "Reserved") : VEND) + "</small>") + "</b><p>" + tipo(d) + " · " + nm(d.priv) + T(" m² privativos · ", " m² privados · ", " m² private area · ") + d.vagas + (d.vagas > 1 ? T(" vagas", " cocheras", " parking spaces") : T(" vaga", " cochera", " parking space")) + '</p><p class="mq-onde">' + onde(id) + "</p>" + (L ? '<p class="mq-onde">' + solDe(id) + "</p>" : "") + (L ? acoes(url ? '<a href="' + url + '"' + alvo + ">" + chama(id) + "</a>" : "") : ""); lista(); pede();
   }
   host.querySelector(".mq-abas").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) muda(b.dataset.m) });
   ch.addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (!b) return; const id = b.dataset.u; if (id === sel || id === fila) volta.click(); else escolhe(id); const n = ch.querySelector('[data-u="' + id + '"]'); if (n) n.focus({ preventScroll: true }) });
   volta.addEventListener("click", () => { const era = sel || fila, tinha = document.activeElement === volta; muda(modo); if (tinha) (ch.querySelector('[data-u="' + era + '"]') || cv).focus({ preventScroll: true }) });
+  const poeEst = e => { est = e; host.querySelectorAll(".mq-est button").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === e)); pede() }; host.querySelector(".mq-est").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (b) poeEst(b.dataset.e) });
   let arrasta = false; faixa.addEventListener("input", () => { arrasta = true; al.luz = st.luz = faixa.value / 100; pede() }); faixa.addEventListener("change", () => { arrasta = false });
   $(".mq-e").addEventListener("click", () => { al.yaw = Math.round((al.yaw + 40) / 10) * 10; pede() }); $(".mq-d").addEventListener("click", () => { al.yaw = Math.round((al.yaw - 40) / 10) * 10; pede() });
   cv.addEventListener("keydown", e => { const d = { ArrowLeft: 15, ArrowRight: -15 }[e.key]; if (d) { al.yaw += d; e.preventDefault(); pede() } else if (e.key === "Escape" && (sel || fila)) { e.preventDefault(); e.stopPropagation(); volta.click() } });
@@ -371,6 +413,8 @@
   cv.addEventListener("pointercancel", () => { ini = null });
 
   pega("logo", "img/logos/araucaria-logo-cobre.png", tinge("#FFE3AE", 420)); pega("rm", "img/logo-rm-simbolo.png", tinge("", 260));
-  pn.innerHTML = ABRE.apt; lista(); if (window.ResizeObserver) new ResizeObserver(mede).observe($(".mq-palco")); else addEventListener("resize", mede); mede(); if (document.fonts && document.fonts.load) document.fonts.load("700 14px Lato").then(pede, () => { });
-  if ("IntersectionObserver" in window && !visto) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { visto = true; io.disconnect(); pede() } }, { threshold: .35 }); io.observe(cv) } else visto = true;
+  poeEst(est); pn.innerHTML = ABRE.apt; lista(); if (window.ResizeObserver) new ResizeObserver(mede).observe($(".mq-palco")); else addEventListener("resize", mede); mede(); if (document.fonts && document.fonts.load) document.fonts.load("700 14px Lato").then(pede, () => { });
+  // ?apto=308 abre já com o apartamento fora do prédio, depois que as luzes acendem
+  const QA = PARC ? "" : new URLSearchParams(location.search).get("apto") || "", chega = () => { if (UN[QA] && !sel && !fila) setTimeout(() => { if (!sel && !fila) escolhe(QA) }, calmo() ? 0 : 1300) };
+  if ("IntersectionObserver" in window && !visto) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { visto = true; io.disconnect(); pede(); chega() } }, { threshold: .35 }); io.observe(cv) } else { visto = true; chega() }
 })();
