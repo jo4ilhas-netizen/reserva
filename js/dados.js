@@ -86,7 +86,7 @@ window.EMPREENDIMENTOS = {
       ["Obra", "jul/2025 a set/2028"],
       ["Projeto", "Cibeli Spolti Arquitetura"],
       ["Edifício", "boutique · 1 torre · 6 pav."],
-      ["Tipologias", "Flat 42 m² · 2 suítes · coberturas"],
+      ["Tipologias", "1 dormitório com 42 m² · 2 suítes · coberturas"],
       ["Praia", "3 min a pé, dos dois lados"],
       ["Incorporação", "R2-46.545 · patrimônio de afetação"]
     ],
@@ -98,7 +98,7 @@ window.EMPREENDIMENTOS = {
       ["img/araucaria-salao.jpg", "Rooftop", "Salão gourmet mobiliado pela 4 Elementos"],
       ["img/araucaria/terraco.jpg", "Rooftop", "O salão gourmet ao pôr do sol"],
       ["img/araucaria/fachada-noturna.jpg", "Entrada", "O prédio iluminado à noite"],
-      ["img/araucaria/flat-living.jpg", "Flat", "Living e cozinha integrados"],
+      ["img/araucaria/flat-living.jpg", "1 dormitório", "Living e cozinha integrados"],
       ["img/araucaria/2s-living.jpg", "2 suítes", "O living do apartamento"],
       ["img/araucaria/cob-living.jpg", "Cobertura", "O living no último andar"],
       ["img/araucaria/rooftop-planta.jpg", "Rooftop", "Planta do último andar"],
@@ -145,7 +145,7 @@ window.EMPREENDIMENTOS = {
     fotosTipo: (() => {
       const a = n => "img/araucaria/" + n + ".jpg", lazer = RM_ARA_LAZER;
       return {
-        "Flat": [[a("flat-living"), "Living do flat, perspectiva ilustrativa"], [a("flat-planta"), "Planta humanizada do flat"], [a("flat-planta-medidas"), "Planta com medidas do flat"], ...lazer],
+        "Flat": [[a("flat-living"), "Living do apartamento de 1 dormitório, perspectiva ilustrativa"], [a("flat-planta"), "Planta humanizada do apartamento de 1 dormitório"], [a("flat-planta-medidas"), "Planta com medidas do apartamento de 1 dormitório"], ...lazer],
         "2 suítes": [[a("2s-living"), "Living do apartamento de 2 suítes, perspectiva ilustrativa"], [a("2s-planta-final01"), "Planta humanizada, 2 suítes final 01"], [a("2s-planta-final01-medidas"), "Planta com medidas, 2 suítes final 01"], ...lazer],
         "Cobertura": [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], ...lazer]
       };
@@ -214,7 +214,7 @@ window.VIDEOS = {
   araucaria: [
     { t: "A arquiteta do projeto", d: "Cibeli Spolti fala do Reserva Araucária", file: "video/cibeli-arquiteta.mp4", poster: "img/video/n-cibeli-arquiteta.jpg", vertical: true },
     { t: "Comentado pelo construtor", d: "O projeto explicado por quem constrói", file: "video/construtor-araucaria.mp4", vertical: true, poster: "img/video/v-construtor.jpg" },
-    { t: "Plantas comentadas", d: "Flat, 2 suítes e coberturas", file: "video/plantas-araucaria.mp4", vertical: true, poster: "img/video/v-plantas.jpg" },
+    { t: "Plantas comentadas", d: "1 dormitório, 2 suítes e coberturas", file: "video/plantas-araucaria.mp4", vertical: true, poster: "img/video/v-plantas.jpg" },
     { t: "O decorado, pela Voo Arquitetura", d: "Como o projeto de interiores foi pensado", file: "video/voo-arq.mp4", poster: "img/video/n-voo-arq.jpg", vertical: true },
     { t: "No escritório da Voo", d: "A escolha dos materiais do decorado", file: "video/escritorio-voo.mp4", poster: "img/video/n-escritorio-voo.jpg", vertical: true },
     { t: "Localização", d: "Entre dois mares, vista de drone em jul/2026", file: "video/localizacao-araucaria.mp4", poster: "img/video/n-localizacao-araucaria.jpg", vertical: true }

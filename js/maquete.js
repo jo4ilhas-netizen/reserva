@@ -79,16 +79,17 @@
     '<button type="button" class="mq-volta" hidden></button><a class="mq-ir" hidden></a></div>' +
     '<div class="mq-lat"><div class="mq-lg"></div><div class="mq-fi" role="group" aria-label="' + T("Tipo de apartamento", "Tipo de departamento", "Apartment type") + '"></div>' +
     '<div class="mq-col mq-c1"><div class="mq-res"><button type="button" class="mq-ant">' + ico("M15 5l-7 7 7 7") + "<span>" + T("Anterior", "Anterior", "Previous") + '</span></button><div class="mq-rt" aria-live="polite"></div><button type="button" class="mq-prox">' + ico("M9 5l7 7-7 7") + "<span>" + T("Próximo", "Siguiente", "Next") + '</span></button></div><div class="mq-pn" hidden></div></div>' +
-    '<div class="mq-col mq-c2"><div class="mq-sol"><b class="mq-st"></b><div class="mq-sc"><span class="mq-est" role="group" aria-label="' + T("Estação do ano", "Estación del año", "Season") + '"><button type="button" data-e="v">' + T("Verão", "Verano", "Summer") + '</button><button type="button" data-e="i">' + T("Inverno", "Invierno", "Winter") + '</button></span><input type="range" min="0" max="100" value="76" aria-label="' + T("Hora do dia", "Hora del día", "Time of day") + '"><output class="mq-hora" aria-live="off"></output></div></div>' +
+    '<div class="mq-col mq-c2"><div class="mq-sol"><b class="mq-st"></b><div class="mq-sc"><span class="mq-est" role="group" aria-label="' + T("Estação do ano", "Estación del año", "Season") + '"><button type="button" data-e="v">' + T("Verão", "Verano", "Summer") + '</button><button type="button" data-e="i">' + T("Inverno", "Invierno", "Winter") + '</button></span><input type="range" min="0" max="100" value="76" aria-label="' + T("Hora do dia", "Hora del día", "Time of day") + '"><output class="mq-hora" aria-live="off"></output></div><button type="button" class="mq-real" hidden>' + T("Voltar à imagem realista", "Volver a la imagen realista", "Back to the realistic view") + '</button></div>' +
     '<div class="mq-esc"><div class="mq-ch" role="group"></div></div></div>' +
     '<p class="mq-ob">' + T("Maquete e plantas ilustrativas. Disponibilidade sujeita a alteração sem aviso.", "Maqueta y planos ilustrativos. Disponibilidad sujeta a cambios sin aviso.", "Illustrative model and floor plans. Availability subject to change without notice.") + " " + T("Horários de sol calculados para 21 de dezembro e 21 de junho, sem contar a sombra dos prédios vizinhos.", "Horarios de sol calculados para el 21 de diciembre y el 21 de junio, sin contar la sombra de los edificios vecinos.", "Sun times calculated for 21 December and 21 June, not counting shade from neighbouring buildings.") + "</p></div>";
 
-  const $ = q => host.querySelector(q), cv = $(".mq-cv"), g = cv.getContext("2d"), pn = $(".mq-pn"), ch = $(".mq-ch"), faixa = $(".mq-sol input"), hora = $(".mq-hora"), volta = $(".mq-volta"), ir = $(".mq-ir"), rt = $(".mq-rt"), tit = $(".mq-st"), res = $(".mq-res");
+  const $ = q => host.querySelector(q), cv = $(".mq-cv"), gT = cv.getContext("2d"), gN = document.createElement("canvas").getContext("2d"), pn = $(".mq-pn"), ch = $(".mq-ch"), faixa = $(".mq-sol input"), hora = $(".mq-hora"), volta = $(".mq-volta"), ir = $(".mq-ir"), rt = $(".mq-rt"), tit = $(".mq-st"), res = $(".mq-res");
+  let g = gT;   // gN recebe o desenho quando a imagem realista está por cima, só para calcular etiquetas e toque
   const parado = matchMedia("(prefers-reduced-motion:reduce)"), calmo = () => parado.matches || html.classList.contains("a11y-calmo");
 
   /* ---------- estado ---------- */
-  const st = { yaw: -34, pit: 23, luz: .76, op1: 0, op0: 0, q: 0, gav: 0, luzes: calmo() ? 9 : 0, topo: 0, zm: 1, ox: 0, oy: 0 };
-  const al = { yaw: -34, pit: 23, luz: .76, op1: 0, op0: 0, q: 0, gav: 0, topo: 0, zm: 1, ox: 0, oy: 0 };
+  const st = { ft: 0, yaw: -34, pit: 23, luz: .76, op1: 0, op0: 0, q: 0, gav: 0, luzes: calmo() ? 9 : 0, topo: 0, zm: 1, ox: 0, oy: 0 };
+  const al = { ft: 0, yaw: -34, pit: 23, luz: .76, op1: 0, op0: 0, q: 0, gav: 0, topo: 0, zm: 1, ox: 0, oy: 0 };
   let modo = "apt", sel = null, aberta = null, fila = null, foco = null, fv = null, W = 0, H = 0, D = 1, k = 8, OX = 0, OY = 0, raf = 0, ult = 0, visto = calmo();
   let s = 0, c = 1, cz = 1, sz = 0, dx = 0, dy = 0, dz = 0, alvosToque = [];
   let cheia = false, nativa = false, sair = null, intro = null, filtro = "*", ladoV = "", meuSol = false;
@@ -125,8 +126,50 @@
     if (!a6 && (n === "01" || n === "06")) L.push([n === "01" ? "s" : "n", T("Na lateral, ", "En el lateral, ", "On the side, ")]);
     return L.map(f => { const v = horas(f[0], "v"), i = horas(f[0], "i"); return f[1] + faixaH(v) + T(" no verão", " en verano", " in summer") + (i.length ? T(" e ", " y ", " and ") + faixaH(i) + T(" no inverno.", " en invierno.", " in winter.") : T(" e sem sol direto no inverno.", " y sin sol directo en invierno.", " and no direct sun in winter.")) }).join(" ") + (!a6 && (n === "08" || n === "09") ? T(" O prédio vizinho, logo atrás, pode fazer sombra em parte desse horário.", " El edificio vecino, justo detrás, puede dar sombra en parte de ese horario.", " The neighbouring building, just behind, may cast shade for part of that time.") : "");
   }
-  const vis = l => NOR[l][0] * s + NOR[l][1] * c < -1e-4;
-  const cam = (x, y, z) => { x += dx - 27; y += dy - 5; return [x * c - y * s, (z + dz) * cz + (x * s + y * c) * sz] };
+  /* ---------- volta realista ----------
+     60 imagens do prédio, uma a cada 6 graus, feitas no computador com a mesma câmera da maquete (17 graus de altura, 130 m de distância).
+     Entre uma imagem e outra, a mais próxima é ajustada ao ângulo do dedo. Quando a pessoa para, a imagem encaixa no ângulo exato.
+     Se as imagens não carregarem, ou se a pessoa mexer no sol, aparece a maquete desenhada. */
+  const FP = 17, FD = 130, FW = 84, FZ = 8.045, FT = 24.01, PASTA = "img/araucaria/volta/", VO = { m: {}, g: {}, on: false, ruim: 0, indo: 0, quer: false, tudo: false, av: 0, ng: [] };
+  const angulo = i => 2 + 6 * (((i % 60) + 60) % 60), snap = y => Math.round((y - 2) / 6) * 6 + 2, qual = y => ((Math.round((y - 2) / 6) % 60) + 60) % 60, dif = (i, y) => ((angulo(i) - y) % 360 + 540) % 360 - 180;
+  const eco = () => !!(navigator.connection && navigator.connection.saveData), foto = () => VO.on && !meuSol, PB = () => foto() ? FP : 23;
+  function traz(i, t) {
+    const o = VO[t]; if (o[i] || VO.ruim > 3 && !VO.on) return; if (t === "g") { VO.ng.push(i); if (VO.ng.length > 3) delete o[VO.ng.shift()] } o[i] = { ok: 0 }; VO.indo++; const im = new Image(); im.decoding = "async";
+    im.onload = () => { VO.indo--; if (!o[i]) return; o[i].i = im; o[i].ok = 1; VO.ruim = 0; if (!VO.on) { VO.on = true; geral() } comeca(); traMais(); pede() };
+    im.onerror = () => { delete o[i]; VO.indo--; if (t === "g") return; VO.ruim++; if (VO.ruim < 4 || VO.on) setTimeout(traMais, Math.min(30000, 1500 * VO.ruim)) };
+    im.src = BASE + PASTA + t + "/v" + String(angulo(i)).padStart(3, "0") + ".webp";
+  }
+  // primeiro a imagem da tela, depois as vizinhas, sempre a partir do ângulo em que a pessoa está
+  // no celular, quem ainda não chegou à maquete baixa só as imagens da frente; o resto vem quando ela aparece na tela
+  function traMais() { if (!VO.tudo) return; const a = qual(st.yaw), ate = toqueTela && !(visto && !sel) ? 12 : 30; for (let d = 0; d <= ate && VO.indo < 4; d++) [a + d, a - d].forEach(j => { j = (j + 60) % 60; if (VO.indo < 4 && !VO.m[j]) traz(j, "m") }) }
+  function poeReal() { $(".mq-real").hidden = !(VO.on && meuSol && modo === "apt" && !al.gav) }
+  function geral() { if (modo === "apt" && !al.gav) al.pit = sel && !foto() ? 26 : PB(); poeReal(); pede() }
+  const pertoOk = () => { const a = qual(st.yaw); for (let d = -4; d <= 4; d++) { const o = VO.m[(a + d + 60) % 60]; if (!o || !o.ok) return false } return true };
+  function comeca() { if (VO.quer && pertoOk()) { VO.quer = false; if (!calmo() && foto() && modo === "apt" && !sel && !host.classList.contains("mexeu")) { intro = 0; pede() } } }
+  function chegaPerto() { if (VO.tudo || !W) return; traz(qual(al.yaw), "m"); if (!eco()) { VO.tudo = true; setTimeout(traMais, 60) } }
+  const proj = (y, q) => { const t = y * RAD, a = Math.sin(t), b = Math.cos(t), p = FP * RAD, x = q[0] - 27, w = q[1] - 5, z = q[2] - FZ, f1 = x * a + w * b, e = z * Math.sin(p) - f1 * Math.cos(p), f = FD / (FD - e); return [(x * b - w * a) * f, (z * Math.cos(p) + f1 * Math.sin(p)) * f, e] };
+  const REF = [[0, 0, 0], [54, 0, 0], [54, 12, 0], [0, 12, 0], [0, 0, 17], [54, 0, 17], [54, 12, 17], [0, 12, 17], [27, 0, 0], [27, 0, 17], [27, 12, 17]];
+  // leva a imagem do ângulo i para o ângulo y: a melhor correção pelos cantos do prédio, os mais próximos pesam mais
+  function ajuste(i, y) {
+    if (Math.abs(dif(i, y)) < .02) return [1, 0, 0, 1, 0, 0]; const M = [0, 0, 0, 0, 0, 0], B = [0, 0, 0, 0, 0, 0];
+    REF.forEach(q => { const a = proj(angulo(i), q), b = proj(y, q), w = b[2] > 0 ? 1 : .15, v = [a[0], a[1], 1]; let n = 0; for (let r = 0; r < 3; r++) { for (let c = r; c < 3; c++) M[n++] += w * v[r] * v[c]; B[r] += w * v[r] * b[0]; B[r + 3] += w * v[r] * b[1] } });
+    const [a, b, d, e, f, h] = M, A = e * h - f * f, C = d * f - b * h, E = b * f - d * e, det = a * A + b * C + d * E, res = o => [(A * B[o] + C * B[o + 1] + E * B[o + 2]) / det, (C * B[o] + (a * h - d * d) * B[o + 1] + (b * d - a * f) * B[o + 2]) / det, (E * B[o] + (b * d - a * f) * B[o + 1] + (a * e - b * b) * B[o + 2]) / det], X = res(0), Y = res(3);
+    return [X[0], Y[0], X[1], Y[1], X[2], Y[2]];
+  }
+  function cola(i, alfa) {
+    const px = FW * k * D, G = VO.g[i], im = (G && G.ok && px > 1450 ? G : VO.m[i]).i, w = im.naturalWidth, h = im.naturalHeight, e = FW / w;
+    g.save(); g.globalAlpha = alfa; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high"; g.translate(OX, OY - FZ * cz * k); g.scale(k, -k); g.transform(...ajuste(i, st.yaw)); g.translate(0, FT - h * e / 2); g.scale(e, -e); g.drawImage(im, -w / 2, -h / 2); g.restore();
+  }
+  const tem = i => VO.m[i] && VO.m[i].ok;
+  // as duas imagens vizinhas do ângulo atual. No meio do caminho uma se dissolve na outra
+  function vizinhas() { const a = qual(st.yaw), d = dif(a, st.yaw), b = (a + (d > 0 ? -1 : 1) + 60) % 60; if (tem(a)) { const t = (Math.abs(d) - 1.8) / 2.4; return t > 0 && tem(b) ? [a, b, t] : [a, a, 0] } return tem(b) ? [b, b, 0] : null }
+  function realista(f) {
+    const v = vizinhas(); if (!v) return; g.save(); g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = f; if (f < 1) { g.globalCompositeOperation = "destination-out"; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over" }
+    const [a, b, c1, d] = BL(); g.shadowColor = "rgba(70,60,40,.26)"; g.shadowBlur = 26 * D; g.shadowOffsetY = 14 * D; caminho([[a + .4, c1 + .4, -.8], [b - .4, c1 + .4, -.8], [b - .4, d - .4, -.8], [a + .4, d - .4, -.8]]); g.fillStyle = "#CFC6B8"; g.fill(); g.restore();
+    cola(v[0], f); if (v[2] > 0) cola(v[1], f * v[2]);
+  }
+  const LONGE = { o: .04, l: .04, s: .217, n: .217 }, vis = l => NOR[l][0] * s + NOR[l][1] * c < -1e-4 - LONGE[l] * st.ft;
+  const cam = (x, y, z) => { x += dx - 27; y += dy - 5; z += dz - FZ; const w = x * s + y * c, e = z * sz - w * cz, f = 1 + (FD / (FD - e) - 1) * st.ft; return [(x * c - y * s) * f, (z * cz + w * sz) * f + FZ * cz] };
   const P = (x, y, z) => { const q = cam(x, y, z); return [OX + q[0] * k, OY - q[1] * k] };
   function caminho(a) { g.beginPath(); for (let i = 0; i < a.length; i++) { const q = P(a[i][0], a[i][1], a[i][2]); i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]) } g.closePath() }
   function pol(a, cor, traco, lw) { caminho(a); if (cor) { g.fillStyle = cor; g.fill() } g.strokeStyle = traco || cor; g.lineWidth = traco ? lw || 1 : .6; if (traco || cor.length < 8) g.stroke() }
@@ -151,7 +194,7 @@
   function colaImg(i, a, b, d) { const p = P(...a), q = P(...b), r = P(...d); g.save(); g.transform((q[0] - p[0]) / i.width, (q[1] - p[1]) / i.width, (r[0] - p[0]) / i.height, (r[1] - p[1]) / i.height, p[0], p[1]); g.imageSmoothingQuality = "high"; g.drawImage(i, 0, 0); g.restore() }
 
   /* ---------- cores da maquete ---------- */
-  const COR = { laje: "#615D55", lajeT: "#DCD5C9", mad: "#9B7759", madE: "#7C5B42", conc: "#C9C1B4", livre: "#4F5243", vend: "#A19C93", sel: "#C07F4E", deco: "#CDA765", caix: "#4A4842", vidroV: "#A3A7A3", noite: "#FFE0A0" };
+  const COR = { laje: "#615D55", lajeT: "#DCD5C9", mad: "#9B7759", madE: "#7C5B42", conc: "#C9C1B4", livre: "#4F5243", vend: "#A19C93", sel: "#C07F4E", deco: "#CDA765", caix: "#1B1A19", vidroV: "#A3A7A3", noite: "#FFE0A0" };
   const acesa = u => { if (u === DECO) return Math.max(0, Math.min(1, st.luzes)); const i = Object.keys(UN).filter(livre).indexOf(u); return Math.max(0, Math.min(1, st.luzes * 1.6 - i * .16)) };
   const corDe = u => u === sel && aberta === u ? COR.sel : livre(u) ? COR.livre : u === DECO ? COR.deco : COR.vend;
   const tomDe = (u, l) => { const f = LUZ[l](); return tom(corDe(u), abre(u) ? f : Math.min(.03, f * .6)) };
@@ -169,7 +212,7 @@
     pol([f(a, z0, 0), f(b, z0, 0), f(b, z0, -prof), f(a, z0, -prof)], "#C9BBA6");
     face(f, a, b, z0, z1, -prof, tom(COR.mad, -.12)); face(f, a + .3, b - .2, z0, z1 - .25, -prof + .01, vidro(u, l));
     const m = (l === "o" ? s < 0 : s > 0) ? a : b; pol([f(m, z0, 0), f(m, z1, 0), f(m, z1, -prof), f(m, z0, -prof)], tom(COR.mad, -.3)); g.restore();
-    grade(f, a, b, z0, z + 1.15, .06, "#5B5850");
+    grade(f, a, b, z0, z + 1.15, .06, "#262523");
   }
   // um trecho de fachada de um apartamento, desenhado no lugar ou na gaveta aberta
   function trecho(u, l, r, z) {
@@ -179,7 +222,7 @@
     (t.p || []).forEach(q => face(f, q[0], q[1], z, z + 2.7, .05, tom(COR.conc, LUZ[l]())));
     (t.s || []).forEach(q => sacada(f, u, l, q[0], q[1], z, 1.4));
     (t.j || []).forEach(q => janela(f, u, l, q[0] - q[1] / 2, q[0] + q[1] / 2, z + (q[2] ? 1.25 : .75), z + 2.3));
-    (t.g || []).forEach(q => { janela(f, u, l, q[0], q[1], z + .12, z + 2.35); grade(f, q[0] - .1, q[1] + .1, z + .05, z + 1.1, .12, "#4F4D47") });
+    (t.g || []).forEach(q => { janela(f, u, l, q[0], q[1], z + .12, z + 2.35); grade(f, q[0] - .1, q[1] + .1, z + .05, z + 1.1, .12, "#262523") });
     g.globalAlpha *= .15; face(f, a, b, z + 2.42, z + 2.7, .07, "#24231F"); g.globalAlpha /= .15;
     if (l === "o" && (n === "05" || n === "03")) moita(r[1], r[2] - .3, z + .15, .55);
     toque(u, [f(a, z, 0), f(b, z, 0), f(b, z + 2.7, 0), f(a, z + 2.7, 0)]);
@@ -224,7 +267,7 @@
   const carros = (V, z) => Object.keys(V).filter(v => !VAGAS_LIVRES.includes(v)).map((v, i) => ({ b: V[v], d: () => carro(V[v], z, CARRO[i % 4]) }));
 
   function casco(p) { p.sort((a, b) => a[0] - b[0] || a[1] - b[1]); const m = q => { const h = []; q.forEach(v => { while (h.length > 1 && (h[h.length - 1][0] - h[h.length - 2][0]) * (v[1] - h[h.length - 2][1]) - (h[h.length - 1][1] - h[h.length - 2][1]) * (v[0] - h[h.length - 2][0]) <= 0) h.pop(); h.push(v) }); h.pop(); return h }; return m(p).concat(m(p.slice().reverse())) }
-  const BL = () => W < 560 ? [-7.6, 61.8, -8, 13.4] : [-9, 63.2, -9, 13.8];
+  const BF = [-8.94, 63.76, -10.91, 14.09], BL = () => (W < 560 ? [-7.6, 61.8, -8, 13.4] : [-9, 63.2, -9, 13.8]).map((v, i) => v + (BF[i] - v) * st.ft);
   function chao() {
     const q = (x0, x1, y0, y1, cor) => pol([[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]], cor);
     g.save(); g.shadowColor = "rgba(70,60,40,.22)"; g.shadowBlur = 26 * D; g.shadowOffsetY = 14 * D; const [X0, X1, Y0, Y1] = BL(); caixa(X0, X1, Y0, Y1, -1.1, 0, "#D3C8B6", "#E6DFD3"); g.restore();
@@ -290,7 +333,7 @@
     const pilar = (x0, x1, y0, y1, h) => add([x0, x1, y0, y1], () => { caixa(x0, x1, y0, y1, z, z + h, COR.conc); [.3, .7].forEach(t => { const x = x0 + (x1 - x0) * t, y = (y0 + y1) / 2; linhas([[[x, y, z + h], [x, y, z + h + 1.3]]], "#57544C", Math.max(1.2, k * .24)); linhas([[[x, y, z + h + .95], [x, y, z + h + 1.35]]], "#4A4842", Math.max(1.6, k * .34)) }) });
     pilar(7.5, 8.3, -.3, 0, 3.4); pilar(17.5, 18.95, -.3, .55, 3.4); pilar(36.55, 38.05, -.3, .55, 3.4); pilar(46.9, 47.6, -.3, .55, 3.4); pilar(18.2, 19.1, 9.97, 10.3, 3.4); pilar(36.5, 38.1, 9.97, 10.3, 3.4);
     [27.72, 37.29, 43.34].forEach(x => add([x - .07, x + .07, .56, 2.04], () => caixa(x - .07, x + .07, .56, 2.04, z, z + 2.3, COR.conc)));
-    const muro = (x0, x1, y0, y1, l) => add([x0, x1, y0, y1], () => { caixa(x0, x1, y0, y1, z, z + .5, COR.conc); const r = [x0, x1, y0, y1], e = l === "o" || l === "l"; grade(plano(l, r), e ? x0 : y0, e ? x1 : y1, z + .5, z + 1.15, 0, "#6A665D") });
+    const muro = (x0, x1, y0, y1, l) => add([x0, x1, y0, y1], () => { caixa(x0, x1, y0, y1, z, z + .5, COR.conc); const r = [x0, x1, y0, y1], e = l === "o" || l === "l"; grade(plano(l, r), e ? x0 : y0, e ? x1 : y1, z + .5, z + 1.15, 0, "#2E2D2A") });
     [[8.35, 17.45], [19, 36.5], [38.1, 46.85], [47.65, 54]].forEach(q => muro(q[0], q[1], -.2, 0, "o")); muro(54, 54.2, 0, 10, "s"); muro(43.4, 54, 10, 10.2, "l");
     [[10.2, 2.6, .8], [16.6, 1.5, .65], [53.2, 9.2, .5], [53.3, .8, .45]].forEach(q => add([q[0] - .4, q[0] + .4, q[1] - .4, q[1] + .4], () => moita(q[0], q[1], z + .5, q[2])));
     add([12.2, 14.6, 1.6, 3.4], () => { caixa(12.2, 14.6, 2.7, 3.4, z, z + .45, "#E9E3D7", "#F7F3EB"); caixa(12.9, 13.9, 1.6, 2.2, z, z + .3, "#B08D6C") });
@@ -310,17 +353,17 @@
   function afasta(es, h) {
     const dentro = e => { const b = e[1][0], m = e.w / 2 + 4; e.x = Math.max(b - 60, Math.min(b + 60, e.x)); e.x = Math.max(Math.min(m, b + m), Math.min(Math.max(W - m, b - m), e.x)) };
     es.forEach(e => { e.x = e[1][0]; dentro(e) });
-    for (let n = 0; n < 40; n++) { for (let i = 0; i < es.length; i++) for (let j = i + 1; j < es.length; j++) { const a = es[i], b = es[j], f = Math.min(1, Math.max(0, (h + 3 - Math.abs(a[1][1] - b[1][1])) / 4)); if (!f) continue; const q = a[1][0] - b[1][0] || i - j, s = q > 0 ? 1 : -1, falta = ((a.w + b.w) / 2 + 3) * f - s * (a.x - b.x) - (1 - f) * Math.abs(q); if (falta <= 0) continue; a.x += s * falta / 2; b.x -= s * falta / 2 } es.forEach(dentro) }
+    for (let n = 0; n < 40; n++) { for (let i = 0; i < es.length; i++) for (let j = i + 1; j < es.length; j++) { const a = es[i], b = es[j], f = Math.min(1, Math.max(0, (h + (st.ft > .5 ? .5 : 3) - Math.abs(a[1][1] - b[1][1])) / 4)); if (!f) continue; const q = a[1][0] - b[1][0] || i - j, s = q > 0 ? 1 : -1, falta = ((a.w + b.w) / 2 + 3) * f - s * (a.x - b.x) - (1 - f) * Math.abs(q); if (falta <= 0) continue; a.x += s * falta / 2; b.x -= s * falta / 2 } es.forEach(dentro) }
   }
   function pilula(x, y, t, cor, txt, tam, borda, tp) { const w = larg(t, tam, tp), h = tam * 1.62; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - h / 2, w, h, h / 2); else g.rect(x - w / 2, y - h / 2, w, h); g.fillStyle = cor; g.fill(); if (borda) { g.lineWidth = 1.5; g.strokeStyle = borda; g.stroke() } g.fillStyle = txt; if (tp) { g.textAlign = "left"; g.font = FN(700, tam); const a = x - w / 2 + tam * .52; g.fillText(t, a, y + tam * .04); const n = g.measureText(t).width; g.font = FN(400, tam * .96); g.fillText(tp, a + n + tam * .5, y + tam * .04); g.textAlign = "center" } else { g.font = FN(700, tam); g.fillText(t, x, y + tam * .04) } return w }
   function escreve() {
-    g.textAlign = "center"; g.textBaseline = "middle"; const pq = W < 560, tam = pq ? 10.5 : 14; const comTipo = etiq.filter(e => e[3] && UN[e[0]]); comTipo.forEach(e => { e.tp = e[0] === pairo ? tipoEt(e[0]) : ""; e.w = larg(e[2], tam, e.tp) }); afasta(comTipo, tam * 1.62); ocup = etiq.filter(e => e[3]).map(e => [e.w ? e.x : e[1][0], e[1][1], e.w || tam * 2.1, tam * 1.6]);
-    etiq.sort((a, b) => a[3] - b[3]).forEach(e => { if (e[3] === 0) { if (e[4] < 30 || ocup.some(o => Math.abs(o[0] - e[1][0]) < o[2] / 2 + tam && Math.abs(o[1] - e[1][1]) < tam * 1.35)) return; g.font = "700 " + (pq ? 10.5 : 12.5) + "px Lato,system-ui,sans-serif"; g.lineWidth = 2.4; g.strokeStyle = "rgba(226,221,211,.5)"; g.lineJoin = "round"; g.strokeText(e[2], e[1][0], e[1][1]); g.fillStyle = "#2F2E29"; g.fillText(e[2], e[1][0], e[1][1]) } else if (pq && /^[GT]/.test(e[0]) && e[3] === 1) { g.font = "700 " + (st.q > .5 ? 13 : 10) + "px Lato,system-ui,sans-serif"; g.fillStyle = "#4F5243"; g.fillText(e[2], e[1][0], e[1][1]) } else { const fora = modo === "apt" && !passa(e[0]); if (fora) g.globalAlpha = .28; pilula(e.w ? e.x : e[1][0], e[1][1], e[2], e[3] === 2 ? "#9A5A30" : e[3] === 3 ? "#866019" : "#4F5243", "#FFFFFF", modo === "apt" || modo === "roof" ? tam : pq ? 9.5 : 12.5, "#FFFFFF", e.tp); if (fora) g.globalAlpha = 1 } });
+    g.textAlign = "center"; g.textBaseline = "middle"; const pq = W < 560, tam = pq ? (st.ft > .5 && st.zm < 1.3 ? 9.6 : 10.5) : 14; const comTipo = etiq.filter(e => e[3] && UN[e[0]]); comTipo.forEach(e => { e.tp = e[0] === pairo ? tipoEt(e[0]) : ""; e.w = larg(e[2], tam, e.tp) }); afasta(comTipo, tam * 1.62); ocup = etiq.filter(e => e[3]).map(e => [e.w ? e.x : e[1][0], e[1][1], e.w || tam * 2.1, tam * 1.6]);
+    etiq.sort((a, b) => a[3] - b[3]).forEach(e => { if (e[3] === 0) { if (e[4] < 30 || ocup.some(o => Math.abs(o[0] - e[1][0]) < o[2] / 2 + tam && Math.abs(o[1] - e[1][1]) < tam * 1.35)) return; if (st.ft > .5) { pilula(e[1][0], e[1][1], e[2], "rgba(214,209,201,.86)", "#3A3832", pq ? 8.8 : 11.5); return } g.font = "700 " + (pq ? 10.5 : 12.5) + "px Lato,system-ui,sans-serif"; g.lineWidth = 2.4; g.strokeStyle = "rgba(226,221,211,.5)"; g.lineJoin = "round"; g.strokeText(e[2], e[1][0], e[1][1]); g.fillStyle = "#2F2E29"; g.fillText(e[2], e[1][0], e[1][1]) } else if (pq && /^[GT]/.test(e[0]) && e[3] === 1) { g.font = "700 " + (st.q > .5 ? 13 : 10) + "px Lato,system-ui,sans-serif"; g.fillStyle = "#4F5243"; g.fillText(e[2], e[1][0], e[1][1]) } else { const fora = modo === "apt" && !passa(e[0]); if (fora) g.globalAlpha = .28; pilula(e.w ? e.x : e[1][0], e[1][1], e[2], e[3] === 2 ? "#9A5A30" : e[3] === 3 ? "#866019" : "#4F5243", "#FFFFFF", modo === "apt" || modo === "roof" ? tam : pq ? 9.5 : 12.5, "#FFFFFF", e.tp); if (fora) g.globalAlpha = 1 } });
     if (aberta && st.gav > .3) { const m = sai(aberta), r = andar(aberta) === 6 ? (PLANTA[aberta] && PLANTA[aberta].a || COB[aberta]) : TIPO[fin(aberta)], z = andar(aberta) === 6 ? 17 : 7.7 + (andar(aberta) - 3) * 3.1 + 1.35, l = andar(aberta) === 6 ? (vis("o") ? "o" : "l") : ladosDe(r)[0] || "o", f = plano(l, r); [dx, dy, dz] = m; const p = P(...f(l === "o" || l === "l" ? (r[0] + r[1]) / 2 : 5, z, 0)); dx = dy = dz = 0; g.globalAlpha = Math.min(1, (st.gav - .3) * 3); const tp = tipoEt(aberta), wa = larg(aberta, tam + 1.5, tp); pilula(Math.max(wa / 2 + 4, Math.min(W - wa / 2 - 4, p[0])), p[1], aberta, "#9A5A30", "#FFFFFF", tam + 1.5, "#FFFFFF", tp); g.globalAlpha = 1 }
     rotulos.forEach(r => { const t = pq ? 9.5 : 12.5; g.font = "700 " + t + "px Lato,system-ui,sans-serif"; if (!cabe(r[1][0], r[1][1], g.measureText(r[0]).width + t, t * 1.62)) return; g.globalAlpha = Math.max(0, Math.min(1, r[2])); pilula(r[1][0], r[1][1], r[0], "rgba(251,249,246,.94)", "#4F5243", pq ? 9.5 : 12.5); g.globalAlpha = 1 });
     // nomes das avenidas acompanham a direção da rua
-    const rua = (t, a, b, l) => { if (!vis(l)) return; const p = P(...a), q = P(...b); let an = Math.atan2(q[1] - p[1], q[0] - p[0]); if (an > Math.PI / 2) an -= Math.PI; if (an < -Math.PI / 2) an += Math.PI; const comp = Math.hypot(q[0] - p[0], q[1] - p[1]); g.font = "400 " + (pq ? 10.5 : 13.5) + "px Lato,system-ui,sans-serif"; if (g.measureText(t).width > comp) return; g.save(); g.translate((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); g.rotate(an); g.fillStyle = "#57564A"; g.fillText(t, 0, 0); g.restore() };
-    rua("Avenida Araucária", [8, W < 560 ? -6.75 : -7.3, 0], [46, W < 560 ? -6.75 : -7.3, 0], "o"); rua("Avenida Inajá", [W < 560 ? 60.6 : 61.3, -8, 0], [W < 560 ? 60.6 : 61.3, 13.4, 0], "s"); rua("Avenida Amendoeira", [W < 560 ? -6.4 : -7.1, -8, 0], [W < 560 ? -6.4 : -7.1, 13.4, 0], "n");
+    const claro = st.ft > .5, ya = claro ? -8.7 : pq ? -6.75 : -7.3, xi = claro ? 61.3 : pq ? 60.6 : 61.3, xm = claro ? -6.7 : pq ? -6.4 : -7.1; const rua = (t, a, b, l) => { if (!vis(l)) return; const p = P(...a), q = P(...b); let an = Math.atan2(q[1] - p[1], q[0] - p[0]); if (an > Math.PI / 2) an -= Math.PI; if (an < -Math.PI / 2) an += Math.PI; const comp = Math.hypot(q[0] - p[0], q[1] - p[1]); g.font = "400 " + (pq ? 10.5 : 13.5) + "px Lato,system-ui,sans-serif"; if (g.measureText(t).width > comp) return; g.save(); g.translate((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); g.rotate(an); g.fillStyle = claro ? "#F4F1EA" : "#57564A"; g.fillText(t, 0, 0); g.restore() };
+    rua("Avenida Araucária", [8, ya, 0], [46, ya, 0], "o"); rua("Avenida Inajá", [xi, -8, 0], [xi, 13.4, 0], "s"); rua("Avenida Amendoeira", [xm, -8, 0], [xm, 13.4, 0], "n");
   }
 
   /* ---------- quadro ---------- */
@@ -329,28 +372,31 @@
   function camera() {
     const t = st.yaw * Math.PI / 180, p = st.pit * Math.PI / 180; s = Math.sin(t); c = Math.cos(t); cz = Math.cos(p); sz = Math.sin(p);
     const teto = 24.8 * (1 - Math.max(st.op1, st.op0)) + 5 * Math.max(st.op1, st.op0), pq = W < 560;
-    const t1 = limites((pq && !st.op0 && !st.op1 ? cantos([-2.5, 56.5, -5, 12, 0, 0]) : cantos([...BL(), -1, 0])).concat(cantos([0, 54, 0, 12, 0, 17]).slice(0, teto > 17 ? 8 : 4), teto > 17 ? cantos([8.3, 17.3, 5.6, 8.5, 0, teto]) : []));
+    const t1 = limites((pq && !st.op0 && !st.op1 && st.ft < .5 ? cantos([-2.5, 56.5, -5, 12, 0, 0]) : cantos([...BL(), -1, 0])).concat(cantos([0, 54, 0, 12, 0, 17]).slice(0, teto > 17 ? 8 : 4), teto > 17 ? cantos([8.3, 17.3, 5.6, 8.5, 0, teto]) : []));
     const k1 = Math.min(W * .97 / (t1[1] - t1[0]), H * .95 / (t1[3] - t1[2]), W * .97 / 42), u1 = (t1[0] + t1[1]) / 2, v1 = (t1[2] + t1[3]) / 2;
     let kk = k1, u = u1, v = v1;
     if (fv && st.q > .001) { const t2 = limites(cantos(fv)), k2 = Math.max(k1, Math.min(W * (pq ? .88 : .6) / (t2[1] - t2[0]), H * (pq ? .72 : .6) / (t2[3] - t2[2]), k1 * (pq ? 3 : 2.1))); kk = Math.exp(Math.log(k1) + (Math.log(k2) - Math.log(k1)) * st.q); const w = k1 === k2 ? st.q : (1 / k1 - 1 / kk) / (1 / k1 - 1 / k2); u = u1 + ((t2[0] + t2[1]) / 2 - u1) * w; v = v1 + ((t2[2] + t2[3]) / 2 - v1) * w }
-    k = kk * st.zm; OX = W / 2 - u * k + st.ox; OY = H / 2 + v * k + st.oy;
+    k = kk * st.zm; OX = W / 2 - u * k + st.ox; OY = H / 2 + v * k + st.oy + (W < 560 ? .05 : W < 900 ? .045 : .012) * H * st.ft * (1 - st.q);
   }
   let solta = [];   // contorno do apartamento que está fora do prédio
   function desenha() {
-    if (!W) return; SOL = sol(est, horaDe(st.luz)); g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = "round"; dx = dy = dz = 0; alvosToque = []; etiq = []; rotulos = []; camera();
+    if (!W) return; SOL = sol(est, horaDe(st.luz)); const fr = vizinhas() ? st.ft * st.ft * (3 - 2 * st.ft) * VO.av : 0; g = gT; g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H); if (fr > .995) g = gN; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = "round"; dx = dy = dz = 0; alvosToque = []; etiq = []; rotulos = []; camera();
     const some = e => Math.max(0, 1 - Math.max(0, e - .25) / .6), a0 = some(st.op0), a1 = some(st.op1) * a0, arv = .35 + .65 * (1 - Math.max(st.op0, st.op1 * .5));
     chao(); g.globalAlpha = arv; ARV.filter(a => !naFrente(a)).forEach(a => arvore(...a)); g.globalAlpha = 1; terreo();
     if (a0 > .01) { g.globalAlpha = a0; dz = 24 * st.op0; garagem(); g.globalAlpha = 1 }
     if (a1 > .01) { const n = alvosToque.length; g.globalAlpha = a1; dz = 24 * Math.max(st.op0, st.op1); apartamentos(); rooftop(); g.globalAlpha = 1; if (a1 < .9) { alvosToque.length = n; etiq = etiq.filter(e => /^[GT]/.test(e[0])) } }
     if (st.op0 < .5) etiq = etiq.filter(e => e[0][0] !== "T"), alvosToque = alvosToque.filter(e => e[0][0] !== "T" && e[0][0] !== "S"); if (st.op1 < .5) etiq = etiq.filter(e => e[0][0] !== "G"), alvosToque = alvosToque.filter(e => e[0][0] !== "G"); solta = [];
-    dz = 0; g.globalAlpha = arv; ARV.filter(naFrente).forEach(a => arvore(...a)); g.globalAlpha = 1; if (a1 > .9 && aberta && st.gav > .01) { const n = alvosToque.length; gaveta(); solta = alvosToque.slice(n).map(e => e[1]); etiq = etiq.filter(e => !solta.some(p => dentro(e[1], p))) } escreve();
+    dz = 0; g.globalAlpha = arv; ARV.filter(naFrente).forEach(a => arvore(...a)); g.globalAlpha = 1; if (a1 > .9 && aberta && st.gav > .01) { const n = alvosToque.length; gaveta(); solta = alvosToque.slice(n).map(e => e[1]); etiq = etiq.filter(e => !solta.some(p => dentro(e[1], p))) } g = gT; if (fr > .004) realista(Math.min(1, fr > .995 ? 1 : fr)); escreve();
   }
   function anda(t) {
     raf = 0; const dt = Math.max(0, Math.min(.05, ult ? (t - ult) / 1000 : .016)); ult = t; let vivo = false;
-    const TAU = { yaw: .3, pit: .3, luz: .28, op1: .32, op0: .32, q: .34, gav: .3, topo: .3, zm: .2, ox: .2, oy: .2 };
+    const TAU = { ft: st.ft > al.ft ? .1 : .16, yaw: .3, pit: .3, luz: .28, op1: .32, op0: .32, q: .34, gav: .3, topo: .3, zm: .2, ox: .2, oy: .2 };
     // abertura: um giro lento, uma vez só, para mostrar que o prédio se mexe
     if (intro !== null) { intro = Math.min(1, intro + dt / 4.6); const p = intro * intro * (3 - 2 * intro); st.yaw = al.yaw = (W < 560 ? YM : -34) + 24 * Math.sin(p * 2 * Math.PI); if (intro === 1) intro = null; vivo = true }
+    const mexe = !!(ini && giro); if (foto() && intro === null && !mexe && modo === "apt" && !al.gav) al.yaw = snap(al.yaw);
+    const quieto = al.pit === FP && modo === "apt" && !al.gav && !al.op0 && !al.op1 && foto(); al.ft = quieto && (st.ft > .5 || Math.abs(st.pit - FP) < 1.2 && st.gav < .02 && st.op0 < .02 && st.op1 < .02) ? 1 : 0; if (quieto && !al.ft) vivo = true;
     Object.keys(TAU).forEach(n => { const d = al[n] - st[n], fim = n === "yaw" || n === "pit" ? .05 : n === "ox" || n === "oy" ? .2 : .002; if (Math.abs(d) < fim || calmo()) st[n] = al[n]; else { st[n] += d * (1 - Math.exp(-dt / TAU[n])); vivo = true } });
+    { const q = VO.on && vizinhas() ? 1 : 0; if (Math.abs(q - VO.av) < .01 || calmo()) VO.av = q; else { VO.av += (q - VO.av) * (1 - Math.exp(-dt / .12)); vivo = true } if (al.ft && !tem(qual(st.yaw)) && VO.tudo) traMais(); if (al.ft && !mexe && intro === null && Math.abs(al.yaw - st.yaw) < .06) { const i = qual(st.yaw); if (eco()) traz(i, "m"); else if (FW * k * D > 1450 && !(toqueTela && W < 560 && st.zm < 1.15)) traz(i, "g") } }
     if (foco) { if (!fv || st.q < .01 || calmo()) fv = foco.slice(); else { const f = 1 - Math.exp(-dt / .3); foco.forEach((v, i) => { if (Math.abs(v - fv[i]) < .01) fv[i] = v; else { fv[i] += (v - fv[i]) * f; vivo = true } }) } }
     if (visto && st.luzes < 3) { st.luzes += dt; vivo = true } if (al.gav === 0 && st.gav < .01) aberta = sel && abre(sel) ? aberta : null;
     poeLado(); if (!arrasta) faixa.value = Math.round(st.luz * 100); mostraHora(); desenha(); if (vivo) pede(); else ult = 0;
@@ -358,10 +404,10 @@
   function mostraHora() { const t = hh(Math.round(horaDe(st.luz) * 6) / 6); if (hora.textContent !== t) { hora.textContent = t; faixa.setAttribute("aria-valuetext", t) } }
   function poeLado() { const l = vis("o") ? "o" : "l"; if (l !== ladoV) { ladoV = l; host.querySelectorAll(".mq-lados button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l)) } }
   function pede() { if (!raf) raf = requestAnimationFrame(anda) }
-  function mede() { const w = $(".mq-palco").clientWidth; if (!w) return; const h = cheia ? $(".mq-palco").clientHeight : Math.round(w < 560 ? w * .96 : Math.min(w * .62, 660)), dpr = Math.min(2.5, devicePixelRatio || 1), antes = W; if (!h || w === W && h === H && dpr === D) return; if (!W && w < 560) st.yaw = al.yaw = YM; W = w; H = h; D = dpr; cv.style.height = H + "px"; cv.width = W * D; cv.height = H * D; prende(); poeZoom(); if (antes) { segue(); desenha() } pede() }
+  function mede() { const w = $(".mq-palco").clientWidth; if (!w) return; const h = cheia ? $(".mq-palco").clientHeight : Math.round(w < 560 ? w : Math.min(w * (w < 900 ? .7 : .62), 660)), dpr = Math.min(2.5, devicePixelRatio || 1), antes = W; if (!h || w === W && h === H && dpr === D) return; if (!W && w < 560) st.yaw = al.yaw = YM; W = w; H = h; D = dpr; cv.style.height = H + "px"; cv.width = W * D; cv.height = H * D; prende(); poeZoom(); if (antes) { segue(); desenha() } pede() }
 
   /* ---------- escolhas ---------- */
-  const YM = -50, vira = l => { para(); giraAte(l === "o" ? (W < 560 ? YM : -34) : W < 560 ? 220 : 212); if (!meuSol) al.luz = l === "o" ? .76 : .22 };
+  const YM = -52, vira = l => { para(); giraAte(l === "o" ? (W < 560 ? YM : -34) : W < 560 ? 220 : 212); if (!meuSol) al.luz = l === "o" ? .76 : .22 };
   const giraAte = a => { al.yaw = st.yaw + (((a - st.yaw) % 360) + 540) % 360 - 180 };
   const VEND = T("Vendido", "Vendido", "Sold"), DECOR = T("Decorado", "Decorado", "Show apartment");
   const LG = { apt: '<span><i style="background:#4F5243"></i>' + T("Disponível", "Disponible", "Available") + '</span><span><i style="background:#A19C93"></i>' + VEND + '</span><span><i style="background:#CDA765"></i>' + DECOR + "</span>", roof: "", g1: '<span><i style="background:#C3C7B4;box-shadow:inset 0 0 0 1.5px #4F5243"></i>' + T("Vaga livre", "Cochera libre", "Available space") + '</span><span><i style="background:#8D8B85"></i>' + T("Vaga reservada", "Cochera reservada", "Reserved space") + "</span>" }; LG.ter = LG.g1; LG.roof = LG.apt;
@@ -403,7 +449,7 @@
   pn.addEventListener("input", e => { const c = e.target.dataset.c; if (c) { cor[c] = e.target.value; pn.querySelector(".mq-av").textContent = "" } });
   pn.addEventListener("click", e => { const b = e.target.closest(".mq-env"); if (b && sel) envia(b) });
   function poeLink() { const u = sel ? pagina(sel) : ""; ir.hidden = !u; if (u) { ir.href = u; ir.textContent = chama(sel); if (host.dataset.alvo) { ir.target = host.dataset.alvo; ir.rel = "noopener" } } else ir.removeAttribute("href") }
-  function lista() {
+  function lista() { poeReal();
     const L = modo === "g1" ? VAGAS_LIVRES.filter(v => VAGAS_G1[v]).map(v => botao("G" + v, v, T("Vaga " + v + ", livre", "Cochera " + v + ", libre", "Space " + v + ", available"))) : modo === "ter" ? VAGAS_LIVRES.filter(v => VAGAS_T[v]).map(v => botao("T" + v, v, T("Vaga " + v + ", livre", "Cochera " + v + ", libre", "Space " + v + ", available"))).concat(Object.keys(SALAS).map(n => botao(n, nSala(n), nSala(n) + ", " + SALAS[n][4]))) : modo === "roof" ? nLivres.filter(u => andar(u) === 6).map(u => botao(u, u, T("Cobertura " + u + ", disponível", "Penthouse " + u + ", disponible", "Penthouse " + u + ", available"))) : ordem().filter(u => u !== DECO).map(u => botao(u, u, T("Apartamento " + u + ", disponível", "Departamento " + u + ", disponible", "Apartment " + u + ", available"))).concat(passa(DECO) ? botao(DECO, DECO, T("Apartamento ", "Departamento ", "Apartment ") + DECO + ", " + DECOR.toLowerCase()) : []);
     ch.innerHTML = L.join(""); ch.setAttribute("aria-label", modo === "g1" ? T("Vagas livres da garagem G1", "Cocheras libres del nivel G1", "Available spaces on level G1") : modo === "ter" ? T("Vagas livres e salas do térreo", "Cocheras libres y locales de la planta baja", "Available spaces and ground floor units") : T("Apartamentos disponíveis e decorado", "Departamentos disponibles y decorado", "Available apartments and show apartment")); $(".mq-lg").innerHTML = LG[modo];
     const ap = modo === "apt" || modo === "roof", GR = [...new Set(nLivres.map(grupo))].sort((a, b) => "fsc".indexOf(a[0]) - "fsc".indexOf(b[0]));
@@ -419,7 +465,7 @@
     const t = q === "f" ? n + (n > 1 ? T(" apartamentos de 1\u00a0dormitório", " departamentos de 1\u00a0dormitorio", " one-bedroom apartments") : T(" apartamento de 1 dormitório", " departamento de 1 dormitorio", " one-bedroom apartment")) : q === "c" ? n + (n > 1 ? T(" coberturas", " penthouses", " penthouses") : T(" cobertura", " penthouse", " penthouse")) : n + (n > 1 ? T(" apartamentos de ", " departamentos de ", " apartments with ") : T(" apartamento de ", " departamento de ", " apartment with ")) + curto(L[0]);
     diz("<b>" + t + "</b><p>" + (n > 1 ? L.slice(0, -1).join(", ") + T(" e ", " y ", " and ") + L[n - 1] : L[0]) + ".<br>" + (toqueTela ? T("Toque em um para ver a planta.", "Toca uno para ver el plano.", "Tap one to see its floor plan.") : T("Clique em um para ver a planta.", "Haz clic en uno para ver el plano.", "Click one to see its floor plan.")) + "</p>");
   }
-  function muda(m) { para(); if (m !== modo) { filtro = "*"; host.classList.add("mexeu") } modo = m; limpa(); al.op1 = m === "g1" ? 1 : 0; al.op0 = m === "ter" ? 1 : 0; al.topo = m === "roof" ? 1 : 0; al.pit = m === "g1" || m === "ter" ? (W < 560 ? 58 : 50) : m === "roof" ? 40 : 23; if (m === "apt") vira(ordem().some(u => livre(u) && naFrenteAp(u)) ? "o" : "l"); else { giraAte(m === "roof" ? 26 : W < 560 ? -62 : -16); if (!meuSol) al.luz = .76 } if (m === "roof") { foco = [0, 28, 0, 10, 17, 21]; al.q = 1 } resumo(); lista(); pede() }
+  function muda(m) { para(); if (m !== modo) { filtro = "*"; host.classList.add("mexeu") } modo = m; limpa(); al.op1 = m === "g1" ? 1 : 0; al.op0 = m === "ter" ? 1 : 0; al.topo = m === "roof" ? 1 : 0; al.pit = m === "g1" || m === "ter" ? (W < 560 ? 58 : 50) : m === "roof" ? 40 : PB(); if (m === "apt") vira(ordem().some(u => livre(u) && naFrenteAp(u)) ? "o" : "l"); else { giraAte(m === "roof" ? 26 : W < 560 ? -62 : -16); if (!meuSol) al.luz = .76 } if (m === "roof") { foco = [0, 28, 0, 10, 17, 21]; al.q = 1 } resumo(); lista(); pede() }
   function escolhe(id) {
     para(); zera();
     if (/^[GT]\d/.test(id) || SALAS[id]) {
@@ -429,7 +475,7 @@
     const d = UN[id]; if (!d) return; host.classList.add("mexeu"); const L = abre(id), n = fin(id), a6 = andar(id) === 6; if (modo !== "apt" && !(modo === "roof" && a6)) { modo = "apt"; al.op1 = al.op0 = 0; al.topo = 0 } if (!passa(id)) filtro = "*";
     fila = null; if (sel !== id) { sel = id; if (L) { if (aberta !== id) st.gav = 0; aberta = id; al.gav = 1; const p = PLANTA[id] || PLANTA[n]; if (p) pega(p.f, "img/araucaria/" + p.f, reduz(p.r)) } else { al.gav = 0; } }
     const r = a6 ? PLANTA[id] && PLANTA[id].a || COB[id] : TIPO[n], z = a6 ? 17 : 7.7 + (andar(id) - 3) * 3.1, b = !a6 && +n >= 7;
-    giraAte(a6 ? -30 : n === "01" ? -46 : n === "06" ? 46 : b ? (n === "07" ? 154 : 206) : n === "05" ? 24 : -26); al.pit = L ? 42 : 26; al.luz = b ? .22 : .76; al.topo = 0;
+    giraAte(a6 ? -30 : n === "01" ? -46 : n === "06" ? 46 : b ? (n === "07" ? 154 : 206) : n === "05" ? 24 : -26); al.pit = L ? 42 : foto() && modo === "apt" ? FP : 26; al.luz = b ? .22 : .76; al.topo = 0;
     foco = L ? (a6 ? [r[0] - 1, r[1] + 1, r[2] - 1, r[3], z, z + 6] : n === "01" ? [r[0] - 3, r[1] + 8.6, 0, 10, z - 1, z + 3] : n === "06" ? [-9.8, 11, 0, 10, z - 1, z + 3] : b ? [r[0] - 1, r[1] + 1, 7, 15.6, z - 1, z + 3] : [r[0] - 1, r[1] + 1, -5.8, 3, z - 1, z + 3]) : [r[0] - 6, r[1] + 6, r[2] - 2, r[3] + 2, z - 5, z + 6]; al.q = 1;
     const url = pagina(id), nome = "<b>" + T("Apto ", "Depto. ", "Apt. ") + id;
     const st0 = id === DECO ? DECOR : L ? "" : d.status === "reservado" ? T("Reservado", "Reservado", "Reserved") : VEND;
@@ -440,8 +486,12 @@
   host.querySelector(".mq-abas").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) muda(b.dataset.m) });
   ch.addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (!b) return; const id = b.dataset.u; if (id === sel || id === fila) volta.click(); else escolhe(id); const n = ch.querySelector('[data-u="' + id + '"]'); if (n) n.focus({ preventScroll: true }) });
   volta.addEventListener("click", () => { const era = sel || fila, tinha = document.activeElement === volta; muda(modo); if (tinha) (ch.querySelector('[data-u="' + era + '"]') || cv).focus({ preventScroll: true }) });
-  const poeEst = e => { est = e; host.querySelectorAll(".mq-est button").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === e)); pede() }; host.querySelector(".mq-est").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (b) poeEst(b.dataset.e) });
-  let arrasta = false; faixa.addEventListener("input", () => { arrasta = meuSol = true; al.luz = st.luz = faixa.value / 100; pede() }); ["change", "pointerup", "pointercancel", "blur"].forEach(n => faixa.addEventListener(n, () => { arrasta = false }));
+  const real = $(".mq-real"); addEventListener("online", () => { VO.ruim = 0; traMais() });
+  // mexer no sol troca a imagem pela maquete desenhada, que tem a luz e a sombra de cada hora
+  const solMeu = () => { if (meuSol) return; meuSol = true; para(); geral() };
+  real.addEventListener("click", () => { meuSol = false; al.luz = vis("o") ? .76 : .22; geral(); cv.focus({ preventScroll: true }) });
+  const poeEst = e => { est = e; host.querySelectorAll(".mq-est button").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === e)); pede() }; host.querySelector(".mq-est").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (b) { solMeu(); poeEst(b.dataset.e) } });
+  let arrasta = false; faixa.addEventListener("input", () => { arrasta = true; solMeu(); al.luz = st.luz = faixa.value / 100; pede() }); ["change", "pointerup", "pointercancel", "blur"].forEach(n => faixa.addEventListener(n, () => { arrasta = false }));
   $(".mq-e").addEventListener("click", () => { al.yaw = Math.round((al.yaw + 40) / 10) * 10; pede() }); $(".mq-d").addEventListener("click", () => { al.yaw = Math.round((al.yaw - 40) / 10) * 10; pede() });
   cv.addEventListener("keydown", e => { const d = { ArrowLeft: 15, ArrowRight: -15 }[e.key]; if (d) { al.yaw += d; e.preventDefault(); pede() } else if (e.key === "+" || e.key === "=" || e.key === "-") { e.preventDefault(); e.key === "-" ? $(".mq-menos").click() : zoom(1.5) } else if (e.key === "Escape" && (sel || fila)) { e.preventDefault(); e.stopPropagation(); volta.click() } });
 
@@ -481,7 +531,7 @@
   const emPol = (p, a) => { let r = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if (a[i][1] > p[1] !== a[j][1] > p[1] && p[0] < (a[j][0] - a[i][0]) * (p[1] - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) r = !r; return r };
   function acha(x, y, dedo) { if (aberta && st.gav > .5 && solta.some(p => dentro([x, y], p))) return aberta; const e = etiq.filter(e => e[3]).map(e => [e[0], Math.hypot(e[1][0] - x, (e[1][1] - y) * 1.4)]).sort((a, b) => a[1] - b[1])[0]; if (e && e[1] < (dedo ? 20 : 13)) return e[0]; for (let i = alvosToque.length - 1; i >= 0; i--) if (dentro([x, y], alvosToque[i][1])) return alvosToque[i][0]; return null }
   let ini = null, mov = 0, giro = false, rato = true, pinca = null; const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] };
-  const dedos = new Map(), par = () => { const [a, b] = [...dedos.values()]; return { d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 } }, solto = e => { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; ini = null };
+  const dedos = new Map(), par = () => { const [a, b] = [...dedos.values()]; return { d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 } }, solto = e => { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; ini = null; pede() };
   cv.addEventListener("pointerdown", e => {
     if (e.isPrimary) { rato = e.pointerType === "mouse"; dedos.clear(); pinca = null } if (e.pointerType !== "mouse") dedos.set(e.pointerId, pos(e));
     if (dedos.size === 2) { pinca = par(); ini = null; mov = 99; return } if (!e.isPrimary || e.button) { ini = null; return } ini = [e.clientX, st.yaw, e.clientY, al.ox, al.oy]; mov = 0; giro = false
@@ -504,7 +554,9 @@
 
   pega("logo", "img/logos/araucaria-logo-cobre.png", tinge("#FFE3AE", 420)); pega("rm", "img/logo-rm-simbolo.png", tinge("", 260));
   poeEst(est); diz(ABRE.apt); poeTela(); lista(); if (window.ResizeObserver) new ResizeObserver(mede).observe($(".mq-palco")); else addEventListener("resize", mede); mede(); if (document.fonts && document.fonts.load) document.fonts.load("700 14px Lato").then(pede, () => { });
+  // as imagens começam a chegar quando a maquete está perto da tela
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { io.disconnect(); chegaPerto() } }, { rootMargin: "900px 0px" }); io.observe(cv) } else chegaPerto();
   // ?apto=308 abre já com o apartamento fora do prédio, depois que as luzes acendem
   const QA = PARC ? "" : new URLSearchParams(location.search).get("apto") || "", chega = () => { if (UN[QA] && !sel && !fila) setTimeout(() => { if (!sel && !fila) escolhe(QA) }, calmo() ? 0 : 1300) };
-  if ("IntersectionObserver" in window && !visto) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { visto = true; io.disconnect(); if (!UN[QA] && !calmo() && modo === "apt" && !sel && !host.classList.contains("mexeu")) intro = 0; pede(); chega() } }, { threshold: .35 }); io.observe(cv) } else { visto = true; chega() }
+  if ("IntersectionObserver" in window && !visto) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { visto = true; io.disconnect(); traMais(); if (!UN[QA] && !calmo() && modo === "apt" && !sel && !host.classList.contains("mexeu")) { if (VO.ruim && !VO.on) intro = 0; else if (!eco()) { VO.quer = true; comeca(); setTimeout(() => { VO.quer = false }, 9000) } } pede(); chega() } }, { threshold: .35 }); io.observe(cv) } else { visto = true; chega() }
 })();

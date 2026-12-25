@@ -24,6 +24,7 @@
 .mq-gira{left:.9rem}.mq-zoom{right:.9rem}
 .mq-par button[aria-disabled=true]{color:#B9B2A5;cursor:default}
 .mq-dica{position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);margin:0;font-size:.88rem;line-height:1.45;text-align:center;color:#5F6054;pointer-events:none;transition:opacity .8s;white-space:nowrap}
+.mq-dica{padding:.3rem .9rem;border-radius:1.2rem;background:rgba(251,249,246,.88)}
 .mexeu .mq-dica{opacity:0}
 .mq-volta{left:50%;top:.9rem;transform:translateX(-50%);min-height:46px;padding:0 1.3rem;border-radius:999px;font-size:.9rem;white-space:nowrap}
 .mq-ir{position:absolute;left:50%;bottom:.9rem;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 1.5rem;border-radius:999px;background:var(--cob);color:#fff;font-size:.92rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background .4s}
@@ -100,3 +101,4 @@
 .mq-cheia .mq-lat{border-left:0;border-top:1px solid #D6CFC3;padding:1rem}
 }
 @media(prefers-reduced-motion:reduce){.mq *{transition:none!important}}
+.mq-real{margin:.55rem 0 0;padding:0;min-height:44px;border:0;background:none;color:#86512D;font-size:.92rem;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}

@@ -70,14 +70,19 @@ window.rmRevelar=window.rmRevelar||(function(){
       </div></li>`;
   }).join("");
 
-  /* No celular a linha do tempo vira faixa de arrastar para o lado (css/revista-obra.css e css/site.css, contador em js/rodape.js).
-     Ela abre no vídeo mais recente, o último da direita; arrastando para a direita a pessoa volta no tempo. No computador nada muda. */
+  /* A linha do tempo é uma fila de arrastar para o lado (css/revista-obra.css e css/site.css, contador do celular em js/rodape.js).
+     Ela abre no vídeo mais recente, o último da direita; indo para a esquerda a pessoa volta no tempo. No computador há duas setas. */
   box.classList.add("faixa");
-  if(window.matchMedia&&matchMedia("(max-width:899px)").matches){
-    box.scrollLeft=box.scrollWidth;
-    /* se a página ainda não tinha medida na hora, tenta de novo ao terminar de carregar (sem tirar do lugar quem já arrastou) */
-    addEventListener("load",()=>{ if(box.scrollLeft===0) box.scrollLeft=box.scrollWidth; },{once:true});
-  }
+  box.scrollLeft=box.scrollWidth; const semMedida=box.scrollLeft===0;
+  /* se a página ainda não tinha medida na hora, tenta de novo ao terminar de carregar */
+  addEventListener("load",()=>{ if(semMedida) box.scrollLeft=box.scrollWidth; },{once:true});
+  const setas=document.createElement("div"); setas.className="dob-setas";
+  const S=[["←","Vídeos anteriores","Videos anteriores","Earlier videos",-1],["→","Vídeos mais recentes","Videos más recientes","Later videos",1]].map(a=>{
+    const b=document.createElement("button"); b.type="button"; b.textContent=a[0]; b.setAttribute("aria-label",a[2+k]); setas.append(b);
+    b.addEventListener("click",()=>b.getAttribute("aria-disabled")!=="true"&&box.scrollBy({left:a[4]*box.clientWidth*.77,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})); return b; });
+  box.after(setas);
+  const pontas=()=>{ S[0].setAttribute("aria-disabled",box.scrollLeft<4); S[1].setAttribute("aria-disabled",box.scrollLeft>box.scrollWidth-box.clientWidth-4); };
+  box.addEventListener("scroll",pontas,{passive:true}); addEventListener("resize",pontas,{passive:true}); addEventListener("load",pontas,{once:true}); pontas();
 
   /* Mesmo player dos outros vídeos da página */
   box.addEventListener("click",ev=>{
@@ -92,6 +97,7 @@ window.rmRevelar=window.rmRevelar||(function(){
      só esmaece, sem subir (regra em css/site.css). Mesmo observador do resto da página (window.rmRevelar). */
   if("IntersectionObserver" in window){
     box.classList.add("js");
-    window.rmRevelar(box.querySelectorAll(".dob-e"));
+    /* os cartões aparecem juntos: os que estão fora da tela, à esquerda, não podem entrar vazios */
+    const v=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) return; box.querySelectorAll(".dob-e").forEach(x=>x.classList.add("in")); v.disconnect(); },{rootMargin:"0px 0px -6% 0px"}); v.observe(box);
   }
 })();

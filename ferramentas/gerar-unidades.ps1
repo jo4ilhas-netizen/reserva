@@ -370,7 +370,7 @@ $araAmb = {
     )
   }
 }
-$araVideo = @{ file = 'video/plantas-araucaria.mp4'; poster = 'img/video/v-plantas.jpg'; cover = 'img/video/v-plantas.jpg'; t = P 'Plantas comentadas' 'Planos comentados' 'Floor plans explained'; h2 = P 'As plantas comentadas.' 'Los planos comentados.' 'The floor plans, explained.'; p = P 'Flat, 2 suítes e coberturas, explicados em vídeo.' 'Flat, 2 suites y penthouses, explicados en video.' 'Flat, two-suite and penthouse layouts, explained on video.' }
+$araVideo = @{ file = 'video/plantas-araucaria.mp4'; poster = 'img/video/v-plantas.jpg'; cover = 'img/video/v-plantas.jpg'; t = P 'Plantas comentadas' 'Planos comentados' 'Floor plans explained'; h2 = P 'As plantas comentadas.' 'Los planos comentados.' 'The floor plans, explained.'; p = P 'Apartamentos de 1 dormitório e de 2 suítes, além das coberturas, explicados em vídeo.' 'Departamentos de 1 dormitorio y de 2 suites, además de los penthouses, explicados en video.' 'One-bedroom, two-suite and penthouse layouts, explained on video.' }
 $araAssina = P 'Projeto de Cibeli Spolti Arquitetura, entrega em setembro de 2028.' 'Proyecto de Cibeli Spolti Arquitetura, entrega en septiembre de 2028.' 'Designed by Cibeli Spolti Arquitetura, completion in September 2028.'
 $araFim = P 'Conheça o Reserva Araucária de perto.' 'Conoce el Reserva Araucária de cerca.' 'See Reserva Araucária up close.'
 # quem assina, logo abaixo do título (como a ficha de uma peça assinada) e repetido na ficha técnica
@@ -437,19 +437,19 @@ foreach ($a in $ARA) {
     }
     'flat' {
       $u.slug = "flat-$un-reserva-araucaria"; $u.beds = 1
-      $u.nome  = Fill (P 'o flat {un} do Reserva Araucária' 'el flat {un} del Reserva Araucária' 'flat {un} at Reserva Araucária') $v
-      $u.crumb = Fill (P 'Flat {un}' 'Flat {un}' 'Flat {un}') $v
-      $u.title = Fill (P 'Flat {un} a 3 minutos da praia no Canto Grande, Bombinhas | Reserva Araucária' 'Flat {un} a 3 minutos de la playa en Canto Grande, Bombinhas | Reserva Araucária' 'Flat {un} a 3-minute walk from the beach in Canto Grande, Bombinhas | Reserva Araucária') $v
-      $u.desc  = Fill (P 'Flat com {priv} m² privativos e 1 vaga, no {n}º andar do Reserva Araucária, a 3 minutos a pé da praia no Canto Grande, Bombinhas, SC. Rooftop com piscina climatizada. Entrega em setembro de 2028.' 'Flat con {priv} m² privados y 1 cochera, en el piso {n} del Reserva Araucária, a 3 minutos a pie de la playa en Canto Grande, Bombinhas, Brasil. Rooftop con piscina climatizada. Entrega en septiembre de 2028.' 'Flat with {privEn} m² of private area and 1 parking space, on the {nth} floor of Reserva Araucária, a 3-minute walk from the beach in Canto Grande, Bombinhas, Brazil. Rooftop with heated pool. Completion in September 2028.') $v
-      $u.ogt   = Fill (P 'Flat {un} | Reserva Araucária' 'Flat {un} | Reserva Araucária' 'Flat {un} | Reserva Araucária') $v
-      $u.ogd   = P 'Flat no Canto Grande, a 3 minutos a pé da praia, em Bombinhas, SC.' 'Flat en Canto Grande, a 3 minutos a pie de la playa, en Bombinhas, Brasil.' 'Flat in Canto Grande, a 3-minute walk from the beach, in Bombinhas, Brazil.'
-      $u.h1    = Fill (P 'Flat {un},' 'Flat {un},' 'Flat {un},') $v
+      $u.nome  = Fill (P 'o apartamento {un} do Reserva Araucária' 'el departamento {un} del Reserva Araucária' 'apartment {un} at Reserva Araucária') $v
+      $u.crumb = Fill (P 'Apartamento {un}' 'Departamento {un}' 'Apartment {un}') $v
+      $u.title = Fill (P 'Apartamento {un} de 1 dormitório, a 3 minutos da praia no Canto Grande, Bombinhas | Reserva Araucária' 'Departamento {un} de 1 dormitorio, a 3 minutos de la playa en Canto Grande, Bombinhas | Reserva Araucária' 'Apartment {un} with 1 bedroom, a 3-minute walk from the beach in Canto Grande, Bombinhas | Reserva Araucária') $v
+      $u.desc  = Fill (P 'Apartamento de 1 dormitório com {priv} m² privativos e 1 vaga, no {n}º andar do Reserva Araucária, a 3 minutos a pé da praia no Canto Grande, Bombinhas, SC. Rooftop com piscina climatizada. Entrega em setembro de 2028.' 'Departamento de 1 dormitorio con {priv} m² privados y 1 cochera, en el piso {n} del Reserva Araucária, a 3 minutos a pie de la playa en Canto Grande, Bombinhas, Brasil. Rooftop con piscina climatizada. Entrega en septiembre de 2028.' 'One-bedroom apartment with {privEn} m² of private area and 1 parking space, on the {nth} floor of Reserva Araucária, a 3-minute walk from the beach in Canto Grande, Bombinhas, Brazil. Rooftop with heated pool. Completion in September 2028.') $v
+      $u.ogt   = Fill (P 'Apartamento {un} | Reserva Araucária' 'Departamento {un} | Reserva Araucária' 'Apartment {un} | Reserva Araucária') $v
+      $u.ogd   = P 'Apartamento de 1 dormitório no Canto Grande, a 3 minutos a pé da praia, em Bombinhas, SC.' 'Departamento de 1 dormitorio en Canto Grande, a 3 minutos a pie de la playa, en Bombinhas, Brasil.' 'One-bedroom apartment in Canto Grande, a 3-minute walk from the beach, in Bombinhas, Brazil.'
+      $u.h1    = Fill (P 'Apartamento {un},' 'Departamento {un},' 'Apartment {un},') $v
       $u.h1em  = P 'a três minutos da praia.' 'a tres minutos de la playa.' 'three minutes from the beach.'
-      $u.texto = Fill (P 'Quarto, living e cozinha integrados em {priv} m² privativos, no {n}º andar. Uma vaga de garagem e entrega em setembro de 2028.' 'Dormitorio, living y cocina integrados en {priv} m² privados, en el piso {n}. Una cochera y entrega en septiembre de 2028.' 'Bedroom, living area and kitchen together in {privEn} m² of private area, on the {nth} floor. One parking space and completion in September 2028.') $v
+      $u.texto = Fill (P '1 dormitório, com living e cozinha integrados em {priv} m² privativos, no {n}º andar. Uma vaga de garagem e entrega em setembro de 2028.' '1 dormitorio, con living y cocina integrados en {priv} m² privados, en el piso {n}. Una cochera y entrega en septiembre de 2028.' '1 bedroom, with open-plan living area and kitchen, in {privEn} m² of private area, on the {nth} floor. One parking space and completion in September 2028.') $v
       $u.specs = @('priv','vagas','praia')
-      $u.hero  = @{ src = "$($fA)flat-living.jpg"; w = 1600; h = 1216; pos = '50% 50%'; alt = P 'Living do flat, perspectiva ilustrativa' 'Living del flat, perspectiva ilustrativa' 'Flat living area, illustrative rendering'; cap = P 'Living, perspectiva ilustrativa' 'Living, perspectiva ilustrativa' 'Living area, illustrative rendering' }
-      $u.planta = @{ src = "$($fA)flat-planta.jpg"; w = 1600; h = 770; note = P 'Planta humanizada do flat, com mobiliário ilustrativo.' 'Plano amueblado del flat, con mobiliario ilustrativo.' 'Furnished floor plan of the flat. Furniture is illustrative.' }
-      $u.ficha = @{ h2 = Fill (P 'Flat {un}.' 'Flat {un}.' 'Flat {un}.') $v; rows = @(@{ dt = $UI.dAndar; dd = Fill (P '{n}º andar' '{n}' '{nth} floor') $v }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P 'Quarto, living e cozinha integrados' 'Dormitorio, living y cocina integrados' 'Open-plan bedroom, living area and kitchen' }) + $araFichaFim }
+      $u.hero  = @{ src = "$($fA)flat-living.jpg"; w = 1600; h = 1216; pos = '50% 50%'; alt = P 'Living do apartamento de 1 dormitório, perspectiva ilustrativa' 'Living del departamento de 1 dormitorio, perspectiva ilustrativa' 'Living area of the one-bedroom apartment, illustrative rendering'; cap = P 'Living, perspectiva ilustrativa' 'Living, perspectiva ilustrativa' 'Living area, illustrative rendering' }
+      $u.planta = @{ src = "$($fA)flat-planta.jpg"; w = 1600; h = 770; note = P 'Planta humanizada do apartamento de 1 dormitório, com mobiliário ilustrativo.' 'Plano amueblado del departamento de 1 dormitorio, con mobiliario ilustrativo.' 'Furnished floor plan of the one-bedroom apartment. Furniture is illustrative.' }
+      $u.ficha = @{ h2 = Fill (P 'Apartamento {un}.' 'Departamento {un}.' 'Apartment {un}.') $v; rows = @(@{ dt = $UI.dAndar; dd = Fill (P '{n}º andar' '{n}' '{nth} floor') $v }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P '1 dormitório, com living e cozinha integrados' '1 dormitorio, con living y cocina integrados' '1 bedroom, open-plan living area and kitchen' }) + $araFichaFim }
       $u.amb = & $araAmb
     }
     { $_ -like 'cob*' } {
@@ -748,7 +748,7 @@ $lugarBloco
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=22" defer></script>
+<script src="js/rodape.js?v=23" defer></script>
 
 <button class="wa-fab" data-wa="$(A (T $UI.waInfo))"><span>$(T $UI.fale)</span><i>$WA_SVG</i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -770,12 +770,12 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=54"></script>
-<script src="js/videos.js?v=14"></script>
-<script src="js/unidade.js?v=6"></script>
+<script src="js/dados.js?v=55"></script>
+<script src="js/videos.js?v=15"></script>
+<script src="js/unidade.js?v=7"></script>
 <script src="js/menu.js?v=25"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=40"></script>
+<script src="js/i18n-emp.js?v=41"></script>
 <script src="js/medicao.js?v=11" defer></script>
 </body>
 </html>

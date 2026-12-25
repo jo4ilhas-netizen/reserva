@@ -48,7 +48,7 @@ const ST = {disponivel:"Disponível",decorado:"Decorado · à venda",vendido:"Ve
 /* Nome do tipo como o comprador entende: "Tipo" (jargão de obra) aparece como "Apartamento", sem mudar o dados.js.
    No quadradinho do espelho cabe só a abreviação. Cada nome vai num <span> próprio, para o i18n-emp.js traduzir. */
 /* "2 suítes" (Araucária) fica inteiro no quadradinho, e não só "2". O andar "Tipo" do Mariscal aparece como "Apartamentos". */
-const ROT = {Tipo:"Apartamento"}, ROTc = {Tipo:"Apto.","2 suítes":"2 suítes"}, ROTa = {Tipo:"Apartamentos"};
+const ROT = {Tipo:"Apartamento",Flat:"1 dormitório"}, ROTc = {Tipo:"Apto.",Flat:"1 dorm.","2 suítes":"2 suítes"}, ROTa = {Tipo:"Apartamentos"};
 const rot = t=>ROT[t]||t;
 
 /* topo */
@@ -109,8 +109,8 @@ let maqPedida=false;
 function carregaMaquete(){
   if(maqPedida) return; maqPedida=true;
   const falha=()=>{ maqPedida=false; const b=document.querySelector('.view-toggle [data-v="mapa"]'); if(!$("#viewMaquete").hidden&&b) b.click(); };
-  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=3"; css.onerror=falha;
-  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=3"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=4"; css.onerror=falha;
+  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=5"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
   document.head.appendChild(css);
 }
 if($("#viewMaquete")){
@@ -243,9 +243,9 @@ const modal=$("#waModal"); let subj="";
 const waOpen=(f,t)=>window.open("https://wa.me/"+f+"?text="+encodeURIComponent(t),"_blank","noopener");
 const L=()=>window.RM_LANG||"pt";
 const msg=s=>{
-  if(L()==="es") s=s.replace(/^visita ao flat (\d+) decorado do /,"una visita al flat $1 decorado del ").replace(/^visita ao /,"una visita al ").replace(/^visita à unidade (\w+) do /,"una visita a la unidad $1 del ").replace(/^unidades disponíveis do /,"las unidades disponibles del ").replace(/^unidade (\w+) do /,"la unidad $1 del ");
+  if(L()==="es") s=s.replace(/^visita ao apartamento (\d+) decorado do /,"una visita al departamento $1 decorado del ").replace(/^visita ao /,"una visita al ").replace(/^visita à unidade (\w+) do /,"una visita a la unidad $1 del ").replace(/^unidades disponíveis do /,"las unidades disponibles del ").replace(/^unidade (\w+) do /,"la unidad $1 del ");
   if(L()==="es") return `¡Hola! Vi el sitio de Reserva Mariscal y quiero más información${s?" sobre "+s:""}.`;
-  if(L()==="en") return `Hello! I saw the Reserva Mariscal website and would like more information${s?" about "+s.replace(/^unidades disponíveis do /,"the available units at ").replace(/^visita à unidade (\w+) do /,"a visit to unit $1 at ").replace(/^unidade (\w+) do /,"unit $1 at ").replace(/^visita ao flat 302 decorado do /,"a visit to show flat 302 at ").replace(/^visita ao /,"a visit to "):""}.`;
+  if(L()==="en") return `Hello! I saw the Reserva Mariscal website and would like more information${s?" about "+s.replace(/^unidades disponíveis do /,"the available units at ").replace(/^visita à unidade (\w+) do /,"a visit to unit $1 at ").replace(/^unidade (\w+) do /,"unit $1 at ").replace(/^visita ao apartamento 302 decorado do /,"a visit to show apartment 302 at ").replace(/^visita ao /,"a visit to "):""}.`;
   return `Olá! Vi o site da Reserva Mariscal e quero mais informações${s?" sobre a "+s:""}.`.replace("sobre a unidades","sobre as unidades").replace("sobre a visita","sobre uma visita");
 };
 document.addEventListener("click",e=>{
@@ -271,12 +271,14 @@ const sub=$("#subnav");
 if(sub&&"IntersectionObserver" in window){
   const links=[...sub.querySelectorAll('a[href^="#"]')], vis=new Set();
   const calmo=()=>matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.contains("a11y-calmo");
-  const marca=()=>{ let on=null; links.forEach(a=>{ const ok=!on&&vis.has(a.getAttribute("href").slice(1)); if(ok) on=a; a.classList.toggle("on",ok); if(ok) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current"); });
+  /* "Obra" fica dentro do trecho dos vídeos: vale o atalho mais de dentro, o último. O trecho das concretagens (data-tambem) também é obra */
+  const ids=a=>[a.getAttribute("href").slice(1)].concat(a.dataset.tambem||[]);
+  const marca=()=>{ let on=null; links.forEach(a=>{ if(ids(a).some(i=>vis.has(i))) on=a; }); links.forEach(a=>{ const ok=a===on; a.classList.toggle("on",ok); if(ok) a.setAttribute("aria-current","location"); else a.removeAttribute("aria-current"); });
     /* sem pílula marcada (capa, praia, pausa entre trechos), a faixa mostra a próxima pílula do caminho; acima do primeiro trecho, volta ao começo */
     if(!on){ const meio=innerHeight/2; on=links.find(a=>{ const s=document.getElementById(a.getAttribute("href").slice(1)); return s&&s.getBoundingClientRect().top>meio; })||links[links.length-1]; }
     if(on&&sub.scrollWidth>sub.clientWidth){ const x=on.offsetLeft-(sub.clientWidth-on.offsetWidth)/2; sub.scrollTo({left:Math.max(0,x),behavior:calmo()?"auto":"smooth"}); } };
   const so=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting) vis.add(e.target.id); else vis.delete(e.target.id); }); marca(); },{rootMargin:"-45% 0px -50% 0px"});
-  links.forEach(a=>{ const s=document.getElementById(a.getAttribute("href").slice(1)); if(s) so.observe(s); });
+  links.forEach(a=>ids(a).forEach(i=>{ const s=document.getElementById(i); if(s) so.observe(s); }));
 }
 
 /* entrada suave ao rolar (window.rmRevelar, no começo do arquivo) */

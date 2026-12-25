@@ -58,7 +58,7 @@ window.rmVoltar=window.rmVoltar||(function(){
     "antes e depois":["antes y después","before and after"],
     "Depoimento":["Testimonio","Testimonial"],
     "Espaço gourmet":["Espacio gourmet","Gourmet space"],
-    "Flat, 2 suítes e coberturas":["Flat, 2 suites y penthouses","Flats, 2-suite apartments and penthouses"],
+    "1 dormitório, 2 suítes e coberturas":["1 dormitorio, 2 suites y penthouses","1-bedroom and 2-suite apartments and penthouses"],
     "Garden 102":["Garden 102","Garden 102"],
     "Início da obra":["Inicio de la obra","Start of construction"],
     "Laje da garagem":["Losa del garaje","Garage slab"],

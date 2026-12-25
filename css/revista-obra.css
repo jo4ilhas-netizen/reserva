@@ -33,16 +33,26 @@
 .dob-list.js .dob-e{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .dob-list.js .dob-e.in{opacity:1;transform:none}
 
+/* Computador: os mesmos cartões ficam em uma fila só, com setas. Antes desciam em zigue-zague e ocupavam um terço da página. */
+.dob-setas{display:none}
 @media (min-width:900px){
-  .dob-head{grid-template-columns:6fr 5fr;gap:5rem;align-items:end}
-  .dob-list::before{left:50%}
-  .dob-e{grid-template-columns:1fr 8rem 1fr;column-gap:0;align-items:center}
-  .dob-e+.dob-e{margin-top:clamp(4rem,9vh,6.5rem)}
-  .dob-n{grid-column:2;grid-row:1;align-self:center;font-size:3rem;padding:.6rem 0}
-  .dob-ph{grid-column:1;grid-row:1;width:min(100%,430px);justify-self:end}
-  .dob-tx{grid-column:3;grid-row:1;padding:0;max-width:24rem}
-  .dob-e:nth-child(even) .dob-ph{grid-column:3;justify-self:start}
-  .dob-e:nth-child(even) .dob-tx{grid-column:1;justify-self:end;text-align:right}
+  .dob-head{grid-template-columns:6fr 5fr;gap:5rem;align-items:end;margin-bottom:clamp(2.2rem,5vh,3.2rem)}
+  .dob-list::before{display:none}
+  .dob-list{display:flex;gap:1.5rem;align-items:start;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none}
+  .dob-list::-webkit-scrollbar{display:none}
+  .dob-e{flex:0 0 calc((100% - 4.5rem)/4);min-width:0;grid-template-columns:1fr;row-gap:1rem;scroll-snap-align:start}
+  .dob-e+.dob-e{margin-top:0}
+  .dob-e::before{content:"";position:absolute;top:1.05rem;left:0;right:-1.5rem;height:1px;background:rgba(26,30,38,.2)}
+  .dob-e:last-child::before{right:0}
+  .dob-n{grid-column:1;grid-row:1;justify-self:start;padding:.1rem .8rem .4rem 0}
+  .dob-ph{grid-column:1;grid-row:2}
+  .dob-tx{grid-column:1;grid-row:3;padding-top:.1rem}
+  .dob-tx h3{font-size:1.6rem}
+  .dob-setas{display:flex;gap:.8rem;justify-content:flex-end;margin-top:1.8rem}
+  .dob-setas button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(26,30,38,.28);background:none;color:var(--ink);font-size:1.1rem;cursor:pointer;transition:border-color .3s,opacity .3s}
+  .dob-setas button:hover{border-color:var(--copper);color:var(--copper)}
+  .dob-setas button:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+  .dob-setas button[aria-disabled=true]{opacity:.35;cursor:default}
 }
 
 /* Celular: a linha do tempo deita e vira faixa de arrastar para o lado (classe .faixa, posta pelo diario-obra.js;
