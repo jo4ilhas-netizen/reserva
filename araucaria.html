@@ -55,20 +55,19 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 .ara-quem b{font-weight:400;font-size:.95rem;letter-spacing:0;text-transform:none;color:#4F5243;margin-left:.6rem}
 @media (max-width:600px){.ara-quem{flex-direction:column;gap:.7rem}.ara-quem span{display:flex;flex-direction:column;gap:.2rem}.ara-quem b{margin-left:0}}
 </style>
-<style>/* abertura: o convite para o decorado (apartamento 302) em texto direto sobre o linho, com um só botão.
-   "Escolher minha unidade" vem embaixo, como link com fio fino.
+<style>/* abertura: o convite para o decorado (apartamento 302) com um só botão e uma linha embaixo.
+   Só a marca, a frase, o botão e a data. As unidades ficam no menu e na barra de atalhos.
    A capa cresce se o conteúdo passar da altura da tela, em vez de cortar. */
 .ara-abre{height:auto;min-height:100svh;padding-top:78px;box-sizing:border-box}
 .ara-abre-in{padding-top:2.5rem}
 @media (max-width:700px){.ara-abre{min-height:max(100svh,620px)}}
 .ara-deco{max-width:460px;margin:2.6rem auto 0;font-family:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;color:#4F5243}
-.ara-deco-tag{font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#6F4122;margin:0;line-height:1.6;text-wrap:balance}
-.ara-deco-tx{font-size:1.02rem;line-height:1.45;margin:.5rem 0 0;text-wrap:balance}
-.ara-deco-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:1.5rem;padding:0 1.8rem;border:0;border-radius:2px;background:#4F5243;color:#F1EEE9;font-family:inherit;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.ara-deco-tag{font-size:1rem;letter-spacing:.01em;margin:1.1rem 0 0;line-height:1.5;text-wrap:balance}
+.ara-deco-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.8rem;border:0;border-radius:2px;background:#4F5243;color:#F1EEE9;font-family:inherit;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .3s}
 .ara-deco-btn:hover{background:#86512D}
 .ara-deco-btn:focus-visible{outline:2px solid #A8683C;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.ara-deco-btn{transition:none}}
-@media (max-width:700px) and (max-height:740px){.ara-abre-in{padding-top:1.2rem;padding-bottom:1.2rem}.ara-abre .crumb{margin-bottom:1.1rem}.ara-logo{width:min(230px,58vw)}.ara-abre .ara-frase{margin-top:1.2rem}.ara-deco{margin-top:1.4rem}.ara-deco-btn{margin-top:1rem}}
+@media (max-width:700px) and (max-height:740px){.ara-abre-in{padding-top:1.2rem;padding-bottom:1.2rem}.ara-logo{width:min(230px,58vw)}.ara-abre .ara-frase{margin-top:1.2rem}.ara-deco{margin-top:2rem}}
 @media (max-width:700px){html:has(.consent) body[data-emp="araucaria"] .wa-fab{opacity:0;pointer-events:none}}
 </style>
 <link rel="preload" as="image" href="img/araucaria/id-linho.jpg">
@@ -95,16 +94,13 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 <section class="ara-abre" id="top">
   <img class="ara-linho" src="img/araucaria/id-linho.jpg" alt="" width="3184" height="1859" fetchpriority="high" decoding="async">
   <div class="ara-abre-in">
-    <p class="crumb"><a href="index.html">Início</a> · Empreendimentos</p>
     <h1><img class="ara-logo" src="img/logos/araucaria-logo-cobre.png" alt="Reserva Araucária" width="854" height="634"></h1>
     <p class="ara-frase">Eu sou o tempo vivo nas coisas quietas.</p>
     <div class="ara-deco">
-      <p class="ara-deco-tag" id="araDecoTag">Apartamento 302 decorado&nbsp;· visitas a partir de 28/12</p>
-      <p class="ara-deco-tx">Sente no sofá antes de escolher o seu.</p>
       <button class="ara-deco-btn" data-wa="visita ao apartamento 302 decorado do Reserva Araucária">Agendar minha visita</button>
+      <p class="ara-deco-tag" id="araDecoTag">Decorado aberto a partir de 28/12</p>
     </div>
-    <script>/* decorado: a partir de 28/12/2026 o selo deixa de falar em data (roda aqui, antes de pintar, sem salto) */if(Date.now()>=new Date(2026,11,28).getTime()){var araQ=document.getElementById("araDecoTag");if(araQ)araQ.textContent="Apartamento 302 decorado\u00a0· aberto para visitas";}</script>
-    <a class="abre-escolha" href="#espelho">Escolher minha unidade</a>
+    <script>/* decorado: a partir de 28/12/2026 o selo deixa de falar em data (roda aqui, antes de pintar, sem salto) */if(Date.now()>=new Date(2026,11,28).getTime()){var araQ=document.getElementById("araDecoTag");if(araQ)araQ.textContent="Decorado aberto para visitas";}</script>
   </div>
 </section>
 
@@ -289,7 +285,7 @@ window.VBUBBLES=[
 <script src="js/vbubble.js?v=19"></script>
 <script src="js/menu.js?v=27"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=43"></script>
+<script src="js/i18n-emp.js?v=44"></script>
 <script src="js/contato-form.js?v=4"></script>
 <script src="js/diario-obra.js?v=5"></script>
 <script src="js/ampliar.js?v=6" data-sel=".evo-fotos img"></script>
