@@ -186,3 +186,8 @@ body.hsp:has(.ara-id){--ink:#1A1E26}
 @media(max-width:640px){#unMaq:not(.mq){min-height:1000px}}
 @media(max-width:640px){#unMaq .mq-ac{gap:.6rem}#unMaq .mq-env{flex:1 1 auto;padding:0 .9rem}}
 @media(max-width:380px){.hs-brand{font-size:.98rem;gap:.45rem;white-space:nowrap}.hs-top{gap:.6rem}}
+/* Tudo que abre o WhatsApp fica no azul-marinho da bolinha do site. O cobre segue no mapa, no catálogo e nos detalhes */
+button.hs-wa,body.hsp .vcta,#unMaq .mq-ir{background:#364868}
+@media(hover:hover){button.hs-wa:hover,body.hsp .vcta:hover,#unMaq .mq-ir:hover{background:#2A3853}}
+.lbx button.hs-wa,body.hsp .vcta{border:1px solid rgba(255,255,255,.45)}
+.hs-u .bt button[data-un]{color:#364868}
