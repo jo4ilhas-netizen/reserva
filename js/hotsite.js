@@ -68,7 +68,7 @@
            "El Reserva Araucária tiene el emprendimiento registrado (R2-46.545) y patrimonio de afectación, que mantiene el dinero de la obra separado de las demás cuentas de la constructora.",
            "Reserva Araucária is a registered development (R2-46.545) with ring-fenced project assets, which keep the construction money apart from the developer's other accounts.")]
   }[ONE];
-  const EQ = isB ? first : T("a equipe", "el equipo", "our team");
+  const EQ = isB ? esc(first) : T("a equipe", "el equipo", "our team");
 
   let h = "";
   /* Abertura */
@@ -113,7 +113,12 @@
       : T("A lista é atualizada pela incorporadora. Valores e condições mudam ao longo da obra, por isso " + EQ + " manda a tabela do dia direto no seu WhatsApp.",
       "La lista la actualiza la desarrolladora. Precios y condiciones cambian durante la obra, por eso " + EQ + " te envía la tabla del día directo a tu WhatsApp.",
       "The developer keeps this list up to date. Prices and terms change as the build progresses, so " + EQ + " sends today's price list straight to your WhatsApp.")}</p>
-    <div id="unBox"></div>
+    <div id="espelho" data-v="esp">
+      <div class="hs-vc"><p class="hs-cnt" id="unCnt"></p>
+      <div class="hs-vt" id="unVt" role="group" aria-label="${T("Como ver as unidades", "Cómo ver las unidades", "How to view the units")}" hidden><button type="button" data-v="maq" aria-pressed="false">${T("Maquete 3D", "Maqueta 3D", "3D model")}</button><button type="button" data-v="esp" aria-pressed="true">${T("Espelho", "Mapa", "Chart")}</button></div></div>
+      <div id="unMaq" data-maquete data-idioma="${LG}" hidden></div>
+      <div id="unBox"></div>
+    </div>
     <div class="hs-tabela"><p>${T("Quer a tabela completa, com todas as unidades, valores e formas de pagamento?", "¿Quieres la tabla completa, con todas las unidades, precios y formas de pago?", "Would you like the full price list, with every unit, price and payment option?")}</p><button class="hs-wa" type="button" id="tabWa">${T("Pedir a tabela atualizada", "Pedir la tabla actualizada", "Request the current price list")}</button></div>
   </div></section>`;
 
@@ -237,6 +242,35 @@
   const mes = s => s.replace(new RegExp(" a (?=(" + MM + ")\\b)", "g"), LG === "en" ? " to " : " a ").replace(new RegExp("\\b(" + MM + ")(?=\\/|\\b)", "g"), m => MES[m][ki]);
   const trO = s => { if (LG === "pt" || !s) return s; return s.split(" · ").map(p => OBT[p] ? OBT[p][ki] : mes(p)).join(" · "); };
 
+  /* Unidades do Araucária: maquete 3D (a mesma da página do empreendimento) e espelho.
+     js/maquete.js e css/maquete.css só carregam quando a pessoa chega perto. Se falharem, fica o espelho.
+     Aqui a maquete fala sempre com o corretor desta página: valor e visita abrem o WhatsApp dele, e o apartamento enviado leva o link dele. */
+  const maq = document.getElementById("unMaq"), esp = document.getElementById("espelho");
+  let vistaA = "maq", pertoM = false, pedidaM = false;
+  const unA = un => E.araucaria.unidades.find(u => u.un === un), decoA = un => unA(un).status === "vendido";
+  const falaA = un => hi + (decoA(un)
+    ? T("quero visitar o apartamento " + un + " decorado do Reserva Araucária. Quais horários você tem?", "quiero visitar el departamento " + un + " decorado del Reserva Araucária. ¿Qué horarios tienes?", "I would like to visit show apartment " + un + " at Reserva Araucária. What times do you have?")
+    : T("vi na maquete da sua página a unidade " + un + " do Reserva Araucária. Pode me mandar o valor e as condições?", "vi en la maqueta de tu página la unidad " + un + " del Reserva Araucária. ¿Me puedes enviar el precio y las condiciones?", "I saw unit " + un + " at Reserva Araucária in the 3D model on your page. Could you send me the price and terms?"));
+  maq.rmHS = {
+    chama: un => decoA(un) ? T("Combinar visita ao ", "Coordinar visita al ", "Arrange a visit to ") + un : T("Pedir o valor do ", "Pedir el precio del ", "Ask the price of ") + un,
+    wa: un => "https://wa.me/" + b.fone + "?text=" + encodeURIComponent(falaA(un)), fala: un => wa(falaA(un)),
+    temFotos: un => !decoA(un) && fotosDe(E.araucaria, unA(un)).length > 0, fotos: un => abrir(E.araucaria, unA(un)),
+    link: un => { const p = new URLSearchParams(); if (isB) { p.set("n", b.nome); p.set("f", b.fone); if (b.creci) p.set("cr", b.creci); } if (LG !== "pt") p.set("lang", LG); ["utm_source", "utm_medium", "utm_campaign"].forEach(x => { if (q.get(x)) p.set(x, q.get(x)); }); p.set("apto", un); return "corretor-araucaria.html?" + p; }
+  };
+  function vista(v) {
+    esp.dataset.v = v; maq.hidden = v !== "maq"; document.getElementById("unBox").hidden = v === "maq";
+    document.querySelectorAll("#unVt button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v));
+    if (v === "maq" && pertoM) carregaMaq();
+  }
+  function carregaMaq() {
+    if (pedidaM) return; pedidaM = true;
+    const falha = () => { pedidaM = false; vistaA = "esp"; if (!maq.hidden) vista("esp"); };
+    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/maquete.css?v=7"; c.onerror = falha;
+    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=9"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+    document.head.appendChild(c);
+  }
+  document.getElementById("unVt").onclick = e => { const x = e.target.closest("button"); if (x) { vistaA = x.dataset.v; vista(vistaA); } };
+
   function show(k) {
     const D = E[k];
     document.querySelectorAll(".hs-tabs button").forEach(x => x.classList.toggle("on", x.dataset.k === k));
@@ -261,8 +295,9 @@
       <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">${T("Ver fotos e planta", "Ver fotos y plano", "See photos and floor plan")}</button>` : ""}<button type="button" data-un="${u.un}">${T("Pedir valor desta unidade", "Pedir el precio de esta unidad", "Ask for this unit's price")}</button></div></div>`;
     const andares = [...new Set(D.unidades.map(u => u.andar))].sort((a, b) => b - a);
     const ST2 = { disponivel: T("Disponível", "Disponible", "Available"), decorado: T("Decorado à venda", "Decorado a la venta", "Show unit for sale"), vendido: T("Vendida", "Vendida", "Sold"), reservado: T("Reservada", "Reservada", "Reserved") };
-    document.getElementById("unBox").innerHTML = L.length ? `<p class="hs-cnt"><b>${L.length}</b> ${T("de " + D.unidades.length + " unidades disponíveis. Toque numa unidade clara para ver os detalhes.", "de " + D.unidades.length + " unidades disponibles. Toca una unidad clara para ver los detalles.", "of " + D.unidades.length + " units available. Tap a light-coloured unit to see the details.")}</p>
-      <div class="hs-esp"><div class="building">${andares.map(a => `<div class="floor"><div class="floor-label">${esc(andarNome(a))}</div><div class="units">${D.unidades.filter(u => u.andar === a).map(u => `<button type="button" class="unit ${u.status}" data-pick="${u.un}" ${u.status === "vendido" ? "disabled" : ""} aria-label="${T("Unidade", "Unidad", "Unit")} ${u.un}, ${ST2[u.status] || u.status}">${u.un}<small>${esc(u.tipo === "Flat" ? T("1 dorm.", "1 dorm.", "1 bed") : tipoTr(/^\d/.test(u.tipo) ? u.tipo : u.tipo.split(" ")[0]))}</small></button>`).join("")}</div></div>`).join("")}</div>
+    document.getElementById("unCnt").innerHTML = L.length ? `<b>${L.length}</b> ${T("de " + D.unidades.length + " unidades disponíveis.", "de " + D.unidades.length + " unidades disponibles.", "of " + D.unidades.length + " units available.")} <span class="hs-dc">${T("Toque numa unidade clara para ver os detalhes.", "Toca una unidad clara para ver los detalles.", "Tap a light-coloured unit to see the details.")}</span>` : "";
+    document.getElementById("unVt").hidden = !(k === "araucaria" && L.length); vista(k === "araucaria" && L.length ? vistaA : "esp");
+    document.getElementById("unBox").innerHTML = L.length ? `<div class="hs-esp"><div class="building">${andares.map(a => `<div class="floor"><div class="floor-label">${esc(andarNome(a))}</div><div class="units">${D.unidades.filter(u => u.andar === a).map(u => `<button type="button" class="unit ${u.status}" data-pick="${u.un}" ${u.status === "vendido" ? "disabled" : ""} aria-label="${T("Unidade", "Unidad", "Unit")} ${u.un}, ${ST2[u.status] || u.status}">${u.un}<small>${esc(u.tipo === "Flat" ? T("1 dorm.", "1 dorm.", "1 bed") : tipoTr(/^\d/.test(u.tipo) ? u.tipo : u.tipo.split(" ")[0]))}</small></button>`).join("")}</div></div>`).join("")}</div>
       <div class="legend"><span><i style="background:#fff;border:1px solid var(--navy)"></i>${ST2.disponivel}</span><span><i style="background:var(--copper)"></i>${ST2.decorado}</span><span><i style="background:#d9d4cc"></i>${ST2.vendido}</span></div>
       <div id="unSel"></div></div>`
       : `<p class="hs-lead">${T("No momento todas as unidades deste empreendimento estão vendidas. Fale com " + EQ + " para entrar na lista de revenda.", "En este momento todas las unidades de este emprendimiento están vendidas. Habla con " + EQ + " para entrar en la lista de reventa.", "All units in this building are currently sold. Talk to " + EQ + " to join the resale list.")}</p>`;
@@ -309,6 +344,13 @@
   }
   document.querySelectorAll(".hs-tabs button").forEach(x => x.onclick = () => show(x.dataset.k));
   show(keys[0]);
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); pertoM = true; if (!maq.hidden) carregaMaq(); } }, { rootMargin: "900px 0px" }); io.observe(esp); } else { pertoM = true; if (!maq.hidden) carregaMaq(); }
+  /* link de um apartamento (?apto=308): leva direto à maquete, que abre com ele fora do prédio */
+  if (!maq.hidden && unA(q.get("apto"))) {
+    let mexeu = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, () => { mexeu = true; }, { once: true, passive: true }));
+    const vai = () => { if (!mexeu) maq.scrollIntoView({ behavior: "instant", block: "start" }); };
+    vai(); addEventListener("load", () => { vai(); setTimeout(vai, 350); });
+  }
 
   document.getElementById("cWa").onclick = () => wa(hi + MSG0);
   document.getElementById("dqPlay").onclick = () => window.openVideo && openVideo({ file: "video/depoimento-cliente.mp4", poster: "img/video/v-depoimento.jpg", t: T("Depoimento · Elvis Bubans", "Testimonio · Elvis Bubans", "Testimonial · Elvis Bubans"), vertical: true, wa: T("o depoimento do Elvis", "el testimonio de Elvis", "Elvis's testimonial"), waT: T("Falar com ", "Hablar con ", "Talk to ") + (isB ? first : T("o comercial", "ventas", "our sales team")) });

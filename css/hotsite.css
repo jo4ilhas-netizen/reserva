@@ -171,3 +171,18 @@
 /* Corretor Araucária: o texto escuro segue o de antes; o marinho único vale só para a Reserva Mariscal */
 body.hsp:has(.ara-id){--ink:#1A1E26}
 @media (max-width:820px){.hs-hero:not(.hs-hero-araucaria) .hs-eye{opacity:1;text-shadow:0 1px 3px rgba(8,12,20,.75),0 0 16px rgba(8,12,20,.6)}.hs-hero:not(.hs-hero-araucaria)::after{background:linear-gradient(180deg,rgba(12,18,28,.4) 0,rgba(12,18,28,.28) 40%,rgba(12,18,28,.8) 100%)}}
+/* Unidades do Araucária: maquete 3D e espelho */
+.hs-vc{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem 2rem;margin:0 0 1rem}
+.hs-vc .hs-cnt{margin:0}
+#espelho[data-v=maq] .hs-dc,.hs-vt[hidden],#unMaq[hidden],#unBox[hidden]{display:none}
+.hs-vt{display:flex;margin:0 -.9rem}
+.hs-vt button{min-height:44px;padding:0 .9rem;border:0;background:none;color:var(--muted);font:inherit;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.hs-vt button::after{content:"";display:block;height:1px;margin-top:.45rem;background:transparent;transition:background .3s}
+.hs-vt button[aria-pressed=true]{color:var(--ink)}
+.hs-vt button[aria-pressed=true]::after{background:var(--copper)}
+.hs-vt button:focus-visible{outline:2px solid var(--copper);outline-offset:-2px}
+#unMaq{--mq-sangria:5vw;scroll-margin-top:76px}
+#unMaq:not(.mq){min-height:min(1130px,calc(57vw + 440px))}
+@media(max-width:640px){#unMaq:not(.mq){min-height:1000px}}
+@media(max-width:640px){#unMaq .mq-ac{gap:.6rem}#unMaq .mq-env{flex:1 1 auto;padding:0 .9rem}}
+@media(max-width:380px){.hs-brand{font-size:.98rem;gap:.45rem;white-space:nowrap}.hs-top{gap:.6rem}}

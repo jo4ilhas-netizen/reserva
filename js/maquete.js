@@ -7,7 +7,7 @@
   const host = document.querySelector("[data-maquete]"); if (!host || host.dataset.pronta) return; host.dataset.pronta = 1;
   const BASE = host.dataset.base || "", html = document.documentElement;
   // português, espanhol e inglês, no idioma da página
-  const LI = { es: 1, en: 2 }[html.getAttribute("data-lang-force") || ""] || 0, T = (...a) => a[LI];
+  const LI = { es: 1, en: 2 }[host.dataset.idioma || html.getAttribute("data-lang-force") || ""] || 0, T = (...a) => a[LI];
   const UN = {}; window.EMPREENDIMENTOS.araucaria.unidades.forEach(u => UN[u.un] = u);
   const DECO = "302", DECO_ABRE = new Date(2026, 11, 28);   // decorado, inaugura em 28/12/2026
   const livre = u => u !== DECO && !!UN[u] && UN[u].status === "disponivel", abre = u => livre(u) || u === DECO;
@@ -48,7 +48,7 @@
   ["10", "9", "8", "7", "6"].forEach((v, i) => VAGAS_T[v] = [2.5 + i * 2.51, 2.5 + (i + 1) * 2.51, -3, 1.8]);
   ["5", "4", "3", "2", "1"].forEach((v, i) => { VAGAS_T[v + "B"] = [19.2 + i * 2.51, 19.2 + (i + 1) * 2.51, 6.8, 11.7]; VAGAS_T[v + "A"] = [19.2 + i * 2.51, 19.2 + (i + 1) * 2.51, 1.95, 6.7] });
   const VAGAS_LIVRES = ["14A", "14B", "2A", "2B", "3A", "3B", "4A", "4B", "7", "8", "9", "10", "11A", "11B", "12A", "12B"];
-  const SALAS = { "Sala 01": [42.05, 52.1, 2.9, 11.9, T("Escritório da construtora", "Oficina de la constructora", "Developer's office")], "Sala 02": [36.9, 42.05, 2.9, 11.9, T("Indisponível", "No disponible", "Not available")], "Sala 03": [31.83, 36.9, 2.9, 11.9, T("Vendida", "Vendida", "Sold")] };
+  const SALAS = { "Sala 01": [42.05, 52.1, 2.9, 11.9, T("Escritório da construtora", "Oficina de la constructora", "Developer's office")], "Sala 02": [36.9, 42.05, 2.9, 11.9, T("Indisponível", "No disponible", "Not available")], "Sala 03": [31.83, 36.9, 2.9, 11.9, T("Vendida", "Vendido", "Sold")] };
 
   /* ---------- textos ---------- */
   const ONDE = {
@@ -465,23 +465,30 @@
   /* ---------- enviar o apartamento ----------
      O link abre a página já com o apartamento fora do prédio (?apto=308). Se a visita veio pelo link de um corretor, o nome dele segue junto.
      Na página dos corretores (data-corretor), ele põe o nome e o WhatsApp e o cliente fala com ele. Nada fica gravado. */
+  // Na página que o corretor manda ao cliente (js/hotsite.js), host.rmHS diz o que cada botão faz: valor e visita vão para o WhatsApp do corretor, e o link enviado é o da página dele.
+  const HS = host.rmHS || null;
   const PARC = host.hasAttribute("data-corretor"), cor = { n: "", f: "" }; let avisou = false;
   const acoes = a => '<div class="mq-ac">' + a + (PARC ? '<div class="mq-cor"><p>' + "Mande este apartamento ao cliente. Com o seu nome e WhatsApp, quem abrir o link fala com você." + '</p><input data-c="n" maxlength="40" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" value="' + cor.n.replace(/[&"<>]/g, "") + '"><input data-c="f" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp com DDD" aria-label="Seu WhatsApp com DDD" value="' + cor.f.replace(/[&"<>]/g, "") + '"><p class="mq-av" role="alert"></p></div>' : "") + '<button type="button" class="mq-env">' + (PARC ? "Enviar ao cliente" : T("Enviar este apartamento", "Enviar este departamento", "Share this apartment")) + "</button></div>";
   function envia(b) {
-    const u = new URL(BASE + ["araucaria.html", "araucaria-es.html", "araucaria-en.html"][LI], location.href); u.searchParams.set("apto", sel);
+    const u = HS ? new URL(HS.link(sel), location.href) : new URL(BASE + ["araucaria.html", "araucaria-es.html", "araucaria-en.html"][LI], location.href); if (!HS) u.searchParams.set("apto", sel);
     if (PARC) {
       const n = cor.n.trim().replace(/\s+/g, " "); let f = cor.f.replace(/\D/g, ""); if (f.length === 10 || f.length === 11) f = "55" + f; const av = pn.querySelector(".mq-av"), ok = n.length > 1 && /^55\d{10,11}$/.test(f);
       if (!ok && (n || f)) { av.textContent = "Confira o nome e o WhatsApp com DDD."; return } if (!ok && !avisou) { avisou = true; av.textContent = "Sem os seus dados, o cliente fala com a construtora. Preencha, ou toque de novo para enviar assim."; pn.querySelector("[data-c=n]").focus({ preventScroll: true }); return }
       if (ok) { u.searchParams.set("n", n); u.searchParams.set("f", f) }
-    } else try { const q = new URLSearchParams(location.search), x = JSON.parse(sessionStorage.getItem("rm-corretor-x") || "null"), k = q.get("c") || sessionStorage.getItem("rm-corretor"); if (k) u.searchParams.set("c", k); else if (x && x.nome && x.fone) { u.searchParams.set("n", x.nome); u.searchParams.set("f", x.fone) } } catch (e) { }
+    } else if (!HS) try { const q = new URLSearchParams(location.search), x = JSON.parse(sessionStorage.getItem("rm-corretor-x") || "null"), k = q.get("c") || sessionStorage.getItem("rm-corretor"); if (k) u.searchParams.set("c", k); else if (x && x.nome && x.fone) { u.searchParams.set("n", x.nome); u.searchParams.set("f", x.fone) } } catch (e) { }
     const t = T("Reserva Araucária, apto " + sel + ". Veja onde ele fica no prédio e a planta.", "Reserva Araucária, depto. " + sel + ". Mira dónde queda en el edificio y su plano.", "Reserva Araucária, apt. " + sel + ". See where it sits in the building and its floor plan."), era = b.dataset.t || (b.dataset.t = b.textContent);
     const feito = () => { b.textContent = T("Link copiado", "Enlace copiado", "Link copied"); setTimeout(() => { b.textContent = era }, 2200) }, copia = () => { const p = () => prompt(T("Copie o link", "Copia el enlace", "Copy the link"), u.href); if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(u.href).then(feito, p); else p() };
     if (window.rmTrack) window.rmTrack("envia_unidade", { unidade: sel, empreendimento: "araucaria" });
     if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: "Reserva Araucária", text: t, url: u.href }).catch(e => { if (e && e.name !== "AbortError") copia() }); else copia();
   }
   pn.addEventListener("input", e => { const c = e.target.dataset.c; if (c) { cor[c] = e.target.value; pn.querySelector(".mq-av").textContent = "" } });
-  pn.addEventListener("click", e => { const b = e.target.closest(".mq-env"); if (b && sel) envia(b) });
-  function poeLink() { const u = sel ? pagina(sel) : ""; ir.hidden = !u; if (u) { ir.href = u; ir.textContent = chama(sel); if (host.dataset.alvo) { ir.target = host.dataset.alvo; ir.rel = "noopener" } } else ir.removeAttribute("href") }
+  pn.addEventListener("click", e => { const b = e.target.closest(".mq-env"); if (!b || !sel) return; if (b.classList.contains("mq-ft")) fotos(); else envia(b) });
+  // as fotos abrem por cima da página, então a tela cheia fecha antes
+  function fotos() { const u = sel; if (!HS || !HS.temFotos(u)) return; if (cheia) tela(false); cv.blur(); HS.fotos(u) }
+  if (HS) ir.addEventListener("click", e => { if (sel) { e.preventDefault(); HS.fala(sel) } });
+  function poeLink() {
+    if (HS) { const t = sel && abre(sel) ? HS.chama(sel) : ""; ir.hidden = !t; if (t) { ir.href = HS.wa(sel); ir.target = "_blank"; ir.rel = "noopener"; ir.textContent = t } else ir.removeAttribute("href"); return }
+    const u = sel ? pagina(sel) : ""; ir.hidden = !u; if (u) { ir.href = u; ir.textContent = chama(sel); if (host.dataset.alvo) { ir.target = host.dataset.alvo; ir.rel = "noopener" } } else ir.removeAttribute("href") }
   function lista() { poeReal();
     const L = modo === "g1" ? VAGAS_LIVRES.filter(v => VAGAS_G1[v]).map(v => botao("G" + v, v, T("Vaga " + v + ", livre", "Cochera " + v + ", libre", "Space " + v + ", available"))) : modo === "ter" ? VAGAS_LIVRES.filter(v => VAGAS_T[v]).map(v => botao("T" + v, v, T("Vaga " + v + ", livre", "Cochera " + v + ", libre", "Space " + v + ", available"))).concat(Object.keys(SALAS).map(n => botao(n, nSala(n), nSala(n) + ", " + SALAS[n][4]))) : modo === "roof" ? nLivres.filter(u => andar(u) === 6).map(u => botao(u, u, T("Cobertura " + u + ", disponível", "Penthouse " + u + ", disponible", "Penthouse " + u + ", available"))) : ordem().filter(u => u !== DECO).map(u => botao(u, u, T("Apartamento " + u + ", disponível", "Departamento " + u + ", disponible", "Apartment " + u + ", available"))).concat(passa(DECO) ? botao(DECO, DECO, T("Apartamento ", "Departamento ", "Apartment ") + DECO + ", " + DECOR.toLowerCase()) : []);
     ch.innerHTML = L.join(""); ch.setAttribute("aria-label", modo === "g1" ? T("Vagas livres da garagem G1", "Cocheras libres del nivel G1", "Available spaces on level G1") : modo === "ter" ? T("Vagas livres e salas do térreo", "Cocheras libres y locales de la planta baja", "Available spaces and ground floor units") : T("Apartamentos disponíveis e decorado", "Departamentos disponibles y decorado", "Available apartments and show apartment")); { const p = $(".mq-solap"), on = !!sel && livre(sel); p.hidden = !on; p.textContent = on ? solDe(sel) : "" } $(".mq-lg").innerHTML = LG[modo]; host.classList.toggle("mq-predio", modo === "apt" || modo === "roof"); host.classList.toggle("mq-livre", !sel && !fila);
@@ -514,7 +521,7 @@
     const st0 = id === DECO ? DECOR : L ? "" : d.status === "reservado" ? T("Reservado", "Reservado", "Reserved") : VEND;
     rt.innerHTML = nome + (st0 ? " <small>" + st0 + "</small>" : "") + "</b><p>" + tipo(d) + "</p>" + (id === DECO ? "" : "<p>" + nm(d.priv) + T(" m² privativos · ", " m² privados · ", " m² private area · ") + d.vagas + (d.vagas > 1 ? T(" vagas", " cocheras", " parking spaces") : T(" vaga", " cochera", " parking space")) + "</p>"); pn.hidden = false;
     const deco = id === DECO ? "<p>" + T("Interiores da VOO Arquitetura. ", "Interiores de VOO Arquitetura. ", "Interiors by VOO Arquitetura. ") + (d.status === "vendido" ? T("Esta unidade já foi vendida. ", "Esta unidad ya está vendida. ", "This unit has already been sold. ") : "") + (new Date() < DECO_ABRE ? T("Está pronto e abre para visitas em 28 de dezembro.", "Está listo y abre para visitas el 28 de diciembre.", "It is ready and opens for visits on 28 December.") : T("Está aberto para visitas.", "Está abierto para visitas.", "It is open for visits.")) + "</p>" : "";
-    pn.innerHTML = deco + '<p class="mq-onde">' + onde(id) + "</p>" + (L ? '<p class="mq-onde mq-sp">' + solDe(id) + "</p>" + acoes(url ? '<a href="' + url + '"' + alvo + ">" + chama(id) + "</a>" : "") : ""); lista(); pede();
+    pn.innerHTML = deco + '<p class="mq-onde">' + onde(id) + "</p>" + (L ? '<p class="mq-onde mq-sp">' + solDe(id) + "</p>" + acoes(HS ? HS.temFotos(id) ? '<button type="button" class="mq-env mq-ft">' + T("Fotos e planta", "Fotos y plano", "Photos and floor plan") + "</button>" : "" : url ? '<a href="' + url + '"' + alvo + ">" + chama(id) + "</a>" : "") : ""); lista(); pede();
   }
   host.querySelector(".mq-abas").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) { muda(b.dataset.m); host.querySelector(".mq-lat").scrollTop = 0 } });
   ch.addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (!b) return; const id = b.dataset.u; if (id === sel || id === fila) volta.click(); else escolhe(id); const n = ch.querySelector('[data-u="' + id + '"]'); if (n) n.focus({ preventScroll: true }) });
@@ -586,7 +593,7 @@
   // a roda do mouse continua rolando a página. Só aproxima na tela cheia, com Ctrl ou com a pinça do touchpad
   cv.addEventListener("wheel", e => { if (!cheia && !e.ctrlKey) return; e.preventDefault(); para(); zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 20 : 1))) * (e.ctrlKey ? .012 : .004)), ...pos(e), true) }, { passive: false });
   // escolhe no clique, e não ao soltar o dedo: o botão que nasce embaixo do dedo não recebe o mesmo toque
-  cv.addEventListener("click", e => { if (mov > (rato ? 4 : 9)) return; const id = acha(...pos(e), !rato); if (!id) return; if (id === sel && id === aberta && st.gav > .9 && !ir.hidden) ir.click(); else if (id !== sel && id !== fila) { escolhe(id); if (UN[id] && window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" }) } });
+  cv.addEventListener("click", e => { if (mov > (rato ? 4 : 9)) return; const id = acha(...pos(e), !rato); if (!id) return; if (id === sel && id === aberta && st.gav > .9 && !ir.hidden) HS ? fotos() : ir.click(); else if (id !== sel && id !== fila) { escolhe(id); if (UN[id] && window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" }) } });
 
   pega("logo", "img/logos/araucaria-logo-cobre.png", tinge("#FFE3AE", 420)); pega("rm", "img/logo-rm-simbolo.png", tinge("", 260));
   poeEst(est); diz(ABRE.apt); poeTela(); lista(); if (window.ResizeObserver) new ResizeObserver(mede).observe($(".mq-palco")); else addEventListener("resize", mede); mede(); if (document.fonts && document.fonts.load) document.fonts.load("700 14px Lato").then(pede, () => { });

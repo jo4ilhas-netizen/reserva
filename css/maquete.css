@@ -114,7 +114,7 @@
 .mq-ch button[data-un]{position:relative;flex:0 0 16.66%;min-height:48px;padding:0;border:0;border-radius:0;font-size:1.05rem;letter-spacing:.02em}
 .mq-ch button[data-un] small{display:none}
 .mq-ch button[data-u="302"]{color:#7D5A17}
-.mq-ch button[data-u="302"] small{display:block;position:absolute;left:0;right:0;bottom:-.2rem;font-size:.74rem;letter-spacing:0}
+.mq-ch button[data-u="302"] small{display:block;position:absolute;left:-1.4rem;right:-1.4rem;bottom:-.2rem;font-size:.74rem;letter-spacing:0;white-space:nowrap;pointer-events:none}
 .mq-ch button[data-un][aria-pressed=true]{background:none;color:var(--ol);font-weight:700}
 .mq-ch button[data-un][aria-pressed=true]::after{content:"";position:absolute;left:28%;right:28%;top:2.2rem;height:1px;background:#A5653A}
 .mq-ch button[data-un][aria-pressed=true] small{color:#7D5A17;font-weight:400}
@@ -132,3 +132,4 @@
 .mq-ob{margin-top:1rem;font-size:.8rem;line-height:1.5}
 }
 @media(min-width:641px){.mq-solap{display:none}}
+@media(max-width:380px){.mq-fi{gap:0}.mq-fi button{padding:0 .5rem;font-size:.84rem;white-space:nowrap}}
