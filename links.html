@@ -999,6 +999,9 @@ html:has(dialog[open]){overflow:hidden}
   }
   [].forEach.call(document.querySelectorAll("[data-esp]"),function(a){a.addEventListener("click",function(e){e.preventDefault();open(a.getAttribute("data-esp"))})});
   dlg.querySelector(".esp-x").addEventListener("click",function(){dlg.close?dlg.close():dlg.removeAttribute("open")});
+  /* /links#maquete abre direto na maquete do Araucária */
+  function porLink(){if(location.hash==="#maquete"&&!dlg.open){$("s-ara").click();open("araucaria")}}
+  porLink();addEventListener("hashchange",porLink);
   dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
 })()</script>
 <script>(function(){
