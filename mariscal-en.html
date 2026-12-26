@@ -38,13 +38,15 @@
 <link rel="stylesheet" href="css/mariscal-id.css?v=5">
 <link rel="stylesheet" href="css/contato-form.css?v=2">
 <style>/* o movimento das fotos (Praia de Mariscal, ensaio, descida para a praia) e a cortina de entrada ficam no bloco "Movimento das fotos" no fim de css/site.css */</style>
-<style>/* abertura: a entrega antes do prazo entre o slogan e o botão.
+<style>/* abertura: só a marca, o slogan, um botão e uma linha embaixo. O símbolo grande do fundo saiu para não repetir a marca.
    A capa cresce se o conteúdo passar da altura da tela, em vez de cortar. */
 .rm-abre{height:auto;min-height:100svh;min-height:100lvh;padding-top:78px;padding-bottom:calc(100lvh - 100svh);box-sizing:border-box}
 .rm-abre-in{padding-top:2.5rem}
 @media (max-width:700px){.rm-abre{min-height:max(100svh,620px);min-height:max(100lvh,620px)}}
-.rm-prova{font-size:.84rem;line-height:1.55;letter-spacing:.02em;color:#364868;max-width:32ch;margin:1.5rem auto 0;text-wrap:balance}
-.rm-abre-in .abre-escolha{display:flex;width:max-content;margin-top:1.6rem}
+.rm-abre::before{content:none}
+.rm-abre .rm-frase{max-width:none;text-wrap:balance}
+.rm-prova{font-size:.95rem;line-height:1.5;letter-spacing:.02em;color:#364868;margin:1.1rem auto 0;text-wrap:balance}
+.rm-abre-in .abre-escolha{display:flex;width:max-content;margin-top:2.6rem}
 </style>
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo e da faixa de atalhos (.subnav, 78 + 55 px, sem fresta da seção de cima) */:where([id]){scroll-margin-top:133px}/* bloco que ainda vai subir 18px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:151px}</style>
 </head>
@@ -68,13 +70,11 @@
 <main>
 <section class="rm-abre" id="top">
   <div class="rm-abre-in">
-    <p class="crumb"><a href="en.html">Início</a> · Empreendimentos</p>
     <img class="rm-simb" src="img/logo-rm-simbolo.png" alt="" width="449" height="449">
     <h1>Reserva Mariscal</h1>
-    <p class="rm-lugar">Praia de Mariscal · Bombinhas</p>
     <p class="rm-frase">Seu refúgio para chamar de lar, perto do mar.</p>
-    <p class="rm-prova">Entregue antes do prazo, com habite⁠-⁠se e matrícula individualizada.</p>
     <a class="abre-escolha" href="#espelho">Escolher minha unidade</a>
+    <p class="rm-prova">Pronto para morar, na Praia de Mariscal</p>
   </div>
 </section>
 
@@ -256,7 +256,7 @@ window.VBUBBLES=[
 <script src="js/vbubble.js?v=19"></script>
 <script src="js/menu.js?v=27"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=43"></script>
+<script src="js/i18n-emp.js?v=45"></script>
 <script src="js/contato-form.js?v=4"></script>
 <script src="js/medicao.js?v=12" defer></script>
 </body>
