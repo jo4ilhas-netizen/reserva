@@ -29,7 +29,7 @@
     vid.muted=true;
     vid.addEventListener("timeupdate",()=>{ if(!V.prev&&V.to&&vid.currentTime>V.to) vid.currentTime=V.from||0; });
     bt.onclick=()=>{ const l=L(); encolhe();
-      window.openVideo&&window.openVideo(V.file?{file:V.file,t:V.T[l][0],vertical:true,sound:V.sound,wa:V.wa,waT:V.cta[l]}:{drive:V.drive,t:V.T[l][0],wa:V.wa,waT:V.cta[l]}); };
+      window.openVideo&&window.openVideo(V.file?{file:V.file,poster:V.poster,t:V.T[l][0],vertical:true,sound:V.sound,wa:V.wa,waT:V.cta[l]}:{drive:V.drive,t:V.T[l][0],wa:V.wa,waT:V.cta[l]}); };
     /* só o mouse abre o balão ao passar por cima. No toque o celular simulava essa passagem e o balão ficava preso aberto */
     b.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse"){ cresce(o); toca(o); } });
     b.addEventListener("pointerleave",e=>{ if(e.pointerType==="mouse") encolhe(); });

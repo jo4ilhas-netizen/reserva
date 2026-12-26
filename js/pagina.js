@@ -81,10 +81,11 @@ window.rmRevelar(document.querySelectorAll(".rv"));
 const s=document.getElementById("valChart");
 if(s){
   const V=[["Balneário Camboriú",14906,7.23],["Itapema",14843,9.97],["Itajaí",12848,8.81],["Florianópolis",12773,8.65],[null,9611,6.52]];
-  const W=600, top=14, row=56, max=16000, bw=W-150, loc=tr("pt-BR","es","en-US"), fmt=n=>"R$ "+n.toLocaleString(loc);
+  const cel=matchMedia("(max-width:700px)").matches, W=cel?360:600, top=14, row=56, max=16000, bw=cel?W-74:W-150, loc=tr("pt-BR","es","en-US"), fmt=n=>"R$ "+n.toLocaleString(loc);
   const rows=V.map(([n,v,g])=>[n||tr("Média Brasil","Promedio Brasil","Brazil average"),v,"+"+g.toLocaleString(loc,{minimumFractionDigits:2})+"% "+tr("em 2025","en 2025","in 2025")]);
+  if(cel) s.setAttribute("viewBox","0 0 360 270");
   s.innerHTML=rows.map(([n,v,g],i)=>{ const y=top+i*row, w=v/max*bw, br=i===rows.length-1;
-    return `<text x="0" y="${y}" font-size="13" fill="${br?"#8a837c":"#364868"}">${n}</text><rect class="vbar" x="0" y="${y+8}" width="${w.toFixed(1)}" height="14" rx="2" fill="${br?"#C9C2BA":(i<2?"#A35C2A":"#364868")}" style="transform-origin:0 0;transform:scaleX(0)"/><text x="${(w+10).toFixed(1)}" y="${y+20}" font-size="14" fill="#364868">${fmt(v)}</text><text x="${W}" y="${y+20}" font-size="12" text-anchor="end" fill="#8a837c">${g}</text>`; }).join("");
+    return `<text x="0" y="${y}" font-size="13" fill="${br?"#8a837c":"#364868"}">${n}</text><rect class="vbar" x="0" y="${y+8}" width="${w.toFixed(1)}" height="14" rx="2" fill="${br?"#C9C2BA":(i<2?"#A35C2A":"#364868")}" style="transform-origin:0 0;transform:scaleX(0)"/><text x="${(w+10).toFixed(1)}" y="${y+20}" font-size="14" fill="#364868">${fmt(v)}</text><text x="${W}" y="${cel?y:y+20}" font-size="12" text-anchor="end" fill="#8a837c">${g}</text>`; }).join("");
   const bars=s.querySelectorAll(".vbar");
   new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ bars.forEach((b,i)=>{ b.style.transition=`transform 1.4s cubic-bezier(.2,.7,.2,1) ${i*.12}s`; b.style.transform="scaleX(1)"; }); o.disconnect(); } }),{threshold:.4}).observe(s);
 }

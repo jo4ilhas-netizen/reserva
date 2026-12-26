@@ -22,7 +22,7 @@
 .u-mais button{background:none;border:0;padding:0;font:inherit;font-size:.86rem;color:#364868;text-decoration:underline;text-decoration-color:rgba(166,106,63,.55);text-underline-offset:.3em;cursor:pointer;min-height:44px}
 .u-mais button:hover{color:#8D4E22}
 .u-nota{font-size:.8rem;color:#6B6763;margin:.6rem 0 0;max-width:46ch}
-.u-foto{margin:0;position:relative;border-radius:6px;overflow:hidden;cursor:pointer;border:1px solid rgba(54,72,104,.16)}
+.u-foto{margin:0;position:relative;border-radius:4px;overflow:hidden;cursor:pointer;border:1px solid rgba(54,72,104,.16)}
 .u-foto img{display:block;width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;object-position:62% 50%}
 .u-foto figcaption{position:absolute;left:1rem;bottom:1rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(28,38,56,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem .8rem;border-radius:2px}
 .u-vendida .u-acoes .btn-copper,.u-vendida .u-mais,.u-vendida .u-fim-acoes .btn-copper{display:none}
@@ -37,7 +37,7 @@
 .u-todas-h{display:flex;align-items:end;justify-content:space-between;gap:1.4rem;flex-wrap:wrap;border-top:1px solid rgba(54,72,104,.18);padding-top:1.4rem;margin-bottom:1.6rem}
 .u-todas-h h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3vw,2.5rem);margin:.4rem 0 0}
 .u-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}
-.u-strip button{padding:0;border:0;background:#E8E0D5;border-radius:6px;overflow:hidden;cursor:pointer;aspect-ratio:3/2}
+.u-strip button{padding:0;border:0;background:#E8E0D5;border-radius:4px;overflow:hidden;cursor:pointer;aspect-ratio:3/2}
 .u-strip img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .u-strip button:hover img{transform:scale(1.04)}
 /* planta ou desenho (classe pl, js/unidade.js): inteiro, sobre papel claro, sem corte, no mesmo tamanho e cantos das fotos */
@@ -62,7 +62,7 @@
 .u-video .wrap{display:grid;gap:2.6rem;align-items:center}
 .u-video h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.2rem);margin:.6rem 0 1rem}
 .u-video p{color:#5F5A55;max-width:40ch;line-height:1.7}
-.u-play{position:relative;display:block;width:min(100%,360px);aspect-ratio:9/16;border:1px solid rgba(54,72,104,.16);padding:0;border-radius:6px;overflow:hidden;background:#E8E0D5 center/cover;cursor:pointer;justify-self:center}
+.u-play{position:relative;display:block;width:min(100%,360px);aspect-ratio:9/16;border:1px solid rgba(54,72,104,.16);padding:0;border-radius:4px;overflow:hidden;background:#E8E0D5 center/cover no-repeat;background-origin:border-box;cursor:pointer;justify-self:center}
 .u-play i{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(251,249,246,.92);transition:transform .4s var(--ease)}
 .u-play i::after{content:"";position:absolute;left:29px;top:23px;border-left:18px solid #A35C2A;border-top:13px solid transparent;border-bottom:13px solid transparent}
 .u-play:hover i{transform:scale(1.08)}
@@ -73,7 +73,7 @@
 .u-outras h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2rem,3.8vw,3.2rem);margin:.6rem 0 2.4rem}
 .u-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
 .u-card{display:flex;flex-direction:column;gap:.35rem;color:#364868}
-.u-card figure{margin:0 0 .7rem;border-radius:6px;overflow:hidden;background:#E8E0D5}
+.u-card figure{margin:0 0 .7rem;border-radius:4px;overflow:hidden;background:#E8E0D5}
 .u-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform 1.2s var(--ease)}
 .u-card:hover img{transform:scale(1.04)}
 .u-card small{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#8D4E22}
@@ -141,7 +141,7 @@
 
 /* Planta da unidade (Araucária): a imagem inteira, sem corte, sobre papel claro */
 .u-planta{padding:clamp(4.5rem,10vh,7rem) 0}
-.u-pl{margin:0;background:#FBF9F6;border-radius:6px;padding:clamp(1rem,3vw,2.6rem);text-align:center;cursor:pointer;border:1px solid rgba(54,72,104,.16)}
+.u-pl{margin:0;background:#FBF9F6;border-radius:4px;padding:clamp(1rem,3vw,2.6rem);text-align:center;cursor:pointer;border:1px solid rgba(54,72,104,.16)}
 .u-pl img{display:block;width:auto;max-width:100%;max-height:78svh;height:auto;margin:0 auto}
 .u-pl figcaption{font-size:.8rem;color:#6B6763;margin-top:1.1rem}
 
@@ -254,3 +254,7 @@ body[data-emp="mariscal"] .u-predio h2{font-family:var(--serif);font-style:itali
 body[data-emp="mariscal"] .u-predio-lead,body[data-emp="mariscal"] .u-predio-l p{color:#5F5A55}
 body[data-emp="mariscal"] .u-predio-l div{border-color:rgba(54,72,104,.16)}
 body[data-emp="mariscal"] .u-predio-l b{font-family:var(--serif);font-size:1.4rem;line-height:1.2;color:#364868}
+.u-amb .ph-in{border-radius:4px}.btn[data-todas]{gap:.35em}
+/* planta: o branco da imagem some no papel creme */
+.u-pl-in{background:#FBF9F6}.u-pl img{mix-blend-mode:multiply}
+@media (max-width:700px){.u-foto figcaption{max-width:calc(100% - 2rem);letter-spacing:.12em}}

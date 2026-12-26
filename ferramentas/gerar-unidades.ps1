@@ -105,7 +105,7 @@ $COMPRA = @{
     @{ b = P 'Consórcio' 'Consorcio' 'Consórcio'; p = P 'Também aceitamos consórcio imobiliário como forma de pagamento.' 'También aceptamos consorcio inmobiliario (sistema brasileño de compra en grupo) como forma de pago.' 'We also accept a Brazilian real estate consórcio (pooled purchase plan) as payment.' }
   )
   araucaria = @(
-    @{ b = P 'Incorporação registrada' 'Desarrollo registrado' 'Registered development'; p = P 'O prédio está registrado no Registro de Imóveis sob o R2-46.545. É esse registro que autoriza a venda das unidades na planta.' 'El edificio está inscrito en el Registro de la Propiedad con el número R2-46.545. Es esa inscripción la que autoriza la venta de las unidades en preventa.' 'The building is registered at the Property Registry under R2-46.545. That registration is what allows the units to be sold off-plan.' },
+    @{ b = P 'Incorporação registrada' 'Desarrollo registrado' 'Registered development'; p = P 'O prédio está registrado no Registro de Imóveis sob o <span style="white-space:nowrap">R2-46.545</span>. É esse registro que autoriza a venda das unidades na planta.' 'El edificio está inscrito en el Registro de la Propiedad con el número <span style="white-space:nowrap">R2-46.545</span>. Es esa inscripción la que autoriza la venta de las unidades en preventa.' 'The building is registered at the Property Registry under <span style="white-space:nowrap">R2-46.545</span>. That registration is what allows the units to be sold off-plan.' },
     @{ b = P 'Patrimônio de afetação' 'Patrimonio de afectación' 'Ring-fenced project funds'; p = P 'O dinheiro da obra fica separado das contas da construtora e só pode ser usado neste prédio.' 'El dinero de la obra queda separado de las cuentas de la constructora y solo puede usarse en este edificio.' "The project's money is kept apart from the builder's own accounts and can only be used on this building." },
     @{ b = P 'Obra acompanhada mês a mês' 'Obra seguida mes a mes' 'Progress you can follow'; p = P 'A evolução da obra é publicada todo mês na página do Reserva Araucária.' 'El avance de la obra se publica cada mes en la página del Reserva Araucária.' 'Construction progress is published every month on the Reserva Araucária page.' },
     @{ b = P 'Quem já entregou' 'Una constructora que entrega' 'A builder that delivers'; p = P 'A mesma construtora entregou o Reserva Mariscal em 2023, antes do prazo.' 'La misma constructora entregó el Reserva Mariscal en 2023, antes del plazo.' 'The same builder delivered Reserva Mariscal in 2023, ahead of schedule.' }
@@ -117,7 +117,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=144','css/revista-mariscal.css?v=5','css/empreendimento.css?v=24','css/mariscal-id.css?v=4','css/unidade.css?v=7')
+    css  = @('css/site.css?v=145','css/revista-mariscal.css?v=5','css/empreendimento.css?v=25','css/mariscal-id.css?v=5','css/unidade.css?v=8')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -145,7 +145,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=144','css/revista-mariscal.css?v=5','css/empreendimento.css?v=24','css/araucaria-id.css?v=5','css/unidade.css?v=7')
+    css  = @('css/site.css?v=145','css/revista-mariscal.css?v=5','css/empreendimento.css?v=25','css/araucaria-id.css?v=6','css/unidade.css?v=8')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -747,7 +747,7 @@ $lugarBloco
 
 </main>
 <footer></footer>
-<script src="js/rodape.js?v=24" defer></script>
+<script src="js/rodape.js?v=25" defer></script>
 
 <button class="wa-fab" data-wa="$(A (T $UI.waInfo))"><span>$(T $UI.fale)</span><i>$WA_SVG</i></button>
 <div class="lightbox" id="lb"><img alt=""></div>
@@ -769,12 +769,12 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=55"></script>
-<script src="js/videos.js?v=15"></script>
+<script src="js/dados.js?v=56"></script>
+<script src="js/videos.js?v=16"></script>
 <script src="js/unidade.js?v=7"></script>
-<script src="js/menu.js?v=26"></script>
+<script src="js/menu.js?v=27"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=42"></script>
+<script src="js/i18n-emp.js?v=43"></script>
 <script src="js/medicao.js?v=12" defer></script>
 </body>
 </html>

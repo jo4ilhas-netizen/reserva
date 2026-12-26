@@ -5,9 +5,9 @@
 .mq svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;display:block}
 .mq :focus-visible{outline:2px solid #A5653A;outline-offset:2px}
 .mq-cv:focus-visible,.mq-lados button:focus-visible,.mq-par button:focus-visible,.mq-est button:focus-visible{outline-offset:-4px}.mq-lados button[aria-pressed=true]:focus-visible,.mq-est button[aria-pressed=true]:focus-visible{outline-color:#fff}
-.mq-abas{display:flex;gap:2rem;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #D6CFC3}
+.mq-abas{display:flex;gap:2rem;overflow-x:auto;scrollbar-width:none;box-shadow:inset 0 -1px 0 #D6CFC3}
 .mq-abas::-webkit-scrollbar{display:none}
-.mq-abas button{flex:none;border:0;background:none;min-height:48px;padding:0 .1rem;font-size:.98rem;color:#5F6054;border-bottom:1px solid transparent;margin-bottom:-1px;transition:color .3s,border-color .3s}
+.mq-abas button{flex:none;border:0;background:none;min-height:48px;padding:0 .1rem;font-size:.98rem;color:#5F6054;border-bottom:1px solid transparent;margin-bottom:0;transition:color .3s,border-color .3s}
 .mq-abas button[aria-pressed=true]{color:var(--ol);font-weight:700;border-color:#A5653A}
 /* desenho e controles */
 .mq-palco{position:relative;margin:.8rem 0 0;border-radius:4px;background:radial-gradient(ellipse 75% 70% at 50% 42%,#FBF9F5 0,#F1EEE9 100%);overflow:hidden}
@@ -52,7 +52,8 @@
 .mq-cor input{flex:1 1 150px;min-width:0;min-height:46px;padding:0 .9rem;border:1px solid #BDB4A6;border-radius:4px;background:#FBF9F6;color:#34362C;font:inherit;font-size:1rem}
 .mq-pn .mq-av{color:#8A3B1E;font-size:.9rem}.mq-av:empty{display:none}
 .mq-sol{border-top:1px solid #D6CFC3;padding:1.1rem 0 .9rem}
-.mq-st{display:block;font-weight:400;font-size:1.05rem;color:var(--ol);margin-bottom:.7rem}
+.mq-st{display:flex;align-items:center;gap:.5rem;width:100%;border:0;background:none;padding:0;text-align:left;font-weight:400;font-size:1.05rem;color:var(--ol);margin-bottom:.7rem;pointer-events:none}.mq-st svg{display:none}
+.mq-nota{margin:.35rem 0 0;font-size:.82rem;line-height:1.5;color:#5F6054}.mq-nota[hidden]{display:none}.mq-cv1{display:none}
 .mq-sc{display:flex;align-items:center;gap:1rem;font-size:.9rem;color:#5F6054}
 .mq-est{display:inline-flex;border:1px solid var(--fio);border-radius:999px;overflow:hidden;flex:none}
 .mq-hora{min-width:2.9rem;color:var(--ol);font-variant-numeric:tabular-nums;text-align:right}
@@ -95,6 +96,7 @@
 .mq-cheia .mq-cv{position:absolute;inset:0}
 .mq-cheia .mq-lat{margin:0;padding:1.6rem clamp(1rem,2vw,2rem);overflow:auto;overscroll-behavior:contain;border-left:1px solid #D6CFC3;display:flex;flex-direction:column}
 .mq-cheia .mq-col{display:contents}
+.mq-cheia .mq-lat>*,.mq-cheia .mq-col>*{flex-shrink:0}
 .mq-cheia .mq-lg,.mq-cheia .mq-fi{order:1}.mq-cheia .mq-res{order:2}.mq-cheia .mq-sol{order:3}.mq-cheia .mq-pn{order:4}.mq-cheia .mq-esc{order:5}.mq-cheia .mq-ob{order:6}
 @media(max-width:760px) and (orientation:portrait){
 .mq-cheia{grid-template:auto minmax(0,56%) minmax(0,1fr)/minmax(0,1fr)}
@@ -102,14 +104,31 @@
 }
 @media(prefers-reduced-motion:reduce){.mq *{transition:none!important}}
 .mq-real{margin:.55rem 0 0;padding:0;min-height:44px;border:0;background:none;color:#86512D;font-size:.92rem;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-/* celular: os disponíveis em duas linhas só de números, logo abaixo da maquete; o tipo fica no filtro e na etiqueta do apartamento escolhido */
+/* celular: embaixo da maquete ficam o filtro, os números e um convite curto. A contagem já está no alto da seção, e o sol abre no toque */
 @media(max-width:640px){
-.mq-esc{border-top:0;margin-top:.5rem;padding-top:0}
-.mq-ch{grid-template-columns:repeat(6,1fr);gap:0}
-.mq-ch button{min-height:46px;padding:0;border:0;border-radius:0;font-size:1.05rem;letter-spacing:.02em}
+.mq-predio .mq-lg,.mq-rt .mq-gr,.mq-pn .mq-sp,.mq-pn .mq-ac a{display:none}
+.mq-solap{font-size:.92rem;color:#4A4B40}
+.mq-cv1{display:block}.mq-rt .mq-cv1{font-size:.92rem;color:#5F6054}
+.mq-esc{border-top:0;margin-top:.4rem;padding-top:0}
+.mq-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:0}
+.mq-ch button[data-un]{position:relative;flex:0 0 16.66%;min-height:48px;padding:0;border:0;border-radius:0;font-size:1.05rem;letter-spacing:.02em}
 .mq-ch button[data-un] small{display:none}
 .mq-ch button[data-u="302"]{color:#7D5A17}
-.mq-ch button[data-un][aria-pressed=true]{background:none;color:var(--ol);font-weight:700;box-shadow:inset 0 -1px 0 #A5653A}
-.mq-ch:not(:has([data-un])){grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:.6rem}
-.mq-ch button:not([data-un]){min-height:52px;border:1px solid var(--fio);border-radius:4px}
+.mq-ch button[data-u="302"] small{display:block;position:absolute;left:0;right:0;bottom:-.2rem;font-size:.74rem;letter-spacing:0}
+.mq-ch button[data-un][aria-pressed=true]{background:none;color:var(--ol);font-weight:700}
+.mq-ch button[data-un][aria-pressed=true]::after{content:"";position:absolute;left:28%;right:28%;top:2.2rem;height:1px;background:#A5653A}
+.mq-ch button[data-un][aria-pressed=true] small{color:#7D5A17;font-weight:400}
+.mq-ch:not(:has([data-un])){gap:.6rem}
+.mq-ch button:not([data-un]){min-height:52px;min-width:78px;border:1px solid var(--fio);border-radius:4px}
+.mq-predio.mq-livre .mq-res{grid-template-columns:1fr;min-height:0;padding:1.1rem 0 1.3rem}
+.mq-predio.mq-livre :is(.mq-ant,.mq-prox){display:none}
+.mq-sol{padding:0;border-bottom:1px solid #D6CFC3}
+.mq-st{min-height:54px;margin:0;justify-content:space-between;pointer-events:auto;font-size:1rem}
+.mq-st svg{display:block;width:20px;height:20px;transition:transform .4s}
+.mq-sol.aberto .mq-st svg{transform:rotate(180deg)}
+.mq-sol:not(.aberto) :is(.mq-sc,.mq-nota){display:none}
+.mq-sol.aberto{padding-bottom:1rem}
+.mq-pn{padding-bottom:1.3rem}
+.mq-ob{margin-top:1rem;font-size:.8rem;line-height:1.5}
 }
+@media(min-width:641px){.mq-solap{display:none}}

@@ -9,7 +9,13 @@ body[data-emp="araucaria"] main h2,body[data-emp="araucaria"] section h2{color:#
 body[data-emp="araucaria"] .eyebrow{color:#86512D;font-weight:700;letter-spacing:.28em}
 body[data-emp="araucaria"] main :is(em,i,b){font-style:normal}
 body[data-emp="araucaria"] .gal-track figcaption b{font-weight:400;font-size:clamp(.98rem,1.3vw,1.15rem)}
-body[data-emp="araucaria"] .gal-track figcaption small{color:#EBCFB4}
+.gal-ph{display:block;overflow:hidden;border-radius:4px}.gal-ph img{display:block}
+body[data-emp="araucaria"] .gal-track figure{overflow:visible;border-radius:0;background:none}
+body[data-emp="araucaria"] .gal-track figure::after{display:none}
+body[data-emp="araucaria"] .gal-track figcaption{position:static;padding:.8rem 0 0;color:#4F5243}
+body[data-emp="araucaria"] .gal-track figcaption small{color:#86512D;font-size:.66rem;letter-spacing:.18em}
+body[data-emp="araucaria"] .gal-track figure.pl .gal-ph{background:#FBF9F6}
+body[data-emp="araucaria"] .gal-track figure.pl img{padding:1rem 1.4rem}
 
 /* abertura em linho */
 .ara-abre{position:relative;height:100svh;min-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#E1DDD8;text-align:center;color:#4F5243}

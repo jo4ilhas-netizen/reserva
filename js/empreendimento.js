@@ -110,8 +110,8 @@ let maqPedida=false;
 function carregaMaquete(){
   if(maqPedida) return; maqPedida=true;
   const falha=()=>{ maqPedida=false; const b=document.querySelector('.view-toggle [data-v="mapa"]'); if(!$("#viewMaquete").hidden&&b) b.click(); };
-  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=5"; css.onerror=falha;
-  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=7"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=6"; css.onerror=falha;
+  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=8"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
   document.head.appendChild(css);
 }
 if($("#viewMaquete")){
@@ -161,7 +161,7 @@ function select(un){
                <p class="note">Valores e condições são enviados pelo WhatsApp, pelo comercial ou pelo seu corretor.</p>`
             : `<p class="note">Esta unidade já foi vendida. Veja as disponíveis no espelho ou fale com a gente.</p>
                <button class="btn btn-line" data-wa="unidades disponíveis do ${E.nome}">Ver disponíveis no WhatsApp</button>`}`;
-  abrePainel();
+  panel.scrollTop=0; abrePainel();
 }
 /* No celular o painel é uma folha por cima da página: o Voltar do aparelho fecha a folha (window.rmVoltar) */
 let sairPainel=null;
@@ -176,7 +176,7 @@ if(first && innerWidth>900) select(first.un);
 
 /* galeria + lightbox */
 /* planta ou desenho (window.rmDesenho, em js/dados.js) aparece inteiro, sem corte (classe pl, css/empreendimento.css) */
-$("#galTrack").innerHTML = E.galeria.map(([src,lb,cap])=>`<figure tabindex="0" role="button"${window.rmDesenho&&window.rmDesenho(src)?' class="pl"':""}><img src="${src}" alt="${cap||lb}" loading="lazy"><figcaption>${cap?`<small>${lb}</small><b>${cap}</b>`:lb}</figcaption></figure>`).join("");
+$("#galTrack").innerHTML = E.galeria.map(([src,lb,cap])=>`<figure tabindex="0" role="button"${window.rmDesenho&&window.rmDesenho(src)?' class="pl"':""}><span class="gal-ph"><img src="${src}" alt="${cap||lb}" loading="lazy"></span><figcaption>${cap?`<small>${lb}</small><b>${cap}</b>`:lb}</figcaption></figure>`).join("");
 const lb=$("#lb"), lbImg=lb.querySelector("img");
 /* Galeria em tela cheia (fotos do prédio, do ensaio e da unidade no painel).
    Arrastar o dedo para o lado troca a foto, o X de 44 px fecha, o contador mostra "3 / 27".

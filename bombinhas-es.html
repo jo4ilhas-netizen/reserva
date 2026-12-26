@@ -29,7 +29,7 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=144">
+<link rel="stylesheet" href="css/site.css?v=145">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <style>
 /* Página Bombinhas (guia da cidade). Só nesta página. Fundo claro, sem blocos escuros. */
@@ -170,7 +170,7 @@
   #perguntas.faq{padding:3.6rem 0 4.5rem}
 }
 </style>
-<style>/* capa (24/12, v3): a câmera abre de perto na península do Canto Grande, à esquerda, com o mar de fora na frente e o mar de dentro atrás, e recua até a foto inteira em 9 s, o mesmo tempo e a mesma curva da capa da página inicial. Origem no centro; com escala s o translate pode ir até (s-1) x 50% para cada lado sem mostrar borda, e a posição na tela é 50 + (ponto-50) x s + translate. Computador, escala 1,8 (3840 ÷ 1,8 = 2133 px reais): península em 17% 30,7% da caixa sobe para o terço de cima da tela, acima do título, com translate +40% e +16%. Celular, escala 2 (2400 ÷ 2 = 1200 px reais): península em 13,5% 35% da foto vai para 27% 40% da tela com translate +50% e +20%. O movimento só começa quando a foto termina de carregar (classe .ok posta pelo onload da img); sem JavaScript ele roda direto. Quem pede menos movimento vê a foto parada (regras com !important no fim de css/site.css). */@keyframes bbRecuo{from{transform:translate(40%,16%) scale(1.8)}to{transform:none}}@keyframes bbRecuoM{from{transform:translate(50%,20%) scale(2)}to{transform:none}}.bb-hero picture img{transform-origin:50% 50%;animation:bbRecuo 9s cubic-bezier(.3,.1,.3,1) both}@media (max-width:700px){.bb-hero picture img{animation-name:bbRecuoM}}@media (scripting:enabled){.bb-hero picture img:not(.ok){animation-play-state:paused}}.bb-hero picture{overflow:hidden}/* foto da península em Bombinhas em números, com moldura */.bb-numph{margin:0 0 clamp(2.6rem,5vw,3.6rem)}.bb-numph .bb-nph{display:block;overflow:hidden;overflow:clip;aspect-ratio:21/9}.bb-numph picture{display:block;height:100%}.bb-numph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}.bb-numph figcaption{position:relative;z-index:1;padding:.75rem .3rem .35rem;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}@media (max-width:700px){.bb-numph .bb-nph{aspect-ratio:4/5}.bb-numph figcaption{font-size:.54rem;letter-spacing:.2em}.bb-numph img{object-position:50% 50%}}</style>
+<style>/* capa (24/12, v3): a câmera abre de perto na península do Canto Grande, à esquerda, com o mar de fora na frente e o mar de dentro atrás, e recua até a foto inteira em 9 s, o mesmo tempo e a mesma curva da capa da página inicial. Origem no centro; com escala s o translate pode ir até (s-1) x 50% para cada lado sem mostrar borda, e a posição na tela é 50 + (ponto-50) x s + translate. Computador, escala 1,8 (3840 ÷ 1,8 = 2133 px reais): península em 17% 30,7% da caixa sobe para o terço de cima da tela, acima do título, com translate +40% e +16%. Celular, escala 2 (2400 ÷ 2 = 1200 px reais): península em 13,5% 35% da foto vai para 27% 40% da tela com translate +50% e +20%. O movimento só começa quando a foto termina de carregar (classe .ok posta pelo onload da img); sem JavaScript ele roda direto. Quem pede menos movimento vê a foto parada (regras com !important no fim de css/site.css). */@keyframes bbRecuo{from{transform:translate(40%,16%) scale(1.8)}to{transform:none}}@keyframes bbRecuoM{from{transform:translate(50%,20%) scale(2)}to{transform:none}}.bb-hero picture img{transform-origin:50% 50%;animation:bbRecuo 9s cubic-bezier(.3,.1,.3,1) both}@media (max-width:700px){.bb-hero picture img{animation-name:bbRecuoM}}@media (scripting:enabled){.bb-hero picture img:not(.ok){animation-play-state:paused}}.bb-hero picture{overflow:hidden}/* foto da península em Bombinhas em números, com moldura */.bb-numph{margin:0 0 clamp(2.6rem,5vw,3.6rem)}.bb-numph .bb-nph{display:block;overflow:hidden;overflow:clip;aspect-ratio:21/9}.bb-numph picture{display:block;height:100%}.bb-numph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}.bb-numph figcaption{position:relative;z-index:1;padding:.75rem .3rem .35rem;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}@media (max-width:700px){.bb-numph .bb-nph{aspect-ratio:4/5}.bb-numph figcaption{font-size:.64rem;letter-spacing:.12em}.bb-numph img{object-position:50% 50%}}</style>
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo */:where([id]){scroll-margin-top:84px}/* bloco que ainda vai subir 40px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:124px}</style>
 <style>/* celular: texto da abertura não fica embaixo dos botões do WhatsApp e da acessibilidade */@media (max-width:700px){.why-hero .why-sub{padding-right:72px}}</style>
 <link rel="stylesheet" href="css/pesa.css?v=1">
@@ -432,7 +432,7 @@
   </div>
 </section>
 <footer></footer>
-<script src="js/rodape.js?v=24" defer></script>
+<script src="js/rodape.js?v=25" defer></script>
 <button class="wa-fab" data-wa=""><span>Falar com o comercial</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg></i></button>
 <div class="modal" id="waModal" role="dialog" aria-modal="true">
   <div class="sheet">
@@ -451,7 +451,7 @@
   </div>
 </div>
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=55"></script>
+<script src="js/dados.js?v=56"></script>
 <script>/* Textos desta página em espanhol e inglês (lidos pelo pagina.js pelas chaves data-i18n e data-i18n-html) */
 window.RM_I18N=window.RM_I18N||{};
 window.RM_I18N.es=Object.assign(window.RM_I18N.es||{},{
@@ -569,10 +569,10 @@ bbQ5q:"Where are Reserva Mariscal's developments in Bombinhas?",bbQ5a:"Reserva M
 bbEnH:"Bombinhas is best seen up close.",bbEnB:"Book a visit",bbEnW:"a visit to the developments in Bombinhas",bbEnG1:"Why Mariscal",bbEnG2:"A day in Bombinhas"
 });</script>
 <script src="js/i18n-pesa.js?v=1"></script>
-<script src="js/pagina.js?v=13"></script>
-<script src="js/menu.js?v=26"></script>
+<script src="js/pagina.js?v=14"></script>
+<script src="js/menu.js?v=27"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=42"></script>
+<script src="js/i18n-emp.js?v=43"></script>
 <script src="js/medicao.js?v=12" defer></script>
 <script>
 (function(){
@@ -581,12 +581,12 @@ bbEnH:"Bombinhas is best seen up close.",bbEnB:"Book a visit",bbEnW:"a visit to 
   var lg=(document.documentElement.lang||'pt').slice(0,2).toLowerCase(),R={pt:['Fechar','Anterior','Próxima'],es:['Cerrar','Anterior','Siguiente'],en:['Close','Previous','Next']}[lg==='es'||lg==='en'?lg:'pt'];
   lb.innerHTML='<img alt=""><p></p><button class="x" aria-label="'+R[0]+'">&#10005;</button><button class="pv" aria-label="'+R[1]+'">&#8249;</button><button class="nx" aria-label="'+R[2]+'">&#8250;</button>';
   document.body.appendChild(lb);
-  var im=lb.querySelector('img'),cap=lb.querySelector('p'),i=0,volta=null;
+  var im=lb.querySelector('img'),cap=lb.querySelector('p'),i=0,volta=null,sair=null;
   function mostra(n){i=(n+fotos.length)%fotos.length;var f=fotos[i],t=f.closest('li'),pq=f.querySelector('img');
     im.src=pq.currentSrc||pq.src;im.src=f.getAttribute('data-full');im.alt=pq.alt;
     cap.innerHTML='<small>'+(t.querySelector('small')||{}).textContent+'</small>'+t.querySelector('h3').textContent;}
-  function abre(n){volta=document.activeElement;mostra(n);lb.classList.add('on');document.documentElement.style.overflow='hidden';lb.querySelector('.x').focus();}
-  function fecha(){lb.classList.remove('on');document.documentElement.style.overflow='';if(volta)volta.focus();}
+  function abre(n){volta=document.activeElement;mostra(n);lb.classList.add('on');document.documentElement.style.overflow='hidden';lb.querySelector('.x').focus();if(!sair&&window.rmVoltar)sair=window.rmVoltar(fecha);}
+  function fecha(){if(!lb.classList.contains('on'))return;lb.classList.remove('on');document.documentElement.style.overflow='';if(volta)volta.focus();if(sair){var s=sair;sair=null;s();}}
   fotos.forEach(function(f,n){f.addEventListener('click',function(){abre(n)});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();abre(n)}})});
   lb.querySelector('.x').onclick=fecha;lb.querySelector('.pv').onclick=function(){mostra(i-1)};lb.querySelector('.nx').onclick=function(){mostra(i+1)};
   lb.addEventListener('click',function(e){if(e.target===lb)fecha()});

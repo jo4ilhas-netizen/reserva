@@ -42,14 +42,14 @@ body[data-emp="araucaria"] .ga-pasos h4{font-weight:700;font-size:.95rem;line-he
 .ga-check .ga-aside b::before{content:none}
 body[data-emp="araucaria"] .ga-check .ga-aside b{font-size:.95rem;font-weight:700;color:#86512D;margin-bottom:.3rem}
 .ga-obra{margin:clamp(2.6rem,6vh,3.8rem) 0 0}
-.ga-obra img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#E1DDD8}
+.ga-obra img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#E1DDD8}
 .ga-obra figcaption,.ga-visita figcaption{margin-top:.8rem;font-size:.86rem;line-height:1.55;color:#5F6054}
 .ga-obra + .emp-go{margin:1.4rem 0 0}
 
 /* Visita al departamento 302 */
 .ga-visita{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
 .ga-visita figure{margin:0}
-.ga-visita img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#E1DDD8}
+.ga-visita img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#E1DDD8}
 body[data-emp="araucaria"] .ga-visita h2{margin:.7rem 0 1rem}
 .ga-visita .cg-acoes{margin-top:1.6rem}
 

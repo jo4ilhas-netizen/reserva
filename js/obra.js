@@ -3,7 +3,7 @@
   const MT={es:{jan:"ene",fev:"feb",mai:"may",set:"sep",out:"oct",dez:"dic"},en:{jan:"Jan",fev:"Feb",mar:"Mar",abr:"Apr",mai:"May",jun:"Jun",jul:"Jul",ago:"Aug",set:"Sep",out:"Oct",nov:"Nov",dez:"Dec"}}[(document.documentElement.lang||"pt").slice(0,2)], tm=s=>MT?s.replace(/^[a-z]{3}/,m=>MT[m]||m):s, O0=window.OBRA, O=O0&&Object.assign({},O0,{atual:tm(O0.atual),curva:O0.curva.map(c=>[tm(c[0]),c[1]])}), box=document.getElementById("evolucao"); if(!O||!box) return;
   const C=O.curva, n=C.length, ai=Math.max(0,C.findIndex(c=>c[0]===O.atual));
   const $=id=>document.getElementById(id);
-  const W=800,H=250,L=34,R=14,T=14,B=30, x=i=>L+i*(W-L-R)/(n-1), y=v=>T+(100-v)*(H-T-B)/100;
+  const cel=innerWidth<=600, W=cel?400:800,H=cel?210:250,L=cel?38:34,R=14,T=14,B=30, x=i=>L+i*(W-L-R)/(n-1), y=v=>T+(100-v)*(H-T-B)/100;
   const fmt=v=>(Math.round(v)).toString().replace(".",",");
   const pts=a=>a.map(i=>`${x(i).toFixed(1)},${y(C[i][1]).toFixed(1)}`).join(" ");
   const idx=[...Array(n).keys()], feito=idx.slice(0,ai+1), prev=idx.slice(ai);

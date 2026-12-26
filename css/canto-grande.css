@@ -19,7 +19,7 @@ body[data-emp="araucaria"] .cg-abre h1 em{display:block;color:#6E705F}
 .cg-specs b{display:block;font-size:1.45rem;font-weight:400;line-height:1;color:#4F5243}
 .cg-specs span{font-size:.78rem;color:#5F6054}
 .cg-acoes{display:flex;flex-wrap:wrap;gap:.8rem}
-.cg-foto{margin:0;position:relative;border-radius:6px;overflow:hidden;background:#E1DDD8;border:1px solid rgba(79,82,67,.16)}
+.cg-foto{margin:0;position:relative;border-radius:4px;overflow:hidden;background:#E1DDD8;border:1px solid rgba(79,82,67,.16)}
 .cg-foto img{display:block;width:100%;height:auto;aspect-ratio:2.3/1;max-height:66svh;object-fit:cover;object-position:50% 60%}
 .cg-foto figcaption{position:absolute;left:1rem;bottom:1rem;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:rgba(40,42,32,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.5rem .85rem;border-radius:2px}
 
@@ -33,7 +33,7 @@ body[data-emp="araucaria"] .cg-head h2,body[data-emp="araucaria"] .cg-prov h2{ma
 /* O bairro: foto da baía ao lado da ficha */
 .cg-prov{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
 .cg-prov figure{margin:0;position:sticky;top:6.5rem}
-.cg-prov img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:42% 50%;border-radius:6px}
+.cg-prov img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:42% 50%;border-radius:4px}
 .cg-prov figcaption{margin-top:.85rem;font-size:.82rem;color:#5F6054;line-height:1.55}
 .cg-prov p.cg-mais{color:#5F6054;max-width:56ch;line-height:1.7;margin:1rem 0 0}
 .cg-ficha{margin:2rem 0 2rem;border-top:1px solid rgba(79,82,67,.2)}
@@ -65,7 +65,7 @@ body[data-emp="araucaria"] .cg-urow b{font-size:1.6rem;font-weight:400;line-heig
 .cg-laz{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.4rem,2.4vw,2rem) clamp(1rem,2vw,1.6rem)}
 .cg-laz figure{margin:0}
 .cg-laz .a{grid-column:span 7}.cg-laz .b{grid-column:span 5}
-.cg-laz img{display:block;width:100%;height:clamp(260px,32vw,460px);object-fit:cover;border-radius:6px}
+.cg-laz img{display:block;width:100%;height:clamp(260px,32vw,460px);object-fit:cover;border-radius:4px}
 .cg-laz figcaption{margin-top:.8rem;font-size:.9rem;color:#5F6054;line-height:1.5}
 body[data-emp="araucaria"] .cg-laz figcaption b{display:block;font-size:1.15rem;font-weight:400;color:#4F5243;margin-bottom:.15rem}
 .cg-difs-h{margin-top:clamp(3rem,7vh,4.2rem)}
@@ -90,7 +90,7 @@ body[data-emp="araucaria"] #perguntas .faq-list details p{color:#5F6054}
 body[data-emp="araucaria"] .pg-end{border-top:0;background:#F1EEE9}
 
 @media (max-width:900px){
-  .cg-abre-tx{grid-template-columns:1fr;align-items:start}
+  .cg-abre-tx{grid-template-columns:minmax(0,1fr);align-items:start}
   .cg-prov{grid-template-columns:1fr}
   .cg-prov figure{position:static}
   .cg-prov img{aspect-ratio:3/2}
@@ -102,6 +102,8 @@ body[data-emp="araucaria"] .pg-end{border-top:0;background:#F1EEE9}
   .cg-foto{order:-1;margin-bottom:1.8rem}
   .cg-foto img{aspect-ratio:4/3;max-height:none}
   .cg-abre-tx{margin-bottom:0}
+  main .btn{white-space:normal;text-align:center}
+  .cg-abre .cg-texto{padding-right:72px}
   .cg-urow{grid-template-columns:3.4rem minmax(0,1fr) auto;row-gap:.35rem}
   .cg-urow .cg-ver{grid-column:2 / 4;margin-top:.2rem}
 }
@@ -114,7 +116,7 @@ body[data-emp="araucaria"] .pg-end{border-top:0;background:#F1EEE9}
   .cg-specs{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem}
   .cg-specs b{font-size:1.3rem}
   .cg-specs span{font-size:.74rem}
-  .cg-laz{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:none}
+  .cg-laz{margin-inline:-4vw;padding-inline:4vw;scroll-padding-inline:4vw;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.4rem;scrollbar-width:none}
   .cg-laz::-webkit-scrollbar{display:none}
   .cg-laz figure,.cg-laz .a,.cg-laz .b{grid-column:auto;scroll-snap-align:start}
   .cg-laz img{height:300px}

@@ -128,6 +128,8 @@ window.rmVoltar=window.rmVoltar||(function(){
     m.innerHTML=`<div class="vframe${v.vertical?" vert":""}"><button class="vx" aria-label="${T[2]}">${T[2]} <b>×</b></button>${player}<p>${v.t}</p>${cta}</div>`;
     if(!m.classList.contains("open")){ m.classList.add("open"); sair=window.rmVoltar(()=>close()); }
     const ve=m.querySelector("video"); if(!ve) return;
+    /* a moldura toma o formato do vídeo (9:16 ou 4:5), sem tarja dos lados */
+    if(v.vertical) ve.addEventListener("loadedmetadata",()=>{ if(ve.videoWidth) m.querySelector(".vframe").style.setProperty("--ar",ve.videoWidth/ve.videoHeight); });
     const pp=m.querySelector(".vpp"), sb=m.querySelector(".vsnd"), bar=m.querySelector(".vbar"), barI=bar.querySelector("i");
     /* autoMudo: o navegador não deixou começar com som. Aí o primeiro toque no vídeo liga o som em vez de pausar. */
     let autoMudo=false;
@@ -183,6 +185,6 @@ window.rmVoltar=window.rmVoltar||(function(){
   });
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-vfile]"); if(!b) return;
-    e.preventDefault(); open({file:b.dataset.vfile,t:b.dataset.vt||"",vertical:true});
+    e.preventDefault(); open({file:b.dataset.vfile,poster:b.dataset.vposter||(b.querySelector("img")||{}).currentSrc||"",t:b.dataset.vt||"",vertical:true});
   });
 })();

@@ -502,6 +502,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.obr{grid-template-columns:1fr}.obr .th{aspect-ratio:4/3;order:-1}.obr .th img{object-position:50% 40%}.obr .tx{padding:1.4rem 1.3rem 1.3rem}}
 .vc .alt{display:inline-block;align-self:flex-start;width:auto;margin:1rem 0 0 .2rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--tx);border-bottom:1px solid rgba(163,92,44,.45);padding-bottom:.15rem}
 .vc .alt:hover{border-color:var(--ac)}
+html:has(dialog[open]){overflow:hidden}
+@media (max-width:700px){.tl small,.emp .tg span,.cub small{font-size:.625rem;letter-spacing:.1em}.bar nav a,.salasw button,.adr small,.cp,.sl figcaption small,.sl-bt a,.tc-h small{font-size:.625rem;letter-spacing:.12em}}
 </style>
 </head>
 <body>
@@ -783,7 +785,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   function toca(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(!v.getAttribute("src"))v.src="/video/prev/familia-piscina.mp4";v.play().catch(function(){})}
   function encolhe(){d.classList.remove("big");if(v.getAttribute("src")){v.pause();v.removeAttribute("src");v.load()}}
   /* só aparece depois que o título "Escolha o prédio" subiu para cima da faixa da bolinha (60 px + folga): assim ela nunca o cobre */
-  function show(){d.classList.toggle("on",scrollY>(hero?hero.offsetHeight*.6:400)&&(!tit||tit.getBoundingClientRect().bottom<innerHeight-100));if(scrollY>40&&!v.poster)v.poster="/img/video/n-familia-piscina.jpg"}
+  /* a bolinha só aparece onde não cobre texto nem botão */
+  function livre(){var y=innerHeight-82;return ![].some.call(document.querySelectorAll("main :is(h2,h3,p,small,b,button,a.btn,figcaption,.sl-bt a)"),function(e){var r=e.getBoundingClientRect();return r.width&&r.bottom>y&&r.top<innerHeight-6&&r.right>6&&r.left<92})}
+  function show(){d.classList.toggle("on",scrollY>(hero?hero.offsetHeight*.6:400)&&(!tit||tit.getBoundingClientRect().bottom<innerHeight-100)&&livre());if(scrollY>40&&!v.poster)v.poster="/img/video/n-familia-piscina.jpg"}
   var ft=document.querySelector("footer");if(ft&&"IntersectionObserver" in window)new IntersectionObserver(function(es){d.classList.toggle("off",es[es.length-1].isIntersecting)}).observe(ft);
   addEventListener("scroll",show,{passive:true});show();
   /* só o mouse de verdade: no toque o celular simula essa passagem e o balão ficava preso aberto */
@@ -968,8 +972,8 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     var m=v==="maq";$("espM").hidden=!m;[".esp-leg","#espG","#espD"].forEach(function(s){dlg.querySelector(s).hidden=m});
     [].forEach.call($("espV").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});
     if(!m||maqP)return;maqP=1;
-    var falha=function(){maqP=0;if(!$("espM").hidden)vista("esp")},c=document.createElement("link");c.rel="stylesheet";c.href="/css/maquete.css?v=5";c.onerror=falha;
-    c.onload=function(){var s=document.createElement("script");s.src="/js/maquete.js?v=7";s.onerror=falha;s.onload=function(){if(!$("espM").classList.contains("mq"))falha()};document.body.appendChild(s)};document.head.appendChild(c);
+    var falha=function(){maqP=0;if(!$("espM").hidden)vista("esp")},c=document.createElement("link");c.rel="stylesheet";c.href="/css/maquete.css?v=6";c.onerror=falha;
+    c.onload=function(){var s=document.createElement("script");s.src="/js/maquete.js?v=8";s.onerror=falha;s.onload=function(){if(!$("espM").classList.contains("mq"))falha()};document.body.appendChild(s)};document.head.appendChild(c);
   }
   $("espV").addEventListener("click",function(e){var b=e.target.closest("button");if(b)vista(b.getAttribute("data-v"))});
   function open(k){

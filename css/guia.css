@@ -48,6 +48,7 @@
   .gu-abre .wrap{display:grid}
   .gu-foto img{aspect-ratio:4/3;max-height:none}
   .gu-tx{margin-bottom:0}
+  .gu-abre .gu-resp{padding-right:72px}
   .gu-acoes .btn{flex:1 1 100%;justify-content:center}
   .gu-sec{padding:3.6rem 0}
   .gu-dois{grid-template-columns:1fr}

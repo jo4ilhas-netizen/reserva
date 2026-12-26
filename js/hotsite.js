@@ -7,13 +7,13 @@
   const T = (p, e, n) => LG === "es" ? e : LG === "en" ? n : p;
   const store=(()=>{const L=k=>{try{return localStorage.getItem(k)}catch(e){return null}},S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},CK=/^rm-corretor(-x)?$/,SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};/* Corretor do link vale só nesta visita (aba aberta). Nunca fica gravado no aparelho. ?c=comercial limpa na hora. */try{["rm-corretor","rm-corretor-x","rm-corretor-t","rm-corretor-x-t"].forEach(k=>localStorage.removeItem(k))}catch(e){}if((new URLSearchParams(location.search).get("c")||"").toLowerCase()==="comercial"){SS.del("rm-corretor");SS.del("rm-corretor-x");}return{get:k=>CK.test(k)?SS.get(k):L(k),set:(k,v)=>CK.test(k)?SS.set(k,v):S(k,v)};})();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const COMERCIAL = { nome: T("Comercial Reserva Mariscal", "Ventas Reserva Mariscal", "Reserva Mariscal Sales"), fone: (window.CONTATO && CONTATO.comercial) || "554797326550" };
+  const COMERCIAL = { nome: T("Comercial Reserva Mariscal", "Ventas Reserva Mariscal", "Reserva Mariscal Sales"), fone: (window.CONTATO && CONTATO.comercial) || "554797326550", tel: "5547997326550" };
 
   /* Corretor vem do link (?n=Nome&f=55DDDNUMERO&cr=CRECI). Sem link válido, usa o último salvo; sem nada, o comercial. */
   let b = null; const n = (q.get("n")||"").trim(), f = (q.get("f")||"").replace(/\D/g,""), cr = (q.get("cr")||"").trim().slice(0,20);
   if (n && f.length >= 12 && f.length <= 13) { b = { nome: n.slice(0,40), fone: f, creci: cr }; store.set("rm-corretor-x", JSON.stringify(b)); }
   else { try { b = JSON.parse(store.get("rm-corretor-x") || "null"); } catch(e) {} }
-  const isB = !!b; if (!b) b = { nome: COMERCIAL.nome, fone: COMERCIAL.fone };
+  const isB = !!b; if (!b) b = { nome: COMERCIAL.nome, fone: COMERCIAL.fone, tel: COMERCIAL.tel }; const TEL = b.tel || b.fone; /* número com o 9, para ligar e mostrar */
   const first = b.nome.split(" ")[0];
   /* Página de um empreendimento só (corretor-mariscal.html, corretor-araucaria.html) ou dos dois (corretor.html) */
   const pick = window.HS_E || q.get("e") || "";
@@ -83,10 +83,10 @@
       <div class="hs-card">
         <small>${isB ? T("Seu corretor", "Tu corredor", "Your broker") : T("Atendimento", "Atención", "Contact")}</small>
         <p class="nm">${esc(b.nome)}</p>
-        <p class="cr">${b.creci ? "CRECI " + esc(b.creci) + " · " : ""}+${b.fone.slice(0,2)} (${b.fone.slice(2,4)}) ${b.fone.slice(4,-4)}-${b.fone.slice(-4)}</p>
+        <p class="cr">${b.creci ? "CRECI " + esc(b.creci) + " · " : ""}+${TEL.slice(0,2)} (${TEL.slice(2,4)}) ${TEL.slice(4,-4)}-${TEL.slice(-4)}</p>
         <div class="acts">
           <button class="hs-wa" type="button" id="cWa">${T("Conversar no WhatsApp", "Escribir por WhatsApp", "Chat on WhatsApp")}</button>
-          <a class="hs-btn2" href="tel:+${b.fone}">${T("Ligar", "Llamar", "Call")}</a>
+          <a class="hs-btn2" href="tel:+${TEL}">${T("Ligar", "Llamar", "Call")}</a>
           <button class="hs-btn2" type="button" id="vcf">${T("Salvar contato", "Guardar contacto", "Save contact")}</button>
         </div>
       </div>
@@ -178,16 +178,17 @@
 
   const fotosDe = (D, u) => (D.fotos && D.fotos[u.un]) || (D.fotosTipo && D.fotosTipo[u.tipo]) || [];
   const lbx = document.getElementById("lbx"), lbS = document.getElementById("lbxS");
-  let lbUn = null, lbD = null;
+  let lbUn = null, lbD = null, sairLb = null;
   function abrir(D, u) {
     const F = fotosDe(D, u); if (!F.length) return; lbUn = u; lbD = D;
     document.getElementById("lbxT").textContent = D.nome + " · " + u.un;
     lbS.innerHTML = F.map(f => `<figure><img src="${f[0]}" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join("");
     lbx.hidden = false; document.body.style.overflow = "hidden"; lbS.scrollLeft = 0; cnt();
     window.rmTrack && rmTrack("ver_unidade", { unidade: u.un, empreendimento: D.nome, origem: "pagina_corretor" });
+    if (!sairLb && window.rmVoltar) sairLb = window.rmVoltar(fechar);
   }
-  const cnt = () => { const n = lbS.children.length, i = Math.round(lbS.scrollLeft / (lbS.clientWidth || 1)); document.getElementById("lbxN").textContent = (i + 1) + T(" de ", " de ", " of ") + n; };
-  const fechar = () => { lbx.hidden = true; document.body.style.overflow = ""; };
+  const cnt = () => { const n = lbS.children.length, i = Math.round(lbS.scrollLeft / (lbS.clientWidth || 1)); document.getElementById("lbxN").textContent = (i + 1) + T(" de ", " de ", " of ") + n; [i + 1, i + 2].forEach(j => { const f = lbS.children[j], m = f && f.querySelector("img"); if (m) m.loading = "eager"; }); };
+  const fechar = () => { if (lbx.hidden) return; lbx.hidden = true; document.body.style.overflow = ""; if (sairLb) { const s = sairLb; sairLb = null; s(); } };
   lbS.addEventListener("scroll", cnt, { passive: true });
   document.getElementById("lbxX").onclick = fechar;
   addEventListener("keydown", e => { if (lbx.hidden) return; if (e.key === "Escape") fechar(); if (e.key === "ArrowRight") lbS.scrollBy({ left: lbS.clientWidth, behavior: "smooth" }); if (e.key === "ArrowLeft") lbS.scrollBy({ left: -lbS.clientWidth, behavior: "smooth" }); });
@@ -310,11 +311,11 @@
   show(keys[0]);
 
   document.getElementById("cWa").onclick = () => wa(hi + MSG0);
-  document.getElementById("dqPlay").onclick = () => window.openVideo && openVideo({ file: "video/depoimento-cliente.mp4", t: T("Depoimento · Elvis Bubans", "Testimonio · Elvis Bubans", "Testimonial · Elvis Bubans"), vertical: true, wa: T("o depoimento do Elvis", "el testimonio de Elvis", "Elvis's testimonial"), waT: T("Falar com ", "Hablar con ", "Talk to ") + (isB ? first : T("o comercial", "ventas", "our sales team")) });
+  document.getElementById("dqPlay").onclick = () => window.openVideo && openVideo({ file: "video/depoimento-cliente.mp4", poster: "img/video/v-depoimento.jpg", t: T("Depoimento · Elvis Bubans", "Testimonio · Elvis Bubans", "Testimonial · Elvis Bubans"), vertical: true, wa: T("o depoimento do Elvis", "el testimonio de Elvis", "Elvis's testimonial"), waT: T("Falar com ", "Hablar con ", "Talk to ") + (isB ? first : T("o comercial", "ventas", "our sales team")) });
 
   /* Salvar contato (vCard) */
   document.getElementById("vcf").onclick = () => {
-    const v = ["BEGIN:VCARD","VERSION:3.0","FN:" + b.nome, "ORG:" + (isB ? T("Corretor parceiro", "Corredor asociado", "Partner broker") + " · Reserva Mariscal" : "Reserva Mariscal Empreendimentos"), "TEL;TYPE=CELL:+" + b.fone, b.creci ? "NOTE:CRECI " + b.creci : "", "URL:" + location.href, "END:VCARD"].filter(Boolean).join("\r\n");
+    const v = ["BEGIN:VCARD","VERSION:3.0","FN:" + b.nome, "ORG:" + (isB ? T("Corretor parceiro", "Corredor asociado", "Partner broker") + " · Reserva Mariscal" : "Reserva Mariscal Empreendimentos"), "TEL;TYPE=CELL:+" + TEL, b.creci ? "NOTE:CRECI " + b.creci : "", "URL:" + location.href, "END:VCARD"].filter(Boolean).join("\r\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([v], { type: "text/vcard" })); a.download = b.nome.replace(/[^\wÀ-ú ]/g,"") + ".vcf"; a.click();
   };
 

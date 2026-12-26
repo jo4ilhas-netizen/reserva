@@ -105,7 +105,7 @@ window.rmVoltar=window.rmVoltar||(function(){
      Também os títulos e números em <b> e <strong> (títulos das fotos do ensaio, pilares, "75 a 151", "R$ 16.554" do m² de referência, "Sob consulta")
      e o link "Escolher minha unidade" dos cartões da página inicial: no computador o balão aberto cortava a primeira letra deles. */
   /* Também as perguntas do FAQ (summary) e os links (a), no conteúdo e no rodapé (footer), que ficava de fora (24/12). */
-  const SEL=":is(main,footer) :is(h1,h2,h3,label,button,.btn,input,select,textarea,#panel dt,#panel dd,#panel p,.legend span,.legend+.note,b,strong,.rm-frase,.emp-go span,summary,a[href])";
+  const SEL=":is(main,footer) :is(h1,h2,h3,label,button,.btn,input,select,textarea,#panel dt,#panel dd,#panel p,.legend span,.legend+.note,b,strong,.rm-frase,.emp-go span,.u-specs span,summary,a[href])";
   const html=document.documentElement, rg=document.createRange(); let pend=0, itens=[], lido=0;
   const lista=()=>{ const t=Date.now(); if(t-lido>1000){ lido=t; itens=[...document.querySelectorAll(SEL)].filter(e=>!e.closest(".wa-fab,.vdock,.modal,#lb,[aria-hidden=true]")); } return itens; };
   const caixa=f=>{ const cs=getComputedStyle(f), w=f.offsetWidth, h=f.offsetHeight; if(!w||cs.position!=="fixed") return null;
@@ -119,7 +119,7 @@ window.rmVoltar=window.rmVoltar||(function(){
   /* link grande (cartão com foto inteira dentro do <a>) conta só onde há letra: pela caixa, o botão sumia em cima de cada foto */
   const cobre=(c,e)=>{ const b=e.getBoundingClientRect(); if(!b.width||!b.height||!bate(c,b)) return false;
     if(e.tagName==="A"&&b.height>90) return linhas(e,1).some(r=>bate(c,r));
-    return texto.test(e.tagName)?linhas(e).some(r=>bate(c,r)):bate(c.c0,b); };
+    return texto.test(e.tagName)?linhas(e).some(r=>bate(c,r)):bate({top:c.c0.top,bottom:c.c0.bottom,left:c.c0.left-8,right:c.c0.right+8},b); };
   /* Os balões de vídeo esmaecem só por cima de um controle que se toca (botão, campo). Por cima de título e texto
      eles ficavam sumindo e voltando a cada rolagem, e no celular quase nunca apareciam (23/12). */
   /* contam como controle também a pergunta do FAQ (summary) e os links (a), inclusive os do rodapé (24/12) */

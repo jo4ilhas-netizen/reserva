@@ -192,9 +192,9 @@ window.VIDEOS = {
   depo: [
     { t: "34 anos de Bombinhas", d: "Paulo conversa com Ivan Bertemes sobre a cidade", youtube: "77LsNyzia_o", poster: "img/video/n-paulo-34-anos.jpg", vertical: true },
     { t: "Depoimento · Elvis Bubans", d: "Comprador, de Misiones, Argentina", file: "video/depoimento-cliente.mp4", vertical: true, poster: "img/video/v-depoimento.jpg" },
-    { t: "Depoimento · Jessica Thomazoni", d: "Corretora parceira", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg", vertical: true, tag: "Parceiro" },
-    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", youtube: "0-VGbSHmNxI", poster: "img/video/n-depo-federico.jpg", vertical: true, tag: "Parceiro" },
-    { t: "Depoimento · Alfredo Martins", d: "VRM Imóveis, imobiliária parceira", file: "video/depo-alfredo.mp4", poster: "img/video/n-depo-alfredo.jpg", vertical: true, tag: "Parceiro" },
+    { t: "Depoimento · Jessica Thomazoni", d: "Corretora parceira", file: "video/depo-jessica.mp4", poster: "img/video/n-depo-jessica.jpg?v=2", vertical: true, tag: "Parceiro" },
+    { t: "Depoimento · Federico Colica", d: "Corretor, sobre Bombinhas para os argentinos", youtube: "0-VGbSHmNxI", poster: "img/video/n-depo-federico.jpg?v=2", vertical: true, tag: "Parceiro" },
+    { t: "Depoimento · Alfredo Martins", d: "VRM Imóveis, imobiliária parceira", file: "video/depo-alfredo.mp4", poster: "img/video/n-depo-alfredo.jpg?v=2", vertical: true, tag: "Parceiro" },
     { t: "Depoimento · Gedan Rocco", d: "Rocco Imob, imobiliária parceira", file: "video/depo-gedan.mp4", poster: "img/video/n-depo-gedan.jpg", vertical: true, tag: "Parceiro" }
   ],
   mariscal: [

@@ -45,3 +45,4 @@ body[data-emp="mariscal"] .loc .eyebrow{color:#8D4E22!important}
 .rm-mar-in{text-align:right;margin:0 max(1.4rem,calc((100vw - 1200px)/2)) 0 0;padding:0 0 3rem}
 .rm-mar .rm-frase{margin-left:auto}
 @media (max-width:700px){.rm-mar-in{padding:0 0 2.2rem}}
+body[data-emp="mariscal"] .amb-ph{border-radius:4px}
