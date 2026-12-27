@@ -62,12 +62,15 @@ window.MEDICAO = { ga4: "G-LM8BD1297M", clarity: "zs3l1i8mn1", meta: "2244777206
   };
   const UN = document.body && document.body.dataset.un ? { unidade: document.body.dataset.un, empreendimento: document.body.dataset.emp } : {};
   const origOpen = window.open;
-  window.open = function (url) {
+  /* Quem chega pelo anúncio do Google leva a marca "(guía G)" na mensagem, só para o WhatsApp do comercial (nunca para o do corretor). Vale só nesta aba. */
+  const ANUNCIO = (() => { try { const q = new URLSearchParams(location.search); if (q.get("utm_source") === "google" && q.get("utm_medium") === "cpc") sessionStorage.setItem("rm-g", "1"); return sessionStorage.getItem("rm-g") === "1"; } catch (e) { return false; } })();
+  window.open = function (url, alvo, op) {
+    if (ANUNCIO && typeof url === "string" && /wa\.me\/554797326550\?text=/.test(url)) url += encodeURIComponent(" (guía G)");
     if (typeof url === "string" && /wa\.me|whatsapp\.com/.test(url)) {
       const txt = decodeURIComponent((url.split("text=")[1] || "")).slice(0, 100);
       rmTrack("whatsapp", Object.assign({ pagina: location.pathname.split("/").pop() || "index.html", mensagem: txt }, UN));
     }
-    return origOpen.apply(window, arguments);
+    return origOpen.call(window, url, alvo, op);
   };
   // Página própria de unidade: o contato e a visita levam o número da unidade (relatórios e anúncios sabem qual unidade gera procura)
   if (UN.unidade) rmTrack("ver_unidade", UN);
