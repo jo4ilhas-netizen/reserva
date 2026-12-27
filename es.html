@@ -38,10 +38,10 @@
 <style>/* pôr do sol do Canto Grande: no celular a foto inteira passa devagar da esquerda para a direita; no computador, zoom bem leve para caber quase inteira */@keyframes pdsPan{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100vw - 100%),0,0)}}@keyframes pdsZoom{from{transform:scale(1)}to{transform:scale(1.05)}}.hero .hero-bg.hb-pds.hb-pds{animation-name:pdsZoom}@media (max-width:700px){.hero .hero-bg.hb-pds.hb-pds{right:auto;width:auto;aspect-ratio:4096/2381;background-size:100% 100%;background-position:0 0;animation:pdsPan 20s ease-in-out both}}/* capa: cada foto se aproxima de forma visível logo que entra (capaZoom, em css/site.css) e para no fim dos 9 s, quando a próxima foto entra; a foto que sai fica parada no ponto em que estava, sem salto na troca. O script da capa reinicia o zoom a cada troca */.hero .hero-bg,.hero .hero-bg.on{animation:capaZoom 9s cubic-bezier(.3,.1,.3,1) both}/* faixa 150 metros: foto do livro presa na própria moldura, andando com a rolagem (bloco "Movimento das fotos" em css/site.css) */.sb-ph{overflow:hidden;overflow:clip}/* Mar de Dentro e Mar de Fora fora do zoom da capa: surgem e somem com a foto da península, sem crescer junto */.hero-sea{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2.6s ease}.hero .hb-pen.on~.hero-sea{opacity:1}.hero-sea .sea{position:absolute;z-index:1;display:flex;align-items:center;gap:9px;font-size:9.5px;line-height:1;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.74);text-shadow:0 0 14px rgba(10,20,35,.55),0 1px 3px rgba(10,20,35,.45);white-space:nowrap;pointer-events:none}.hero-sea .sea-in{left:4.5%;top:57%}.hero-sea .sea-out{right:4.5%;top:57%}@media (max-width:700px){.hero-sea .sea{display:block;max-width:66px;white-space:normal;font-size:.5625rem;line-height:1.6;letter-spacing:.2em}.hero-sea .sea-in{left:8%;top:71%}.hero-sea .sea-out{right:8%;top:71%;text-align:right}}html.a11y-escuro .hero-sea{filter:invert(1) hue-rotate(180deg)}</style>
 <style>/* um dia em Bombinhas: foto maior, revelada ao rolar e andando com a rolagem (bloco "Movimento das fotos" em css/site.css), presa na própria moldura */.tz-in{grid-template-columns:1.25fr 1fr}.tz-ph{position:relative;overflow:hidden;overflow:clip;border-radius:4px;background:#E8E0D5;isolation:isolate}.tz-ph img{aspect-ratio:5/4}.tz-ph.rv{transform:none;clip-path:inset(16% 0 0 0 round 4px);transition:opacity 1.4s var(--ease),clip-path 1.8s var(--ease)}.tz-ph.rv.in{clip-path:inset(0 0 0 0 round 4px)}@media (max-width:800px){.tz-in{grid-template-columns:1fr}.tz-ph img{aspect-ratio:4/3}}@media (prefers-reduced-motion:reduce){.tz-ph.rv{clip-path:none}}@media (scripting:none){.tz-ph.rv{clip-path:none}}</style>
 <style>/* capa (24/12): linha do lugar acima do slogan e fio que desce convidando a rolar. A capa mantém a mesma altura. A nota do Google fica nos depoimentos (.dq-nota) */
-.hero .hero-lugar{margin:0 auto 1.1rem;max-width:none;font-size:.625rem;line-height:1.7;letter-spacing:.32em;text-transform:uppercase;opacity:1;color:rgba(255,255,255,.94);text-wrap:balance;text-shadow:0 1px 3px rgba(8,12,20,.6),0 0 14px rgba(8,12,20,.45)}
+.hero .hero-lugar{margin:0 auto 1.3rem;max-width:none;font-size:.8rem;line-height:1.7;letter-spacing:.26em;text-transform:uppercase;opacity:1;color:rgba(255,255,255,.94);text-wrap:balance;text-shadow:0 1px 3px rgba(8,12,20,.6),0 0 14px rgba(8,12,20,.45)}
 .hero-fio{position:absolute;z-index:1;left:50%;bottom:0;width:1px;height:calc(clamp(1.4rem,4vh,2.4rem) - 4px);background:rgba(255,255,255,.5);overflow:hidden;pointer-events:none}
 .hero-fio i{position:absolute;left:0;top:0;width:1px;height:100%;background:#F2C9A6}
-@media (max-width:700px){.hero .hero-lugar{font-size:.5625rem;letter-spacing:.13em;white-space:nowrap}}
+@media (max-width:700px){.hero .hero-lugar{font-size:clamp(.6rem,2.75vw,.74rem);letter-spacing:.12em;white-space:nowrap}}
 @media (prefers-reduced-motion:no-preference){.hero-fio i{animation:heroFio 2.8s cubic-bezier(.45,0,.25,1) 1.6s 2 both}}/* desce duas vezes e descansa: fica só o fio branco */
 @keyframes heroFio{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
 html.a11y-calmo .hero-fio i{animation:none;transform:none}
@@ -61,7 +61,7 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
 .dq-nota b{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1;color:var(--navy);margin-right:.15em}
 /* botão do WhatsApp no celular: aparece desde a capa só como bolinha, sem texto por cima da foto */
 /* no celular a previsão do tempo fica numa linha só, no centro, sem a hora local (posição em css/site.css) */
-@media (max-width:600px){.hero .now #nowTime{display:none}}
+.walk-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;margin:1.5rem 0 0;color:#364868;font-size:.95rem}.walk-now span{color:#A35C2A;font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase}.walk-now b{font-weight:500}.walk-now small{font-size:inherit}
 </style>
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo */:where([id]){scroll-margin-top:84px}/* bloco que ainda vai subir 40px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:124px}</style>
 </head>
@@ -92,7 +92,6 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
   <div class="hero-bg hb-pen" role="img" aria-label="Península de Canto Grande al atardecer, entre la bahía y el mar abierto" data-cap="heroC1" data-d="img/abertura-peninsula.jpg?v=4" data-m="img/abertura-peninsula-m.jpg?v=4"></div>
   <div class="hero-sea" aria-hidden="true"><span class="sea sea-in" data-i18n="seaIn">Mar de Dentro</span><span class="sea sea-out" data-i18n="seaOut">Mar de Fora</span></div>
   <div class="hero-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-  <p class="hero-cap" id="heroCap" data-i18n="heroC4">Reserva Mariscal · A família Campilongo na piscina</p>
   <div class="hero-tint" id="heroTint"></div>
   <div class="hero-content">
     <div class="rv">
@@ -101,12 +100,6 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
       <a href="#empreendimentos" class="hero-go" data-i18n="heroB1">Conhecer os empreendimentos</a>
     </div>
   </div>
-<aside class="now rv" aria-live="polite">
-      <p class="eyebrow" data-i18n="nowEye">Agora em Mariscal</p>
-      <b id="nowPhase">—</b>
-      <small id="nowTime">—</small><small id="nowWx" class="now-wx"></small>
-      <div class="sun-track"><svg viewBox="0 0 200 46" preserveAspectRatio="none"><path d="M4 44 Q100 -30 196 44" fill="none" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 4"/><circle id="sunDot" r="5" fill="#F2C9A6"/></svg></div>
-    </aside>
   <div class="hero-fio" aria-hidden="true"><i></i></div>
 </section>
 
@@ -341,6 +334,7 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
         <li><span data-i18n="w3">Aeroporto de Navegantes</span><b>1h20 <small style="font-size:.6em" data-i18n="wCar">de carro</small></b></li>
         <li><span data-i18n="w4">Balneário Camboriú</span><b>50 min <small style="font-size:.6em" data-i18n="wCar">de carro</small></b></li>
       </ul>
+      <p class="walk-now"><span data-i18n="nowEye">Agora em Mariscal</span> <b id="nowPhase">—</b> <small id="nowWx"></small></p>
     </div>
     <div class="hot-img rv">
       <img loading="lazy" decoding="async" src="img/mariscal-praia-2min.jpg" alt="Vista aérea del Reserva Mariscal hasta la Playa de Mariscal" width="1280" height="720">
@@ -751,12 +745,7 @@ function updateNow(){
   const h = d.getHours()+d.getMinutes()/60;
   const p = phaseOf(h);
   document.getElementById("nowPhase").textContent = tr(p[0],p[1],p[2]);
-  document.getElementById("nowTime").textContent = d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}) + tr(" · horário local"," · hora local"," · local time");
   document.getElementById("heroTint").style.background = TINTS[p[0]];
-  const k = Math.min(1,Math.max(0,(h-6)/13)); // 6h → 19h
-  const x = 4+192*k, y = 44 - 4*(1-(2*k-1)**2)*37;
-  const dot = document.getElementById("sunDot"); dot.setAttribute("cx",x); dot.setAttribute("cy",y);
-  dot.setAttribute("fill", (h<6||h>19.3) ? "#C9D4E8" : "#F2C9A6");
 }
 setInterval(updateNow, 60000);
 
@@ -982,7 +971,7 @@ Object.assign(ES,{sbH:"Las arenas de Mariscal empiezan <em>150 metros después d
   const mob=matchMedia("(max-width:700px)").matches;
   const load=s=>{ if(s.dataset.d && !s.style.backgroundImage){ s.style.backgroundImage="url("+(mob?s.dataset.m:s.dataset.d)+")"; } };
   let i=0, timer=null;
-  const go=()=>{ slides[i].classList.remove("on"); dots[i]&&dots[i].classList.remove("on"); i=(i+1)%slides.length; load(slides[(i+1)%slides.length]); slides[i].style.animation="none"; void slides[i].offsetWidth; slides[i].style.animation=""; slides[i].classList.add("on"); dots[i]&&dots[i].classList.add("on"); cap.dataset.i18n=slides[i].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",(ES[cap.dataset.i18n]||""),(EN[cap.dataset.i18n]||"")); };
+  const go=()=>{ slides[i].classList.remove("on"); dots[i]&&dots[i].classList.remove("on"); i=(i+1)%slides.length; load(slides[(i+1)%slides.length]); slides[i].style.animation="none"; void slides[i].offsetWidth; slides[i].style.animation=""; slides[i].classList.add("on"); dots[i]&&dots[i].classList.add("on"); if(cap){ cap.dataset.i18n=slides[i].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",(ES[cap.dataset.i18n]||""),(EN[cap.dataset.i18n]||"")); } };
   const dur=s=>calmo?12000:(mob&&s.classList.contains("hb-pds")?20000:9000);
   const heroTick=()=>{ timer=setTimeout(()=>{ timer=null; if(quieto()) return; if(scrollY<innerHeight) go(); if(calmo && i===0){ fim=true; return; } heroTick(); },dur(slides[i])); };
   const start=()=>{ if(!timer && !fim && !quieto()) heroTick(); };
@@ -992,7 +981,7 @@ Object.assign(ES,{sbH:"Las arenas de Mariscal empiezan <em>150 metros después d
   const hv=document.getElementById("heroVid"), cn=navigator.connection||{};
   const useVid=hv && !calmo && !cn.saveData && !/(^|-)(2g|3g)$/.test(cn.effectiveType||"");
   let heroDone=false, wd=null;
-  const after=()=>{ if(heroDone) return; heroDone=true; clearTimeout(wd); if(hv) try{hv.pause()}catch(e){} dispatchEvent(new Event("rm-hero-done")); cap.dataset.i18n=slides[0].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",ES[cap.dataset.i18n]||"",EN[cap.dataset.i18n]||"");
+  const after=()=>{ if(heroDone) return; heroDone=true; clearTimeout(wd); if(hv) try{hv.pause()}catch(e){} dispatchEvent(new Event("rm-hero-done")); if(cap){ cap.dataset.i18n=slides[0].dataset.cap; cap.textContent=tr(PT[cap.dataset.i18n]||"",ES[cap.dataset.i18n]||"",EN[cap.dataset.i18n]||""); }
     /* A foto entra inteira por baixo, sem fade, e só o vídeo some por cima. Assim o fundo claro da página nunca aparece na troca. */
     slides[0].style.transition="none"; document.documentElement.classList.remove("hv"); void slides[0].offsetWidth; setTimeout(()=>{ slides[0].style.transition=""; },100); if(!hv) return; hv.classList.remove("on"); hv.parentNode.classList.remove("vid-on"); load(slides[1]); start(); };
   if(useVid){
