@@ -33,6 +33,7 @@
   document.querySelectorAll("[data-wa]").forEach(x => x.onclick = () => wa(hi + MSG0));
   const topWa = document.getElementById("topWa");
   if (topWa) topWa.textContent = isB ? T("Falar com ", "Hablar con ", "Talk to ") + first : T("Falar com o corretor", "Hablar con el corredor", "Talk to the broker");
+  if (topWa && topWa.closest(".hs-wa")) topWa.closest(".hs-wa").setAttribute("aria-label", topWa.textContent);
 
   /* Quais empreendimentos mostrar: ?e=mariscal, ?e=araucaria ou os dois */
   const keys = ONE ? [ONE] : ["araucaria", "mariscal"];
@@ -265,8 +266,8 @@
   function carregaMaq() {
     if (pedidaM) return; pedidaM = true;
     const falha = () => { pedidaM = false; vistaA = "esp"; if (!maq.hidden) vista("esp"); };
-    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/maquete.css?v=7"; c.onerror = falha;
-    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=9"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/maquete.css?v=8"; c.onerror = falha;
+    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=10"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
     document.head.appendChild(c);
   }
   document.getElementById("unVt").onclick = e => { const x = e.target.closest("button"); if (x) { vistaA = x.dataset.v; vista(vistaA); } };

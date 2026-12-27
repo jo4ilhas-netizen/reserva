@@ -1,0 +1,101 @@
+/* Visão por dentro do apartamento, dentro do palco da maquete */
+.md,.md-fi{font-family:Lato,system-ui,sans-serif;color:#34362C;box-sizing:border-box;--ol:#4F5243;--fio:#CFC7BA;--cob:#A8683C;--lin:#F1EEE9}
+.md *,.md-fi *{box-sizing:border-box}
+.md [hidden],.md-fi[hidden],.md-fi [hidden]{display:none!important}
+.md button,.md-fi button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.md :focus-visible,.md-fi :focus-visible{outline:2px solid var(--cob);outline-offset:2px}
+.md svg,.md-fi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;display:block}
+.md{position:absolute;inset:0;z-index:6;overflow:hidden;overflow:clip;border-radius:inherit;background:radial-gradient(ellipse 75% 70% at 50% 44%,#FBF9F5 0,#F1EEE9 100%);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.md-palco{position:relative;overflow:hidden;overflow:clip}
+/* foto do prédio */
+.md-pred,.md-foto0{position:absolute;inset:0}
+.md-pred{transition:opacity .45s linear}
+.md-foto0{transform-origin:0 0;will-change:transform}
+.md-foto0 img{position:absolute;display:block;max-width:none}
+.md-302{position:absolute;padding:0;border:0;background:none;min-width:44px;min-height:44px;transform:translate(-50%,-50%);color:#fff;border-radius:4px}
+.md-302 span{transition:opacity .25s;position:absolute;left:var(--nx,50%);top:var(--ny,50%);transform:translate(-50%,-50%);font-weight:700;font-size:15px;line-height:1;letter-spacing:.02em;text-shadow:0 0 2px rgba(47,46,41,.75),0 0 3px rgba(47,46,41,.6),0 0 5px rgba(47,46,41,.45)}
+.md-pred.vai .md-302 span{opacity:0}
+/* apartamento aberto */
+.md-ap{position:absolute;inset:0;touch-action:pan-y;cursor:grab;transition:opacity .5s ease-out,transform .8s cubic-bezier(.22,.8,.28,1)}
+.md-ap.pega{cursor:grabbing}
+.md-ap.fora{opacity:0;transform:translateY(34px) scale(.93);pointer-events:none;visibility:hidden}
+.md-ap.sai{transition:opacity .3s linear,transform .4s ease-in,visibility 0s .4s}
+.md-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.md-cv:focus-visible{outline-offset:-4px!important}
+.md-pts{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
+.md-ap.fora .md-pts,.md-ap.pondo .md-pts{opacity:0}
+.md-p{position:absolute;left:-22px;top:-22px;width:44px;height:44px;padding:0;border:0;background:none;pointer-events:auto;touch-action:pan-y;border-radius:50%;will-change:transform}
+.md-p span{position:absolute;inset:7px;border-radius:50%;display:grid;place-items:center;background:var(--lin);border:1px solid rgba(79,82,67,.42);color:var(--ol);font-size:.9rem;font-weight:700;line-height:1;box-shadow:0 1px 3px rgba(60,54,42,.16);transition:background .3s,color .3s,border-color .3s}
+.md-p[aria-pressed=true] span{background:var(--ol);border-color:var(--ol);color:var(--lin)}
+.md-p.longe{visibility:hidden}
+@media(hover:hover){.md-p[aria-pressed=false]:hover span{border-color:var(--ol);background:#fff}}
+.md-volta{position:absolute;left:.9rem;top:.9rem;min-height:44px;padding:0 1.05rem;border:1px solid var(--fio);border-radius:4px;background:rgba(251,249,246,.94);color:var(--ol);font-size:.92rem;white-space:nowrap;transition:opacity .3s,color .3s,background .3s}
+@media(hover:hover){.md-volta:hover,.md-x:hover{background:#fff;color:#86512D}}
+.md-dica{position:absolute;left:50%;bottom:.75rem;transform:translateX(-50%);margin:0;font-size:.86rem;color:#5F6054;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.md-dica.foi{opacity:0}
+/* foto grande no palco */
+.md-gr{position:absolute;inset:0;margin:0;padding:4.1rem .9rem 1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;background:#F1EEE9;opacity:0;transition:opacity .3s}
+.md-gr.on{opacity:1}
+.md-gr img{display:block;min-height:0;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:2px;flex:0 1 auto}
+.md-gr figcaption{flex:none;display:flex;align-items:center;gap:.4rem;font-size:.84rem;line-height:1.45;text-align:center;text-wrap:balance;color:#5F6054}
+.md-gr .md-s{min-width:44px;min-height:44px;flex:none}
+.md-x{position:absolute;right:.9rem;top:.9rem;width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--fio);border-radius:4px;background:#FBF9F6;color:var(--ol)}
+/* ficha do cômodo, embaixo do palco */
+.md-fi{padding:.7rem 0 0}
+.md-l{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:.5rem}
+.md-l.so{grid-template-columns:minmax(0,1fr)}
+.md-s{border:0;background:none;color:var(--ol);min-width:62px;min-height:56px;padding:0;display:grid;justify-items:center;align-content:center;gap:.25rem;font-size:.82rem;transition:color .3s}
+@media(hover:hover){.md-s:hover{color:#86512D}}
+.md-t{text-align:center;text-wrap:balance;line-height:1.5;min-height:6.4rem;padding-top:.35rem}
+.md-t b{display:block;font-size:1.35rem;font-weight:400;color:var(--ol);line-height:1.25}
+.md-t i{display:block;font-style:normal;font-size:.9rem;color:#86512D;margin-top:.1rem}
+.md-t p{margin:.35rem auto 0;max-width:30rem;color:#4A4B40}
+.md-j{white-space:nowrap}
+.md-fs{display:flex;justify-content:center;gap:.5rem;margin-top:.5rem}
+.md-f{display:block;flex:0 1 560px;min-width:0;padding:0;border:0;background:#E1DDD8;border-radius:2px;overflow:hidden}
+.md-f img{display:block;width:100%;height:auto}
+.md-f.pe{flex-basis:min(64%,300px)}
+.md-fs.dupla .md-f{flex:1 1 0;max-width:300px}.md-fs.dupla img{aspect-ratio:4/3;object-fit:cover}
+.md-n{text-wrap:balance;margin:1rem 0 0;text-align:center;font-size:.8rem;color:#5F6054}
+@media(max-width:899px){.md-l:not(.so) .md-t p{margin:.45rem -66px 0;max-width:none}.md-l:not(.so) .md-t.sm b{padding:.72rem 0 .55rem}}
+@media(min-width:900px){
+.md-l.foto{grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:1.6rem;max-width:940px;margin:0 auto}
+.md-l:not(.foto){max-width:940px;margin:0 auto;align-items:center}
+.md-l.foto .md-fs{grid-column:3;grid-row:1;margin:0}.md-l.foto .md-px{grid-column:4}
+.md-f,.md-f.pe,.md-fs.dupla .md-f{flex:none;max-width:none}.md-f img,.md-fs.dupla img{width:auto;height:170px;aspect-ratio:auto;max-width:300px;object-fit:cover}.md-fs.dupla img{max-width:220px}
+.md-t{min-height:7rem;align-content:center}
+}
+/* celular em pé: o apartamento é comprido, o palco cresce */
+@media(max-width:760px) and (orientation:portrait){.md-palco:not(.mq-cheia *){min-height:min(66vh,140vw)}@supports(height:1svh){.md-palco:not(.mq-cheia *){min-height:min(66svh,140vw)}}
+.md-l.foto{grid-template-areas:"a t p" "f f f"}.md-l.foto .md-an{grid-area:a}.md-l.foto .md-t{grid-area:t}.md-l.foto .md-px{grid-area:p}.md-l.foto .md-fs{grid-area:f}}
+@media(min-width:761px) and (max-width:899px),(max-width:899px) and (orientation:landscape){.md-l.foto .md-fs{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){.md *,.md-fi *{transition-duration:.01s!important;transition-delay:0s!important}}
+/* vários lugares no mesmo prédio */
+.md-302.duas span{white-space:pre;text-align:center;line-height:1.12}
+.md-lg{display:flex;justify-content:center;margin:0 -.5rem}
+.md-lg button{flex:0 1 auto;min-width:64px;min-height:56px;padding:0 clamp(.5rem,2.5vw,1.7rem);border:0;background:none;color:var(--ol);white-space:nowrap;line-height:1.3;transition:color .3s}
+.md-lg button+button{border-left:1px solid var(--fio)}
+.md-lg b{font-size:1.12rem}
+.md-lg i{font-size:.86rem}
+@media(max-width:379px){.md-lg button{padding:0 .5rem}.md-lg b{font-size:1rem}.md-lg i{font-size:.8rem}}
+@media(hover:hover){.md-lg button:hover,.md-lg button:hover b{color:#86512D}}
+.md-av{position:absolute;right:.9rem;top:.9rem;z-index:2;min-height:44px;margin:0;padding:.15rem .7rem;display:grid;align-content:center;text-align:right;line-height:1.25;border-radius:4px;background:rgba(251,249,246,.94);pointer-events:none;white-space:nowrap}
+.md-av b{font-size:.92rem;font-weight:700;color:var(--ol)}
+.md-av span{font-size:.84rem;color:#86512D}
+.md-av.so{right:auto;left:.9rem;text-align:left;padding-left:0;background:none}
+/* dentro da maquete do site: abre e fecha suave por cima do prédio */
+.mq .md{animation:md-vem .35s ease-out;transition:opacity .25s linear}
+.mq .md-some{opacity:0;pointer-events:none}
+@keyframes md-vem{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.mq .md{animation:none}}
+/* internet lenta: avisa que está abrindo, só se passar de um instante */
+.md[data-abre]::after{content:attr(data-abre);position:absolute;left:0;right:0;top:50%;text-align:center;font-size:.95rem;color:#5F6054;opacity:0}
+@keyframes md-avisa{to{opacity:1}}
+.md[data-abre]::after{animation:md-avisa .4s .7s ease-out forwards}
+/* tela cheia no computador e página dos corretores: a coluna é estreita, então a foto desce para baixo do texto */
+@media(min-width:900px){
+:is(.mq-cheia,.mq[data-corretor]) .md-l.foto{grid-template:"a t p" auto "f f f" auto/auto minmax(0,1fr) auto;column-gap:.3rem}
+:is(.mq-cheia,.mq[data-corretor]) .md-l.foto .md-an{grid-area:a}:is(.mq-cheia,.mq[data-corretor]) .md-l.foto .md-t{grid-area:t}:is(.mq-cheia,.mq[data-corretor]) .md-l.foto .md-px{grid-area:p}:is(.mq-cheia,.mq[data-corretor]) .md-l.foto .md-fs{grid-area:f;margin:.8rem auto 0;width:100%;max-width:520px}
+:is(.mq-cheia,.mq[data-corretor]) .md-f,:is(.mq-cheia,.mq[data-corretor]) .md-fs.dupla .md-f{flex:1 1 0;min-width:0}:is(.mq-cheia,.mq[data-corretor]) .md-f.pe{flex:0 1 240px}
+:is(.mq-cheia,.mq[data-corretor]) .md-f img,:is(.mq-cheia,.mq[data-corretor]) .md-fs.dupla img{width:100%;height:auto;max-width:none}:is(.mq-cheia,.mq[data-corretor]) .md-fs.dupla img{aspect-ratio:16/10}
+}
