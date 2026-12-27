@@ -110,8 +110,8 @@ let maqPedida=false;
 function carregaMaquete(){
   if(maqPedida) return; maqPedida=true;
   const falha=()=>{ maqPedida=false; const b=document.querySelector('.view-toggle [data-v="mapa"]'); if(!$("#viewMaquete").hidden&&b) b.click(); };
-  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=8"; css.onerror=falha;
-  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=12"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=9"; css.onerror=falha;
+  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=13"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
   document.head.appendChild(css);
 }
 if($("#viewMaquete")){
@@ -188,6 +188,8 @@ let lbSair=null, lbVolta=null, lbSw=0, lbTk=0, lbDir=0;
 /* legenda e texto alternativo no idioma da página (window.rmTr, de js/i18n-emp.js; as legendas de js/dados.js são em português) */
 const lbTxt=it=>{ const s=it[2]||it[1]||"", g={es:0,en:1}[window.RM_LANG], x=(window.RM_FOTOS_PG_TR||{})[s];
   if(x&&g!=null) return x[g]; return window.rmTr?window.rmTr(s):s; };
+/* foto virada ("#espelho" no fim do endereço, js/dados.js): o lado do arrasto também vira */
+const lbX=(n,u)=>`translateX(${/#espelho$/.test(u||lbImg.src)?-n:n}px)`;
 function lbShow(set,i){
   const aberto=lb.classList.contains("open"), tk=++lbTk;
   lbSet=set; lbI=(i+set.length)%set.length; const it=set[lbI], url=it[0];
@@ -195,7 +197,7 @@ function lbShow(set,i){
   lb.querySelector(".lb-x").setAttribute("aria-label",t[0]); lb.querySelector(".prev").setAttribute("aria-label",t[1]); lb.querySelector(".next").setAttribute("aria-label",t[2]);
   lb.querySelector(".lb-cap").textContent=lbTxt(it); lb.querySelector(".lb-n").textContent=set.length>1?(lbI+1)+" / "+set.length:"";
   lb.classList.toggle("multi",set.length>1);
-  const pinta=()=>{ if(tk!==lbTk) return; lbImg.style.transition="none"; lbImg.style.opacity="0"; lbImg.style.transform=lbDir?`translateX(${lbDir*24}px)`:""; lbImg.src=url; lbImg.alt=lbTxt(it); void lbImg.offsetWidth; lbImg.style.transition="opacity .16s ease,transform .22s cubic-bezier(.2,.7,.2,1)"; lbImg.style.opacity="1"; lbImg.style.transform=""; lbDir=0; };
+  const pinta=()=>{ if(tk!==lbTk) return; lbImg.style.transition="none"; lbImg.style.opacity="0"; lbImg.style.transform=lbDir?lbX(lbDir*24,url):""; lbImg.src=url; lbImg.alt=lbTxt(it); void lbImg.offsetWidth; lbImg.style.transition="opacity .16s ease,transform .22s cubic-bezier(.2,.7,.2,1)"; lbImg.style.opacity="1"; lbImg.style.transform=""; lbDir=0; };
   if(aberto){ const pre=new Image(); pre.src=url; (pre.decode?pre.decode():Promise.resolve()).then(pinta,pinta); }
   else { lbDir=0; lbImg.style.transition="none"; lbImg.style.opacity="1"; lbImg.style.transform=""; lbImg.src=url; lbImg.alt=lbTxt(it);
     lbVolta=document.activeElement; lb.classList.add("open"); document.documentElement.style.overflow="hidden";
@@ -220,9 +222,9 @@ document.addEventListener("keydown",e=>{ if(!lb.classList.contains("open")||lbSe
   lb.addEventListener("touchmove",e=>{ if(x0===null) return; if(e.touches.length!==1){ x0=null; lbImg.style.transform=""; return; }
     dx=e.touches[0].clientX-x0; const dy=e.touches[0].clientY-y0;
     if(!arr&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)) arr=true;
-    if(arr){ lbImg.style.transition="none"; lbImg.style.transform=`translateX(${dx}px)`; } },{passive:true});
+    if(arr){ lbImg.style.transition="none"; lbImg.style.transform=lbX(dx); } },{passive:true});
   lb.addEventListener("touchend",()=>{ if(x0===null) return; x0=null; if(!arr) return; lbSw=Date.now();
-    if(Math.abs(dx)>45){ const d=dx<0?1:-1; lbImg.style.transition="opacity .14s ease,transform .14s ease"; lbImg.style.opacity="0"; lbImg.style.transform=`translateX(${-d*60}px)`; lbPasso(d); }
+    if(Math.abs(dx)>45){ const d=dx<0?1:-1; lbImg.style.transition="opacity .14s ease,transform .14s ease"; lbImg.style.opacity="0"; lbImg.style.transform=lbX(-d*60); lbPasso(d); }
     else { lbImg.style.transition="transform .2s ease"; lbImg.style.transform=""; } },{passive:true});
   lb.addEventListener("touchcancel",()=>{ x0=null; lbImg.style.transform=""; },{passive:true}); }
 /* data-q no iframe leva o pino ao ponto exato do prédio (o endereço sozinho cai no lugar errado no Google) */

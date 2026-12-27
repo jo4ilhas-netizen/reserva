@@ -1,5 +1,10 @@
-/* Visão por dentro da maquete do Reserva Araucária: 302 decorado, 306 e showroom da construtora.
+/* Visão por dentro da maquete do Reserva Araucária: 302 decorado, 306, showroom da construtora e as unidades sem mobília.
    Medidas em metros. Só carrega quando a pessoa toca em Ver por dentro (js/maquete.js). Imagens em img/araucaria/dentro. */
+/* CHAVE DO "POR DENTRO": as unidades que abrem por dentro no site. É o único lugar para ligar ou desligar.
+   Para ligar uma unidade, ponha o número aqui (ex.: "308", "408") e rode ferramentas/gerar-unidades.ps1,
+   que copia a lista para js/dados.js (galeria) e põe a seção na página da unidade. Só depois de as imagens estarem na pasta.
+   Prontas para ligar: "301", "401", "501", "308", "309", "408", "409", "601" e "603". */
+window.DENTRO_LIGADAS = ["302", "306", "301", "401", "501", "308", "309", "408", "409"];
 window.DENTRO_302 = {
   id: "302",
   numero: "302",
@@ -164,3 +169,161 @@ window.DENTRO_SHOWROOM = {
     palco: { pt: "Showroom da construtora visto de cima, mobiliado, previsão 2027. Use as setas para girar, mais e menos para aproximar e Esc para voltar.", es: "Showroom de la constructora visto desde arriba, amueblado, previsto para 2027. Usa las flechas para girar, más y menos para acercar y Esc para volver.", en: "Developer showroom seen from above, furnished, expected in 2027. Use the arrow keys to rotate, plus and minus to zoom and Esc to go back." }
   })
 };
+
+/* =====================================================================
+   UNIDADES SEM MOBÍLIA: 308 (408 igual), 309 (409 igual, espelho do 308), 301 (401 e 501 iguais), 601 e 603.
+   Só aparecem no site quando o número está em DENTRO_LIGADAS, no começo deste arquivo.
+   Imagens em img/araucaria/dentro/<planta>/: quadros gNNN.webp a cada 6 graus, zNNN.webp maiores e as fotos dos cômodos em jpg.
+   O 309 e o 409 usam a pasta do 308: o motor vira a imagem (espelhado: true), inclusive as fotos.
+   Uma foto que não possa ser virada leva espelha: false em FOTO.
+   ===================================================================== */
+(function () {
+  "use strict";
+  const t = (pt, es, en) => ({ pt, es, en });
+
+  /* >>> PROVISÓRIO: trocar pelas medidas finais do 3D. É a única parte com números de câmera.
+     camera = a mesma dos quadros. caixa = [x0, x1, y0, y1, z0, z1] do que aparece, folgada, para nada encostar na borda. chao = [x0, x1, y0, y1, z] da sombra. giros = os que têm zNNN.webp.
+     c = cômodos: p = lugar do número, area = [x0, x1, y0, y1], ver = de que giro até que giro o cômodo fica à vista.
+     Fontes: vazio1_monta.py, vazio2_monta.py, cob601_monta.py, cob603_monta.py e os arquivos de medidas, em 27/12/2026. */
+  const TEC = {
+    "308": {
+      camera: { alt: 52, dist: 24, lente: 70, sensor: 36, alvo: [4.705, 1.8, -.1] }, caixa: [-.2, 9.61, -.75, 4.25, -.25, 1.35], chao: [-.2, 9.61, -.15, 4.25, -.25], giro: 24, giroEmPe: 66, giros: [24, 42, 60, 66],
+      c: {
+        "sala": { p: [3.9, 1.6, .1], area: [2.45, 5.2, 0, 2.9], ver: [-60, 75] },
+        "cozinha": { p: [1.3, 3.1, .1], area: [0, 2.45, 2.1, 4.1], ver: [-40, 75] },
+        "sacada": { p: [1.5, 1.1, .1], area: [0, 2.28, -.15, 1.95], ver: [-40, 60] },
+        "quarto": { p: [7.4, 1.4, .1], area: [5.35, 9.4, 0, 2.75], ver: [-60, 75] },
+        "banheiro": { p: [7.9, 3.5, .1], area: [7, 9.4, 2.9, 4.1], ver: [-60, 75] }
+      }
+    },
+    "301": {
+      camera: { alt: 52, dist: 28.4, lente: 70, sensor: 36, alvo: [3.4, 5, -.3] }, caixa: [-1.41, 7.55, -.5, 10.55, -.4, 1.4], chao: [-.2, 7.38, -.45, 10.15, -.25], giro: 24, giroEmPe: 24, giros: [24, 60, 108, 144],
+      c: {
+        "sala": { p: [1.8, 4, .1], area: [0, 3.6, 2.15, 5.9], ver: [-60, 75] },
+        "cozinha": { p: [1.2, 7, .1], area: [0, 3.6, 5.6, 8.05], ver: [-60, 75] },
+        "sacada": { p: [2.17, .95, .1], area: [0, 3.6, -.15, 2], ver: [-60, 60] },
+        "suite-frente": { p: [5.32, 1.62, .1], area: [3.75, 6.9, 0, 5], ver: [-60, 110] },
+        "banheiro-frente": { p: [5.9, 4.2, .1], area: [4.9, 6.9, 3.4, 5], ver: [-60, 110] },
+        "lavabo": { p: [5.6, 5.75, .1], area: [4.9, 6.3, 5.15, 6.35], ver: [-60, 110] },
+        "suite-lateral": { p: [5.32, 8.1, .1], area: [3.75, 6.9, 6.5, 9.7], ver: [-60, 110] },
+        "banheiro-lateral": { p: [2.62, 8.95, .1], area: [1.65, 3.6, 8.2, 9.7], ver: [-60, 110] }
+      }
+    },
+    "601": {
+      camera: { alt: 52, dist: 34, lente: 70, sensor: 36, alvo: [4.86, 2.85, -.3] }, caixa: [-1.15, 10.86, -2.46, 8.15, -.27, 1.5], chao: [-.2, 10.86, -2.46, 8.1, -.25], giro: 24, giroEmPe: 24, giros: [24, 60, 108, 144],
+      c: {
+        "spa": { p: [9.45, -1.04, .8], area: [8.3, 10.41, -2, .07], ver: [-60, 110] },
+        "terraco": { p: [4.6, -1.05, .1], area: [0, 8.3, -2, -.15], ver: [-60, 60] },
+        "terraco-lateral": { p: [9.5, 4.6, .1], area: [8.56, 10.41, .07, 7.72], ver: [0, 130] },
+        "sala": { p: [2.8, 2.1, .1], area: [0, 4.7, 0, 4.35], ver: [-60, 75] },
+        "jantar": { p: [1.35, 5.9, .1], area: [0, 2.7, 4.35, 7.72], ver: [-60, 75] },
+        "suite-frente": { p: [6.65, 1.5, .1], area: [4.85, 8.41, 0, 3], ver: [-60, 110] },
+        "banheiro-frente": { p: [7.3, 3.75, .1], area: [6.06, 8.41, 3.15, 4.35], ver: [-60, 110] },
+        "suite-lateral": { p: [6.7, 6.1, .1], area: [4.95, 8.41, 4.5, 7.72], ver: [-60, 110] },
+        "banheiro-lateral": { p: [3.8, 6.8, .1], area: [2.86, 4.8, 5.87, 7.72], ver: [-60, 75] },
+        "lavabo": { p: [3.8, 5.1, .1], area: [2.86, 4.8, 4.5, 5.72], ver: [-60, 75] }
+      }
+    },
+    "603": {
+      camera: { alt: 52, dist: 30.4, lente: 70, sensor: 36, alvo: [4.65, 2.1, -.3] }, caixa: [-.25, 9.6, -2.44, 6.5, -.25, 1.35], chao: [-.25, 9.55, -2.44, 6.35, -.25], giro: 24, giroEmPe: 24, giros: [24, 60, 108, 144],
+      c: {
+        "spa": { p: [7.74, -1.08, .8], area: [6.6, 9.35, -2, -.15], ver: [-60, 75] },
+        "terraco": { p: [3.2, -1.1, .1], area: [0, 6.6, -2, -.15], ver: [-60, 60] },
+        "sala": { p: [1.65, 1.95, .1], area: [0, 3.35, 0, 4.05], ver: [-60, 75] },
+        "cozinha": { p: [2.6, 5.25, .1], area: [1, 4.6, 4.05, 6.35], ver: [-60, 75] },
+        "dormitorio": { p: [4.8, 1.75, .1], area: [3.5, 6.1, 0, 3.5], ver: [-60, 75] },
+        "banheiro-social": { p: [7, 5.4, .1], area: [6.1, 8, 4.7, 6.35], ver: [-60, 75] },
+        "suite": { p: [7.8, 1.75, .1], area: [6.25, 9.35, 0, 3.5], ver: [-60, 75] },
+        "banheiro-suite": { p: [8.75, 4.9, .1], area: [8.15, 9.35, 3.65, 6.2], ver: [-60, 75] }
+      }
+    }
+  };
+  /* tamanho das fotos em px. PROVISÓRIO: conferir com os arquivos finais (nome do arquivo = [largura, altura]) */
+  const FOTO = { padrao: { w: 1800, h: 1125 }, "308/sacada": { w: 1350, h: 1800 }, "308/banheiro": { w: 1350, h: 1800 }, "301/banheiro-frente": { w: 1350, h: 1800 }, "301/banheiro-lateral": { w: 1350, h: 1800 }, "301/lavabo": { w: 1350, h: 1800 },
+    "601/banheiro-frente": { w: 1800, h: 1350 }, "601/banheiro-lateral": { w: 1800, h: 1350 }, "601/lavabo": { w: 1800, h: 1350 }, "603/spa": { w: 1800, h: 1188 }, "603/banheiro-suite": { w: 1800, h: 1350 }, "603/banheiro-social": { w: 1800, h: 1350 } };
+  /* <<< FIM DO PROVISÓRIO */
+
+  const vaso = t("Entregue com vaso e com piso de porcelanato claro.", "Se entrega con inodoro y con piso de porcelanato claro.", "Delivered with a toilet and a light porcelain floor.");
+  const SALA = t("Sala", "Living", "Living room"), COZ = t("Cozinha", "Cocina", "Kitchen"), SAC = t("Sacada", "Balcón", "Balcony"), LAV = t("Lavabo", "Toilette", "Guest washroom");
+  const SF = t("Suíte da frente", "Suite del frente", "Front suite"), BF = t("Banheiro da frente", "Baño del frente", "Front bathroom"), SL = t("Suíte lateral", "Suite lateral", "Side suite"), BL = t("Banheiro lateral", "Baño lateral", "Side bathroom");
+  const SPA = t("Terraço com spa", "Terraza con spa", "Terrace with spa"), TER = t("Terraço", "Terraza", "Terrace");
+  const spaTx = t("Spa privativo sobre o deck, entregue com a cobertura.", "Spa privado sobre el deck, que se entrega con el penthouse.", "A private spa on the deck, delivered with the penthouse.");
+  const m2 = (n, pt, es, en) => t(n + " m²" + (pt || ""), n + " m²" + (es || ""), n.replace(",", ".") + " m²" + (en || ""));
+  const coz = [" com a cozinha", " con la cocina", " with the kitchen"];
+  // cada cômodo: [id, nome, medida escrita na planta, texto, fotos (sem elas, o próprio id)]
+  const PLANTA = {
+    "308": {
+      tipo: t("Apartamento de 1 dormitório", "Departamento de 1 dormitorio", "1-bedroom apartment"),
+      comodos: [
+        ["sala", SALA, m2("18,11", ...coz), t("Integrada à cozinha, com janela até o chão e piso de porcelanato.", "Integrado a la cocina, con ventana hasta el piso y piso de porcelanato.", "Open to the kitchen, with a full-height window and a porcelain floor.")],
+        ["cozinha", COZ, null, t("Aberta para a sala, com a sacada logo ao lado.", "Abierta al living, con el balcón justo al lado.", "Open to the living room, with the balcony right next to it.")],
+        ["sacada", SAC, m2("3,76"), t("Com churrasqueira e porta de vidro para a cozinha.", "Con parrilla y puerta de vidrio hacia la cocina.", "With a barbecue and a glass door to the kitchen.")],
+        ["quarto", t("Quarto", "Dormitorio", "Bedroom"), m2("11,09"), t("Piso vinílico e espaço para cama de casal e guarda-roupa.", "Piso vinílico y espacio para cama matrimonial y placard.", "Vinyl floor and room for a double bed and a wardrobe.")],
+        ["banheiro", t("Banheiro", "Baño", "Bathroom"), m2("2,87"), vaso]
+      ]
+    },
+    "301": {
+      tipo: t("Apartamento de 2 suítes", "Departamento de 2 suites", "2-suite apartment"),
+      comodos: [
+        ["sala", SALA, m2("21,30", ...coz), t("Sala, jantar e cozinha no mesmo ambiente, com piso de porcelanato.", "Living, comedor y cocina en un mismo ambiente, con piso de porcelanato.", "Living, dining and kitchen in one room, with a porcelain floor.")],
+        ["cozinha", COZ, null, t("Aberta para a sala, com a área de serviço logo ao lado.", "Abierta al living, con el lavadero justo al lado.", "Open to the living room, with the laundry area right next to it.")],
+        ["sacada", SAC, m2("6,80"), t("Com churrasqueira e porta de vidro para a sala.", "Con parrilla y puerta de vidrio hacia el living.", "With a barbecue and a glass door to the living room.")],
+        ["suite-frente", SF, m2("12,00"), t("Piso vinílico e janela para a frente do prédio.", "Piso vinílico y ventana hacia el frente del edificio.", "Vinyl floor and a window facing the front of the building.")],
+        ["banheiro-frente", BF, t("2,00 x 1,60 m", "2,00 x 1,60 m", "2.00 x 1.60 m"), vaso],
+        ["lavabo", LAV, t("1,40 x 1,20 m", "1,40 x 1,20 m", "1.40 x 1.20 m"), vaso],
+        ["suite-lateral", SL, m2("10,08"), t("Piso vinílico e janela até o chão, voltada para a lateral do prédio.", "Piso vinílico y ventana hasta el piso, hacia el lateral del edificio.", "Vinyl floor and a full-height window facing the side of the building.")],
+        ["banheiro-lateral", BL, m2("2,92"), vaso]
+      ]
+    },
+    "601": {
+      cob: true, tipo: t("Cobertura com 2 suítes", "Penthouse con 2 suites", "2-suite penthouse"),
+      comodos: [
+        ["spa", SPA, null, spaTx],
+        ["terraco", TER, m2("33,35", " no total", " en total", " in total"), t("Com churrasqueira, na frente da cobertura, e saída pela sala e pela suíte.", "Con parrilla, al frente del penthouse, y salida desde el living y la suite.", "With a barbecue, along the front of the penthouse, open to the living room and the suite."), ["terraco", "churrasqueira"]],
+        ["terraco-lateral", t("Terraço lateral", "Terraza lateral", "Side terrace"), null, t("Continua pela lateral, até a porta da segunda suíte.", "Sigue por el lateral, hasta la puerta de la segunda suite.", "It continues along the side, up to the door of the second suite.")],
+        ["sala", SALA, m2("29,49", " com jantar e cozinha", " con comedor y cocina", " with dining and kitchen"), t("Porta de vidro larga para o terraço e piso de porcelanato.", "Puerta de vidrio amplia a la terraza y piso de porcelanato.", "A wide glass door to the terrace and a porcelain floor."), ["sala", "sala-2"]],
+        ["jantar", t("Jantar", "Comedor", "Dining"), null, t("Ao lado da entrada e do lavabo, no mesmo ambiente da sala.", "Junto a la entrada y al toilette, en el mismo ambiente del living.", "Next to the entrance and the guest washroom, in the same room as the living area."), []],
+        ["suite-frente", SF, m2("10,65"), t("Piso vinílico e porta de vidro para o terraço.", "Piso vinílico y puerta de vidrio a la terraza.", "Vinyl floor and a glass door to the terrace.")],
+        ["banheiro-frente", BF, m2("2,82"), vaso],
+        ["suite-lateral", SL, m2("11,04"), t("Piso vinílico e porta de vidro para o terraço lateral.", "Piso vinílico y puerta de vidrio a la terraza lateral.", "Vinyl floor and a glass door to the side terrace.")],
+        ["banheiro-lateral", BL, m2("3,60"), vaso],
+        ["lavabo", LAV, m2("2,34"), vaso]
+      ]
+    },
+    "603": {
+      cob: true, tipo: t("Cobertura com suíte e dormitório", "Penthouse con suite y dormitorio", "Penthouse with a suite and a bedroom"),
+      comodos: [
+        ["spa", SPA, null, spaTx, ["spa", "spa-terraco"]],
+        ["terraco", TER, m2("16,96", " no total", " en total", " in total"), t("Com churrasqueira e saída pela sala e pelo dormitório.", "Con parrilla y salida desde el living y el dormitorio.", "With a barbecue, open to the living room and the bedroom."), ["terraco", "churrasqueira"]],
+        ["sala", SALA, m2("21,59", ...coz), t("Porta de vidro para o terraço e piso de porcelanato.", "Puerta de vidrio a la terraza y piso de porcelanato.", "A glass door to the terrace and a porcelain floor.")],
+        ["cozinha", COZ, null, t("Aberta para a sala, com a área de serviço logo ao lado.", "Abierta al living, con el lavadero justo al lado.", "Open to the living room, with the laundry area right next to it.")],
+        ["dormitorio", t("Dormitório", "Dormitorio", "Bedroom"), m2("9,10"), t("Piso vinílico e porta de vidro para o terraço.", "Piso vinílico y puerta de vidrio a la terraza.", "Vinyl floor and a glass door to the terrace.")],
+        ["banheiro-social", t("Banheiro social", "Baño social", "Main bathroom"), m2("3,02"), vaso],
+        ["suite", t("Suíte", "Suite", "Suite"), m2("10,85"), t("Piso vinílico e janela voltada para o spa.", "Piso vinílico y ventana hacia el spa.", "Vinyl floor and a window overlooking the spa."), ["suite", "suite-spa"]],
+        ["banheiro-suite", t("Banheiro da suíte", "Baño de la suite", "Suite bathroom"), m2("3,06"), vaso]
+      ]
+    }
+  };
+  const FNOME = { "churrasqueira": t("Churrasqueira", "Parrilla", "Barbecue"), "sala-2": t("Sala e terraço", "Living y terraza", "Living room and terrace"), "spa-terraco": t("Spa e terraço", "Spa y terraza", "Spa and terrace"), "suite-spa": t("Spa visto da suíte", "Spa visto desde la suite", "Spa seen from the suite") };
+
+  function unidade(un, planta, espelhado) {
+    const P = PLANTA[planta], K = TEC[planta], c = !!P.cob, N = c ? t("Cobertura " + un, "Penthouse " + un, "Penthouse " + un) : t("Apartamento " + un, "Departamento " + un, "Apartment " + un);
+    const alt = n => { const fora = /^(Terraço|Spa|Churrasqueira)/.test(n.pt); return t(n.pt + (c ? " da " : " do ") + un + (fora ? "" : ", sem mobília"), n.es + " del " + un + (fora ? "" : ", sin muebles"), n.en + " of " + un + (fora ? "" : ", unfurnished")) };
+    window["DENTRO_" + un] = {
+      id: un, numero: un, nome: un, aviso: t("Disponível", "Disponible", "Available"), tipo: P.tipo, planta, espelhado: !!espelhado,
+      quadros: { pasta: planta + "/g", fim: ".webp", passo: 6, grande: planta + "/z", giros: K.giros },
+      camera: K.camera, caixa: K.caixa, chao: K.chao, giro: K.giro, giroEmPe: K.giroEmPe, sombra: true,
+      comodos: P.comodos.map(([id, nome, medida, texto, fotos]) => Object.assign({ id, nome, texto }, medida ? { medida } : {}, K.c[id], {
+        fotos: (fotos || [id]).map(f => Object.assign({ arq: planta + "/" + f + ".jpg", alt: alt(FNOME[f] || nome) }, FOTO.padrao, FOTO[planta + "/" + f]))
+      })),
+      textos: Object.assign({}, window.DENTRO_302.textos, c ? { inteiro: t("Ver a cobertura", "Ver el penthouse", "See the penthouse") } : {}, {
+        legenda: t("Imagem ilustrativa, sem mobília.", "Imagen ilustrativa, sin muebles.", "Illustrative image, unfurnished."),
+        nota: c ? t("Cobertura mostrada sem mobília. Imagem ilustrativa.", "Penthouse mostrado sin muebles. Imagen ilustrativa.", "Penthouse shown unfurnished. Illustrative image.")
+          : t("Apartamento mostrado sem mobília. Imagem ilustrativa.", "Departamento mostrado sin muebles. Imagen ilustrativa.", "Apartment shown unfurnished. Illustrative image."),
+        palco: t(N.pt + (c ? " vista" : " visto") + " de cima, disponível, sem mobília. Use as setas para girar, mais e menos para aproximar e Esc para voltar.", N.es + " visto desde arriba, disponible, sin muebles. Usa las flechas para girar, más y menos para acercar y Esc para volver.", N.en + " seen from above, available, unfurnished. Use the arrow keys to rotate, plus and minus to zoom and Esc to go back.")
+      })
+    };
+  }
+  unidade("308", "308"); unidade("408", "308"); unidade("309", "308", true); unidade("409", "308", true);
+  unidade("301", "301"); unidade("401", "301"); unidade("501", "301"); unidade("601", "601"); unidade("603", "603");
+})();

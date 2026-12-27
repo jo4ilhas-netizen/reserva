@@ -397,6 +397,15 @@ $araPredio = @{
 }
 $araCompraT = P 'Segurança da compra' 'Seguridad de la compra' 'A secure purchase'
 
+# "por dentro" em 3D: quem liga é window.DENTRO_LIGADAS, em js/maquete-dentro-dados.js (o único lugar para mexer). Aqui a lista só é lida
+# e copiada para js/dados.js, que monta a galeria. Fora da lista, a página da unidade sai igual à de antes.
+$dd = [IO.File]::ReadAllText((Join-Path $root 'js/maquete-dentro-dados.js'), $enc)
+$dm = [regex]::Match($dd, '(?m)^window\.DENTRO_LIGADAS\s*=\s*\[([^\]]*)\]')
+if (-not $dm.Success) { throw 'Nao achei window.DENTRO_LIGADAS em js/maquete-dentro-dados.js' }
+$LIGADAS = @([regex]::Matches($dm.Groups[1].Value, '\d{3}') | ForEach-Object { $_.Value })
+# quantas fotos cada tipo ganha na galeria quando ligado (as listas estão em js/dados.js)
+$nDentro = @{ 'flat' = 5; '2s01' = 8; 'cob601' = 11; 'cob603' = 11 }
+
 $ARA = @(
   @{ un = '301'; t = '2s01'; andar = 3; priv = 74.10; total = 119.20; vagas = 2 }, @{ un = '401'; t = '2s01'; andar = 4; priv = 74.10; total = 119.20; vagas = 2 }, @{ un = '501'; t = '2s01'; andar = 5; priv = 74.10; total = 119.20; vagas = 2 },
   @{ un = '302'; t = 'deco'; andar = 3; priv = 41.33; total = 41.33; vagas = 1 },
@@ -410,6 +419,15 @@ foreach ($a in $ARA) {
   $nth = @{ 3 = '3rd'; 4 = '4th'; 5 = '5th'; 6 = '6th' }[$n]
   $v = @{ un = $un; n = $n; priv = $pp.pt; privEn = $pp.en; nth = $nth }
   $u = @{ emp = 'araucaria'; un = $un; assina = $araAssina; quem = $araQuem; predio = $araPredio; compraT = $araCompraT; st = 'disponivel'; stTxt = P 'Disponível' 'Disponible' 'Available'; video = $araVideo; fim = $araFim; area = $a.priv; total = $a.total; vagas = $a.vagas }
+  $ligada = $LIGADAS -contains $un
+  # apartamento sem mobília, por dentro (o 302 e o 306 têm a linha deles mais abaixo)
+  if ($ligada -and $nDentro.ContainsKey($a.t)) {
+    if ($a.t -like 'cob*') {
+      $u.dentro = @{ id = $un; h2 = Fill (P 'A {un} por dentro.' 'El {un} por dentro.' 'Inside {un}.') $v; lead = P 'Gire a cobertura e toque nos números para ver cada ambiente.' 'Gira el penthouse y toca los números para ver cada ambiente.' 'Turn the penthouse around and tap the numbers to see each room.' }
+    } else {
+      $u.dentro = @{ id = $un; h2 = Fill (P 'O {un} por dentro.' 'El {un} por dentro.' 'Inside {un}.') $v; lead = P 'Gire o apartamento e toque nos números para ver cada ambiente.' 'Gira el departamento y toca los números para ver cada ambiente.' 'Turn the apartment around and tap the numbers to see each room.' }
+    }
+  }
   switch ($a.t) {
     { $_ -like '2s*' } {
       $u.slug = "apartamento-$un-reserva-araucaria"; $u.beds = 2
@@ -433,7 +451,7 @@ foreach ($a in $ARA) {
         $u.h1em  = P 'duas suítes e living de 31&nbsp;m².' 'dos suites y living de 31&nbsp;m².' 'two suites and a 31&nbsp;m² living room.'
         $u.texto = Fill (P '{priv} m² privativos no {n}º andar, com duas suítes e lavabo. O living de 31,75 m² se abre para a sacada. Duas vagas de garagem e entrega em setembro de 2028.' '{priv} m² privados en el piso {n}, con dos suites y toilette. El living de 31,75 m² se abre al balcón. Dos cocheras y entrega en septiembre de 2028.' '{privEn} m² of private area on the {nth} floor, with two suites and a guest washroom. The 31.75 m² living room opens onto the balcony. Two parking spaces and completion in September 2028.') $v
         $u.hero = @{ src = "$($fA)dentro/306/sala.jpg"; w = 1800; h = 1128; pos = '42% 50%'; alt = P 'Sala do apartamento 306, imagem ilustrativa' 'Living del departamento 306, imagen ilustrativa' 'Living room of apartment 306, illustrative image'; cap = P 'Sala do 306, imagem ilustrativa' 'Living del 306, imagen ilustrativa' 'Living room of 306, illustrative image' }
-        $u.dentro = @{ id = '306'; h2 = P 'O 306 por dentro.' 'El 306 por dentro.' 'Inside 306.' }
+        if ($ligada) { $u.dentro = @{ id = '306'; h2 = P 'O 306 por dentro.' 'El 306 por dentro.' 'Inside 306.' } }
         $movRow = @{ dt = P 'Móveis e decoração' 'Muebles y decoración' 'Furniture and decor'; dd = P 'Ilustrativos, não inclusos no valor do apartamento. A mobília pode ser contratada, com valor à parte, a definir, para receber as chaves do apartamento já mobiliado' 'Ilustrativos, no incluidos en el valor del departamento. El mobiliario se puede contratar, con un valor aparte, a definir, para recibir las llaves del departamento ya amueblado' 'Illustrative, not included in the price of the apartment. The furniture can be ordered at a separate price, to be agreed, so you receive the keys to an apartment that is already furnished' }
         $ambRow = @{ dt = $dAmb; dd = P '2 suítes, lavabo e living de 31,75 m² com sacada' '2 suites, toilette y living de 31,75 m² con balcón' '2 suites, guest washroom and a 31.75 m² living room with balcony' }
         $u.planta = @{ src = "$($fA)2s-planta-final06.jpg"; w = 1286; h = 1262; note = P 'Planta da unidade 306, ilustrativa.' 'Plano de la unidad 306, ilustrativo.' 'Floor plan of unit 306, illustrative.' }
@@ -454,7 +472,7 @@ foreach ($a in $ARA) {
       $u.texto = P 'Um apartamento de 1 dormitório montado, com interiores da VOO Arquitetura, para você ver de perto o acabamento e o tamanho de cada ambiente. Visitas com hora marcada a partir de 28 de dezembro de 2026.' 'Un departamento de 1 dormitorio montado, con interiores de VOO Arquitetura, para que veas de cerca las terminaciones y el tamaño de cada ambiente. Visitas con cita previa desde el 28 de diciembre de 2026.' 'A furnished 1-bedroom apartment, with interiors by VOO Arquitetura, where you can see the finishes and the size of each room up close. Visits by appointment from December 28, 2026.'
       $u.specs = @(@{ v = '1'; l = P 'dormitório' 'dormitorio' 'bedroom' }, @{ v = P '3º' '3.º' '3rd'; l = P 'andar' 'piso' 'floor' }, 'praia')
       $u.hero  = @{ src = "$($fA)dentro/302/sala.jpg"; w = 1800; h = 1010; pos = '45% 50%'; alt = P 'Sala do apartamento 302 decorado, imagem ilustrativa' 'Living del departamento 302 decorado, imagen ilustrativa' 'Living room of the 302 show apartment, illustrative image'; cap = P 'Sala do 302, imagem ilustrativa' 'Living del 302, imagen ilustrativa' 'Living room of 302, illustrative image' }
-      $u.dentro = @{ id = '302'; h2 = P 'O decorado por dentro.' 'El decorado por dentro.' 'Inside the show apartment.' }
+      if ($ligada) { $u.dentro = @{ id = '302'; h2 = P 'O decorado por dentro.' 'El decorado por dentro.' 'Inside the show apartment.' } }
       $u.ficha = @{ h2 = P 'Apartamento 302.' 'Departamento 302.' 'Apartment 302.'; rows = @(@{ dt = $UI.dAndar; dd = P '3º andar' '3' '3rd floor' }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P '1 dormitório, sala com jantar e cozinha integrados, banheiro e varanda' '1 dormitorio, living con comedor y cocina integrados, baño y balcón' '1 bedroom, open-plan living, dining and kitchen, bathroom and balcony' }, @{ dt = P 'Visitas' 'Visitas' 'Visits'; dd = P 'Com hora marcada, a partir de 28 de dezembro de 2026' 'Con cita previa, desde el 28 de diciembre de 2026' 'By appointment, from December 28, 2026' }) + $araFichaFim }
       $u.amb = & $araAmb
     }
@@ -483,6 +501,10 @@ foreach ($a in $ARA) {
       $u.ogd   = P 'Cobertura com terraço e spa privativo no Canto Grande, a 3 minutos a pé da praia, em Bombinhas, SC.' 'Penthouse con terraza y spa privado en Canto Grande, a 3 minutos a pie de la playa, en Bombinhas, Brasil.' 'Penthouse with terrace and private spa in Canto Grande, a 3-minute walk from the beach, in Bombinhas, Brazil.'
       $u.h1    = Fill (P 'Cobertura {un},' 'Penthouse {un},' 'Penthouse {un},') $v
       $u.hero  = @{ src = "$($fA)cob-living.jpg"; w = 1599; h = 1332; pos = '50% 50%'; alt = P 'Living da cobertura, perspectiva ilustrativa' 'Living del penthouse, perspectiva ilustrativa' 'Penthouse living room, illustrative rendering'; cap = P 'Living, perspectiva ilustrativa' 'Living, perspectiva ilustrativa' 'Living room, illustrative rendering' }
+      # ligada, a capa passa a ser o terraço da própria cobertura (PROVISÓRIO: conferir w, h e pos com a foto final)
+      if ($ligada) {
+        $u.hero = @{ src = "$($fA)dentro/$un/spa.jpg"; w = 1800; h = $(if ($un -eq '603') { 1188 } else { 1125 }); pos = '60% 50%'; alt = Fill (P 'Terraço com spa privativo da cobertura {un}, imagem ilustrativa' 'Terraza con spa privado del penthouse {un}, imagen ilustrativa' 'Terrace with private spa in penthouse {un}, illustrative image') $v; cap = Fill (P 'Terraço da {un}, imagem ilustrativa' 'Terraza del {un}, imagen ilustrativa' 'Terrace of {un}, illustrative image') $v }
+      }
       $andarRow = @{ dt = $UI.dAndar; dd = P '6º andar, o do rooftop' '6.º piso, el del rooftop' '6th floor, with the rooftop' }
       if ($a.t -eq 'cob601') {
         $u.beds = 2
@@ -510,7 +532,9 @@ foreach ($a in $ARA) {
   # A faixa leva todas as fotos: no celular passam uma a uma (01 / 10); no computador ficam as 8 primeiras, em 4 x 2 (css/unidade.css).
   # n é só o número inicial do botão; o js/unidade.js conta de novo pela lista de js/dados.js. A 306 não tem planta humanizada.
   $nF = switch ($a.t) { '2s06' { 18 } 'deco' { 14 } default { 10 } }
-  $u.strip = @{ h2 = P 'Do living ao rooftop.' 'Del living al rooftop.' 'From the living room to the rooftop.'; pick = ((0..($nF - 1)) -join ','); n = $nF }
+  if ($ligada -and $nDentro.ContainsKey($a.t)) { $nF += $nDentro[$a.t]; if ($a.t -like 'cob*') { $nF-- } }   # na cobertura sai o living de antes, que não é o dela
+  $h2F = if ($ligada -and $a.t -like 'cob*') { P 'Do terraço ao rooftop.' 'De la terraza al rooftop.' 'From the terrace to the rooftop.' } else { P 'Do living ao rooftop.' 'Del living al rooftop.' 'From the living room to the rooftop.' }
+  $u.strip = @{ h2 = $h2F; pick = ((0..($nF - 1)) -join ','); n = $nF }
   $UNIDADES += $u
 }
 
@@ -640,7 +664,7 @@ $pi
   <div class="wrap">
     <div class="ens-head rv">
       <div><p class="eyebrow">$(T $UI.eyDentro)</p><h2>$(T $u.dentro.h2)</h2></div>
-      <p class="lead">$(T $UI.dentroLead)</p>
+      <p class="lead">$(T $(if ($u.dentro.lead) { $u.dentro.lead } else { $UI.dentroLead }))</p>
     </div>
     <div class="u-dt-p"><p class="u-dt-av" hidden></p></div>
     <div class="u-dt-f"></div>
@@ -815,12 +839,12 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=57"></script>
+<script src="js/dados.js?v=58"></script>
 <script src="js/videos.js?v=16"></script>
-<script src="js/unidade.js?v=9"></script>
+<script src="js/unidade.js?v=10"></script>
 <script src="js/menu.js?v=27"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=46"></script>
+<script src="js/i18n-emp.js?v=47"></script>
 <script src="js/medicao.js?v=13" defer></script>
 </body>
 </html>
@@ -865,6 +889,14 @@ $fjs = "/* Gerado por ferramentas/gerar-unidades.ps1 (não editar à mão; rode 
 $fp = Join-Path $root 'js/fotos-unidades.js'
 $fo = if (Test-Path $fp) { [IO.File]::ReadAllText($fp, $enc) } else { '' }
 if ($fjs -ne $fo) { [IO.File]::WriteAllText($fp, $fjs, $enc); $changed += 'js/fotos-unidades.js' }
+
+# a lista das unidades ligadas por dentro, copiada para js/dados.js (galeria de fotos)
+$dp = Join-Path $root 'js/dados.js'
+$do = [IO.File]::ReadAllText($dp, $enc)
+$rl = [regex]'(?m)^const RM_ARA_DENTRO = \[[^\]]*\];'
+if (-not $rl.IsMatch($do)) { throw 'Nao achei RM_ARA_DENTRO em js/dados.js' }
+$dn = $rl.Replace($do, 'const RM_ARA_DENTRO = [' + (($LIGADAS | ForEach-Object { '"' + $_ + '"' }) -join ', ') + '];', 1)
+if ($dn -ne $do) { [IO.File]::WriteAllText($dp, $dn, $enc); $changed += 'js/dados.js' }
 
 # mapa do site: as três versões de cada unidade, com os idiomas ligados
 $sm = Join-Path $root 'sitemap.xml'

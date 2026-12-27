@@ -452,22 +452,41 @@
   function passa1(p) { const L = ordem(); if (!L.length) return; let i = L.indexOf(sel); if (i < 0) { if (!sel) i = p > 0 ? -1 : 0; else { i = L.findIndex(u => u !== DECO && +u > +sel); if (i < 0) i = 0; if (p > 0) i-- } } const id = L[(i + p + L.length) % L.length]; escolhe(id); if (window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" }) }
   const diz = h => { rt.innerHTML = h; pn.innerHTML = ""; pn.hidden = true };
   /* ---------- ver por dentro ----------
-     302 decorado, 306 e showroom abrem vistos de cima, por cima do prédio (js/maquete-dentro.js). Os arquivos só chegam quando a pessoa toca. */
+     302 decorado, 306 e showroom abrem vistos de cima, por cima do prédio (js/maquete-dentro.js). As imagens só chegam quando a pessoa toca.
+     As outras unidades, sem mobília, entram quando o número está em window.DENTRO_LIGADAS, que mora só em js/maquete-dentro-dados.js. Esse arquivo vem
+     em segundo plano, depois de a maquete desenhar. Sem dados próprios (DENTRO_408, por exemplo), a unidade usa os da igual, em MOLDE. */
   const DENTRO = { "302": ["302", "302", DECOR], "306": ["306", "306", T("Disponível", "Disponible", "Available")], "Sala 01": ["SHOWROOM", "Showroom", T("Previsão 2027", "Previsto para 2027", "Expected in 2027")] };
+  const MOLDE = { "308": "308", "309": "309", "408": "308", "409": "309", "301": "301", "401": "301", "501": "301", "601": "601", "603": "603" };
   const temD = id => !!DENTRO[id] && (!UN[id] || abre(id)), VPD = T("Ver por dentro", "Ver por dentro", "See inside"), botD = id => temD(id) ? '<button type="button" class="mq-db" data-d="' + id + '">' + VPD + "</button>" : "";
   $(".mq-dl").innerHTML = "<p>" + T("Veja por dentro", "Míralo por dentro", "See inside") + '</p><div role="group" aria-label="' + VPD + '">' + Object.keys(DENTRO).filter(temD).map(id => '<button type="button" data-d="' + id + '"><b>' + DENTRO[id][1] + "</b><small>" + DENTRO[id][2] + "</small></button>").join("") + "</div>";
+  // as sem mobília numa linha só, agrupadas por tipo. No celular ela abre no toque. Sem nenhuma ligada, nada muda na página
+  function poeLig() {
+    const L = [...new Set((window.DENTRO_LIGADAS || []).map(String))].filter(n => MOLDE[n] && !DENTRO[n] && livre(n) && window["DENTRO_" + MOLDE[n]]).sort(); if (!L.length) return; L.forEach(n => { DENTRO[n] = [MOLDE[n]] });
+    const t = T("Outros apartamentos, sem mobília", "Otros departamentos, sin muebles", "Other apartments, unfurnished"), G = [["f", nDo(1)], ["s2", nSu(2)], ["c", T("Coberturas", "Penthouses", "Penthouses")]].map(([g, n]) => [n, L.filter(u => grupo(u) === g)]).filter(g => g[1].length), x = document.createElement("div"); x.className = "mq-dx";
+    x.innerHTML = '<button type="button" class="mq-dxa" aria-expanded="false">' + t + ico("M6 9.5l6 6 6-6") + '</button><p>' + t + '</p><div class="mq-dxl">' + G.map(([n, us]) => '<div role="group" aria-label="' + n + '"><span>' + n + "</span>" + us.map(u => '<button type="button" data-d="' + u + '" aria-label="' + VPD + ", " + u + '">' + u + "</button>").join("") + "</div>").join("") + "</div>";
+    x.firstChild.addEventListener("click", e => e.currentTarget.setAttribute("aria-expanded", x.classList.toggle("aberto"))); $(".mq-dl").append(x);
+    if (sel && temD(sel) && !rt.querySelector(".mq-db")) rt.insertAdjacentHTML("beforeend", botD(sel));
+  }
+  // os dados de uma unidade. Quando ela usa os de outra igual, o número muda nos textos e as imagens são as mesmas
+  function dadosD(id) {
+    const k = DENTRO[id][0], p = window["DENTRO_" + id], d = p || window["DENTRO_" + k]; if (p || !UN[id] || k === id) return d; const re = new RegExp("\\b" + k + "\\b", "g");
+    const troca = (v, c) => c === "quadros" || c === "arq" ? v : typeof v === "string" ? v.replace(re, id) : Array.isArray(v) ? v.map(x => troca(x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([n, x]) => [n, troca(x, n)])) : v;
+    return troca(d);
+  }
   let dPed = null, dOn = "", dSai = null, dVez = 0;
   const vem = (t, a) => new Promise((ok, no) => { const e = document.createElement(t); Object.assign(e, a); e.onload = ok; e.onerror = () => { e.remove(); no() }; document.head.append(e) });
-  const trazD = () => dPed || (dPed = Promise.all([vem("link", { rel: "stylesheet", href: BASE + "css/maquete-dentro.css?v=2" }), vem("script", { src: BASE + "js/maquete-dentro-dados.js?v=3" }), vem("script", { src: BASE + "js/maquete-dentro.js?v=2" })]).catch(e => { dPed = null; throw e }));
+  let dDad = null; const trazDados = () => dDad || (dDad = vem("script", { src: BASE + "js/maquete-dentro-dados.js?v=4" }).then(poeLig, e => { dDad = null; throw e }));
+  setTimeout(() => (window.requestIdleCallback || (f => f()))(() => trazDados().catch(() => { }), { timeout: 2500 }), 400);
+  const trazD = () => dPed || (dPed = Promise.all([vem("link", { rel: "stylesheet", href: BASE + "css/maquete-dentro.css?v=2" }), trazDados(), vem("script", { src: BASE + "js/maquete-dentro.js?v=3" })]).catch(e => { dPed = null; throw e }));
   const fechaD = () => { dVez++; if (dOn) window.MaqueteDentro.fecha() };
   // convite de visita na ficha do 302, só na página do Araucária. Na dos corretores e na que o corretor manda ao cliente, a visita é com ele
   const convida = id => id !== DECO || HS || PARC ? null : { wa: "visita ao apartamento " + DECO + " decorado do Reserva Araucária", texto: T("Agendar minha visita", "Agendar mi visita", "Book my visit"), ver: T("Ver todas as fotos e detalhes", "Ver todas las fotos y detalles", "See all photos and details"), href: pagina(id) };
   host.addEventListener("click", e => { if (cheia && e.target.closest("[data-wa]")) tela(false); if (e.target.closest(".md-det")) try { sessionStorage.setItem("mqVolta", location.pathname + "|" + Math.round(scrollY)) } catch (x) {} });   // a janela do WhatsApp abre por cima da página
   async function porDentro(id, b) {
     if (dOn || !temD(id) || b && b.getAttribute("aria-busy")) return; para(); const eu = ++dVez, palco = $(".mq-palco"); if (b) b.setAttribute("aria-busy", "true");
-    try { await trazD() } catch (e) { if (b) { const t = b.querySelector("small") || b, era = t.dataset.era || (t.dataset.era = t.textContent); clearTimeout(t.vez); t.textContent = T("Sem conexão, tente de novo", "Sin conexión, prueba otra vez", "No connection, try again"); t.vez = setTimeout(() => { t.textContent = era }, 2600) } return } finally { if (b) b.removeAttribute("aria-busy") }
+    try { await trazD() } catch (e) { if (b) { const t = b.querySelector("small") || (b.closest(".mq-dxl") ? b.parentNode.firstChild : b), era = t.dataset.era || (t.dataset.era = t.textContent); clearTimeout(t.vez); t.textContent = T("Sem conexão, tente de novo", "Sin conexión, prueba otra vez", "No connection, try again"); t.vez = setTimeout(() => { t.textContent = era }, 2600) } return } finally { if (b) b.removeAttribute("aria-busy") }
     if (eu !== dVez || dOn) return; dOn = id; host.classList.add("mq-dentro", "mexeu"); const outros = [...palco.children]; let rola = ""; outros.forEach(x => { x.inert = true });
-    window.MaqueteDentro.abre(palco, Object.assign({}, window["DENTRO_" + DENTRO[id][0]], { ficha: $(".mq-dfi"), base: BASE + "img/araucaria/dentro/", idioma: ["pt", "es", "en"][LI], foco: true, convite: convida(id), aoFechar() {
+    window.MaqueteDentro.abre(palco, Object.assign({}, dadosD(id), { ficha: $(".mq-dfi"), base: BASE + "img/araucaria/dentro/", idioma: ["pt", "es", "en"][LI], foco: true, convite: convida(id), aoFechar() {
       dOn = ""; host.classList.remove("mq-dentro"); outros.forEach(x => { x.inert = false }); if (dSai) { const f = dSai; dSai = null; f() } mede(); pede(); if (rola) setTimeout(() => { history.scrollRestoration = rola }, 700);
       const f = document.activeElement; if (f && f !== document.body && f !== document.documentElement && f.tagName !== "DIALOG") return;   // trocou de aba pelo teclado: o foco fica lá
       const v = [...host.querySelectorAll('[data-d="' + id + '"]')].find(x => x.offsetParent) || cv; v.focus({ preventScroll: true });
@@ -631,6 +650,6 @@
   if ("IntersectionObserver" in window) new IntersectionObserver(x => { VO.aqui = x[x.length - 1].isIntersecting; if (VO.aqui) abreImgs(); else Object.keys(VO.b).forEach(j => fecha(j)) }, { rootMargin: "1200px 0px" }).observe(cv);
   document.addEventListener("visibilitychange", () => { if (document.hidden) Object.keys(VO.b).forEach(j => fecha(j)); else { abreImgs(); pede() } });
   // ?apto=308 abre já com o apartamento fora do prédio, depois que as luzes acendem. ?apto=306&dentro=1 entra nele
-  const QA = PARC ? "" : new URLSearchParams(location.search).get("apto") || "", QD = new URLSearchParams(location.search).has("dentro"), chega = () => { if (UN[QA] && !sel && !fila) setTimeout(() => { if (sel || fila || dOn) return; escolhe(QA); if (QD && temD(QA)) setTimeout(() => { if (sel === QA) porDentro(QA) }, calmo() ? 0 : 1100) }, calmo() ? 0 : 1300) };
+  const QA = PARC ? "" : new URLSearchParams(location.search).get("apto") || "", QD = new URLSearchParams(location.search).has("dentro"), chega = () => { if (UN[QA] && !sel && !fila) setTimeout(() => { if (sel || fila || dOn) return; escolhe(QA); if (QD) { const d = temD(QA) ? null : trazDados().catch(() => { }); setTimeout(() => Promise.resolve(d).then(() => { if (sel === QA) porDentro(QA) }), calmo() ? 0 : 1100) } }, calmo() ? 0 : 1300) };
   if ("IntersectionObserver" in window && !visto) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { visto = true; io.disconnect(); traMais(); if (!UN[QA] && !calmo() && modo === "apt" && !sel && !host.classList.contains("mexeu")) { if (VO.ruim && !VO.on) intro = 0; else if (!eco()) { VO.quer = true; comeca(); setTimeout(() => { VO.quer = false }, 9000) } } pede(); chega() } }, { threshold: .35 }); io.observe(cv) } else { visto = true; chega() }
 })();

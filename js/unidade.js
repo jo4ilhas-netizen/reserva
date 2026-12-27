@@ -93,7 +93,7 @@ const show=(s,i)=>{
   set=s; k=(i+s.length)%s.length; const it=s[k], url=it[0], cap=window.rmTr?window.rmTr(it[1]||""):(it[1]||"");
   lb.querySelector(".lb-cap").textContent=cap; lb.querySelector(".lb-n").textContent=s.length>1?(k+1)+" / "+s.length:"";
   lb.classList.toggle("multi",s.length>1);
-  const pinta=()=>{ if(tk!==lbTk) return; lbImg.style.transition="none"; lbImg.style.opacity="0"; lbImg.style.transform=lbDir?`translateX(${lbDir*24}px)`:""; lbImg.src=url; lbImg.alt=cap; void lbImg.offsetWidth; lbImg.style.transition="opacity .16s ease,transform .22s cubic-bezier(.2,.7,.2,1)"; lbImg.style.opacity="1"; lbImg.style.transform=""; lbDir=0; };
+  const pinta=()=>{ if(tk!==lbTk) return; lbImg.style.transition="none"; lbImg.style.opacity="0"; lbImg.style.transform=lbDir?lbX(lbDir*24,url):""; lbImg.src=url; lbImg.alt=cap; void lbImg.offsetWidth; lbImg.style.transition="opacity .16s ease,transform .22s cubic-bezier(.2,.7,.2,1)"; lbImg.style.opacity="1"; lbImg.style.transform=""; lbDir=0; };
   if(aberto){ const pre=new Image(); pre.src=url; (pre.decode?pre.decode():Promise.resolve()).then(pinta,pinta); }
   else { lbDir=0; lbImg.style.transition="none"; lbImg.style.opacity="1"; lbImg.style.transform=""; lbImg.src=url; lbImg.alt=cap;
     lbVolta=document.activeElement; lb.classList.add("open"); document.documentElement.style.overflow="hidden";
@@ -101,6 +101,8 @@ const show=(s,i)=>{
   /* a anterior e a próxima já vêm carregando, para a troca ser imediata */
   if(s.length>1) [k-1,k+1].forEach(j=>{ const p=new Image(); p.src=s[(j+s.length)%s.length][0]; });
 };
+/* foto virada ("#espelho" no fim do endereço, js/dados.js): o lado do arrasto também vira */
+const lbX=(n,u)=>`translateX(${/#espelho$/.test(u||lbImg.src)?-n:n}px)`;
 const passo=d=>{ lbDir=d; show(set,k+d); };
 function lbFecha(){ if(!lb.classList.contains("open")) return; lb.classList.remove("open"); document.documentElement.style.overflow=""; lbTk++;
   if(lbSair){ const s=lbSair; lbSair=null; s(); } if(lbVolta&&lbVolta.focus) lbVolta.focus({preventScroll:true}); }
@@ -114,9 +116,9 @@ document.addEventListener("keydown",e=>{ if(!lb.classList.contains("open")) retu
   lb.addEventListener("touchmove",e=>{ if(x0===null) return; if(e.touches.length!==1){ x0=null; lbImg.style.transform=""; return; }
     dx=e.touches[0].clientX-x0; const dy=e.touches[0].clientY-y0;
     if(!arr&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)) arr=true;
-    if(arr){ lbImg.style.transition="none"; lbImg.style.transform=`translateX(${dx}px)`; } },{passive:true});
+    if(arr){ lbImg.style.transition="none"; lbImg.style.transform=lbX(dx); } },{passive:true});
   lb.addEventListener("touchend",()=>{ if(x0===null) return; x0=null; if(!arr) return; lbSw=Date.now();
-    if(Math.abs(dx)>45){ const d=dx<0?1:-1; lbImg.style.transition="opacity .14s ease,transform .14s ease"; lbImg.style.opacity="0"; lbImg.style.transform=`translateX(${-d*60}px)`; passo(d); }
+    if(Math.abs(dx)>45){ const d=dx<0?1:-1; lbImg.style.transition="opacity .14s ease,transform .14s ease"; lbImg.style.opacity="0"; lbImg.style.transform=lbX(-d*60); passo(d); }
     else { lbImg.style.transition="transform .2s ease"; lbImg.style.transform=""; } },{passive:true});
   lb.addEventListener("touchcancel",()=>{ x0=null; lbImg.style.transform=""; },{passive:true}); }
 const strip=$("#uStrip");
@@ -162,8 +164,10 @@ if(uCap&&todas.length>1&&!uCap.querySelector(".u-nf")) uCap.insertAdjacentHTML("
     const P=cx.querySelector(".u-dt-p"), F=cx.querySelector(".u-dt-f"), av=cx.querySelector(".u-dt-av"); let vai=false;
     const vem=(tag,at)=>new Promise((ok,er)=>{ const e=document.createElement(tag); Object.assign(e,at); e.onload=ok; e.onerror=()=>{ e.remove(); er(); }; document.head.append(e); });
     const abre=async()=>{ if(vai) return; vai=true;
-      try{ await Promise.all([vem("link",{rel:"stylesheet",href:"css/maquete-dentro.css?v=2"}),vem("script",{src:"js/maquete-dentro-dados.js?v=3"}),vem("script",{src:"js/maquete-dentro.js?v=2"})]);
+      try{ await Promise.all([vem("link",{rel:"stylesheet",href:"css/maquete-dentro.css?v=2"}),vem("script",{src:"js/maquete-dentro-dados.js?v=4"}),vem("script",{src:"js/maquete-dentro.js?v=3"})]);
         const D=window["DENTRO_"+cx.dataset.dentro];
+        /* fora da lista DENTRO_LIGADAS (js/maquete-dentro-dados.js): a seção e o link do menu somem, sem deixar vazio */
+        if(!D||!(window.DENTRO_LIGADAS||[]).includes(cx.dataset.dentro)){ cx.hidden=true; document.querySelectorAll('a[href="#uDentro"]').forEach(a=>{ a.style.display="none"; }); return; }
         av.hidden=true; window.MaqueteDentro.abre(P,Object.assign({},D,cx.dataset.dentro==="302"?{comodos:D.comodos.map(c=>Object.assign({},c,{medida:undefined}))}:{},{ficha:F,base:"img/araucaria/dentro/",idioma:L,fixo:true,aviso:null}));
       }catch(e){ vai=false; av.hidden=false; av.textContent=["Sem conexão, tentando de novo","Sin conexión, probando otra vez","No connection, trying again"][K]; setTimeout(abre,4000); } };
     if("IntersectionObserver" in window){ const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); abre(); } },{rootMargin:"700px 0px"}); io.observe(cx); } else abre();

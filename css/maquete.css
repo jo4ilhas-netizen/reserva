@@ -143,6 +143,30 @@
 .mq-dl b{display:block;font-size:1.12rem;font-weight:400}
 .mq-dl small{font-size:.86rem;color:#86512D}
 @media(hover:hover){.mq-dl button:hover{color:#86512D}}
+/* as outras unidades, sem mobília: no celular uma linha só, que abre no toque. No computador, os números numa linha */
+.mq-dl>.mq-dx{display:block;max-width:26rem;margin:.2rem auto 0}
+.mq-dx>.mq-dxa{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;min-height:46px;padding:0;font-size:.92rem;color:#5F6054}
+.mq-dxa svg{flex:none;width:17px;height:17px;transition:transform .4s}
+.mq-dx.aberto>.mq-dxa svg{transform:rotate(180deg)}
+.mq-dx>p{display:none}
+.mq-dxl{display:none}
+.mq-dx.aberto .mq-dxl{display:block;margin:.1rem 0 .6rem}
+.mq-dxl>div{display:flex;align-items:center;border-top:1px solid #E1DBD0}
+.mq-dxl>div:last-child{border-bottom:1px solid #E1DBD0}
+.mq-dxl span{flex:1;min-width:0;text-align:left;font-size:.88rem;color:#5F6054;line-height:1.3}
+.mq-dxl button{flex:none;min-width:52px;min-height:48px;padding:0;font-size:1.02rem;font-variant-numeric:tabular-nums}
+.mq-dxl button+button{border-left:0}
+.mq-dxl button:last-child{min-width:44px;text-align:right}
+@media(max-width:640px){.mq-predio.mq-livre:has(.mq-dx.aberto) :is(.mq-fi,.mq-esc,.mq-res){display:none}.mq-dxl>div:last-child{border-bottom:0}}
+@media(min-width:641px){
+.mq:not(.mq-cheia):not([data-corretor]) .mq-dx{max-width:none;margin:.9rem 0 .4rem}
+.mq:not(.mq-cheia):not([data-corretor]) .mq-dxa{display:none}
+.mq:not(.mq-cheia):not([data-corretor]) .mq-dx>p{display:block;font-size:.88rem}
+.mq:not(.mq-cheia):not([data-corretor]) .mq-dxl{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(1.4rem,3.4vw,3rem);margin:0}
+.mq:not(.mq-cheia):not([data-corretor]) .mq-dxl>div{border:0}
+.mq:not(.mq-cheia):not([data-corretor]) .mq-dxl span{flex:none;margin-right:.35rem}
+.mq:not(.mq-cheia):not([data-corretor]) .mq-dxl button{min-width:46px;min-height:46px;text-align:center}
+}
 .mq-db{margin:.7rem 0 .1rem;min-height:46px;padding:0 1.5rem;border-radius:999px;border:1px solid var(--ol);background:var(--ol);color:#fff;font-size:.92rem;transition:background .35s}
 .mq-db:hover{background:#3E4135}
 .mq [aria-busy=true]{opacity:.55}

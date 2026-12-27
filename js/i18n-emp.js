@@ -350,8 +350,13 @@ const D = {
   "Suíte da cobertura 302 com cabeceira de palhinha":["Suite del penthouse 302 con cabecera de esterilla","Suite in penthouse 302 with a cane headboard"],
   "Terraço da cobertura 302 com mesa externa, hidromassagem e vista para a mata":["Terraza del penthouse 302 con mesa exterior, hidromasaje y vista al bosque","Terrace of penthouse 302 with an outdoor table, hot tub and a view of the forest"],
 };
+/* fotos das unidades do Araucária sem mobília (js/dados.js): "Sala do 308 sem mobília, imagem ilustrativa" */
+const VZ = {"Sala":["Living","Living room"],"Sala e terraço":["Living y terraza","Living room and terrace"],"Cozinha":["Cocina","Kitchen"],"Quarto":["Dormitorio","Bedroom"],"Dormitório":["Dormitorio","Bedroom"],"Sacada":["Balcón","Balcony"],"Banheiro":["Baño","Bathroom"],"Lavabo":["Toilette","Guest washroom"],
+  "Suíte":["Suite","Suite"],"Suíte da frente":["Suite del frente","Front suite"],"Suíte lateral":["Suite lateral","Side suite"],"Banheiro da frente":["Baño del frente","Front bathroom"],"Banheiro lateral":["Baño lateral","Side bathroom"],"Banheiro da suíte":["Baño de la suite","Suite bathroom"],"Banheiro social":["Baño social","Main bathroom"],
+  "Terraço":["Terraza","Terrace"],"Terraço com spa":["Terraza con spa","Terrace with spa"],"Terraço lateral":["Terraza lateral","Side terrace"],"Spa e terraço":["Spa y terraza","Spa and terrace"],"Spa visto da suíte":["Spa visto desde la suite","Spa seen from the suite"],"Churrasqueira":["Parrilla","Barbecue"]};
 /* frases com número */
 const R = [
+  [/^(.+) d[oa] (\d{3})( sem mobília)?, imagem ilustrativa$/, [(m,c,u,s)=>VZ[c]?`${VZ[c][0]} del ${u}${s?" sin muebles":""}, imagen ilustrativa`:m,(m,c,u,s)=>VZ[c]?`${VZ[c][1]} of ${u}${s?", unfurnished":""}, illustrative image`:m]],
   [/^Unidade (\d+), Disponível$/, ["Unidad $1, disponible","Unit $1, available"]],
   [/^Unidade (\d+), Decorado · à venda$/, ["Unidad $1, decorada, a la venta","Unit $1, decorated, for sale"]],
   [/^Unidade (\d+), Vendid[oa]$/, ["Unidad $1, vendida","Unit $1, sold"]],

@@ -3,6 +3,7 @@
    MaqueteDentro.fecha(): tira tudo e devolve o palco como estava.
    Em config, além dos dados (js/maquete-dentro-dados.js): ficha = elemento que recebe a ficha (sem ele, ela entra logo depois do palco),
    base = começo do caminho das imagens, idioma = "pt" | "es" | "en" (sem ele, o da página), aoFechar = função chamada ao fechar,
+   espelhado = true usa as imagens do apartamento irmão viradas, quadros e fotos, com os números e as legendas no lado certo,
    fixo = true na página da unidade (js/unidade.js), que não tem prédio para onde voltar,
    convite = { texto, wa, ver, href } põe na ficha do apartamento o botão de visita (data-wa, aberto pela página) e o link da página dele. Sem ele, nada aparece.
    Vários lugares na mesma foto: config = { lugares: [dados de cada lugar], textos: { escolha, lugares }, ficha, base, idioma, aoFechar }.
@@ -34,7 +35,7 @@
     function solo(A, u, v, z) { if (SG < 0) u = 1 - u; const a = A * RAD, s = Math.sin(a), c = Math.cos(a), x = (u - .5) / LS, y = (.5 - v) / LS, dir = [-s * cE + c * x - s * sE * y, c * cE + s * x + c * sE * y, -sE + cE * y], t = (z - AL[2] - cam.dist * sE) / dir[2]; return [AL[0] + s * cE * cam.dist + dir[0] * t, AL[1] - c * cE * cam.dist + dir[1] * t, z] }
     const cantos = (q, z0, z1) => { const o = []; for (const x of [q[0], q[1]]) for (const y of [q[2], q[3]]) for (const z of [z0, z1]) o.push([x, y, z]); return o };
     const moldura = (A, pts) => { let a = 9, b = 9, c = -9, d = -9; for (const p of pts) { const q = P(A, p); a = Math.min(a, q[0]); b = Math.min(b, q[1]); c = Math.max(c, q[0]); d = Math.max(d, q[1]) } return [a, b, c, d] };
-    const CX = C.caixa, CAN = cantos(CX, CX[4], CX[5]), REF = CAN.concat(cantos([mix(CX[0], CX[1], .3), mix(CX[0], CX[1], .7), CX[2], CX[3]], 0, .8));
+    const CX = C.caixa, CH = C.chao || CX, CAN = cantos(CX, CX[4], CX[5]), REF = CAN.concat(cantos([mix(CX[0], CX[1], .3), mix(CX[0], CX[1], .7), CX[2], CX[3]], 0, .8));
     // leva o quadro tirado em Ai para o giro A (melhor ajuste plano pelos cantos do apartamento)
     function ajuste(Ai, A) {
       if (Math.abs(volta(Ai - A)) < .01) return [1, 0, 0, 0, 1, 0]; const M = [0, 0, 0, 0, 0, 0], B = [0, 0, 0, 0, 0, 0];
@@ -137,7 +138,7 @@
     const gS = document.createElement("canvas").getContext("2d");
     function sombra() {   // borrão leve no chão, calculado pequeno para não pesar
       const q = .2, w = Math.ceil(W * q), h = Math.ceil(H * q), o = gS.canvas; if (o.width !== w || o.height !== h) { o.width = w; o.height = h } gS.setTransform(1, 0, 0, 1, 0, 0); gS.clearRect(0, 0, w, h); gS.shadowColor = "rgba(84,72,50,.3)"; gS.shadowBlur = S * .05 * q; gS.shadowOffsetX = 4 * w; gS.shadowOffsetY = S * .012 * q; gS.fillStyle = "#000"; gS.beginPath();
-      [[CX[0], CX[2]], [CX[1], CX[2]], [CX[1], CX[3]], [CX[0], CX[3]]].forEach((c, n) => { const t = tela([c[0], c[1], CX[4]]); gS[n ? "lineTo" : "moveTo"](t[0] * q - 4 * w, t[1] * q) }); gS.closePath(); gS.fill(); g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "destination-over"; g.drawImage(o, 0, 0, w / q, h / q);
+      [[CH[0], CH[2]], [CH[1], CH[2]], [CH[1], CH[3]], [CH[0], CH[3]]].forEach((c, n) => { const t = tela([c[0], c[1], CH[4]]); gS[n ? "lineTo" : "moveTo"](t[0] * q - 4 * w, t[1] * q) }); gS.closePath(); gS.fill(); g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = "destination-over"; g.drawImage(o, 0, 0, w / q, h / q);
     }
     let pintou = false;
     function desenha() {
@@ -205,6 +206,8 @@
     bV.addEventListener("click", volta1);
 
     /* ---------- ficha ---------- */
+    // apartamento espelhado (309 e 409): as fotos são as do irmão, viradas como os quadros. espelha: false deixa a foto como está
+    const vira = f => SG < 0 && f.espelha !== false;
     function escolha() {   // com o prédio na tela e mais de um lugar: os nomes numa linha só
       fi.textContent = ""; const l = el("div", "md-l so"), t = el("div", "md-t"), g = el("div", "md-lg"), p = el("p"), n = el("p", "md-n"); g.setAttribute("role", "group"); g.setAttribute("aria-label", T(V.textos.lugares));
       LUG.forEach((c, k) => { const b = el("button", "", "<b></b><i></i>"); b.type = "button"; b.firstChild.textContent = T(c.lista || c.numero).replace("\n", " "); b.lastChild.textContent = T(c.aviso || c.situacao); b.setAttribute("aria-label", diz(c)); b.addEventListener("click", () => pr.toca(k)); g.append(b) });
@@ -223,7 +226,7 @@
         const s = (c, n, d, k, antes) => { const e = el("button", "md-s " + c, ico(d) + "<span></span>"); e.type = "button"; e.lastChild.textContent = tx(n); e.setAttribute("aria-label", tx(n) + ", " + T(ordem[(sel + k + ordem.length) % ordem.length].nome)); e.addEventListener("click", () => entra((sel + k + ordem.length) % ordem.length)); return e }; l.append(s("md-an", "anterior", "M15 5l-7 7 7 7", -1), t, s("md-px", "proximo", "M9 5l7 7-7 7", 1));
         if (f) {   // uma ou mais fotos, deitadas ou em pé. A que não abrir some sem deixar vazio
           const F = el("div", "md-fs"), vale = f.slice(); l.append(F);
-          f.forEach((q, i) => { const h = el("button", "md-f f" + i + (q.h > q.w ? " pe" : "")), im = el("img"); h.type = "button"; h.setAttribute("aria-label", tx("verFoto") + ", " + T(q.alt)); im.alt = T(q.alt); im.decoding = "async"; im.draggable = false; if (q.w) { im.width = q.w; im.height = q.h } im.onload = () => h.classList.toggle("pe", im.naturalHeight > im.naturalWidth);
+          f.forEach((q, i) => { const h = el("button", "md-f f" + i + (q.h > q.w ? " pe" : "")), im = el("img"); h.type = "button"; h.setAttribute("aria-label", tx("verFoto") + ", " + T(q.alt)); im.alt = T(q.alt); im.decoding = "async"; im.draggable = false; if (q.w) { im.width = q.w; im.height = q.h } if (vira(q)) im.style.transform = "scaleX(-1)"; im.onload = () => h.classList.toggle("pe", im.naturalHeight > im.naturalWidth);
             im.onerror = () => { h.remove(); vale.splice(vale.indexOf(q), 1); F.classList.toggle("dupla", vale.length > 1); if (!vale.length) { F.remove(); l.classList.remove("foto"); n.textContent = tx("nota") } }; im.src = url(q.arq); h.append(im); h.addEventListener("click", () => abreFoto(vale, vale.indexOf(q), h)); F.append(h) });
           F.classList.toggle("dupla", vale.length > 1);
         }
@@ -232,7 +235,7 @@
     }
     let gr = null, lgAntes = 0;
     function abreFoto(fs, i, de) {
-      fechaFoto(true); const q = el("figure", "md-gr"), im = el("img"), x = el("button", "md-x", ico("M6 6l12 12M18 6L6 18")), c = el("figcaption"), t = el("span"), poe = k => { i = (i + k + fs.length) % fs.length; im.src = url(fs[i].arq); im.alt = T(fs[i].alt); t.textContent = T(fs[i].legenda) || tx("legenda") }; gr = { q, de, poe: fs.length > 1 ? poe : null, sai: C.fixo && window.rmVoltar ? window.rmVoltar(() => fechaFoto()) : null }; im.draggable = false; poe(0);
+      fechaFoto(true); const q = el("figure", "md-gr"), im = el("img"), x = el("button", "md-x", ico("M6 6l12 12M18 6L6 18")), c = el("figcaption"), t = el("span"), poe = k => { i = (i + k + fs.length) % fs.length; im.src = url(fs[i].arq); im.style.transform = vira(fs[i]) ? "scaleX(-1)" : ""; im.alt = T(fs[i].alt); t.textContent = T(fs[i].legenda) || tx("legenda") }; gr = { q, de, poe: fs.length > 1 ? poe : null, sai: C.fixo && window.rmVoltar ? window.rmVoltar(() => fechaFoto()) : null }; im.draggable = false; poe(0);
       const seta = (n, d, k) => { const b = el("button", "md-s", ico(d)); b.type = "button"; b.setAttribute("aria-label", tx(n)); b.addEventListener("click", () => poe(k)); return b }; if (gr.poe) { c.append(seta("fotoAntes", "M15 5l-7 7 7 7", -1), t, seta("fotoDepois", "M9 5l7 7-7 7", 1)); let x0 = null; im.style.touchAction = "pan-y"; im.addEventListener("pointerdown", e => { x0 = e.clientX }); im.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) poe(e.clientX < x0 ? 1 : -1); x0 = null }) } else c.append(t); x.type = "button"; x.setAttribute("aria-label", tx("fechaFoto")); x.addEventListener("click", () => fechaFoto()); q.append(im, c, x); raiz.append(q); ap.inert = true; bV.hidden = true; if (av) av.classList.add("so"); q.offsetWidth; q.classList.add("on"); x.focus({ preventScroll: true });
       let topo = 0; for (let e = raiz; e && e !== document.body; e = e.parentElement) topo = Math.max(topo, parseFloat(getComputedStyle(e).scrollMarginTop) || 0); topo += parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; raiz.style.scrollMarginTop = topo + "px"; const r = raiz.getBoundingClientRect(); if (r.top < topo - 2) gr.rolou = true, raiz.scrollIntoView({ block: "start", behavior: calmo() ? "auto" : "smooth" });
     }

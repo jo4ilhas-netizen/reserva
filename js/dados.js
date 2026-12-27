@@ -16,6 +16,9 @@ const RM_ARA_LAZER = [
   ["img/araucaria/fachada-noturna.jpg", "Fachada à noite, perspectiva ilustrativa"],
   ["img/araucaria/fachada-frontal.jpg", "Fachada de dia, perspectiva ilustrativa"]
 ];
+/* Unidades do Araucária que abrem por dentro. NÃO editar aqui: quem manda é DENTRO_LIGADAS, em js/maquete-dentro-dados.js;
+   ferramentas/gerar-unidades.ps1 copia a lista para cá. Ligada, a unidade sem mobília ganha as fotos dela na galeria. */
+const RM_ARA_DENTRO = ["302", "306", "301", "401", "501", "308", "309", "408", "409"];
 window.EMPREENDIMENTOS = {
   mariscal: {
     nome: "Reserva Mariscal",
@@ -160,7 +163,15 @@ window.EMPREENDIMENTOS = {
       const s306 = [...d("306", [["sala", "Sala"], ["jantar", "Jantar"], ["cozinha", "Cozinha"], ["varanda", "Varanda"], ["suite-frente", "Suíte da frente"], ["suite-frente-2", "Guarda-roupa da suíte da frente"], ["banheiro-frente", "Banheiro da frente"], ["suite-lateral", "Suíte lateral"], ["banheiro-lateral", "Banheiro da suíte lateral"], ["lavabo", "Lavabo"]]), s6[1], ...lazer];
       const s302 = [...d("302", [["sala", "Sala"], ["jantar", "Jantar"], ["cozinha", "Cozinha"], ["varanda", "Varanda"], ["quarto", "Quarto"], ["quarto2", "Guarda-roupa do quarto"], ["banheiro3d", "Banheiro"]]), ...lazer];
       const cob = n => [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], [a("cob-" + n + "-humanizada"), "Planta humanizada da cobertura " + n], [a("cob-" + n), "Planta com medidas da cobertura " + n], ...lazer];
-      return { "302": s302, "306": s306, "406": s6, "506": s6, "601": cob("601"), "602": [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], [a("cob-602"), "Planta da cobertura 602"], ...lazer], "603": cob("603") };
+      // unidades sem mobília: 408 usa as fotos do 308, 401 e 501 as do 301. O 309 e o 409 são o espelho do 308: "#espelho" vira a foto na tela
+      const vz = {}, junta = (us, pasta, L, antes, depois, fim) => us.filter(u => RM_ARA_DENTRO.includes(u)).forEach(u => { vz[u] = [...antes, ...L.map(([n, t]) => [a("dentro/" + pasta + "/" + n) + (fim || ""), t + (pasta[0] === "6" ? " da " : " do ") + u + (/^(Terraço|Spa|Churrasqueira)/.test(t) ? "" : " sem mobília") + ", imagem ilustrativa"]), ...depois(u), ...lazer] });
+      const f8 = [["sala", "Sala"], ["cozinha", "Cozinha"], ["quarto", "Quarto"], ["sacada", "Sacada"], ["banheiro", "Banheiro"]], v8 = [[a("flat-living"), "Living do apartamento de 1 dormitório, perspectiva ilustrativa"]], p8 = () => [[a("flat-planta"), "Planta humanizada do apartamento de 1 dormitório"], [a("flat-planta-medidas"), "Planta com medidas do apartamento de 1 dormitório"]];
+      junta(["308", "408"], "308", f8, v8, p8); junta(["309", "409"], "308", f8, v8, p8, "#espelho");
+      junta(["301", "401", "501"], "301", [["sala", "Sala"], ["cozinha", "Cozinha"], ["sacada", "Sacada"], ["suite-frente", "Suíte da frente"], ["suite-lateral", "Suíte lateral"], ["banheiro-frente", "Banheiro da frente"], ["banheiro-lateral", "Banheiro lateral"], ["lavabo", "Lavabo"]], [s6[0]], () => [[a("2s-planta-final01"), "Planta humanizada, 2 suítes final 01"], [a("2s-planta-final01-medidas"), "Planta com medidas, 2 suítes final 01"]]);
+      const pc = n => [[a("cob-" + n + "-humanizada"), "Planta humanizada da cobertura " + n], [a("cob-" + n), "Planta com medidas da cobertura " + n]];
+      junta(["601"], "601", [["spa", "Terraço com spa"], ["terraco", "Terraço"], ["terraco-lateral", "Terraço lateral"], ["churrasqueira", "Churrasqueira"], ["sala", "Sala"], ["sala-2", "Sala e terraço"], ["suite-frente", "Suíte da frente"], ["suite-lateral", "Suíte lateral"], ["banheiro-frente", "Banheiro da frente"], ["banheiro-lateral", "Banheiro lateral"], ["lavabo", "Lavabo"]], [], pc);
+      junta(["603"], "603", [["spa", "Terraço com spa"], ["spa-terraco", "Spa e terraço"], ["terraco", "Terraço"], ["churrasqueira", "Churrasqueira"], ["sala", "Sala"], ["cozinha", "Cozinha"], ["suite", "Suíte"], ["suite-spa", "Spa visto da suíte"], ["dormitorio", "Dormitório"], ["banheiro-suite", "Banheiro da suíte"], ["banheiro-social", "Banheiro social"]], [], pc);
+      return Object.assign({ "302": s302, "306": s306, "406": s6, "506": s6, "601": cob("601"), "602": [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], [a("cob-602"), "Planta da cobertura 602"], ...lazer], "603": cob("603") }, vz);
     })()
   }
 };
@@ -181,6 +192,8 @@ window.EMPREENDIMENTOS = {
 /* Plantas e desenhos do Araucária (não são fotos): nas miniaturas da página da unidade (js/unidade.js) e do painel do
    espelho (js/empreendimento.js) aparecem inteiros, sobre papel claro #FBF9F6, sem corte. Na galeria em tela cheia já aparecem inteiros. */
 window.rmDesenho = s => /\/(?:[\w-]*planta[\w-]*|cob-60\d[\w-]*)\.jpg(?:[?#]|$)/.test(String(s || ""));
+/* foto virada: o mesmo arquivo do apartamento irmão, espelhado na tela (309 e 409) */
+if (RM_ARA_DENTRO.some(u => u === "309" || u === "409")) document.head.insertAdjacentHTML("beforeend", '<style>img[src$="#espelho"],.u-thumbs button[style*="#espelho"]{scale:-1 1}</style>');
 window.CONTATO = { comercial: "554797326550", corretores: {} };
 
 /* =====================================================================
