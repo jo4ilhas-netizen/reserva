@@ -85,15 +85,17 @@ window.EMPREENDIMENTOS = {
     fatos: [
       ["Obra", "jul/2025 a set/2028"],
       ["Projeto", "Cibeli Spolti Arquitetura"],
-      ["Edifício", "boutique · 1 torre · 6 pav."],
       ["Tipologias", "1 dormitório com 42 m² · 2 suítes · coberturas"],
-      ["Praia", "3 min a pé, dos dois lados"],
       ["Incorporação", "R2-46.545 · patrimônio de afetação"]
     ],
     diferenciais: ["Rooftop com piscina climatizada panorâmica", "Prainha infantil e SPA", "Salão gourmet mobiliado pela 4 Elementos", "Churrasqueira a carvão e terraço com vista do pôr do sol", "Mini market 24 h só para moradores", "Elevador inteligente integrado à Alexa", "Todas as vagas preparadas para carro elétrico", "Reaproveitamento da água da chuva", "Box de praia e banheiro no hall"],
     hero: "img/araucaria/fachada-frontal.jpg",
     galeria: [
       ["img/araucaria/fachada-frontal.jpg", "Fachada", "Na Avenida Araucária, no Canto Grande"],
+      // o decorado, com as imagens do projeto de interiores. As fotos reais entram no lugar quando chegarem
+      ["img/araucaria/dentro/302/sala.jpg", "302 decorado, sala", "Interiores da VOO Arquitetura. Imagem ilustrativa"],
+      ["img/araucaria/dentro/302/cozinha.jpg", "302 decorado, cozinha", "Armários com frisos verticais. Imagem ilustrativa"],
+      ["img/araucaria/dentro/302/quarto.jpg", "302 decorado, quarto", "Cabeceira de palhinha. Imagem ilustrativa"],
       ["img/araucaria-piscina.jpg", "Rooftop", "Piscina com vista para o mar"],
       ["img/araucaria-salao.jpg", "Rooftop", "Salão gourmet mobiliado pela 4 Elementos"],
       ["img/araucaria/terraco.jpg", "Rooftop", "O salão gourmet ao pôr do sol"],
@@ -106,7 +108,7 @@ window.EMPREENDIMENTOS = {
     ],
     andares: { 3: "3º andar", 4: "4º andar", 5: "5º andar", 6: "6º · coberturas e rooftop" },
     // unidades com página própria (o painel do espelho mostra o link)
-    paginas: { "301": "apartamento-301-reserva-araucaria.html", "401": "apartamento-401-reserva-araucaria.html", "501": "apartamento-501-reserva-araucaria.html", "306": "apartamento-306-reserva-araucaria.html", "308": "flat-308-reserva-araucaria.html", "309": "flat-309-reserva-araucaria.html", "408": "flat-408-reserva-araucaria.html", "409": "flat-409-reserva-araucaria.html", "601": "cobertura-601-reserva-araucaria.html", "603": "cobertura-603-reserva-araucaria.html" },
+    paginas: { "301": "apartamento-301-reserva-araucaria.html", "302": "apartamento-302-reserva-araucaria.html", "401": "apartamento-401-reserva-araucaria.html", "501": "apartamento-501-reserva-araucaria.html", "306": "apartamento-306-reserva-araucaria.html", "308": "flat-308-reserva-araucaria.html", "309": "flat-309-reserva-araucaria.html", "408": "flat-408-reserva-araucaria.html", "409": "flat-409-reserva-araucaria.html", "601": "cobertura-601-reserva-araucaria.html", "603": "cobertura-603-reserva-araucaria.html" },
     unidades: [
       { un: "301", andar: 3, tipo: "2 suítes", suites: 2, priv: 74.10, total: 119.20, vagas: 2, status: "disponivel" },
       { un: "302", andar: 3, tipo: "Flat", suites: 0, dorms: 1, priv: 41.33, total: 41.33, vagas: 1, status: "vendido" },
@@ -153,8 +155,12 @@ window.EMPREENDIMENTOS = {
     fotos: (() => {
       const a = n => "img/araucaria/" + n + ".jpg", lazer = RM_ARA_LAZER;
       const s6 = [[a("2s-living"), "Living do apartamento de 2 suítes, perspectiva ilustrativa"], [a("2s-planta-final06"), "Planta com medidas, 2 suítes final 06"], ...lazer];
+      // imagens do projeto de interiores, as mesmas da visão por dentro da maquete (img/araucaria/dentro)
+      const d = (u, L) => L.map(([n, t]) => [a("dentro/" + u + "/" + n), t + " do " + u + ", imagem ilustrativa"]);
+      const s306 = [...d("306", [["sala", "Sala"], ["jantar", "Jantar"], ["cozinha", "Cozinha"], ["varanda", "Varanda"], ["suite-frente", "Suíte da frente"], ["suite-frente-2", "Guarda-roupa da suíte da frente"], ["banheiro-frente", "Banheiro da frente"], ["suite-lateral", "Suíte lateral"], ["banheiro-lateral", "Banheiro da suíte lateral"], ["lavabo", "Lavabo"]]), s6[1], ...lazer];
+      const s302 = [...d("302", [["sala", "Sala"], ["jantar", "Jantar"], ["cozinha", "Cozinha"], ["varanda", "Varanda"], ["quarto", "Quarto"], ["quarto2", "Guarda-roupa do quarto"], ["banheiro3d", "Banheiro"]]), ...lazer];
       const cob = n => [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], [a("cob-" + n + "-humanizada"), "Planta humanizada da cobertura " + n], [a("cob-" + n), "Planta com medidas da cobertura " + n], ...lazer];
-      return { "306": s6, "406": s6, "506": s6, "601": cob("601"), "602": [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], [a("cob-602"), "Planta da cobertura 602"], ...lazer], "603": cob("603") };
+      return { "302": s302, "306": s306, "406": s6, "506": s6, "601": cob("601"), "602": [[a("cob-living"), "Living da cobertura, perspectiva ilustrativa"], [a("cob-602"), "Planta da cobertura 602"], ...lazer], "603": cob("603") };
     })()
   }
 };
@@ -227,8 +233,7 @@ window.VIDEOS = {
     { t: "Laje tipo 01 · abr/2026", d: "Concretagem", file: "video/obra-tipo01.mp4", vertical: true, poster: "img/video/obra-tipo01.jpg" },
     { t: "Laje tipo 02 · jun/2026", d: "Concretagem", file: "video/obra-tipo02.mp4", vertical: true, poster: "img/video/obra-tipo02.jpg" },
     { t: "Laje tipo 03 · ago/2026", d: "Concretagem", file: "video/laje-tipo-03.mp4", poster: "img/video/laje-tipo-03.jpg", vertical: true },
-    { t: "Rooftop e piscina · out/2026", d: "Concretagem", file: "video/laje-rooftop.mp4", poster: "img/video/laje-rooftop.jpg", vertical: true },
-    { t: "O decorado", d: "O que falta para a entrega", file: "video/decorado-entrega.mp4", poster: "img/video/n-decorado-entrega.jpg", vertical: true }
+    { t: "Rooftop e piscina · out/2026", d: "Concretagem", file: "video/laje-rooftop.mp4", poster: "img/video/laje-rooftop.jpg", vertical: true }
   ]
 };
 
@@ -243,7 +248,7 @@ window.OBRA = {
   atual: "dez/26",
   data: "18/12/2026",
   chaves: "set/2028",
-  destaque: "A laje reduzida, que forma o teto da cobertura, foi concretada em 18/12/2026. O tipo 02 está com a alvenaria concluída, o tipo 01 já tem as instalações feitas e em janeiro começa a estrutura da caixa d’água.",
+  destaque: "A laje que forma o teto da cobertura foi concretada em 18/12/2026. O tipo 02 está com a alvenaria concluída, o tipo 01 já tem as instalações feitas e em janeiro começa a estrutura da caixa d’água.",
   curva: [
     ["mai/25",0.6],["jun/25",0.6],["jul/25",2.2],["ago/25",4.4],["set/25",5.9],["out/25",8.3],["nov/25",9.5],["dez/25",11.9],
     ["jan/26",12.9],["fev/26",14.1],["mar/26",15.4],["abr/26",17.6],["mai/26",18.9],["jun/26",21.2],["jul/26",22.9],["ago/26",25.2],["set/26",27.3],["out/26",29.8],["nov/26",32.1],["dez/26",37],
@@ -252,7 +257,7 @@ window.OBRA = {
   ],
   etapas: [
     ["Canteiro, terraplanagem e fundações", 100, "mai a out/2025"],
-    ["Estrutura", 94, "ago/2025 a fev/2027 · laje reduzida concretada em 18/12"],
+    ["Estrutura", 94, "ago/2025 a fev/2027"],
     ["Alvenaria", null, "abr/2026 a abr/2027 · tipo 02 concluído"],
     ["Instalações e reboco interno", null, "jun/2026 a mai/2027 · instalações do tipo 01 concluídas"],
     ["Impermeabilização e contrapiso", 0, "jan a ago/2027"],

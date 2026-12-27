@@ -91,9 +91,9 @@ window.DENTRO_306 = {
       texto: { pt: "Box de vidro, gabinete de madeira e piso de porcelanato claro.", es: "Mampara de vidrio, mueble de madera y piso de porcelanato claro.", en: "A glass shower, a wooden cabinet and a light porcelain floor." },
       fotos: [{ arq: "306/banheiro-frente.jpg", w: 1337, h: 1800, alt: { pt: "Banheiro da suíte da frente do 306", es: "Baño de la suite del frente del 306", en: "Bathroom of the front suite of 306" } }] },
     { id: "lavabo", p: [1.2, 5.89, 1.1], area: [.15, 2.25, 5.29, 6.49], ver: [140, 220],
-      nome: { pt: "Lavabo", es: "Toilette", en: "Powder room" }, medida: { pt: "2,51 m²", es: "2,51 m²", en: "2.51 m²" },
+      nome: { pt: "Lavabo", es: "Toilette", en: "Guest washroom" }, medida: { pt: "2,51 m²", es: "2,51 m²", en: "2.51 m²" },
       texto: { pt: "Bancada clara, espelho redondo e piso de porcelanato claro.", es: "Mesada clara, espejo redondo y piso de porcelanato claro.", en: "A light counter, a round mirror and a light porcelain floor." },
-      fotos: [{ arq: "306/lavabo.jpg", w: 1350, h: 1800, alt: { pt: "Lavabo do 306", es: "Toilette del 306", en: "Powder room of 306" }, legenda: { pt: "Imagem ilustrativa. Móveis e decoração contratados à parte.", es: "Imagen ilustrativa. Muebles y decoración se contratan aparte.", en: "Illustrative image. Furniture and decor arranged separately." } }] },
+      fotos: [{ arq: "306/lavabo.jpg", w: 1350, h: 1800, alt: { pt: "Lavabo do 306", es: "Toilette del 306", en: "Guest washroom of 306" }, legenda: { pt: "Imagem ilustrativa. Móveis e decoração contratados à parte.", es: "Imagen ilustrativa. Muebles y decoración se contratan aparte.", en: "Illustrative image. Furniture and decor arranged separately." } }] },
     { id: "suite-lateral", p: [1.75, 8.3, .7], area: [.15, 3.38, 6.63, 9.83], ver: [-10, 110],
       nome: { pt: "Suíte lateral", es: "Suite lateral", en: "Side suite" }, medida: { pt: "3,25 x 3,20 m", es: "3,25 x 3,20 m", en: "3.25 x 3.20 m" },
       texto: { pt: "Cama de casal, armário aberto e janela do piso ao teto para a lateral do prédio.", es: "Cama matrimonial, placard abierto y ventanal hacia el lateral del edificio.", en: "A double bed, an open wardrobe and a floor-to-ceiling window facing the side of the building." },
@@ -104,7 +104,7 @@ window.DENTRO_306 = {
       fotos: [{ arq: "306/banheiro-lateral.jpg", w: 1337, h: 1800, alt: { pt: "Banheiro da suíte lateral do 306", es: "Baño de la suite lateral del 306", en: "Bathroom of the side suite of 306" } }] }
   ],
   textos: Object.assign({}, window.DENTRO_302.textos, {
-    nota: { pt: "Móveis e decoração são ilustrativos e não estão inclusos. Podem ser contratados à parte.", es: "Los muebles y la decoración son ilustrativos y no están incluidos. Se pueden contratar aparte.", en: "Furniture and decor are illustrative and not included. They can be arranged separately." },
+    nota: { pt: "Móveis e decoração são ilustrativos e não estão inclusos. Podem ser contratados à parte, com prazo de execução de 120 dias e valor a definir.", es: "Los muebles y la decoración son ilustrativos y no están incluidos. Se pueden contratar aparte, con un plazo de ejecución de 120 días y valor a definir.", en: "Furniture and decor are illustrative and not included. They can be arranged separately, with a 120-day lead time and a price to be agreed." },
     legenda: { pt: "Imagem ilustrativa, VOO Arquitetura. Móveis e decoração contratados à parte.", es: "Imagen ilustrativa, VOO Arquitetura. Muebles y decoración se contratan aparte.", en: "Illustrative image, VOO Arquitetura. Furniture and decor arranged separately." },
     palco: { pt: "Apartamento 306 visto de cima, disponível, com decoração ilustrativa. Use as setas para girar, mais e menos para aproximar e Esc para voltar.", es: "Departamento 306 visto desde arriba, disponible, con decoración ilustrativa. Usa las flechas para girar, más y menos para acercar y Esc para volver.", en: "Apartment 306 seen from above, available, with illustrative decor. Use the arrow keys to rotate, plus and minus to zoom and Esc to go back." }
   })
@@ -160,6 +160,7 @@ window.DENTRO_SHOWROOM = {
     inteiro: { pt: "Ver o showroom", es: "Ver el showroom", en: "See the showroom" },
     comodos: { pt: "Ambientes", es: "Ambientes", en: "Rooms" },
     legenda: { pt: "Imagem ilustrativa.", es: "Imagen ilustrativa.", en: "Illustrative image." },
+    nota: { pt: "Imagem ilustrativa.", es: "Imagen ilustrativa.", en: "Illustrative image." },
     palco: { pt: "Showroom da construtora visto de cima, mobiliado, previsão 2027. Use as setas para girar, mais e menos para aproximar e Esc para voltar.", es: "Showroom de la constructora visto desde arriba, amueblado, previsto para 2027. Usa las flechas para girar, más y menos para acercar y Esc para volver.", en: "Developer showroom seen from above, furnished, expected in 2027. Use the arrow keys to rotate, plus and minus to zoom and Esc to go back." }
   })
 };

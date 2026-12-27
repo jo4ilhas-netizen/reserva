@@ -92,3 +92,10 @@ body[data-emp="araucaria"] .evo-chart .g{stroke:rgba(79,82,67,.12)}
 body[data-emp="araucaria"] .evo-chart .base{stroke:rgba(79,82,67,.35)}
 /* "Conheça também" reto, como os outros títulos do Araucária */
 body[data-emp="araucaria"] .rm-irmao h2{font-style:normal}
+
+/* Botões e letras pequenas, só na página do Araucária (ara-pg) e nas páginas de unidade (data-un).
+   Botões em 12 px, peso 700. O cobre dos textos pequenos é o mais escuro (#86512D), que se lê no sol. Números grandes, traços e títulos não mudam. */
+body[data-emp="araucaria"]:is(.ara-pg,[data-un]) :is(main .btn,main .btn-line,.ara-deco-btn,.ct-enviar,.modal .btn){font-size:.75rem;font-weight:700;letter-spacing:.14em}
+body[data-emp="araucaria"]:is(.ara-pg,[data-un]) :is(.facts small,.evo-etapas li.ok>span,.dob-go,.un-links a.un-l-g,.list .st.decorado){color:#86512D}
+body[data-emp="araucaria"] .gal-track figure.pl figcaption small{color:#86512D}
+@media (min-width:901px){body[data-emp="araucaria"] .facts{grid-template-columns:repeat(4,1fr)}}

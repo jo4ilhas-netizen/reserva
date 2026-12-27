@@ -62,6 +62,8 @@ $UI = @{
   eyFicha  = P 'Ficha técnica' 'Ficha técnica' 'Specifications'
   eyVideo  = P 'Vídeo' 'Video' 'Video'
   eyPlanta = P 'Planta' 'Plano' 'Floor plan'
+  eyDentro = P 'Por dentro' 'Por dentro' 'Inside'
+  dentroLead = P 'Gire o apartamento e toque nos números para ver cada ambiente.' 'Gira el departamento y toca los números para ver cada ambiente.' 'Turn the apartment around and tap the numbers to see each room.'
   eyOutras = P 'No mesmo prédio' 'En el mismo edificio' 'In the same building'
   h2Outras = P 'Outras unidades à venda.' 'Otras unidades a la venta.' 'Other units for sale.'
   voltaEsp = P 'Outras unidades' 'Otras unidades' 'Other units'
@@ -117,7 +119,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=147','css/revista-mariscal.css?v=5','css/empreendimento.css?v=25','css/mariscal-id.css?v=5','css/unidade.css?v=8')
+    css  = @('css/site.css?v=147','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/mariscal-id.css?v=5','css/unidade.css?v=9')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -145,7 +147,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=147','css/revista-mariscal.css?v=5','css/empreendimento.css?v=25','css/araucaria-id.css?v=6','css/unidade.css?v=8')
+    css  = @('css/site.css?v=147','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/araucaria-id.css?v=7','css/unidade.css?v=9')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -397,6 +399,7 @@ $araCompraT = P 'Segurança da compra' 'Seguridad de la compra' 'A secure purcha
 
 $ARA = @(
   @{ un = '301'; t = '2s01'; andar = 3; priv = 74.10; total = 119.20; vagas = 2 }, @{ un = '401'; t = '2s01'; andar = 4; priv = 74.10; total = 119.20; vagas = 2 }, @{ un = '501'; t = '2s01'; andar = 5; priv = 74.10; total = 119.20; vagas = 2 },
+  @{ un = '302'; t = 'deco'; andar = 3; priv = 41.33; total = 41.33; vagas = 1 },
   @{ un = '306'; t = '2s06'; andar = 3; priv = 89.63; total = 144.90; vagas = 2 },
   @{ un = '308'; t = 'flat'; andar = 3; priv = 42.55; total = 68.40; vagas = 1 }, @{ un = '309'; t = 'flat'; andar = 3; priv = 42.65; total = 68.60; vagas = 1 }, @{ un = '408'; t = 'flat'; andar = 4; priv = 42.55; total = 68.50; vagas = 1 }, @{ un = '409'; t = 'flat'; andar = 4; priv = 42.65; total = 68.60; vagas = 1 },
   @{ un = '601'; t = 'cob601'; andar = 6; priv = 107.89; total = 158.40; vagas = 2 }, @{ un = '603'; t = 'cob603'; andar = 6; priv = 79.86; total = 79.90; vagas = 2 }
@@ -429,10 +432,30 @@ foreach ($a in $ARA) {
       } else {
         $u.h1em  = P 'duas suítes e living de 31&nbsp;m².' 'dos suites y living de 31&nbsp;m².' 'two suites and a 31&nbsp;m² living room.'
         $u.texto = Fill (P '{priv} m² privativos no {n}º andar, com duas suítes e lavabo. O living de 31,75 m² se abre para a sacada. Duas vagas de garagem e entrega em setembro de 2028.' '{priv} m² privados en el piso {n}, con dos suites y toilette. El living de 31,75 m² se abre al balcón. Dos cocheras y entrega en septiembre de 2028.' '{privEn} m² of private area on the {nth} floor, with two suites and a guest washroom. The 31.75 m² living room opens onto the balcony. Two parking spaces and completion in September 2028.') $v
+        $u.hero = @{ src = "$($fA)dentro/306/sala.jpg"; w = 1800; h = 1128; pos = '42% 50%'; alt = P 'Sala do apartamento 306, imagem ilustrativa' 'Living del departamento 306, imagen ilustrativa' 'Living room of apartment 306, illustrative image'; cap = P 'Sala do 306, imagem ilustrativa' 'Living del 306, imagen ilustrativa' 'Living room of 306, illustrative image' }
+        $u.dentro = @{ id = '306'; h2 = P 'O 306 por dentro.' 'El 306 por dentro.' 'Inside 306.' }
+        $movRow = @{ dt = P 'Móveis e decoração' 'Muebles y decoración' 'Furniture and decor'; dd = P 'Ilustrativos, não inclusos. Podem ser contratados à parte, com prazo de execução de 120 dias e valor a definir' 'Ilustrativos, no incluidos. Se pueden contratar aparte, con un plazo de ejecución de 120 días y valor a definir' 'Illustrative, not included. They can be arranged separately, with a 120-day lead time and a price to be agreed' }
         $ambRow = @{ dt = $dAmb; dd = P '2 suítes, lavabo e living de 31,75 m² com sacada' '2 suites, toilette y living de 31,75 m² con balcón' '2 suites, guest washroom and a 31.75 m² living room with balcony' }
         $u.planta = @{ src = "$($fA)2s-planta-final06.jpg"; w = 1286; h = 1262; note = P 'Planta da unidade 306, ilustrativa.' 'Plano de la unidad 306, ilustrativo.' 'Floor plan of unit 306, illustrative.' }
       }
-      $u.ficha = @{ h2 = Fill (P 'Apartamento {un}.' 'Departamento {un}.' 'Apartment {un}.') $v; rows = @($andar2, $ambRow) + $araFichaFim }
+      $u.ficha = @{ h2 = Fill (P 'Apartamento {un}.' 'Departamento {un}.' 'Apartment {un}.') $v; rows = @($andar2, $ambRow) + $(if ($a.t -eq '2s06') { @($movRow) } else { @() }) + $araFichaFim }
+      $u.amb = & $araAmb
+    }
+    'deco' {   # 302 decorado: já vendido, aberto para visita. Sem metragem, que ainda precisa ser confirmada
+      $u.slug = 'apartamento-302-reserva-araucaria'; $u.beds = 1; $u.deco = $true; $u.st = 'vendido'; $u.stTxt = P 'Unidade vendida' 'Unidad vendida' 'Sold'
+      $u.nome  = P 'o apartamento 302 decorado do Reserva Araucária' 'el departamento 302 decorado del Reserva Araucária' 'the 302 show apartment at Reserva Araucária'
+      $u.crumb = P 'Apartamento 302' 'Departamento 302' 'Apartment 302'
+      $u.title = P 'Apartamento 302 decorado, de 1 dormitório, no Canto Grande, Bombinhas | Reserva Araucária' 'Departamento 302 decorado, de 1 dormitorio, en Canto Grande, Bombinhas | Reserva Araucária' 'Apartment 302, the 1-bedroom show apartment in Canto Grande, Bombinhas | Reserva Araucária'
+      $u.desc  = P 'Veja por dentro o apartamento 302, o decorado de 1 dormitório do Reserva Araucária, com interiores da VOO Arquitetura, no Canto Grande, Bombinhas, SC. Visitas com hora marcada a partir de 28 de dezembro de 2026.' 'Mira por dentro el departamento 302, el decorado de 1 dormitorio del Reserva Araucária, con interiores de VOO Arquitetura, en Canto Grande, Bombinhas, Brasil. Visitas con cita previa desde el 28 de diciembre de 2026.' 'See inside apartment 302, the 1-bedroom show apartment at Reserva Araucária, with interiors by VOO Arquitetura, in Canto Grande, Bombinhas, Brazil. Visits by appointment from December 28, 2026.'
+      $u.ogt   = P 'Apartamento 302 decorado | Reserva Araucária' 'Departamento 302 decorado | Reserva Araucária' '302 show apartment | Reserva Araucária'
+      $u.ogd   = P 'O decorado de 1 dormitório no Canto Grande, a 3 minutos a pé da praia, em Bombinhas, SC.' 'El decorado de 1 dormitorio en Canto Grande, a 3 minutos a pie de la playa, en Bombinhas, Brasil.' 'The 1-bedroom show apartment in Canto Grande, a 3-minute walk from the beach, in Bombinhas, Brazil.'
+      $u.h1    = P 'Apartamento 302,' 'Departamento 302,' 'Apartment 302,'
+      $u.h1em  = P 'o decorado do Araucária.' 'el decorado del Araucária.' 'the Araucária show apartment.'
+      $u.texto = P 'Um apartamento de 1 dormitório montado, com interiores da VOO Arquitetura, para você ver de perto o acabamento e o tamanho de cada ambiente. Visitas com hora marcada a partir de 28 de dezembro de 2026.' 'Un departamento de 1 dormitorio montado, con interiores de VOO Arquitetura, para que veas de cerca las terminaciones y el tamaño de cada ambiente. Visitas con cita previa desde el 28 de diciembre de 2026.' 'A furnished 1-bedroom apartment, with interiors by VOO Arquitetura, where you can see the finishes and the size of each room up close. Visits by appointment from December 28, 2026.'
+      $u.specs = @(@{ v = '1'; l = P 'dormitório' 'dormitorio' 'bedroom' }, @{ v = P '3º' '3.º' '3rd'; l = P 'andar' 'piso' 'floor' }, 'praia')
+      $u.hero  = @{ src = "$($fA)dentro/302/sala.jpg"; w = 1800; h = 1010; pos = '45% 50%'; alt = P 'Sala do apartamento 302 decorado, imagem ilustrativa' 'Living del departamento 302 decorado, imagen ilustrativa' 'Living room of the 302 show apartment, illustrative image'; cap = P 'Sala do 302, imagem ilustrativa' 'Living del 302, imagen ilustrativa' 'Living room of 302, illustrative image' }
+      $u.dentro = @{ id = '302'; h2 = P 'O decorado por dentro.' 'El decorado por dentro.' 'Inside the show apartment.' }
+      $u.ficha = @{ h2 = P 'Apartamento 302.' 'Departamento 302.' 'Apartment 302.'; rows = @(@{ dt = $UI.dAndar; dd = P '3º andar' '3' '3rd floor' }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P '1 dormitório, sala com jantar e cozinha integrados, banheiro e varanda' '1 dormitorio, living con comedor y cocina integrados, baño y balcón' '1 bedroom, open-plan living, dining and kitchen, bathroom and balcony' }, @{ dt = P 'Visitas' 'Visitas' 'Visits'; dd = P 'Com hora marcada, a partir de 28 de dezembro de 2026' 'Con cita previa, desde el 28 de diciembre de 2026' 'By appointment, from December 28, 2026' }) + $araFichaFim }
       $u.amb = & $araAmb
     }
     'flat' {
@@ -486,7 +509,7 @@ foreach ($a in $ARA) {
   # faixa de fotos, no modelo do DWV: living, planta humanizada, planta com medidas e o lazer do prédio (lista em js/dados.js).
   # A faixa leva todas as fotos: no celular passam uma a uma (01 / 10); no computador ficam as 8 primeiras, em 4 x 2 (css/unidade.css).
   # n é só o número inicial do botão; o js/unidade.js conta de novo pela lista de js/dados.js. A 306 não tem planta humanizada.
-  $nF = if ($a.t -eq '2s06') { 9 } else { 10 }
+  $nF = switch ($a.t) { '2s06' { 18 } 'deco' { 14 } default { 10 } }
   $u.strip = @{ h2 = P 'Do living ao rooftop.' 'Del living al rooftop.' 'From the living room to the rooftop.'; pick = ((0..($nF - 1)) -join ','); n = $nF }
   $UNIDADES += $u
 }
@@ -495,7 +518,7 @@ foreach ($a in $ARA) {
 $WA_SVG = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-3.9-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>'
 
 function Spec($s, $u) {
-  if ($s -is [hashtable]) { return "<div><b>$($s.v)</b><span>$(T $s.l)</span></div>" }
+  if ($s -is [hashtable]) { return "<div><b>$(T $s.v)</b><span>$(T $s.l)</span></div>" }
   $B = $PREDIO[$u.emp]
   switch ($s) {
     'priv'   { return "<div><b data-u=`"priv`">$(Num $u.area)</b><span>$(T $UI.lPriv)</span></div>" }
@@ -536,6 +559,8 @@ function Page($u) {
   # no celular a ordem da abertura (foto, nome, medidas, botão) e a altura da foto ficam em css/unidade.css, que lê o height da <img>:
   # foto de capa nova com menos de 1332 px de altura pede uma linha lá, para não ampliar além do arquivo
   # na 302 do Reserva Mariscal, que é o decorado, o convite é para conhecer a própria cobertura
+  if ($u.deco) { $css += $nl + '<style>.u-vendida .u-fim{display:block}.u-vendida .u-fim-acoes .u-visita{display:inline-flex}</style>' }
+  $fimNota = if ($u.deco) { P 'Visitas com hora marcada, de segunda a sábado, das 9h às 18h.' 'Visitas con cita previa, de lunes a sábado, de 9 a 18 h.' 'Visits by appointment, Monday to Saturday, 9 am to 6 pm.' } else { $UI.nota }
   $visitaTxt = if ($u.emp -eq 'mariscal' -and $u.un -eq '302') { $UI.visita302 } else { $UI.visita }
   $pgEmp = Pg $B.page
 
@@ -543,11 +568,13 @@ function Page($u) {
   $imgs = @($u.hero.src) + @($u.amb.items | ForEach-Object { $_.src })
   $imgJ = ($imgs | ForEach-Object { "`"$site$($_ -replace '\?.*$','')`"" }) -join ','
   $bedJ = if ($u.beds) { ",`"numberOfBedrooms`":$($u.beds)" } else { '' }
+  $areaJ = if ($u.deco) { '' } else { ",`"floorSize`":{`"@type`":`"QuantitativeValue`",`"value`":$(([double]$u.area).ToString([Globalization.CultureInfo]::InvariantCulture)),`"unitCode`":`"MTK`"}" }
+  $avail = if ($u.deco) { 'SoldOut' } else { $B.avail }
   $ld = "{`"@context`":`"https://schema.org`",`"@graph`":[" + $nl +
     "{`"@type`":`"BreadcrumbList`",`"itemListElement`":[{`"@type`":`"ListItem`",`"position`":1,`"name`":`"$(J (T $UI.home))`",`"item`":`"$site$(if ($l -eq 'pt') { '' } else { Pg 'index' })`"},{`"@type`":`"ListItem`",`"position`":2,`"name`":`"$($B.nome)`",`"item`":`"$site$pgEmp`"},{`"@type`":`"ListItem`",`"position`":3,`"name`":`"$(J (T $u.crumb))`",`"item`":`"$url`"}]}," + $nl +
     "{`"@type`":`"RealEstateListing`",`"name`":`"$(J ((T $u.title) -replace ' \|.*$',''))`",`"url`":`"$url`",`"inLanguage`":`"$lang`",`"description`":`"$(J (T $u.desc))`",`"image`":[$imgJ]," + $nl +
-    "`"about`":{`"@type`":`"Apartment`",`"name`":`"$(J (T $u.crumb))`",`"floorSize`":{`"@type`":`"QuantitativeValue`",`"value`":$(([double]$u.area).ToString([Globalization.CultureInfo]::InvariantCulture)),`"unitCode`":`"MTK`"}$bedJ,`"containedInPlace`":$($B.ld)}," + $nl +
-    "`"offers`":{`"@type`":`"Offer`",`"availability`":`"https://schema.org/$($B.avail)`",`"seller`":{`"@type`":`"Organization`",`"name`":`"Reserva Mariscal Empreendimentos`",`"url`":`"$site`"}}}" + $nl + "]}"
+    "`"about`":{`"@type`":`"Apartment`",`"name`":`"$(J (T $u.crumb))`"$areaJ$bedJ,`"containedInPlace`":$($B.ld)}," + $nl +
+    "`"offers`":{`"@type`":`"Offer`",`"availability`":`"https://schema.org/$avail`",`"seller`":{`"@type`":`"Organization`",`"name`":`"Reserva Mariscal Empreendimentos`",`"url`":`"$site`"}}}" + $nl + "]}"
 
   $specs = ($u.specs | ForEach-Object { Spec $_ $u }) -join $nl
   $amb = ($u.amb.items | ForEach-Object {
@@ -558,6 +585,7 @@ function Page($u) {
   $rows = ($u.ficha.rows | ForEach-Object { Row $_ $u }) -join $nl
   # linhas que vêm do espelho
   $dataRows = @("<div><dt>$(T $UI.dPriv)</dt><dd><span data-u=`"priv`">$(Num $u.area)</span> m²</dd></div>", "<div><dt>$(T $UI.dTotal)</dt><dd><span data-u=`"total`">$(Num $u.total)</span> m²</dd></div>")
+  if ($u.deco) { $dataRows = @() }
   $temSuites = ($u.specs | Where-Object { $_ -eq 'suites' }).Count -gt 0
   if ($temSuites) { $dataRows += "<div><dt>$(T $UI.dSuites)</dt><dd data-u=`"suites`">$($u.beds)</dd></div>" }
   if (($u.specs | Where-Object { $_ -eq 'vagas' }).Count -gt 0) { $dataRows += "<div><dt>$(T $UI.dVagas)</dt><dd data-u=`"vagas`">$($u.vagas)</dd></div>" }
@@ -587,6 +615,7 @@ $pi
 "@
   }
 
+  $menuD = if ($u.dentro) { "<a href=`"#uDentro`">$(T $UI.eyDentro)</a>$nl      " } else { '' }
   $menu1 = if ($u.planta) { "<a href=`"#planta`">$(T $UI.mPlanta)</a>" } else { "<a href=`"#ambientes`">$(T $UI.mFotos)</a>" }
 
   $strip = ''
@@ -603,9 +632,26 @@ $pi
 </section>
 "@
   }
+  # visão por dentro, a mesma da maquete (js/unidade.js abre quando a pessoa chega perto)
+  $dentro = ''
+  if ($u.dentro) {
+    $dentro = @"
+<section class="u-dt" id="uDentro" data-dentro="$($u.dentro.id)">
+  <div class="wrap">
+    <div class="ens-head rv">
+      <div><p class="eyebrow">$(T $UI.eyDentro)</p><h2>$(T $u.dentro.h2)</h2></div>
+      <p class="lead">$(T $UI.dentroLead)</p>
+    </div>
+    <div class="u-dt-p"><p class="u-dt-av" hidden></p></div>
+    <div class="u-dt-f"></div>
+  </div>
+</section>
+
+"@
+  }
   $planta = ''
   if ($u.planta) {
-    $ph2 = @{ pt = "A planta da $($u.un)."; es = "El plano de la $($u.un)."; en = "The floor plan of $($u.un)." }[$l]
+    $ph2 = @{ pt = "A planta $(if ($u.un -eq '306') { 'do' } else { 'da' }) $($u.un)."; es = "El plano $(if ($u.un -eq '306') { 'del' } else { 'de la' }) $($u.un)."; en = "The floor plan of $($u.un)." }[$l]
     $planta = @"
 <section class="u-planta" id="planta">
   <div class="wrap">
@@ -650,13 +696,13 @@ $($B.head)
 <link rel="preload" as="image" href="$($u.hero.src)">
 $css
 </head>
-<body data-emp="$($u.emp)" data-un="$($u.un)" data-nome="$(A (T $u.nome))">
+<body$(if ($u.st -eq 'vendido') { ' class="u-vendida"' }) data-emp="$($u.emp)" data-un="$($u.un)" data-nome="$(A (T $u.nome))">
 
 <header class="solid">
   <div class="wrap nav">
     <a href="$(Pg 'index')" class="brand"><img src="img/logo-rm.png" alt="Reserva Mariscal"><span>Reserva Mariscal<small>Empreendimentos</small></span></a>
     <nav class="menu">
-      $menu1
+      $menuD$menu1
       <a href="#ficha">$(T $UI.mFicha)</a>
       <a href="#video">$(T $UI.mVideo)</a>
       <a href="$pgEmp">$($B.nome)</a>
@@ -684,13 +730,13 @@ $specs
         <button class="btn btn-line u-valor" data-wa="$(A (T $UI.waValor))">$(T $UI.valor)</button>
       </div>
       <div class="u-mais"><button type="button" data-wa="$(A (T $UI.waVcall))">$(T $UI.vcall)</button></div>
-      <p class="u-nota" id="uNota">$(T $UI.nota)</p>
+      <p class="u-nota" id="uNota">$(if ($u.st -eq 'vendido') { @{ pt = "Esta unidade já foi vendida. As unidades disponíveis do Reserva Araucária estão logo abaixo."; es = "Esta unidad ya fue vendida. Las unidades disponibles del Reserva Araucária están abajo."; en = "This unit has been sold. The available units at Reserva Araucária are listed below." }[$l] } else { T $UI.nota })</p>
     </div>
     <figure class="u-foto"><img src="$($u.hero.src)" alt="$(A (T $u.hero.alt))" width="$($u.hero.w)" height="$($u.hero.h)" style="object-position:$($u.hero.pos)" fetchpriority="high" decoding="async"><figcaption>$(T $u.hero.cap)</figcaption></figure>
   </div>
 </section>
 
-$predio<section class="gal u-amb" id="ambientes">
+$dentro$predio<section class="gal u-amb" id="ambientes">
   <div class="wrap">
     <div class="ens-head rv">
       <div><p class="eyebrow">$ey</p><h2>$(T $u.amb.h2)</h2></div>
@@ -740,7 +786,7 @@ $lugarBloco
   <div class="wrap">
     $($B.simb)
     <h2>$(T $u.fim)</h2>
-    <p>$(T $UI.nota)</p>
+    <p>$(T $fimNota)</p>
     <div class="u-fim-acoes"><button class="btn btn-copper u-visita" data-wa="$(A (T $UI.waVisita))">$(T $visitaTxt)</button><button class="btn btn-line u-valor" data-wa="$(A (T $UI.waValor))">$(T $UI.valor)</button></div>
   </div>
 </section>
@@ -769,12 +815,12 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=56"></script>
+<script src="js/dados.js?v=57"></script>
 <script src="js/videos.js?v=16"></script>
-<script src="js/unidade.js?v=7"></script>
+<script src="js/unidade.js?v=8"></script>
 <script src="js/menu.js?v=27"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=43"></script>
+<script src="js/i18n-emp.js?v=46"></script>
 <script src="js/medicao.js?v=13" defer></script>
 </body>
 </html>

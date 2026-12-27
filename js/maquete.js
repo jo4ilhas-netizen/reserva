@@ -458,13 +458,16 @@
   $(".mq-dl").innerHTML = "<p>" + T("Veja por dentro", "Míralo por dentro", "See inside") + '</p><div role="group" aria-label="' + VPD + '">' + Object.keys(DENTRO).filter(temD).map(id => '<button type="button" data-d="' + id + '"><b>' + DENTRO[id][1] + "</b><small>" + DENTRO[id][2] + "</small></button>").join("") + "</div>";
   let dPed = null, dOn = "", dSai = null, dVez = 0;
   const vem = (t, a) => new Promise((ok, no) => { const e = document.createElement(t); Object.assign(e, a); e.onload = ok; e.onerror = () => { e.remove(); no() }; document.head.append(e) });
-  const trazD = () => dPed || (dPed = Promise.all([vem("link", { rel: "stylesheet", href: BASE + "css/maquete-dentro.css?v=1" }), vem("script", { src: BASE + "js/maquete-dentro-dados.js?v=1" }), vem("script", { src: BASE + "js/maquete-dentro.js?v=1" })]).catch(e => { dPed = null; throw e }));
+  const trazD = () => dPed || (dPed = Promise.all([vem("link", { rel: "stylesheet", href: BASE + "css/maquete-dentro.css?v=2" }), vem("script", { src: BASE + "js/maquete-dentro-dados.js?v=2" }), vem("script", { src: BASE + "js/maquete-dentro.js?v=2" })]).catch(e => { dPed = null; throw e }));
   const fechaD = () => { dVez++; if (dOn) window.MaqueteDentro.fecha() };
+  // convite de visita na ficha do 302, só na página do Araucária. Na dos corretores e na que o corretor manda ao cliente, a visita é com ele
+  const convida = id => id !== DECO || HS || PARC ? null : { wa: "visita ao apartamento " + DECO + " decorado do Reserva Araucária", texto: T("Agendar minha visita", "Agendar mi visita", "Book my visit"), ver: T("Ver todas as fotos e detalhes", "Ver todas las fotos y detalles", "See all photos and details"), href: pagina(id) };
+  host.addEventListener("click", e => { if (cheia && e.target.closest("[data-wa]")) tela(false); if (e.target.closest(".md-det")) try { sessionStorage.setItem("mqVolta", location.pathname + "|" + Math.round(scrollY)) } catch (x) {} });   // a janela do WhatsApp abre por cima da página
   async function porDentro(id, b) {
     if (dOn || !temD(id) || b && b.getAttribute("aria-busy")) return; para(); const eu = ++dVez, palco = $(".mq-palco"); if (b) b.setAttribute("aria-busy", "true");
     try { await trazD() } catch (e) { if (b) { const t = b.querySelector("small") || b, era = t.dataset.era || (t.dataset.era = t.textContent); clearTimeout(t.vez); t.textContent = T("Sem conexão, tente de novo", "Sin conexión, prueba otra vez", "No connection, try again"); t.vez = setTimeout(() => { t.textContent = era }, 2600) } return } finally { if (b) b.removeAttribute("aria-busy") }
     if (eu !== dVez || dOn) return; dOn = id; host.classList.add("mq-dentro", "mexeu"); const outros = [...palco.children]; let rola = ""; outros.forEach(x => { x.inert = true });
-    window.MaqueteDentro.abre(palco, Object.assign({}, window["DENTRO_" + DENTRO[id][0]], { ficha: $(".mq-dfi"), base: BASE + "img/araucaria/dentro/", idioma: ["pt", "es", "en"][LI], foco: true, aoFechar() {
+    window.MaqueteDentro.abre(palco, Object.assign({}, window["DENTRO_" + DENTRO[id][0]], { ficha: $(".mq-dfi"), base: BASE + "img/araucaria/dentro/", idioma: ["pt", "es", "en"][LI], foco: true, convite: convida(id), aoFechar() {
       dOn = ""; host.classList.remove("mq-dentro"); outros.forEach(x => { x.inert = false }); if (dSai) { const f = dSai; dSai = null; f() } mede(); pede(); if (rola) setTimeout(() => { history.scrollRestoration = rola }, 700);
       const f = document.activeElement; if (f && f !== document.body && f !== document.documentElement && f.tagName !== "DIALOG") return;   // trocou de aba pelo teclado: o foco fica lá
       const v = [...host.querySelectorAll('[data-d="' + id + '"]')].find(x => x.offsetParent) || cv; v.focus({ preventScroll: true });
@@ -485,7 +488,7 @@
   };
   const botao = (id, t, x) => '<button type="button" data-u="' + id + (UN[id] ? '" data-un="' + id : "") + '" aria-pressed="' + (id === sel || id === fila) + '" aria-label="' + x + (UN[id] ? ", " + curto(id) : "") + '">' + t + (UN[id] ? "<small>" + (id === DECO ? DECOR : curto(id)) + "</small>" : "") + "</button>";
   // página do apartamento, com fotos e informações
-  const PG = window.EMPREENDIMENTOS.araucaria.paginas || {}, pagina = id => livre(id) && PG[id] ? BASE + PG[id].replace(/\.html$/, ["", "-es", "-en"][LI] + ".html") : "";
+  const PG = window.EMPREENDIMENTOS.araucaria.paginas || {}, pagina = id => (livre(id) || id === DECO) && PG[id] ? BASE + PG[id].replace(/\.html$/, ["", "-es", "-en"][LI] + ".html") : "";
   const alvo = host.dataset.alvo ? ' target="' + host.dataset.alvo + '" rel="noopener"' : "", chama = id => T("Imagens e informações do ", "Imágenes e información del ", "Images and details of ") + id;
   /* ---------- enviar o apartamento ----------
      O link abre a página já com o apartamento fora do prédio (?apto=308). Se a visita veio pelo link de um corretor, o nome dele segue junto.

@@ -85,7 +85,7 @@
 .u-fim{padding:clamp(5rem,12vh,8rem) 0;text-align:center;color:#364868}
 .u-fim .rm-simb{width:46px}
 .u-fim h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.8vw,3.2rem);margin:1.6rem 0 .8rem}
-.u-fim p{color:#5F5A55;max-width:46ch;margin:0 auto 2rem;line-height:1.7}
+.u-fim p{text-wrap:balance;color:#5F5A55;max-width:46ch;margin:0 auto 2rem;line-height:1.7}
 .u-fim-acoes{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
 
 @media (min-width:900px){
@@ -108,6 +108,8 @@
   .u-abre .u-foto img{aspect-ratio:auto;height:min(50vh,444px);height:min(50svh,444px)}
   .u-abre .u-foto img[height="1067"]{height:min(50svh,356px)}
   .u-abre .u-foto img[height="1166"]{height:min(50svh,389px)}
+  .u-abre .u-foto img[height="1128"]{height:min(50svh,376px)}
+  .u-abre .u-foto img[height="1010"]{height:min(50svh,337px)}
   .u-abre .u-foto img[height="1216"]{height:min(50svh,405px)}
   .u-abre .u-txt{display:flex;flex-direction:column;align-items:flex-start;padding:1.7rem 4vw 0}
   .u-abre .u-txt>*{order:6}
@@ -127,6 +129,8 @@
   .u-abre .u-foto img{height:min(50svh,600px)}
   .u-abre .u-foto img[height="1067"]{height:min(50svh,533px)}
   .u-abre .u-foto img[height="1166"]{height:min(50svh,583px)}
+  .u-abre .u-foto img[height="1128"]{height:min(50svh,564px)}
+  .u-abre .u-foto img[height="1010"]{height:min(50svh,505px)}
 }
 @media (max-width:600px){
   .u-specs{justify-content:space-between;gap:1rem}
@@ -258,3 +262,11 @@ body[data-emp="mariscal"] .u-predio-l b{font-family:var(--serif);font-size:1.4re
 /* planta: o branco da imagem some no papel creme */
 .u-pl-in{background:#FBF9F6}.u-pl img{mix-blend-mode:multiply}
 @media (max-width:700px){.u-foto figcaption{max-width:calc(100% - 2rem);letter-spacing:.12em}}
+/* Por dentro: o apartamento aberto, girando (js/unidade.js) */
+.u-dt{padding:clamp(4rem,10vh,7rem) 0 clamp(1rem,3vh,2rem)}
+.u-dt .lead::first-letter{all:unset}
+.u-dt-p{position:relative;scroll-margin-top:90px;height:clamp(440px,68vh,660px);border:1px solid rgba(54,72,104,.16);border-radius:4px;overflow:hidden;background:#F6F3EE}
+.u-dt-av{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:.95rem;color:#5F6054}.u-dt-av[hidden]{display:none}
+.u-dt-f{min-height:9rem}
+@media (max-width:760px) and (orientation:portrait){.u-dt-p{height:auto;min-height:min(66vh,140vw);min-height:min(66svh,140vw)}}
+@media (max-width:899px) and (orientation:landscape){.u-dt-p{height:max(280px,calc(100vh - 100px));height:max(280px,calc(100svh - 100px))}}

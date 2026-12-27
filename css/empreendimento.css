@@ -36,7 +36,7 @@
 .view-toggle button:focus-visible,.filters button:focus-visible,.unit:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
 .esp-grid{display:grid;grid-template-columns:1fr 380px;gap:2.4rem;align-items:start}
 .esp-grid[hidden],.filters[hidden]{display:none}
-#viewMaquete{--mq-sangria:4vw;scroll-margin-top:140px;min-height:min(1130px,calc(57vw + 440px))}@media(max-width:640px){#viewMaquete{min-height:1080px}}
+#viewMaquete{--mq-sangria:4vw;scroll-margin-top:140px;min-height:min(1130px,calc(57vw + 440px))}@media(max-width:640px){#viewMaquete{min-height:calc(100vw + 480px)}}
 /* espelho sem caixa: um andar por linha, separados por um fio de 1 px */
 .building{border-top:1px solid #e3ddd6}
 .floor{display:grid;grid-template-columns:132px 1fr;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid #e3ddd6}
@@ -83,6 +83,8 @@
 .gal-track figure{flex:0 0 min(70vw,720px);scroll-snap-align:start;border-radius:4px;overflow:hidden;position:relative;cursor:pointer}
 .gal-track img{width:100%;aspect-ratio:16/10;object-fit:cover}
 .gal-track figcaption{position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.92);font-size:.78rem;padding:.4rem .8rem;border-radius:99px}
+/* no celular a foto fica maior e a fileira vai até a borda da tela */
+@media (max-width:600px){.gal-track{margin-right:-4vw;padding-right:4vw}.gal-track figure{flex-basis:82vw}}
 .loc{background:var(--navy-deep);color:#fff;padding:12vh 0}
 .loc iframe{width:100%;aspect-ratio:21/9;border:0;border-radius:4px;margin-top:2rem}
 

@@ -33,9 +33,9 @@
 <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
 <link rel="stylesheet" href="css/site.css?v=147">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
-<link rel="stylesheet" href="css/empreendimento.css?v=25">
+<link rel="stylesheet" href="css/empreendimento.css?v=26">
 <link rel="stylesheet" href="css/revista-obra.css?v=5">
-<link rel="stylesheet" href="css/araucaria-id.css?v=6">
+<link rel="stylesheet" href="css/araucaria-id.css?v=7">
 <link rel="stylesheet" href="css/contato-form.css?v=2">
 <style>/* A capa (zoom que se percebe logo ao abrir) e a mata de araucárias (foto que anda com a rolagem) seguem o bloco
    "Movimento das fotos" no fim de css/site.css; aqui só o ponto de onde a capa se aproxima.
@@ -53,6 +53,7 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 .ara-quem{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 2.6rem;margin:0 auto;padding-block:1.1rem;border-bottom:1px solid #e3ddd6;font-size:.62rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#86512D;text-align:center}
 .ara-quem b{font-weight:400;font-size:.95rem;letter-spacing:0;text-transform:none;color:#4F5243;margin-left:.6rem}
 @media (max-width:600px){.ara-quem{flex-direction:column;gap:.7rem}.ara-quem span{display:flex;flex-direction:column;gap:.2rem}.ara-quem b{margin-left:0}}
+.ara-quem .ara-q{display:inline}.ara-q a{text-decoration:underline 1px #A8683C;text-underline-offset:4px}
 </style>
 <style>/* abertura: o convite para o decorado (apartamento 302) com um só botão e uma linha embaixo.
    Só a marca, a frase, o botão e a data. As unidades ficam no menu e na barra de atalhos.
@@ -61,8 +62,13 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 .ara-abre-in{padding-top:2.5rem}
 @media (max-width:700px){.ara-abre{min-height:max(100svh,620px)}}
 .ara-deco{max-width:460px;margin:2.6rem auto 0;font-family:"Lato","Jost Fallback Segoe","Jost Fallback Roboto",system-ui,sans-serif;color:#4F5243}
-.ara-deco-tag{font-size:1rem;letter-spacing:.01em;margin:1.1rem 0 0;line-height:1.5;text-wrap:balance}
-.ara-deco-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.8rem;border:0;border-radius:2px;background:#4F5243;color:#F1EEE9;font-family:inherit;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .3s}
+.ara-deco-tag{font-size:1rem;letter-spacing:.01em;margin:.6rem 0 0;line-height:1.5}
+/* a linha leva ao apartamento em 3D. No celular quebra entre as duas frases */
+.ara-deco-tag a{display:inline-flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;column-gap:.35em;min-height:44px;color:inherit}
+.ara-deco-tag span:first-child{text-decoration:underline 1px #A8683C;text-underline-offset:6px;transition:color .3s}
+.ara-deco-tag a:hover span{color:#86512D}
+.ara-deco-tag a:focus-visible{outline:2px solid #A8683C;outline-offset:3px}
+.ara-deco-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1.8rem;border:0;border-radius:2px;background:#4F5243;color:#F1EEE9;font-family:inherit;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s}
 .ara-deco-btn:hover{background:#86512D}
 .ara-deco-btn:focus-visible{outline:2px solid #A8683C;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.ara-deco-btn{transition:none}}
@@ -72,7 +78,7 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 <link rel="preload" as="image" href="img/araucaria/id-linho.jpg">
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo e da faixa de atalhos (.subnav, 78 + 55 px, sem fresta da seção de cima) */:where([id]){scroll-margin-top:133px}/* bloco que ainda vai subir 18px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:151px}</style>
 </head>
-<body data-emp="araucaria">
+<body class="ara-pg" data-emp="araucaria">
 
 <header class="solid">
   <div class="wrap nav">
@@ -97,9 +103,9 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
     <p class="ara-frase">Eu sou o tempo vivo nas coisas quietas.</p>
     <div class="ara-deco">
       <button class="ara-deco-btn" data-wa="visita ao apartamento 302 decorado do Reserva Araucária">Agendar minha visita</button>
-      <p class="ara-deco-tag" id="araDecoTag">Decorado aberto a partir de 28/12</p>
+      <p class="ara-deco-tag"><a href="apartamento-302-reserva-araucaria-en.html#uDentro"><span>Veja o decorado em 3D.</span> <span id="araDecoTag">Aberto para visitas a partir de 28/12</span></a></p>
     </div>
-    <script>/* decorado: a partir de 28/12/2026 o selo deixa de falar em data (roda aqui, antes de pintar, sem salto) */if(Date.now()>=new Date(2026,11,28).getTime()){var araQ=document.getElementById("araDecoTag");if(araQ)araQ.textContent="Decorado aberto para visitas";}</script>
+    <script>/* decorado: a partir de 28/12/2026 o selo deixa de falar em data (roda aqui, antes de pintar, sem salto) */if(Date.now()>=new Date(2026,11,28).getTime()){var araQ=document.getElementById("araDecoTag");if(araQ)araQ.textContent="Aberto para visitas";}</script>
   </div>
 </section>
 
@@ -122,7 +128,7 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 </nav>
 
 <div class="wrap facts rv" id="facts"></div>
-<p class="wrap ara-quem rv"><span>Interiores do prédio e decorado <b>VOO Arquitetura</b></span><span>Móveis das áreas comuns <b>4 Elementos</b></span></p>
+<p class="wrap ara-quem rv"><span><span class="ara-q">Interiores do prédio e <a href="apartamento-302-reserva-araucaria-en.html">decorado</a></span> <b>VOO Arquitetura</b></span><span>Móveis das áreas comuns <b>4 Elementos</b></span></p>
 
 <section class="ara-mata" aria-label="The araucaria">
   <img src="img/araucaria/id-floresta.jpg" alt="Araucaria forest" width="4468" height="2611" loading="lazy" decoding="async">
@@ -195,7 +201,7 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
     <div class="dob" id="diario">
       <div class="dob-head rv">
         <div><p class="eyebrow">Andamento da obra</p><h2>Acompanhe cada concretagem.</h2></div>
-        <p class="lead" id="dobIntro">Cada concretagem registrada em vídeo desde julho de 2025, com entrega prevista para setembro de 2028. A laje reduzida, que forma o teto da cobertura, foi concretada em 18/12/2026 e o vídeo entra aqui em breve.</p>
+        <p class="lead" id="dobIntro">Cada concretagem registrada em vídeo desde julho de 2025, com entrega prevista para setembro de 2028. O vídeo da concretagem de dezembro entra aqui em breve.</p>
       </div>
       <ol class="dob-list" id="dobList"></ol>
     </div>
@@ -268,9 +274,9 @@ body[data-emp="araucaria"] .e-hero .bg{transform-origin:50% 80%}
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=56"></script>
-<script src="js/fotos-unidades.js?v=1"></script>
-<script src="js/empreendimento.js?v=28"></script>
+<script src="js/dados.js?v=57"></script>
+<script src="js/fotos-unidades.js?v=2"></script>
+<script src="js/empreendimento.js?v=29"></script>
 <script src="js/videos.js?v=16"></script>
 <script src="js/obra.js?v=6"></script>
 <script>
@@ -284,9 +290,9 @@ window.VBUBBLES=[
 <script src="js/vbubble.js?v=19"></script>
 <script src="js/menu.js?v=27"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=44"></script>
+<script src="js/i18n-emp.js?v=46"></script>
 <script src="js/contato-form.js?v=4"></script>
-<script src="js/diario-obra.js?v=5"></script>
+<script src="js/diario-obra.js?v=6"></script>
 <script src="js/ampliar.js?v=6" data-sel=".evo-fotos img"></script>
 <script src="js/medicao.js?v=13" defer></script>
 </body>

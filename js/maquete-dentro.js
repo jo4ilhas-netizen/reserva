@@ -2,7 +2,9 @@
    MaqueteDentro.abre(palco, config): cobre o palco com a foto do prédio (se config.predio existir) ou já com o apartamento aberto, que é como a maquete do site usa.
    MaqueteDentro.fecha(): tira tudo e devolve o palco como estava.
    Em config, além dos dados (js/maquete-dentro-dados.js): ficha = elemento que recebe a ficha (sem ele, ela entra logo depois do palco),
-   base = começo do caminho das imagens, idioma = "pt" | "es" | "en" (sem ele, o da página), aoFechar = função chamada ao fechar.
+   base = começo do caminho das imagens, idioma = "pt" | "es" | "en" (sem ele, o da página), aoFechar = função chamada ao fechar,
+   fixo = true na página da unidade (js/unidade.js), que não tem prédio para onde voltar,
+   convite = { texto, wa, ver, href } põe na ficha do apartamento o botão de visita (data-wa, aberto pela página) e o link da página dele. Sem ele, nada aparece.
    Vários lugares na mesma foto: config = { lugares: [dados de cada lugar], textos: { escolha, lugares }, ficha, base, idioma, aoFechar }.
    A foto do prédio é uma só, a do primeiro da lista. Os quadros de cada lugar só são buscados e abertos quando ele é tocado. */
 (function () {
@@ -187,19 +189,19 @@
       await dorme(calmo() ? 0 : 620); if (!vivo || eu !== vez) return; ap.classList.remove("pondo"); if (pr) pr.style.visibility = "hidden"; pede();
     }
     async function fechaAp() {
-      if (modo === "pred") return; fechaFoto(true); if (!pr) { if (raiz.classList.contains("md-some")) return; raiz.classList.add("md-some"); if (calmo()) fecha(); else setTimeout(fecha, 260); return } const eu = ++vez, foco = raiz.contains(document.activeElement) || fi.contains(document.activeElement); modo = "pred"; an = iner = null; sel = -1; marca(); bV.hidden = true; if (av) av.hidden = true; pr.classList.remove("vai"); pr.style.visibility = ""; pr.style.opacity = 1; ap.classList.add("sai", "pondo", "fora"); pr.f.style.transition = calmo() ? "none" : "transform .8s cubic-bezier(.3,0,.2,1)"; pr.f.style.transform = "none"; pr.bs.forEach(b => b.tabIndex = 0); ficha(); if (foco) pr.b.focus({ preventScroll: true });
+      if (modo === "pred") return; fechaFoto(true); if (C.fixo && !pr) return; if (!pr) { if (raiz.classList.contains("md-some")) return; raiz.classList.add("md-some"); if (calmo()) fecha(); else setTimeout(fecha, 260); return } const eu = ++vez, foco = raiz.contains(document.activeElement) || fi.contains(document.activeElement); modo = "pred"; an = iner = null; sel = -1; marca(); bV.hidden = true; if (av) av.hidden = true; pr.classList.remove("vai"); pr.style.visibility = ""; pr.style.opacity = 1; ap.classList.add("sai", "pondo", "fora"); pr.f.style.transition = calmo() ? "none" : "transform .8s cubic-bezier(.3,0,.2,1)"; pr.f.style.transform = "none"; pr.bs.forEach(b => b.tabIndex = 0); ficha(); if (foco) pr.b.focus({ preventScroll: true });
     }
 
     /* ---------- cômodos ---------- */
-    const rotulo = () => { bV.textContent = sel >= 0 ? tx("inteiro") : tx("predio") }, marca = () => B.forEach((b, i) => b.setAttribute("aria-pressed", i === sel));
+    const rotulo = () => { bV.textContent = sel >= 0 || C.fixo ? tx("inteiro") : tx("predio"); if (C.fixo) bV.hidden = sel < 0 && st.z < 1.05 }, marca = () => B.forEach((b, i) => b.setAttribute("aria-pressed", i === sel));
     // o menor giro que deixa o cômodo à vista, sempre parando num quadro exato
     function giroPara(r) { let A = st.A; if (r.ver) { const m = (r.ver[0] + r.ver[1]) / 2, h = (r.ver[1] - r.ver[0]) / 2, d = volta(A - m); if (Math.abs(d) > h) A -= d - Math.sign(d) * h } const n = Math.round(A / PASSO); if (r.ver && Math.abs(volta(n * PASSO - (r.ver[0] + r.ver[1]) / 2)) > (r.ver[1] - r.ver[0]) / 2 + .01) return (A > n * PASSO ? n + 1 : n - 1) * PASSO; return n * PASSO }
     function entra(i) {
       if (modo !== "ap") return; fechaFoto(true); sel = i; conta("_" + ordem[i].id); const r = ordem[i], A = giroPara(r), q = r.area, b = moldura(A, cantos(q, 0, .9)), s = escala(A), z = r.zoom || prende(.86 * Math.min((W - 24) / ((b[2] - b[0]) * s), (H - borda[1] - 20) / ((b[3] - b[1]) * s)), 1.25, W < 560 ? 2.6 : 2.4);
       foi(); marca(); rotulo(); ficha(); anima({ A, z, F: [(q[0] + q[1]) / 2, (q[2] + q[3]) / 2, .4] }, 750 + Math.min(450, Math.abs(A - st.A) * 5));
     }
-    function sai1() { fechaFoto(true); sel = -1; marca(); rotulo(); ficha(); anima({ z: 1, A: Math.round(st.A / PASSO) * PASSO }, 700) }
-    const volta1 = () => sel >= 0 ? sai1() : fechaAp();
+    function sai1() { fechaFoto(true); sel = -1; marca(); rotulo(); ficha(); anima({ z: 1, A: Math.round(st.A / PASSO) * PASSO }, 700); if (C.fixo) bV.hidden = true }
+    const volta1 = () => sel >= 0 || C.fixo && st.z > 1.05 ? sai1() : fechaAp();
     bV.addEventListener("click", volta1);
 
     /* ---------- ficha ---------- */
@@ -208,10 +210,14 @@
       LUG.forEach((c, k) => { const b = el("button", "", "<b></b><i></i>"); b.type = "button"; b.firstChild.textContent = T(c.lista || c.numero).replace("\n", " "); b.lastChild.textContent = T(c.aviso || c.situacao); b.setAttribute("aria-label", diz(c)); b.addEventListener("click", () => pr.toca(k)); g.append(b) });
       p.textContent = T(V.textos.escolha); n.textContent = tx("nota"); t.append(g, p); l.append(t); fi.append(l, n);
     }
+    function convite(c) {
+      const d = el("div", "md-cta"), v = el("button", "md-vis"); v.type = "button"; v.dataset.wa = c.wa; v.textContent = T(c.texto); d.append(v);
+      if (c.href) { const a = el("a", "md-det"); a.href = c.href; a.textContent = T(c.ver); d.append(a) } return d;
+    }
     function ficha() {
       if (V && pr && modo !== "ap") return escolha();
       const r = sel >= 0 ? ordem[sel] : null, f = r && r.fotos && r.fotos.length ? r.fotos : null, foco = fi.contains(document.activeElement) && document.activeElement.className; fi.textContent = ""; const l = el("div", "md-l" + (r ? f ? " foto" : "" : " so")), t = el("div", "md-t"), b = el("b"), p = el("p"); t.setAttribute("aria-live", "polite");
-      b.textContent = T(r ? r.nome : C.nome); t.append(b); const m = T(r ? r.medida : C.tipo); if (m) { const i = el("i"); i.textContent = m; t.append(i) } else t.classList.add("sm"); p.textContent = r ? T(r.texto) : tx(modo === "ap" ? "toque" : "abre"); if (p.textContent) { p.innerHTML = p.innerHTML.replace(/[^\s<>]+-[^\s<>]+/g, '<span class="md-j">$&</span>'); t.append(p) }
+      b.textContent = T(r ? r.nome : C.nome); t.append(b); const m = T(r ? r.medida : C.tipo); if (m) { const i = el("i"); i.textContent = m; t.append(i) } else t.classList.add("sm"); if (!r && C.convite && modo === "ap") t.append(convite(C.convite)); p.textContent = r ? T(r.texto) : tx(modo === "ap" ? "toque" : "abre"); if (p.textContent) { p.innerHTML = p.innerHTML.replace(/[^\s<>]+-[^\s<>]+/g, '<span class="md-j">$&</span>'); t.append(p) }
       const n = el("p", "md-n"); n.textContent = f ? T(f[0].legenda) || tx("legenda") : tx("nota");
       if (r) {
         const s = (c, n, d, k, antes) => { const e = el("button", "md-s " + c, ico(d) + "<span></span>"); e.type = "button"; e.lastChild.textContent = tx(n); e.setAttribute("aria-label", tx(n) + ", " + T(ordem[(sel + k + ordem.length) % ordem.length].nome)); e.addEventListener("click", () => entra((sel + k + ordem.length) % ordem.length)); return e }; l.append(s("md-an", "anterior", "M15 5l-7 7 7 7", -1), t, s("md-px", "proximo", "M9 5l7 7-7 7", 1));
@@ -224,13 +230,13 @@
       } else l.append(t);
       fi.append(l, n); if (foco) { const e = fi.querySelector("." + foco.replace(" pe", "").split(" ").pop()) || cv; e.focus({ preventScroll: true }) }
     }
-    let gr = null;
+    let gr = null, lgAntes = 0;
     function abreFoto(fs, i, de) {
-      fechaFoto(true); const q = el("figure", "md-gr"), im = el("img"), x = el("button", "md-x", ico("M6 6l12 12M18 6L6 18")), c = el("figcaption"), t = el("span"), poe = k => { i = (i + k + fs.length) % fs.length; im.src = url(fs[i].arq); im.alt = T(fs[i].alt); t.textContent = T(fs[i].legenda) || tx("legenda") }; gr = { q, de, poe: fs.length > 1 ? poe : null }; im.draggable = false; poe(0);
+      fechaFoto(true); const q = el("figure", "md-gr"), im = el("img"), x = el("button", "md-x", ico("M6 6l12 12M18 6L6 18")), c = el("figcaption"), t = el("span"), poe = k => { i = (i + k + fs.length) % fs.length; im.src = url(fs[i].arq); im.alt = T(fs[i].alt); t.textContent = T(fs[i].legenda) || tx("legenda") }; gr = { q, de, poe: fs.length > 1 ? poe : null, sai: C.fixo && window.rmVoltar ? window.rmVoltar(() => fechaFoto()) : null }; im.draggable = false; poe(0);
       const seta = (n, d, k) => { const b = el("button", "md-s", ico(d)); b.type = "button"; b.setAttribute("aria-label", tx(n)); b.addEventListener("click", () => poe(k)); return b }; if (gr.poe) { c.append(seta("fotoAntes", "M15 5l-7 7 7 7", -1), t, seta("fotoDepois", "M9 5l7 7-7 7", 1)); let x0 = null; im.style.touchAction = "pan-y"; im.addEventListener("pointerdown", e => { x0 = e.clientX }); im.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) poe(e.clientX < x0 ? 1 : -1); x0 = null }) } else c.append(t); x.type = "button"; x.setAttribute("aria-label", tx("fechaFoto")); x.addEventListener("click", () => fechaFoto()); q.append(im, c, x); raiz.append(q); ap.inert = true; bV.hidden = true; if (av) av.classList.add("so"); q.offsetWidth; q.classList.add("on"); x.focus({ preventScroll: true });
       let topo = 0; for (let e = raiz; e && e !== document.body; e = e.parentElement) topo = Math.max(topo, parseFloat(getComputedStyle(e).scrollMarginTop) || 0); topo += parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; raiz.style.scrollMarginTop = topo + "px"; const r = raiz.getBoundingClientRect(); if (r.top < topo - 2) gr.rolou = true, raiz.scrollIntoView({ block: "start", behavior: calmo() ? "auto" : "smooth" });
     }
-    function fechaFoto(ja) { if (!gr) return; const { q, de, rolou } = gr; gr = null; ap.inert = false; bV.hidden = false; if (av) av.classList.remove("so"); q.classList.remove("on"); ja ? q.remove() : setTimeout(() => q.remove(), 320); if (!ja && de.isConnected) { de.focus({ preventScroll: true }); if (rolou) de.scrollIntoView({ block: "nearest", behavior: calmo() ? "auto" : "smooth" }) } }
+    function fechaFoto(ja) { if (!gr) return; const { q, de, rolou, sai } = gr; gr = null; if (sai) sai(); ap.inert = false; bV.hidden = !!C.fixo && sel < 0 && st.z < 1.05; if (av) av.classList.remove("so"); q.classList.remove("on"); ja ? q.remove() : setTimeout(() => q.remove(), 320); if (!ja && de.isConnected) { de.focus({ preventScroll: true }); if (rolou) de.scrollIntoView({ block: "nearest", behavior: calmo() ? "auto" : "smooth" }) } }
 
     /* ---------- dedo, mouse e teclado ---------- */
     const foi = () => dica.classList.add("foi"), dedos = new Map(); let pn = null, arrastou = 0;
@@ -253,25 +259,25 @@
       const A = pi.A - SG * (e.clientX - pi.x0) * pi.g; rumo = A >= st.A ? 1 : -1; st.A = A; const t = performance.now(); pi.h.push([t, A]); while (pi.h.length > 2 && t - pi.h[0][0] > 90) pi.h.shift(); pede();
     });
     function solta1(e) {
-      if (!dedos.delete(e.pointerId)) return; if (pn) { if (dedos.size < 2) { pn = null; assenta(0); if (dedos.size === 1) { dedos.clear() } } return }
+      if (!dedos.delete(e.pointerId)) return; if (pn) { if (dedos.size < 2) { pn = null; assenta(0); if (C.fixo) rotulo(); if (dedos.size === 1) { dedos.clear() } } return }
       if (!pi || pi.id !== e.pointerId) return; const q = pi; pi = null; ap.classList.remove("pega"); if (q.x0 === null) return; const h = q.h, n = h.length, t = performance.now(); assenta(n > 1 && t - h[n - 1][0] < 60 ? (h[n - 1][1] - h[0][1]) / Math.max(8, h[n - 1][0] - h[0][0]) : 0);
     }
     ap.addEventListener("pointerup", solta1); ap.addEventListener("pointercancel", solta1);
     ap.addEventListener("click", e => { if (arrastou && e.detail) { e.preventDefault(); e.stopPropagation() } arrastou = 0 }, true);
     ap.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault() }, { passive: false }); ap.addEventListener("gesturestart", e => e.preventDefault());
-    ap.addEventListener("wheel", e => { if (!e.ctrlKey && !palco.closest(".mq-cheia")) return; if (modo !== "ap" || !e.deltaY || (e.deltaY > 0 && st.z <= 1.001 && !e.ctrlKey)) return; e.preventDefault(); zoomEm(st.z * Math.exp(-e.deltaY * (e.deltaMode ? 20 : 1) * (e.ctrlKey ? .01 : .0016)), local(e)); alinha() }, { passive: false });
+    ap.addEventListener("wheel", e => { if (!e.ctrlKey && !palco.closest(".mq-cheia")) return; if (modo !== "ap" || !e.deltaY || (e.deltaY > 0 && st.z <= 1.001 && !e.ctrlKey)) return; e.preventDefault(); zoomEm(st.z * Math.exp(-e.deltaY * (e.deltaMode ? 20 : 1) * (e.ctrlKey ? .01 : .0016)), local(e)); alinha(); if (C.fixo) rotulo() }, { passive: false });
     function tecla(e) {
-      if (e.altKey || e.ctrlKey || e.metaKey) return; const k = e.key;
+      if (e.altKey || e.ctrlKey || e.metaKey || document.querySelector("#waModal.open")) return; const k = e.key;
       if (k === "Escape") { if (gr) fechaFoto(); else if (modo === "ap") volta1(); else if (modo === "indo") fechaAp(); else return } else if (gr && gr.poe && (k === "ArrowLeft" || k === "ArrowRight")) gr.poe(k === "ArrowLeft" ? -1 : 1); else if (modo !== "ap" || gr || fi.contains(e.target)) return;
-      else if (k === "ArrowLeft" || k === "ArrowRight") { foi(); const alvo = (an ? an.at.A : st.A) + SG * (k === "ArrowLeft" ? 2 : -2) * PASSO, z = an ? an.at.z : st.z, F = an ? an.at.F : st.F; anima({ A: Math.round(alvo / PASSO) * PASSO, z, F }, 320) } else if (k === "+" || k === "=" || k === "-") { const m = meio(); zoomEm(st.z * (k === "-" ? 1 / 1.3 : 1.3), m); alinha() } else return;
+      else if (k === "ArrowLeft" || k === "ArrowRight") { foi(); const alvo = (an ? an.at.A : st.A) + SG * (k === "ArrowLeft" ? 2 : -2) * PASSO, z = an ? an.at.z : st.z, F = an ? an.at.F : st.F; anima({ A: Math.round(alvo / PASSO) * PASSO, z, F }, 320) } else if (k === "+" || k === "=" || k === "-") { const m = meio(); zoomEm(st.z * (k === "-" ? 1 / 1.3 : 1.3), m); alinha(); if (C.fixo) rotulo() } else return;
       e.preventDefault(); e.stopPropagation();
     }
     // o navegador rola a caixa por dentro quando o foco cai num ponto da beirada. O palco nunca pode andar
     ouve(palco, "scroll", e => { if (e.target === palco || raiz.contains(e.target)) e.target.scrollTop = e.target.scrollLeft = 0 }, true);
-    ouve(window, "online", denovo); ouve(raiz, "keydown", tecla); fi.addEventListener("keydown", tecla);
+    ouve(window, "online", denovo); ouve(raiz, "keydown", tecla); if (C.fixo) ouve(document, "keydown", e => { if (e.key === "Escape" && e.target === document.body && !e.defaultPrevented && (gr || modo === "ap" && (sel >= 0 || st.z > 1.05))) tecla(e) }); fi.addEventListener("keydown", tecla);
 
     /* ---------- começa e termina ---------- */
-    if (window.ResizeObserver) { const ro = new ResizeObserver(() => mede()); ro.observe(raiz); solta.push(() => ro.disconnect()) } else ouve(window, "resize", mede);
+    if (window.ResizeObserver) { const ro = new ResizeObserver(() => { mede(); if (gr && lgAntes && lgAntes !== innerWidth) requestAnimationFrame(() => { if (gr) raiz.scrollIntoView({ block: "start" }) }); lgAntes = innerWidth }); ro.observe(raiz); solta.push(() => ro.disconnect()) } else ouve(window, "resize", mede);
     function larga() { vivo = false; cancelAnimationFrame(raf); solta.forEach(f => f()); Q.forEach(q => { some(q.g); some(q.m) }); if (maior) some(maior.m) }
     function fecha() { if (!vivo) return; larga(); raiz.remove(); fi.remove(); palco.classList.remove("md-palco"); if (aqui === eu1) aqui = null; if (C.aoFechar) C.aoFechar() }
     function passa() { fechaFoto(true); larga(); [ap, bV, av, fi].forEach(e => e && e.remove()); return { raiz, pr } }   // deixa só a foto do prédio para o próximo lugar

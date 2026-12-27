@@ -77,7 +77,7 @@ foreach ($b in $pages) {
       $nm = [regex]::Match($m.Value, "href=`"($names)\.html").Groups[1].Value
       'href="' + (FileOf $nm $l) + $m.Groups[1].Value + '"'
     })
-    $h = [regex]::Replace($h, "href=`"((?:apartamento|cobertura|flat|garden)-\d+-reserva-(?:mariscal|araucaria))\.html`"", { param($m) "href=`"" + $m.Groups[1].Value + "-$l.html`"" })
+    $h = [regex]::Replace($h, "href=`"((?:apartamento|cobertura|flat|garden)-\d+-reserva-(?:mariscal|araucaria))\.html(#[^`"]*)?`"", { param($m) "href=`"" + $m.Groups[1].Value + "-$l.html" + $m.Groups[2].Value + "`"" })
     $h = [regex]::Replace($h, "<a class=`"un-l-g`" href=`"comprar-apartamento-canto-grande\.html`">.*?</a>", "")
     # guias que so existem em portugues (classe so-pt) saem das versoes es e en
     $h = [regex]::Replace($h, "<a class=`"emp-go so-pt`"[^>]*>.*?</a>", "")

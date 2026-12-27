@@ -13,7 +13,8 @@ window.RM_FOTOS_PG={
   "301":{"abre":["img/araucaria/2s-living.jpg","Living, perspectiva ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
   "401":{"abre":["img/araucaria/2s-living.jpg","Living, perspectiva ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
   "501":{"abre":["img/araucaria/2s-living.jpg","Living, perspectiva ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
-  "306":{"abre":["img/araucaria/2s-living.jpg","Living, perspectiva ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
+  "302":{"abre":["img/araucaria/dentro/302/sala.jpg","Sala do 302, imagem ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
+  "306":{"abre":["img/araucaria/dentro/306/sala.jpg","Sala do 306, imagem ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
   "308":{"abre":["img/araucaria/flat-living.jpg","Living, perspectiva ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
   "309":{"abre":["img/araucaria/flat-living.jpg","Living, perspectiva ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
   "408":{"abre":["img/araucaria/flat-living.jpg","Living, perspectiva ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
@@ -41,5 +42,7 @@ window.RM_FOTOS_PG_TR={
  "Living, perspectiva ilustrativa":["Living, perspectiva ilustrativa","Living room, illustrative rendering"],
  "A piscina climatizada":["La piscina climatizada","The heated pool"],
  "A chegada":["La llegada","The arrival"],
- "O salão gourmet":["El salón gourmet","The gourmet lounge"]
+ "O salão gourmet":["El salón gourmet","The gourmet lounge"],
+ "Sala do 302, imagem ilustrativa":["Living del 302, imagen ilustrativa","Living room of 302, illustrative image"],
+ "Sala do 306, imagem ilustrativa":["Living del 306, imagen ilustrativa","Living room of 306, illustrative image"]
 };

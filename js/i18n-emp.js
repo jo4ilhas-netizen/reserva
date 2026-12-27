@@ -11,8 +11,8 @@ const D = {
   "Concluída":["Concluida","Completed"],"Em andamento":["En curso","In progress"],"A iniciar":["Por iniciar","Not started"],"hoje":["hoy","today"],"realizado":["realizado","done"],"previsto":["previsto","planned"],
   "Canteiro, terraplanagem e fundações":["Obrador, movimiento de suelos y fundaciones","Site setup, earthworks and foundations"],"Estrutura":["Estructura","Structure"],"Alvenaria":["Mampostería","Masonry"],"Instalações e reboco interno":["Instalaciones y revoque interior","Building services and interior plaster"],"Impermeabilização e contrapiso":["Impermeabilización y contrapiso","Waterproofing and screed"],"Revestimentos, gesso e pintura interna":["Revestimientos, yeso y pintura interior","Finishes, plaster and interior paint"],"Fachadas, esquadrias e telhado":["Fachadas, aberturas y techo","Facades, windows and roof"],"Portas e vasos sanitários":["Puertas y sanitarios","Doors and sanitary ware"],"Paisagismo, mobiliário da área social e limpeza final":["Paisajismo, mobiliario del área social y limpieza final","Landscaping, common-area furniture and final clean"],"Entrega das chaves":["Entrega de llaves","Key handover"],"Chaves":["Llaves","Keys"],"A Praia de Mariscal":["La Playa de Mariscal","Mariscal Beach"],"Páginas das unidades":["Páginas de las unidades","Unit pages"],"A araucária":["La araucaria","The araucaria"],
   /* textos da obra que mudam a cada atualização (destaque e prazos das etapas, js/dados.js) */
-  "A laje reduzida, que forma o teto da cobertura, foi concretada em 18/12/2026. O tipo 02 está com a alvenaria concluída, o tipo 01 já tem as instalações feitas e em janeiro começa a estrutura da caixa d’água.":["La losa reducida, que forma el techo del penthouse, se hormigonó el 18/12/2026. El piso tipo 02 tiene la mampostería terminada, el tipo 01 ya tiene las instalaciones hechas y en enero empieza la estructura del tanque de agua.","The reduced slab that forms the penthouse roof was poured on 18 Dec 2026. Masonry on standard floor 02 is finished, floor 01 already has its building services in place, and work on the water tank structure starts in January."],
-  "mai a out/2025":["may a oct/2025","May to Oct 2025"],"ago/2025 a fev/2027 · laje reduzida concretada em 18/12":["ago/2025 a feb/2027 · losa reducida hormigonada el 18/12","Aug 2025 to Feb 2027 · reduced slab poured on 18 Dec"],"abr/2026 a abr/2027 · tipo 02 concluído":["abr/2026 a abr/2027 · tipo 02 terminado","Apr 2026 to Apr 2027 · floor 02 finished"],"jun/2026 a mai/2027 · instalações do tipo 01 concluídas":["jun/2026 a may/2027 · instalaciones del tipo 01 terminadas","Jun 2026 to May 2027 · floor 01 services finished"],"jan a ago/2027":["ene a ago/2027","Jan to Aug 2027"],"mar a nov/2027":["mar a nov/2027","Mar to Nov 2027"],"abr/2027 a jun/2028":["abr/2027 a jun/2028","Apr 2027 to Jun 2028"],"dez/2027 a fev/2028":["dic/2027 a feb/2028","Dec 2027 to Feb 2028"],"mai a jul/2028":["may a jul/2028","May to Jul 2028"],"set/2028":["sep/2028","Sep 2028"],
+  "A laje que forma o teto da cobertura foi concretada em 18/12/2026. O tipo 02 está com a alvenaria concluída, o tipo 01 já tem as instalações feitas e em janeiro começa a estrutura da caixa d’água.":["La losa que forma el techo del penthouse se hormigonó el 18/12/2026. El piso tipo 02 tiene la mampostería terminada, el tipo 01 ya tiene las instalaciones hechas y en enero empieza la estructura del tanque de agua.","The slab that forms the penthouse roof was poured on 18 Dec 2026. Masonry on standard floor 02 is finished, floor 01 already has its building services in place, and work on the water tank structure starts in January."],
+  "mai a out/2025":["may a oct/2025","May to Oct 2025"],"ago/2025 a fev/2027":["ago/2025 a feb/2027","Aug 2025 to Feb 2027"],"abr/2026 a abr/2027 · tipo 02 concluído":["abr/2026 a abr/2027 · tipo 02 terminado","Apr 2026 to Apr 2027 · floor 02 finished"],"jun/2026 a mai/2027 · instalações do tipo 01 concluídas":["jun/2026 a may/2027 · instalaciones del tipo 01 terminadas","Jun 2026 to May 2027 · floor 01 services finished"],"jan a ago/2027":["ene a ago/2027","Jan to Aug 2027"],"mar a nov/2027":["mar a nov/2027","Mar to Nov 2027"],"abr/2027 a jun/2028":["abr/2027 a jun/2028","Apr 2027 to Jun 2028"],"dez/2027 a fev/2028":["dic/2027 a feb/2028","Dec 2027 to Feb 2028"],"mai a jul/2028":["may a jul/2028","May to Jul 2028"],"set/2028":["sep/2028","Sep 2028"],
   /* identidade do Reserva Mariscal e blocos Conheça também */
   "Praia de Mariscal · Bombinhas":["Playa de Mariscal · Bombinhas","Mariscal Beach · Bombinhas"],
   "Pronto para morar, na Praia de Mariscal":["Listo para vivir, en la Playa de Mariscal","Ready to move in, at Mariscal Beach"],
@@ -64,7 +64,7 @@ const D = {
   "150 m · 2 min a pé":["150 m · 2 min a pie","150 m · 2-minute walk"],"individualizadas":["individuales","individual"],
   "Projeto":["Proyecto","Architecture"],"Edifício":["Edificio","Building"],"Tipologias":["Tipologías","Unit types"],"Incorporação":["Registro","Registration"],
   /* quem assina, na linha logo abaixo da faixa de fatos do Araucária (dez/2026) */
-  "Interiores do prédio e decorado":["Interiores del edificio y unidad modelo","Building interiors and show unit"],"Móveis das áreas comuns":["Muebles de las áreas comunes","Common-area furniture"],
+  "Interiores do prédio e decorado":["Interiores del edificio y unidad modelo","Building interiors and show unit"],"Interiores do prédio e":["Interiores del edificio y","Building interiors and"],"decorado":["decorado","show unit"],"Móveis das áreas comuns":["Muebles de las áreas comunes","Common-area furniture"],
   "jul/2025 a set/2028":["jul/2025 a sep/2028","Jul 2025 to Sep 2028"],"boutique · 1 torre · 6 pav.":["boutique · 1 torre · 6 pisos","boutique · 1 tower · 6 floors"],
   "1 dormitório com 42 m² · 2 suítes · coberturas":["1 dormitorio con 42 m² · 2 suites · penthouses","1 bedroom with 42 m² · 2 suites · penthouses"],"3 min a pé, dos dois lados":["3 min a pie, de ambos lados","3-minute walk, on both sides"],
   "R2-46.545 · patrimônio de afetação":["R2-46.545 · patrimonio de afectación","R2-46.545 · ring-fenced project assets"],
@@ -301,6 +301,24 @@ const D = {
   "Planta humanizada, 2 suítes final 01":["Plano amueblado, 2 suites final 01","Furnished floor plan, two-suite 01-line units"],
   "Living da cobertura, perspectiva ilustrativa":["Living del penthouse, perspectiva ilustrativa","Penthouse living room, illustrative rendering"],
   "Planta da unidade final 06":["Plano de la unidad final 06","Floor plan of the 06-line unit"],
+  /* imagens de dentro do 302 e do 306 (js/dados.js) */
+  "Sala do 306, imagem ilustrativa":["Living del 306, imagen ilustrativa","Living room of 306, illustrative image"],
+  "Jantar do 306, imagem ilustrativa":["Comedor del 306, imagen ilustrativa","Dining area of 306, illustrative image"],
+  "Cozinha do 306, imagem ilustrativa":["Cocina del 306, imagen ilustrativa","Kitchen of 306, illustrative image"],
+  "Varanda do 306, imagem ilustrativa":["Balcón del 306, imagen ilustrativa","Balcony of 306, illustrative image"],
+  "Suíte da frente do 306, imagem ilustrativa":["Suite del frente del 306, imagen ilustrativa","Front suite of 306, illustrative image"],
+  "Guarda-roupa da suíte da frente do 306, imagem ilustrativa":["Placard de la suite del frente del 306, imagen ilustrativa","Wardrobe in the front suite of 306, illustrative image"],
+  "Banheiro da frente do 306, imagem ilustrativa":["Baño del frente del 306, imagen ilustrativa","Front bathroom of 306, illustrative image"],
+  "Suíte lateral do 306, imagem ilustrativa":["Suite lateral del 306, imagen ilustrativa","Side suite of 306, illustrative image"],
+  "Banheiro da suíte lateral do 306, imagem ilustrativa":["Baño de la suite lateral del 306, imagen ilustrativa","Side suite bathroom of 306, illustrative image"],
+  "Lavabo do 306, imagem ilustrativa":["Toilette del 306, imagen ilustrativa","Guest washroom of 306, illustrative image"],
+  "Sala do 302, imagem ilustrativa":["Living del 302, imagen ilustrativa","Living room of 302, illustrative image"],
+  "Jantar do 302, imagem ilustrativa":["Comedor del 302, imagen ilustrativa","Dining area of 302, illustrative image"],
+  "Cozinha do 302, imagem ilustrativa":["Cocina del 302, imagen ilustrativa","Kitchen of 302, illustrative image"],
+  "Varanda do 302, imagem ilustrativa":["Balcón del 302, imagen ilustrativa","Balcony of 302, illustrative image"],
+  "Quarto do 302, imagem ilustrativa":["Dormitorio del 302, imagen ilustrativa","Bedroom of 302, illustrative image"],
+  "Guarda-roupa do quarto do 302, imagem ilustrativa":["Placard del dormitorio del 302, imagen ilustrativa","Wardrobe in the bedroom of 302, illustrative image"],
+  "Banheiro do 302, imagem ilustrativa":["Baño del 302, imagen ilustrativa","Bathroom of 302, illustrative image"],
   /* galeria das unidades do Araucária, no modelo do DWV (dez/2026): plantas com medidas e o lazer do prédio */
   "Planta com medidas, 2 suítes final 01":["Plano con medidas, 2 suites final 01","Floor plan with dimensions, two-suite 01-line units"],
   "Planta com medidas, 2 suítes final 06":["Plano con medidas, 2 suites final 06","Floor plan with dimensions, two-suite 06-line unit"],
@@ -314,8 +332,13 @@ const D = {
   /* galeria do araucaria.html: o render ao pôr do sol é o salão gourmet do rooftop, não a cobertura */
   "O salão gourmet ao pôr do sol":["El salón gourmet al atardecer","The gourmet lounge at sunset"],
   /* abertura do Reserva Araucária (convite do decorado) e botões de visita (dez/2026) */
-  "Decorado aberto a partir de 28/12":["Departamento decorado abierto desde el 28/12","Show apartment open from 28 Dec"],
-  "Decorado aberto para visitas":["Departamento decorado abierto para visitas","Show apartment open for visits"],
+  "Veja o decorado em 3D.":["Mira el decorado en 3D.","See the show apartment in 3D."],
+  "Aberto para visitas a partir de 28/12":["Abierto para visitas desde el 28/12","Open for visits from 28 Dec"],
+  "Aberto para visitas":["Abierto para visitas","Open for visits"],
+  "302 decorado, sala":["302 decorado, living","302 show apartment, living room"],"302 decorado, cozinha":["302 decorado, cocina","302 show apartment, kitchen"],"302 decorado, quarto":["302 decorado, dormitorio","302 show apartment, bedroom"],
+  "Interiores da VOO Arquitetura. Imagem ilustrativa":["Interiores de VOO Arquitetura. Imagen ilustrativa","Interiors by VOO Arquitetura. Illustrative image"],
+  "Armários com frisos verticais. Imagem ilustrativa":["Muebles con ranuras verticales. Imagen ilustrativa","Cabinets with vertical grooves. Illustrative image"],
+  "Cabeceira de palhinha. Imagem ilustrativa":["Cabecera de esterilla. Imagen ilustrativa","Cane headboard. Illustrative image"],
   "Sente no sofá antes de escolher o seu.":["Siéntate en el sofá antes de elegir el tuyo.","Sit on the sofa before you choose yours."],
   "Agendar minha visita":["Agendar mi visita","Book my visit"],
   /* título do mapa (iframe), lido por leitor de tela */

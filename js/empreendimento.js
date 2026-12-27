@@ -111,7 +111,7 @@ function carregaMaquete(){
   if(maqPedida) return; maqPedida=true;
   const falha=()=>{ maqPedida=false; const b=document.querySelector('.view-toggle [data-v="mapa"]'); if(!$("#viewMaquete").hidden&&b) b.click(); };
   const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=8"; css.onerror=falha;
-  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=10"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=11"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
   document.head.appendChild(css);
 }
 if($("#viewMaquete")){
@@ -247,7 +247,7 @@ const msg=s=>{
   if(L()==="es") s=s.replace(/^visita ao apartamento (\d+) decorado do /,"una visita al departamento $1 decorado del ").replace(/^visita ao /,"una visita al ").replace(/^visita à unidade (\w+) do /,"una visita a la unidad $1 del ").replace(/^unidades disponíveis do /,"las unidades disponibles del ").replace(/^unidade (\w+) do /,"la unidad $1 del ");
   if(L()==="es") return `¡Hola! Vi el sitio de Reserva Mariscal y quiero más información${s?" sobre "+s:""}.`;
   if(L()==="en") return `Hello! I saw the Reserva Mariscal website and would like more information${s?" about "+s.replace(/^unidades disponíveis do /,"the available units at ").replace(/^visita à unidade (\w+) do /,"a visit to unit $1 at ").replace(/^unidade (\w+) do /,"unit $1 at ").replace(/^visita ao apartamento 302 decorado do /,"a visit to show apartment 302 at ").replace(/^visita ao /,"a visit to "):""}.`;
-  return `Olá! Vi o site da Reserva Mariscal e quero mais informações${s?" sobre a "+s:""}.`.replace("sobre a unidades","sobre as unidades").replace("sobre a visita","sobre uma visita");
+  return `Olá! Vi o site da Reserva Mariscal e quero mais informações${s?" sobre a "+s:""}.`.replace("sobre a unidades","sobre as unidades").replace("sobre a visita","sobre uma visita").replace("sobre a Reserva","sobre o Reserva").replace("sobre a vídeo","sobre o vídeo");
 };
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-wa]"); if(!t) return; e.preventDefault();
@@ -289,3 +289,8 @@ if(sub&&"IntersectionObserver" in window){
 window.rmRevelar(document.querySelectorAll(".rv"));
 if($("#yr")) $("#yr").textContent=new Date().getFullYear();
 })();
+/* quem abre a página do decorado pela maquete e toca em Voltar cai de novo na maquete, e não no topo */
+(function(){ try{ var g=sessionStorage.getItem("mqVolta"); if(!g) return; var p=g.split("|"); if(p[0]!==location.pathname) return; sessionStorage.removeItem("mqVolta");
+  var n=performance.getEntriesByType("navigation")[0]; if(!n||n.type!=="back_forward") return; if("scrollRestoration" in history) history.scrollRestoration="auto";
+  var parou=false, para=function(){ parou=true }, vai=function(){ if(!parou) scrollTo({top:+p[1],behavior:"instant"}) }; ["wheel","touchstart","keydown"].forEach(function(e){ addEventListener(e,para,{once:true,passive:true}) });
+  vai(); if(document.readyState!=="complete") addEventListener("load",function(){ vai(); setTimeout(vai,400) }); else setTimeout(vai,400); }catch(x){} })();
