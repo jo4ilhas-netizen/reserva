@@ -162,7 +162,7 @@ if(uCap&&todas.length>1&&!uCap.querySelector(".u-nf")) uCap.insertAdjacentHTML("
     const P=cx.querySelector(".u-dt-p"), F=cx.querySelector(".u-dt-f"), av=cx.querySelector(".u-dt-av"); let vai=false;
     const vem=(tag,at)=>new Promise((ok,er)=>{ const e=document.createElement(tag); Object.assign(e,at); e.onload=ok; e.onerror=()=>{ e.remove(); er(); }; document.head.append(e); });
     const abre=async()=>{ if(vai) return; vai=true;
-      try{ await Promise.all([vem("link",{rel:"stylesheet",href:"css/maquete-dentro.css?v=2"}),vem("script",{src:"js/maquete-dentro-dados.js?v=2"}),vem("script",{src:"js/maquete-dentro.js?v=2"})]);
+      try{ await Promise.all([vem("link",{rel:"stylesheet",href:"css/maquete-dentro.css?v=2"}),vem("script",{src:"js/maquete-dentro-dados.js?v=3"}),vem("script",{src:"js/maquete-dentro.js?v=2"})]);
         const D=window["DENTRO_"+cx.dataset.dentro];
         av.hidden=true; window.MaqueteDentro.abre(P,Object.assign({},D,cx.dataset.dentro==="302"?{comodos:D.comodos.map(c=>Object.assign({},c,{medida:undefined}))}:{},{ficha:F,base:"img/araucaria/dentro/",idioma:L,fixo:true,aviso:null}));
       }catch(e){ vai=false; av.hidden=false; av.textContent=["Sem conexão, tentando de novo","Sin conexión, probando otra vez","No connection, trying again"][K]; setTimeout(abre,4000); } };

@@ -434,7 +434,7 @@ foreach ($a in $ARA) {
         $u.texto = Fill (P '{priv} m² privativos no {n}º andar, com duas suítes e lavabo. O living de 31,75 m² se abre para a sacada. Duas vagas de garagem e entrega em setembro de 2028.' '{priv} m² privados en el piso {n}, con dos suites y toilette. El living de 31,75 m² se abre al balcón. Dos cocheras y entrega en septiembre de 2028.' '{privEn} m² of private area on the {nth} floor, with two suites and a guest washroom. The 31.75 m² living room opens onto the balcony. Two parking spaces and completion in September 2028.') $v
         $u.hero = @{ src = "$($fA)dentro/306/sala.jpg"; w = 1800; h = 1128; pos = '42% 50%'; alt = P 'Sala do apartamento 306, imagem ilustrativa' 'Living del departamento 306, imagen ilustrativa' 'Living room of apartment 306, illustrative image'; cap = P 'Sala do 306, imagem ilustrativa' 'Living del 306, imagen ilustrativa' 'Living room of 306, illustrative image' }
         $u.dentro = @{ id = '306'; h2 = P 'O 306 por dentro.' 'El 306 por dentro.' 'Inside 306.' }
-        $movRow = @{ dt = P 'Móveis e decoração' 'Muebles y decoración' 'Furniture and decor'; dd = P 'Ilustrativos, não inclusos. Podem ser contratados à parte, com prazo de execução de 120 dias e valor a definir' 'Ilustrativos, no incluidos. Se pueden contratar aparte, con un plazo de ejecución de 120 días y valor a definir' 'Illustrative, not included. They can be arranged separately, with a 120-day lead time and a price to be agreed' }
+        $movRow = @{ dt = P 'Móveis e decoração' 'Muebles y decoración' 'Furniture and decor'; dd = P 'Ilustrativos, não inclusos no valor do apartamento. A mobília pode ser contratada, com valor à parte, a definir, para receber as chaves do apartamento já mobiliado' 'Ilustrativos, no incluidos en el valor del departamento. El mobiliario se puede contratar, con un valor aparte, a definir, para recibir las llaves del departamento ya amueblado' 'Illustrative, not included in the price of the apartment. The furniture can be ordered at a separate price, to be agreed, so you receive the keys to an apartment that is already furnished' }
         $ambRow = @{ dt = $dAmb; dd = P '2 suítes, lavabo e living de 31,75 m² com sacada' '2 suites, toilette y living de 31,75 m² con balcón' '2 suites, guest washroom and a 31.75 m² living room with balcony' }
         $u.planta = @{ src = "$($fA)2s-planta-final06.jpg"; w = 1286; h = 1262; note = P 'Planta da unidade 306, ilustrativa.' 'Plano de la unidad 306, ilustrativo.' 'Floor plan of unit 306, illustrative.' }
       }
@@ -817,7 +817,7 @@ $lugarBloco
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=57"></script>
 <script src="js/videos.js?v=16"></script>
-<script src="js/unidade.js?v=8"></script>
+<script src="js/unidade.js?v=9"></script>
 <script src="js/menu.js?v=27"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
 <script src="js/i18n-emp.js?v=46"></script>
