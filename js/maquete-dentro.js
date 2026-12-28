@@ -214,7 +214,7 @@
       p.textContent = T(V.textos.escolha); n.textContent = tx("nota"); t.append(g, p); l.append(t); fi.append(l, n);
     }
     function convite(c) {
-      const d = el("div", "md-cta"), v = el("button", "md-vis"); v.type = "button"; v.dataset.wa = c.wa; v.textContent = T(c.texto); d.append(v);
+      const d = el("div", "md-cta"); if (c.wa) { const v = el("button", "md-vis"); v.type = "button"; v.dataset.wa = c.wa; v.textContent = T(c.texto); d.append(v) }
       if (c.href) { const a = el("a", "md-det"); a.href = c.href; a.textContent = T(c.ver); d.append(a) } return d;
     }
     function ficha() {

@@ -266,7 +266,7 @@
     if (pedidaM) return; pedidaM = true;
     const falha = () => { pedidaM = false; vistaA = "esp"; if (!maq.hidden) vista("esp"); };
     const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/maquete.css?v=9"; c.onerror = falha;
-    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=13"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=14"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
     document.head.appendChild(c);
   }
   document.getElementById("unVt").onclick = e => { const x = e.target.closest("button"); if (x) { vistaA = x.dataset.v; vista(vistaA); } };
