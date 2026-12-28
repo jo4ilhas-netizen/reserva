@@ -119,7 +119,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=147','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/mariscal-id.css?v=5','css/unidade.css?v=9')
+    css  = @('css/site.css?v=147','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/mariscal-id.css?v=5','css/unidade.css?v=10')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -147,7 +147,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=147','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/araucaria-id.css?v=7','css/unidade.css?v=9')
+    css  = @('css/site.css?v=147','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/araucaria-id.css?v=7','css/unidade.css?v=10')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -413,6 +413,13 @@ $ARA = @(
   @{ un = '308'; t = 'flat'; andar = 3; priv = 42.55; total = 68.40; vagas = 1 }, @{ un = '309'; t = 'flat'; andar = 3; priv = 42.65; total = 68.60; vagas = 1 }, @{ un = '408'; t = 'flat'; andar = 4; priv = 42.55; total = 68.50; vagas = 1 }, @{ un = '409'; t = 'flat'; andar = 4; priv = 42.65; total = 68.60; vagas = 1 },
   @{ un = '601'; t = 'cob601'; andar = 6; priv = 107.89; total = 158.40; vagas = 2 }, @{ un = '603'; t = 'cob603'; andar = 6; priv = 79.86; total = 79.90; vagas = 2 }
 )
+# foto de abertura dos apartamentos sem mobília: a sala em 3D (img/araucaria/dentro/<planta>/sala.jpg), virada nos espelhados
+$heroSala = {
+  param($planta, $pos, $vira, $v)
+  @{ src = "$($fA)dentro/$planta/sala.jpg" + $(if ($vira) { '#espelho' } else { '' }); w = 1800; h = 1125; pos = $pos; vira = $vira
+    alt = Fill (P 'Sala do apartamento {un} sem mobília, imagem ilustrativa' 'Living del departamento {un} sin muebles, imagen ilustrativa' 'Living room of apartment {un}, unfurnished, illustrative image') $v
+    cap = Fill (P 'Sala do {un}, imagem ilustrativa' 'Living del {un}, imagen ilustrativa' 'Living room of {un}, illustrative image') $v }
+}
 foreach ($a in $ARA) {
   $un = $a.un; $n = $a.andar
   $pp = @{ pt = ([double]$a.priv).ToString('N2',[Globalization.CultureInfo]::GetCultureInfo('pt-BR')); en = ([double]$a.priv).ToString('N2',[Globalization.CultureInfo]::GetCultureInfo('en-US')) }
@@ -440,6 +447,8 @@ foreach ($a in $ARA) {
       $u.h1    = Fill (P 'Apartamento {un},' 'Departamento {un},' 'Apartment {un},') $v
       $u.specs = @('priv','suites','vagas','praia')
       $u.hero  = @{ src = "$($fA)2s-living.jpg"; w = 1600; h = 1166; pos = '50% 50%'; alt = P 'Living do apartamento de 2 suítes, perspectiva ilustrativa' 'Living del departamento de 2 suites, perspectiva ilustrativa' 'Living room of the two-suite apartment, illustrative rendering'; cap = P 'Living, perspectiva ilustrativa' 'Living, perspectiva ilustrativa' 'Living room, illustrative rendering' }
+      # ligada, a capa é a sala em 3D do próprio apartamento (o 401 e o 501 têm a mesma planta do 301)
+      if ($ligada) { $u.hero = & $heroSala '301' '40% 50%' $false $v }
       $andar2 = @{ dt = $UI.dAndar; dd = Fill (P '{n}º andar' '{n}' '{nth} floor') $v }
       $dAmb = P 'Ambientes' 'Ambientes' 'Rooms'
       if ($a.t -eq '2s01') {
@@ -489,7 +498,9 @@ foreach ($a in $ARA) {
       $u.texto = Fill (P '1 dormitório, com living e cozinha integrados em {priv} m² privativos, no {n}º andar. Uma vaga de garagem e entrega em setembro de 2028.' '1 dormitorio, con living y cocina integrados en {priv} m² privados, en el piso {n}. Una cochera y entrega en septiembre de 2028.' '1 bedroom, with open-plan living area and kitchen, in {privEn} m² of private area, on the {nth} floor. One parking space and completion in September 2028.') $v
       $u.specs = @('priv','vagas','praia')
       $u.hero  = @{ src = "$($fA)flat-living.jpg"; w = 1600; h = 1216; pos = '50% 50%'; alt = P 'Living do apartamento de 1 dormitório, perspectiva ilustrativa' 'Living del departamento de 1 dormitorio, perspectiva ilustrativa' 'Living area of the one-bedroom apartment, illustrative rendering'; cap = P 'Living, perspectiva ilustrativa' 'Living, perspectiva ilustrativa' 'Living area, illustrative rendering' }
-      $u.planta = @{ src = "$($fA)flat-planta.jpg"; w = 1600; h = 770; note = P 'Planta humanizada do apartamento de 1 dormitório, com mobiliário ilustrativo.' 'Plano amueblado del departamento de 1 dormitorio, con mobiliario ilustrativo.' 'Furnished floor plan of the one-bedroom apartment. Furniture is illustrative.' }
+      # ligada, a capa é a sala em 3D do próprio apartamento. O 309 e o 409 são o espelho do 308: a mesma foto, virada na tela
+      if ($ligada) { $u.hero = & $heroSala '308' '14% 50%' (@('309','409') -contains $un) $v }
+      $u.planta = @{ src = "$($fA)flat-planta$(if ($un -like '*8') { '-final08' }).jpg"; w = 1600; h = 770; note = P 'Planta humanizada do apartamento de 1 dormitório, com mobiliário ilustrativo.' 'Plano amueblado del departamento de 1 dormitorio, con mobiliario ilustrativo.' 'Furnished floor plan of the one-bedroom apartment. Furniture is illustrative.' }
       $u.ficha = @{ h2 = Fill (P 'Apartamento {un}.' 'Departamento {un}.' 'Apartment {un}.') $v; rows = @(@{ dt = $UI.dAndar; dd = Fill (P '{n}º andar' '{n}' '{nth} floor') $v }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P '1 dormitório, com living e cozinha integrados' '1 dormitorio, con living y cocina integrados' '1 bedroom, open-plan living area and kitchen' }) + $araFichaFim }
       $u.amb = & $araAmb
     }
@@ -501,9 +512,9 @@ foreach ($a in $ARA) {
       $u.ogd   = P 'Cobertura com terraço e spa privativo no Canto Grande, a 3 minutos a pé da praia, em Bombinhas, SC.' 'Penthouse con terraza y spa privado en Canto Grande, a 3 minutos a pie de la playa, en Bombinhas, Brasil.' 'Penthouse with terrace and private spa in Canto Grande, a 3-minute walk from the beach, in Bombinhas, Brazil.'
       $u.h1    = Fill (P 'Cobertura {un},' 'Penthouse {un},' 'Penthouse {un},') $v
       $u.hero  = @{ src = "$($fA)cob-living.jpg"; w = 1599; h = 1332; pos = '50% 50%'; alt = P 'Living da cobertura, perspectiva ilustrativa' 'Living del penthouse, perspectiva ilustrativa' 'Penthouse living room, illustrative rendering'; cap = P 'Living, perspectiva ilustrativa' 'Living, perspectiva ilustrativa' 'Living room, illustrative rendering' }
-      # ligada, a capa passa a ser o terraço da própria cobertura (PROVISÓRIO: conferir w, h e pos com a foto final)
+      # ligada, a capa passa a ser o terraço da própria cobertura. O spa vai com a cobertura: a legenda não promete
       if ($ligada) {
-        $u.hero = @{ src = "$($fA)dentro/$un/spa.jpg"; w = 1800; h = $(if ($un -eq '603') { 1188 } else { 1125 }); pos = '60% 50%'; alt = Fill (P 'Terraço com spa privativo da cobertura {un}, imagem ilustrativa' 'Terraza con spa privado del penthouse {un}, imagen ilustrativa' 'Terrace with private spa in penthouse {un}, illustrative image') $v; cap = Fill (P 'Terraço da {un}, imagem ilustrativa' 'Terraza del {un}, imagen ilustrativa' 'Terrace of {un}, illustrative image') $v }
+        $u.hero = @{ src = "$($fA)dentro/$un/spa.jpg"; w = 1800; h = $(if ($un -eq '603') { 1188 } else { 1125 }); pos = $(if ($un -eq '603') { '12% 50%' } else { '72% 50%' }); alt = Fill (P 'Terraço da cobertura {un}, com spa privativo, imagem ilustrativa' 'Terraza del penthouse {un}, con spa privado, imagen ilustrativa' 'Terrace of penthouse {un}, with a private spa, illustrative image') $v; cap = Fill (P 'Terraço da {un}, imagem ilustrativa' 'Terraza del {un}, imagen ilustrativa' 'Terrace of {un}, illustrative image') $v }
       }
       $andarRow = @{ dt = $UI.dAndar; dd = P '6º andar, o do rooftop' '6.º piso, el del rooftop' '6th floor, with the rooftop' }
       if ($a.t -eq 'cob601') {
@@ -590,7 +601,7 @@ function Page($u) {
 
   # dados para o Google (sem preço)
   $imgs = @($u.hero.src) + @($u.amb.items | ForEach-Object { $_.src })
-  $imgJ = ($imgs | ForEach-Object { "`"$site$($_ -replace '\?.*$','')`"" }) -join ','
+  $imgJ = ($imgs | ForEach-Object { "`"$site$($_ -replace '[?#].*$','')`"" }) -join ','
   $bedJ = if ($u.beds) { ",`"numberOfBedrooms`":$($u.beds)" } else { '' }
   $areaJ = if ($u.deco) { '' } else { ",`"floorSize`":{`"@type`":`"QuantitativeValue`",`"value`":$(([double]$u.area).ToString([Globalization.CultureInfo]::InvariantCulture)),`"unitCode`":`"MTK`"}" }
   $avail = if ($u.deco) { 'SoldOut' } else { $B.avail }
@@ -675,7 +686,7 @@ $pi
   }
   $planta = ''
   if ($u.planta) {
-    $ph2 = @{ pt = "A planta $(if ($u.un -eq '306') { 'do' } else { 'da' }) $($u.un)."; es = "El plano $(if ($u.un -eq '306') { 'del' } else { 'de la' }) $($u.un)."; en = "The floor plan of $($u.un)." }[$l]
+    $ph2 = @{ pt = "A planta $(if ($u.slug -like '*araucaria' -and $u.slug -notlike 'cobertura*') { 'do' } else { 'da' }) $($u.un)."; es = "El plano $(if ($u.slug -like '*araucaria') { 'del' } else { 'de la' }) $($u.un)."; en = "The floor plan of $($u.un)." }[$l]
     $planta = @"
 <section class="u-planta" id="planta">
   <div class="wrap">
@@ -717,7 +728,7 @@ $ld
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 $($B.head)
-<link rel="preload" as="image" href="$($u.hero.src)">
+<link rel="preload" as="image" href="$($u.hero.src -replace '#.*$','')">
 $css
 </head>
 <body$(if ($u.st -eq 'vendido') { ' class="u-vendida"' }) data-emp="$($u.emp)" data-un="$($u.un)" data-nome="$(A (T $u.nome))">
@@ -756,7 +767,7 @@ $specs
       <div class="u-mais"><button type="button" data-wa="$(A (T $UI.waVcall))">$(T $UI.vcall)</button></div>
       <p class="u-nota" id="uNota">$(if ($u.st -eq 'vendido') { @{ pt = "Esta unidade já foi vendida. As unidades disponíveis do Reserva Araucária estão logo abaixo."; es = "Esta unidad ya fue vendida. Las unidades disponibles del Reserva Araucária están abajo."; en = "This unit has been sold. The available units at Reserva Araucária are listed below." }[$l] } else { T $UI.nota })</p>
     </div>
-    <figure class="u-foto"><img src="$($u.hero.src)" alt="$(A (T $u.hero.alt))" width="$($u.hero.w)" height="$($u.hero.h)" style="object-position:$($u.hero.pos)" fetchpriority="high" decoding="async"><figcaption>$(T $u.hero.cap)</figcaption></figure>
+    <figure class="u-foto">$(if ($u.hero.vira) { '<span class="u-vira">' })<img src="$($u.hero.src)" alt="$(A (T $u.hero.alt))" width="$($u.hero.w)" height="$($u.hero.h)" style="object-position:$($u.hero.pos)" fetchpriority="high" decoding="async">$(if ($u.hero.vira) { '</span>' })<figcaption>$(T $u.hero.cap)</figcaption></figure>
   </div>
 </section>
 
@@ -839,12 +850,12 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=58"></script>
+<script src="js/dados.js?v=59"></script>
 <script src="js/videos.js?v=16"></script>
-<script src="js/unidade.js?v=10"></script>
+<script src="js/unidade.js?v=11"></script>
 <script src="js/menu.js?v=27"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=47"></script>
+<script src="js/i18n-emp.js?v=48"></script>
 <script src="js/medicao.js?v=13" defer></script>
 </body>
 </html>

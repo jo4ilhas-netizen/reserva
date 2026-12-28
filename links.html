@@ -806,7 +806,7 @@ html:has(dialog[open]){overflow:hidden}
   [].forEach.call(els,function(el){io.observe(el)});
 })()</script>
 <script src="/js/corretor-mes.js"></script>
-<script src="/js/dados.js?v=58"></script>
+<script src="/js/dados.js?v=59"></script>
 <script>(function(){
   var O=window.OBRA, a=document.getElementById("obrA"); if(!O||!a) return;
   var c=O.curva.filter(function(x){return x[0]===O.atual})[0]; if(!c) return;
@@ -929,7 +929,7 @@ html:has(dialog[open]){overflow:hidden}
   /* ---------- espelho de vendas (igual ao /links atual) ---------- */
   function midia(p,u){
     if(u.s==="V")return "";
-    if(p.ara){var f=u.g===0?"flat-planta":u.g===2?"cob-"+u.n:u.n.slice(-2)==="06"?"2s-planta-final06":"2s-planta-final01",src="/img/araucaria/"+f+".jpg";
+    if(p.ara){var f=u.g===0?(u.n.slice(-1)==="8"?"flat-planta-final08":"flat-planta"):u.g===2?"cob-"+u.n:u.n.slice(-2)==="06"?"2s-planta-final06":"2s-planta-final01",src="/img/araucaria/"+f+".jpg";
       return "<a class='esp-pl' href='"+src+"' target='_blank' rel='noopener'><img src='"+src+"' alt='Planta do apto "+u.n+"'></a><p class='esp-cap'>Planta humanizada, ilustrativa. Toque para ampliar.</p>"}
     var h="<div class='esp-ph'>";for(var i=1;i<=8;i++){var s="/img/unidades/mariscal-"+u.n+"-0"+i+".jpg";h+="<a href='"+s+"' target='_blank' rel='noopener'><img src='"+s+"' alt='Foto "+i+" do apto "+u.n+"' loading='lazy'></a>"}
     return h+"</div><p class='esp-cap'>Fotos reais da unidade. Deslize para ver mais.</p>";
@@ -972,8 +972,9 @@ html:has(dialog[open]){overflow:hidden}
     var m=v==="maq";$("espM").hidden=!m;[".esp-leg","#espG","#espD"].forEach(function(s){dlg.querySelector(s).hidden=m});
     [].forEach.call($("espV").children,function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v)});
     if(!m||maqP)return;maqP=1;
-    var falha=function(){maqP=0;if(!$("espM").hidden)vista("esp")},c=document.createElement("link");c.rel="stylesheet";c.href="/css/maquete.css?v=9";c.onerror=falha;
-    c.onload=function(){var s=document.createElement("script");s.src="/js/maquete.js?v=14";s.onerror=falha;s.onload=function(){if(!$("espM").classList.contains("mq"))falha()};document.body.appendChild(s)};document.head.appendChild(c);
+    var f1=new Image();f1.fetchPriority="high";f1.src="/img/araucaria/volta/m/v"+($("espM").clientWidth<560?308:326)+".webp"; /* a primeira imagem do prédio vem junto com o código */
+    var falha=function(){maqP=0;if(!$("espM").hidden)vista("esp")},c=document.createElement("link");c.rel="stylesheet";c.href="/css/maquete.css?v=10";c.onerror=falha;
+    c.onload=function(){var s=document.createElement("script");s.src="/js/maquete.js?v=15";s.onerror=falha;s.onload=function(){if(!$("espM").classList.contains("mq"))falha()};document.body.appendChild(s)};document.head.appendChild(c);
   }
   $("espV").addEventListener("click",function(e){var b=e.target.closest("button");if(b)vista(b.getAttribute("data-v"))});
   function open(k){

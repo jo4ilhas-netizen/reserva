@@ -5,7 +5,9 @@
    base = começo do caminho das imagens, idioma = "pt" | "es" | "en" (sem ele, o da página), aoFechar = função chamada ao fechar,
    espelhado = true usa as imagens do apartamento irmão viradas, quadros e fotos, com os números e as legendas no lado certo,
    fixo = true na página da unidade (js/unidade.js), que não tem prédio para onde voltar,
-   convite = { texto, wa, ver, href } põe na ficha do apartamento o botão de visita (data-wa, aberto pela página) e o link da página dele. Sem ele, nada aparece.
+   convite = { texto, wa, ver, href } põe na ficha do apartamento o botão de visita (data-wa, aberto pela página) e o link da página dele. Sem ele, nada aparece. faz = função no lugar de wa,
+   linha = metragem e vagas, lados = [{ n, faz }, { n, faz }] apartamento anterior e próximo, aoPronto = o primeiro quadro apareceu (até ali o palco de baixo fica à vista),
+   aoSair = começou a fechar (aoFechar vem no fim), aoComodo = função que recebe o cômodo escolhido, ou -1.
    Vários lugares na mesma foto: config = { lugares: [dados de cada lugar], textos: { escolha, lugares }, ficha, base, idioma, aoFechar }.
    A foto do prédio é uma só, a do primeiro da lista. Os quadros de cada lugar só são buscados e abertos quando ele é tocado. */
 (function () {
@@ -48,7 +50,9 @@
     const raiz = her ? her.raiz : el("div", "md"), ap = el("div", "md-ap fora pondo"), cv = el("canvas", "md-cv"), pts = el("div", "md-pts"), dica = el("p", "md-dica"), bV = el("button", "md-volta");
     const g = cv.getContext("2d"); cv.tabIndex = 0; cv.setAttribute("role", "img"); cv.setAttribute("aria-label", tx("palco")); dica.textContent = tx("arraste"); bV.type = "button"; bV.hidden = true; pts.setAttribute("role", "group"); pts.setAttribute("aria-label", tx("comodos"));
     ap.append(cv, pts, dica); raiz.append(ap, bV); palco.classList.add("md-palco"); if (!her) palco.append(raiz);
-    let av = null; if (C.aviso) { av = el("p", "md-av", "<b></b><span></span>"); av.firstChild.textContent = T(C.lista || C.nome); av.lastChild.textContent = T(C.aviso); av.hidden = true; raiz.append(av) }
+    // no alto, à direita: o apartamento, ou o cômodo escolhido. As setas dos cômodos ficam nos cantos de baixo, sempre no mesmo lugar e à vista
+    const av = el("p", "md-av", "<b></b><span></span>"), seta = (c, d, k) => { const b = el("button", "md-lado " + c, ico(d)); b.type = "button"; b.hidden = true; b.addEventListener("click", () => entra(outro(k))); raiz.append(b); return b }, outro = k => (sel + k + ordem.length) % ordem.length; av.hidden = true; raiz.append(av);
+    const sAn = seta("md-lan", "M15 5l-7 7 7 7", -1), sPx = seta("md-lpx", "M9 5l7 7-7 7", 1);
     const B = ordem.map((r, i) => { const b = el("button", "md-p", "<span>" + (i + 1) + "</span>"); b.type = "button"; b.setAttribute("aria-label", (i + 1) + ", " + T(r.nome)); b.setAttribute("aria-pressed", "false"); b.addEventListener("click", () => entra(i)); pts.append(b); return b });
     const fi = el("div", "md-fi"); C.ficha ? C.ficha.append(fi) : palco.insertAdjacentElement("afterend", fi);
 
@@ -63,7 +67,7 @@
 
     /* ---------- quadros ---------- */
     // Q[i]: b = arquivo na memória, m = imagem menor (sempre aberta, para o giro nunca falhar), g = imagem cheia (só perto do giro atual), x = maior ainda
-    const Q = Array.from({ length: N }, () => ({ e: 0 })), MENOR = toque ? 480 : 640, PERTO = toque ? 2 : 4; let lado = 0, indo = 0, abrindo = 0, tudo = false, rumo = 1;
+    const Q = Array.from({ length: N }, () => ({ e: 0 })), MENOR = toque ? 480 : 640, PERTO = 4, ATRAS = toque ? 1 : 4; let lado = 0, indo = 0, abrindo = 0, tudo = false, rumo = 1;
     const mod = i => ((i % N) + N) % N, longe = (i, j) => { const d = mod(i - j); return Math.min(d, N - d) }, nome = i => String(mod(i) * PASSO).padStart(3, "0") + C.quadros.fim;
     let aj = null; const espera = {}; let nAj = 0;
     function ajudante() {   // quem abre as imagens é um ajudante em paralelo, para não disputar com o dedo
@@ -108,10 +112,15 @@
       const s = Math.round(24 / PASSO), fila = []; for (let d = 0; d <= N / 2; d += s) fila.push(a + d, a - d); if (tudo) for (let d = 1; d <= N / 2; d++) fila.push(a + d, a - d);
       for (const n of fila) { if (indo > 3) return; const i = mod(n); if (pode(i)) traz(i) }
     }
-    function cheias() {   // abre em tamanho cheio só as vizinhas do giro atual
-      if (!lado || lado <= MENOR || !W || S * D <= MENOR * 1.05) return; const a = mod(Math.round(st.A / PASSO));
-      Q.forEach((q, i) => { if (q.g && longe(i, a) > PERTO + 1) { some(q.g); q.g = null } }); if (movendo > 1) return;
-      for (let d = 0; d <= PERTO; d++) for (const n of [a + d * rumo, a - d * rumo]) { const q = Q[mod(n)], i = mod(n); if (abrindo > 1) return; if (q.b && !q.g && !q.a) { q.a = 1; abrindo++; bitmap(q.b, 0).then(m => { if (!vivo || longe(i, mod(Math.round(st.A / PASSO))) > PERTO + 1) some(m); else q.g = m }, () => { }).then(() => { q.a = 0; abrindo--; if (vivo) { cheias(); pede() } }) } }
+    // quais ficam abertas em tamanho cheio: a da tela, as da frente do giro e, ao soltar o dedo, primeiro as do ponto em que ele vai parar
+    function quais() {
+      const a = Math.round(st.A / PASSO), L = [], poe = n => { n = mod(n); if (!L.includes(n)) L.push(n) }; if (iner) { const f = Math.round(iner.fim / PASSO); poe(f); poe(f - rumo) } poe(a);
+      for (let d = 1; d <= PERTO; d++) { if (!iner || L.length < 6) poe(a + d * rumo); if (d <= ATRAS && !iner) poe(a - d * rumo) } return L;
+    }
+    function cheias() {
+      if (!lado || lado <= MENOR || !W || S * D <= MENOR * 1.05) return; const L = quais(), a = mod(Math.round(st.A / PASSO));
+      Q.forEach((q, i) => { if (q.g && !L.includes(i) && longe(i, a) > ATRAS + 1) { some(q.g); q.g = null } }); if (an) return;
+      for (const i of L) { const q = Q[i]; if (abrindo > (iner ? 0 : 1)) return; if (q.b && !q.g && !q.a) { q.a = 1; abrindo++; bitmap(q.b, 0).then(m => { if (!vivo || !quais().includes(i)) some(m); else q.g = m }, () => { }).then(() => { q.a = 0; abrindo--; if (vivo) { cheias(); pede() } }) } }
     }
     let maior = null;
     function extra() {   // quadro maior, se houver pasta para isso, só com tudo parado e de perto
@@ -151,7 +160,7 @@
     function pontos() {
       const L = ordem.map(r => tela(r.p)), min = 46;   // se dois ficarem perto demais, afastam-se um pouco, sempre do mesmo jeito para o mesmo giro
       for (let n = 0; n < 12; n++) { let m = false; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { let x = L[j][0] - L[i][0], y = L[j][1] - L[i][1], d = Math.hypot(x, y) || .01; if (d < min) { const k = (min - d) / 2 / d; x *= k; y *= k; L[i][0] -= x; L[i][1] -= y; L[j][0] += x; L[j][1] += y; m = true } } if (!m) break }
-      const cob = st.z > 1.05 ? [bV, av].filter(Boolean).map(e => [e.offsetLeft - 15, e.offsetTop - 15, e.offsetLeft + e.offsetWidth + 15, e.offsetTop + e.offsetHeight + 15]) : [];   // de perto, um número não fica pela metade atrás do botão ou do aviso
+      const cob = st.z > 1.05 ? [bV, av, sAn, sPx].filter(e => !e.hidden).map(e => [e.offsetLeft - 15, e.offsetTop - 15, e.offsetLeft + e.offsetWidth + 15, e.offsetTop + e.offsetHeight + 15]) : [];   // de perto, um número não fica pela metade atrás do botão ou do aviso
       L.forEach((p, i) => { const v = i === sel || p[0] > 17 && p[1] > 17 && p[0] < W - 17 && p[1] < H - 17 && (st.z <= 1.05 || !cob.some(c => p[0] > c[0] && p[0] < c[2] && p[1] > c[1] && p[1] < c[3])); B[i].classList.toggle("longe", !v); B[i].style.transform = "translate3d(" + p[0].toFixed(2) + "px," + p[1].toFixed(2) + "px,0)" }); B.pos = L;
     }
     const pede = () => { if (!raf && vivo && W) raf = requestAnimationFrame(passo) };
@@ -186,22 +195,28 @@
     async function abreAp(jaFoco) {
       if (modo === "ap" || modo === "indo") return; conta(""); const eu = ++vez, foco = jaFoco || raiz.contains(document.activeElement) || !!V && fi.contains(document.activeElement); modo = "indo"; tudo = true; if (foco && !pr) bV.focus({ preventScroll: true }); busca(); st.z = 1; st.A = emPe() ? C.giroEmPe : C.giro; sel = -1; marca();
       if (pr) { pr.classList.add("vai"); pr.bs.forEach(b => b.tabIndex = -1); pr.f.style.transition = calmo() ? "none" : "transform .85s cubic-bezier(.5,0,.3,1)"; pr.f.style.transform = pr.t; if (!calmo()) await dorme(400) }
-      await temQuadro(); if (!vivo || eu !== vez) return; desenha(); if (pr) pr.style.opacity = 0; ap.classList.remove("sai", "fora"); modo = "ap"; delete raiz.dataset.abre; bV.hidden = false; if (av) av.hidden = false; rotulo(); ficha(); if (foco) cv.focus({ preventScroll: true });
+      await temQuadro(); if (!vivo || eu !== vez) return; desenha(); if (pr) pr.style.opacity = 0; ap.classList.remove("sai", "fora"); modo = "ap"; delete raiz.dataset.abre; bV.hidden = false; rotulo(); ficha(); if (C.aoPronto) C.aoPronto(); if (foco) cv.focus({ preventScroll: true });
       await dorme(calmo() ? 0 : 620); if (!vivo || eu !== vez) return; ap.classList.remove("pondo"); if (pr) pr.style.visibility = "hidden"; pede();
     }
     async function fechaAp() {
-      if (modo === "pred") return; fechaFoto(true); if (C.fixo && !pr) return; if (!pr) { if (raiz.classList.contains("md-some")) return; raiz.classList.add("md-some"); if (calmo()) fecha(); else setTimeout(fecha, 260); return } const eu = ++vez, foco = raiz.contains(document.activeElement) || fi.contains(document.activeElement); modo = "pred"; an = iner = null; sel = -1; marca(); bV.hidden = true; if (av) av.hidden = true; pr.classList.remove("vai"); pr.style.visibility = ""; pr.style.opacity = 1; ap.classList.add("sai", "pondo", "fora"); pr.f.style.transition = calmo() ? "none" : "transform .8s cubic-bezier(.3,0,.2,1)"; pr.f.style.transform = "none"; pr.bs.forEach(b => b.tabIndex = 0); ficha(); if (foco) pr.b.focus({ preventScroll: true });
+      if (modo === "pred") return; fechaFoto(true); if (C.fixo && !pr) return; if (!pr) { if (raiz.classList.contains("md-some")) return; raiz.classList.add("md-some"); if (C.aoSair) C.aoSair(); if (calmo()) fecha(); else setTimeout(fecha, 260); return } const eu = ++vez, foco = raiz.contains(document.activeElement) || fi.contains(document.activeElement); modo = "pred"; an = iner = null; sel = -1; soltaPasso(); marca(); rotulo(); bV.hidden = av.hidden = true; pr.classList.remove("vai"); pr.style.visibility = ""; pr.style.opacity = 1; ap.classList.add("sai", "pondo", "fora"); pr.f.style.transition = calmo() ? "none" : "transform .8s cubic-bezier(.3,0,.2,1)"; pr.f.style.transform = "none"; pr.bs.forEach(b => b.tabIndex = 0); ficha(); if (foco) pr.b.focus({ preventScroll: true });
     }
 
     /* ---------- cômodos ---------- */
-    const rotulo = () => { bV.textContent = sel >= 0 || C.fixo ? tx("inteiro") : tx("predio"); if (C.fixo) bV.hidden = sel < 0 && st.z < 1.05 }, marca = () => B.forEach((b, i) => b.setAttribute("aria-pressed", i === sel));
+    const rotulo = () => {
+      const r = sel >= 0 ? ordem[sel] : null, nm = T(C.lista || C.nome); bV.textContent = r || C.fixo ? tx("inteiro") : tx("predio"); if (C.fixo) bV.hidden = sel < 0 && st.z < 1.05;
+      av.firstChild.textContent = r ? T(r.nome) : nm; av.lastChild.textContent = r ? C.fixo ? "" : nm : T(C.aviso); av.hidden = !r && !C.aviso; sAn.hidden = sPx.hidden = !r || !!gr; if (r) [[sAn, "anterior", -1], [sPx, "proximo", 1]].forEach(([b, n, k]) => b.setAttribute("aria-label", tx(n) + ", " + T(ordem[outro(k)].nome)));
+    }, marca = () => B.forEach((b, i) => b.setAttribute("aria-pressed", i === sel));
     // o menor giro que deixa o cômodo à vista, sempre parando num quadro exato
     function giroPara(r) { let A = st.A; if (r.ver) { const m = (r.ver[0] + r.ver[1]) / 2, h = (r.ver[1] - r.ver[0]) / 2, d = volta(A - m); if (Math.abs(d) > h) A -= d - Math.sign(d) * h } const n = Math.round(A / PASSO); if (r.ver && Math.abs(volta(n * PASSO - (r.ver[0] + r.ver[1]) / 2)) > (r.ver[1] - r.ver[0]) / 2 + .01) return (A > n * PASSO ? n + 1 : n - 1) * PASSO; return n * PASSO }
+    // o botão voltar do celular anda um passo por vez: do cômodo para o apartamento, e dali para o prédio
+    let passoC = null, rola = ""; const guarda = () => { if (rola) { const r = rola; rola = ""; setTimeout(() => { history.scrollRestoration = r }, 700) } }, soltaPasso = () => { if (passoC) { const f = passoC; passoC = null; f(); guarda() } };
+    function abrePasso() { if (passoC || !window.rmVoltar) return; if (C.fixo && "scrollRestoration" in history && !rola) { rola = history.scrollRestoration; history.scrollRestoration = "manual" } passoC = window.rmVoltar(() => { passoC = null; guarda(); sai1() }) }
     function entra(i) {
-      if (modo !== "ap") return; fechaFoto(true); sel = i; conta("_" + ordem[i].id); const r = ordem[i], A = giroPara(r), q = r.area, b = moldura(A, cantos(q, 0, .9)), s = escala(A), z = r.zoom || prende(.86 * Math.min((W - 24) / ((b[2] - b[0]) * s), (H - borda[1] - 20) / ((b[3] - b[1]) * s)), 1.25, W < 560 ? 2.6 : 2.4);
+      if (modo !== "ap") return; fechaFoto(true); sel = i; abrePasso(); if (C.aoComodo) C.aoComodo(i); conta("_" + ordem[i].id); const r = ordem[i], A = giroPara(r), q = r.area, b = moldura(A, cantos(q, 0, .9)), s = escala(A), z = r.zoom || prende(.86 * Math.min((W - 24) / ((b[2] - b[0]) * s), (H - borda[1] - 20) / ((b[3] - b[1]) * s)), 1.25, W < 560 ? 2.6 : 2.4);
       foi(); marca(); rotulo(); ficha(); anima({ A, z, F: [(q[0] + q[1]) / 2, (q[2] + q[3]) / 2, .4] }, 750 + Math.min(450, Math.abs(A - st.A) * 5));
     }
-    function sai1() { fechaFoto(true); sel = -1; marca(); rotulo(); ficha(); anima({ z: 1, A: Math.round(st.A / PASSO) * PASSO }, 700); if (C.fixo) bV.hidden = true }
+    function sai1() { fechaFoto(true); soltaPasso(); sel = -1; if (C.aoComodo) C.aoComodo(-1); marca(); rotulo(); ficha(); anima({ z: 1, A: Math.round(st.A / PASSO) * PASSO }, 700); if (C.fixo) bV.hidden = true }
     const volta1 = () => sel >= 0 || C.fixo && st.z > 1.05 ? sai1() : fechaAp();
     bV.addEventListener("click", volta1);
 
@@ -214,35 +229,37 @@
       p.textContent = T(V.textos.escolha); n.textContent = tx("nota"); t.append(g, p); l.append(t); fi.append(l, n);
     }
     function convite(c) {
-      const d = el("div", "md-cta"); if (c.wa) { const v = el("button", "md-vis"); v.type = "button"; v.dataset.wa = c.wa; v.textContent = T(c.texto); d.append(v) }
+      const d = el("div", "md-cta"); if (c.wa || c.faz) { const v = el("button", "md-vis"); v.type = "button"; if (c.faz) v.addEventListener("click", c.faz); else v.dataset.wa = c.wa; v.textContent = T(c.texto); d.append(v) }
       if (c.href) { const a = el("a", "md-det"); a.href = c.href; a.textContent = T(c.ver); d.append(a) } return d;
     }
     function ficha() {
       if (V && pr && modo !== "ap") return escolha();
-      const r = sel >= 0 ? ordem[sel] : null, f = r && r.fotos && r.fotos.length ? r.fotos : null, foco = fi.contains(document.activeElement) && document.activeElement.className; fi.textContent = ""; const l = el("div", "md-l" + (r ? f ? " foto" : "" : " so")), t = el("div", "md-t"), b = el("b"), p = el("p"); t.setAttribute("aria-live", "polite");
-      b.textContent = T(r ? r.nome : C.nome); t.append(b); const m = T(r ? r.medida : C.tipo); if (m) { const i = el("i"); i.textContent = m; t.append(i) } else t.classList.add("sm"); if (!r && C.convite && modo === "ap") t.append(convite(C.convite)); p.textContent = r ? T(r.texto) : tx(modo === "ap" ? "toque" : "abre"); if (p.textContent) { p.innerHTML = p.innerHTML.replace(/[^\s<>]+-[^\s<>]+/g, '<span class="md-j">$&</span>'); t.append(p) }
+      const r = sel >= 0 ? ordem[sel] : null, f = r && r.fotos && r.fotos.length ? r.fotos : null, foco = fi.contains(document.activeElement) && document.activeElement.className; fi.textContent = ""; const l = el("div", "md-l" + (r ? f ? " foto" : " so" : C.lados ? " viz" : " so")), t = el("div", "md-t"), b = el("b"), p = el("p"); t.setAttribute("aria-live", "polite");
+      b.textContent = T(r ? r.nome : C.nome); t.append(b); const m = T(r ? r.medida : C.tipo); if (m) { const i = el("i"); i.textContent = m; t.append(i) } else t.classList.add("sm"); if (!r && C.linha) { const i = el("i", "md-m"); i.textContent = T(C.linha); t.append(i) } if (!r && C.convite && (modo === "ap" || !pr)) t.append(convite(C.convite)); p.textContent = r ? T(r.texto) : tx(modo === "ap" || !pr ? "toque" : "abre"); if (p.textContent) { p.innerHTML = p.innerHTML.replace(/[^\s<>]+-[^\s<>]+/g, '<span class="md-j">$&</span>'); t.append(p) }
       const n = el("p", "md-n"); n.textContent = f ? T(f[0].legenda) || tx("legenda") : tx("nota");
       if (r) {
-        const s = (c, n, d, k, antes) => { const e = el("button", "md-s " + c, ico(d) + "<span></span>"); e.type = "button"; e.lastChild.textContent = tx(n); e.setAttribute("aria-label", tx(n) + ", " + T(ordem[(sel + k + ordem.length) % ordem.length].nome)); e.addEventListener("click", () => entra((sel + k + ordem.length) % ordem.length)); return e }; l.append(s("md-an", "anterior", "M15 5l-7 7 7 7", -1), t, s("md-px", "proximo", "M9 5l7 7-7 7", 1));
+        l.append(t);
         if (f) {   // uma ou mais fotos, deitadas ou em pé. A que não abrir some sem deixar vazio
           const F = el("div", "md-fs"), vale = f.slice(); l.append(F);
           f.forEach((q, i) => { const h = el("button", "md-f f" + i + (q.h > q.w ? " pe" : "")), im = el("img"); h.type = "button"; h.setAttribute("aria-label", tx("verFoto") + ", " + T(q.alt)); im.alt = T(q.alt); im.decoding = "async"; im.draggable = false; if (q.w) { im.width = q.w; im.height = q.h } if (vira(q)) im.style.transform = "scaleX(-1)"; im.onload = () => h.classList.toggle("pe", im.naturalHeight > im.naturalWidth);
             im.onerror = () => { h.remove(); vale.splice(vale.indexOf(q), 1); F.classList.toggle("dupla", vale.length > 1); if (!vale.length) { F.remove(); l.classList.remove("foto"); n.textContent = tx("nota") } }; im.src = url(q.arq); h.append(im); h.addEventListener("click", () => abreFoto(vale, vale.indexOf(q), h)); F.append(h) });
           F.classList.toggle("dupla", vale.length > 1);
         }
+      } else if (C.lados) {   // dos dois lados do nome, o apartamento anterior e o próximo, pelo número
+        const s = (c, n, d, v) => { const e = el("button", "md-s " + c, ico(d) + "<span></span>"); e.type = "button"; e.lastChild.textContent = v.n; e.setAttribute("aria-label", tx(n) + ", " + v.n); e.addEventListener("click", v.faz); return e }; l.append(s("md-an", "anterior", "M15 5l-7 7 7 7", C.lados[0]), t, s("md-px", "proximo", "M9 5l7 7-7 7", C.lados[1]));
       } else l.append(t);
       fi.append(l, n); if (foco) { const e = fi.querySelector("." + foco.replace(" pe", "").split(" ").pop()) || cv; e.focus({ preventScroll: true }) }
     }
     let gr = null, lgAntes = 0;
     function abreFoto(fs, i, de) {
-      fechaFoto(true); const q = el("figure", "md-gr"), im = el("img"), x = el("button", "md-x", ico("M6 6l12 12M18 6L6 18")), c = el("figcaption"), t = el("span"), poe = k => { i = (i + k + fs.length) % fs.length; im.src = url(fs[i].arq); im.style.transform = vira(fs[i]) ? "scaleX(-1)" : ""; im.alt = T(fs[i].alt); t.textContent = T(fs[i].legenda) || tx("legenda") }; gr = { q, de, poe: fs.length > 1 ? poe : null, sai: C.fixo && window.rmVoltar ? window.rmVoltar(() => fechaFoto()) : null }; im.draggable = false; poe(0);
-      const seta = (n, d, k) => { const b = el("button", "md-s", ico(d)); b.type = "button"; b.setAttribute("aria-label", tx(n)); b.addEventListener("click", () => poe(k)); return b }; if (gr.poe) { c.append(seta("fotoAntes", "M15 5l-7 7 7 7", -1), t, seta("fotoDepois", "M9 5l7 7-7 7", 1)); let x0 = null; im.style.touchAction = "pan-y"; im.addEventListener("pointerdown", e => { x0 = e.clientX }); im.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) poe(e.clientX < x0 ? 1 : -1); x0 = null }) } else c.append(t); x.type = "button"; x.setAttribute("aria-label", tx("fechaFoto")); x.addEventListener("click", () => fechaFoto()); q.append(im, c, x); raiz.append(q); ap.inert = true; bV.hidden = true; if (av) av.classList.add("so"); q.offsetWidth; q.classList.add("on"); x.focus({ preventScroll: true });
+      fechaFoto(true); const q = el("figure", "md-gr"), im = el("img"), x = el("button", "md-x", ico("M6 6l12 12M18 6L6 18")), c = el("figcaption"), t = el("span"), poe = k => { i = (i + k + fs.length) % fs.length; im.src = url(fs[i].arq); im.style.transform = vira(fs[i]) ? "scaleX(-1)" : ""; im.alt = T(fs[i].alt); t.textContent = T(fs[i].legenda) || tx("legenda") }; gr = { q, de, poe: fs.length > 1 ? poe : null, sai: window.rmVoltar ? window.rmVoltar(() => fechaFoto()) : null }; im.draggable = false; poe(0);
+      const passaF = (n, d, k) => { const b = el("button", "md-s", ico(d)); b.type = "button"; b.setAttribute("aria-label", tx(n)); b.addEventListener("click", () => poe(k)); return b }; if (gr.poe) { c.append(passaF("fotoAntes", "M15 5l-7 7 7 7", -1), t, passaF("fotoDepois", "M9 5l7 7-7 7", 1)); let x0 = null; im.style.touchAction = "pan-y"; im.addEventListener("pointerdown", e => { x0 = e.clientX }); im.addEventListener("pointerup", e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) poe(e.clientX < x0 ? 1 : -1); x0 = null }) } else c.append(t); x.type = "button"; x.setAttribute("aria-label", tx("fechaFoto")); x.addEventListener("click", () => fechaFoto()); q.append(im, c, x); raiz.append(q); ap.inert = true; rotulo(); bV.hidden = true; av.classList.add("so"); palco.classList.add("md-fg"); q.offsetWidth; q.classList.add("on"); x.focus({ preventScroll: true });
       let topo = 0; for (let e = raiz; e && e !== document.body; e = e.parentElement) topo = Math.max(topo, parseFloat(getComputedStyle(e).scrollMarginTop) || 0); topo += parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0; raiz.style.scrollMarginTop = topo + "px"; const r = raiz.getBoundingClientRect(); if (r.top < topo - 2) gr.rolou = true, raiz.scrollIntoView({ block: "start", behavior: calmo() ? "auto" : "smooth" });
     }
-    function fechaFoto(ja) { if (!gr) return; const { q, de, rolou, sai } = gr; gr = null; if (sai) sai(); ap.inert = false; bV.hidden = !!C.fixo && sel < 0 && st.z < 1.05; if (av) av.classList.remove("so"); q.classList.remove("on"); ja ? q.remove() : setTimeout(() => q.remove(), 320); if (!ja && de.isConnected) { de.focus({ preventScroll: true }); if (rolou) de.scrollIntoView({ block: "nearest", behavior: calmo() ? "auto" : "smooth" }) } }
+    function fechaFoto(ja) { if (!gr) return; const { q, de, rolou, sai } = gr; gr = null; if (sai) sai(); ap.inert = false; rotulo(); bV.hidden = !!C.fixo && sel < 0 && st.z < 1.05; av.classList.remove("so"); palco.classList.remove("md-fg"); q.classList.remove("on"); ja ? q.remove() : setTimeout(() => q.remove(), 320); if (!ja && de.isConnected) { de.focus({ preventScroll: true }); if (rolou) de.scrollIntoView({ block: "nearest", behavior: calmo() ? "auto" : "smooth" }) } }
 
     /* ---------- dedo, mouse e teclado ---------- */
-    const foi = () => dica.classList.add("foi"), dedos = new Map(); let pn = null, arrastou = 0;
+    const foi = () => dica.classList.add("foi"), dedos = new Map(); let pn = null, arrastou = 0, parou = false;
     const grausPx = () => prende(57.3 / (3.4 * S * LS / cam.dist), .1, .6);   // o apartamento acompanha o dedo
     const local = e => { const r = raiz.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] };
     // aproxima mantendo parado o ponto que está sob os dedos
@@ -250,8 +267,8 @@
     const alinha = () => { const f = st.A / PASSO; if (Math.abs(f - Math.round(f)) > .001) assenta(0) };   // nunca parar entre dois quadros
     function assenta(v) { const livre = st.A + prende(v * TAU, -110, 110) * (calmo() ? 0 : 1), fim = Math.round(livre / PASSO) * PASSO; if (calmo()) { st.A = fim; pede(); return } iner = { t: performance.now(), de: st.A, fim }; pede() }
     ap.addEventListener("pointerdown", e => {
-      if (modo !== "ap" || e.button > 0) return; dedos.set(e.pointerId, local(e)); arrastou = 0;
-      if (dedos.size === 1) { pi = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: null, A: st.A, h: [], parou: !!iner } }
+      if (modo !== "ap" || e.button > 0) return; dedos.set(e.pointerId, local(e)); arrastou = 0; parou = !!iner && Math.abs(iner.fim - st.A) > 3; if (iner) { iner = null; pede() }   // encostar o dedo para o giro, e esse toque não abre cômodo
+      if (dedos.size === 1) { pi = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: null, A: st.A, h: [] } }
       else if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pn = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z: st.z, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; pi = null; an = iner = null; dedos.forEach((_, id) => { try { ap.setPointerCapture(id) } catch (x) { } }) }
     });
     ap.addEventListener("pointermove", e => {
@@ -263,10 +280,10 @@
     });
     function solta1(e) {
       if (!dedos.delete(e.pointerId)) return; if (pn) { if (dedos.size < 2) { pn = null; assenta(0); if (C.fixo) rotulo(); if (dedos.size === 1) { dedos.clear() } } return }
-      if (!pi || pi.id !== e.pointerId) return; const q = pi; pi = null; ap.classList.remove("pega"); if (q.x0 === null) return; const h = q.h, n = h.length, t = performance.now(); assenta(n > 1 && t - h[n - 1][0] < 60 ? (h[n - 1][1] - h[0][1]) / Math.max(8, h[n - 1][0] - h[0][0]) : 0);
+      if (!pi || pi.id !== e.pointerId) return; const q = pi; pi = null; ap.classList.remove("pega"); if (q.x0 === null) { if (!an) alinha(); return } const h = q.h, n = h.length, t = performance.now(); assenta(n > 1 && t - h[n - 1][0] < 60 ? (h[n - 1][1] - h[0][1]) / Math.max(8, h[n - 1][0] - h[0][0]) : 0);
     }
     ap.addEventListener("pointerup", solta1); ap.addEventListener("pointercancel", solta1);
-    ap.addEventListener("click", e => { if (arrastou && e.detail) { e.preventDefault(); e.stopPropagation() } arrastou = 0 }, true);
+    ap.addEventListener("click", e => { if ((arrastou || parou) && e.detail) { e.preventDefault(); e.stopPropagation() } arrastou = 0; parou = false }, true);
     ap.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault() }, { passive: false }); ap.addEventListener("gesturestart", e => e.preventDefault());
     ap.addEventListener("wheel", e => { if (!e.ctrlKey && !palco.closest(".mq-cheia")) return; if (modo !== "ap" || !e.deltaY || (e.deltaY > 0 && st.z <= 1.001 && !e.ctrlKey)) return; e.preventDefault(); zoomEm(st.z * Math.exp(-e.deltaY * (e.deltaMode ? 20 : 1) * (e.ctrlKey ? .01 : .0016)), local(e)); alinha(); if (C.fixo) rotulo() }, { passive: false });
     function tecla(e) {
@@ -281,9 +298,9 @@
 
     /* ---------- começa e termina ---------- */
     if (window.ResizeObserver) { const ro = new ResizeObserver(() => { mede(); if (gr && lgAntes && lgAntes !== innerWidth) requestAnimationFrame(() => { if (gr) raiz.scrollIntoView({ block: "start" }) }); lgAntes = innerWidth }); ro.observe(raiz); solta.push(() => ro.disconnect()) } else ouve(window, "resize", mede);
-    function larga() { vivo = false; cancelAnimationFrame(raf); solta.forEach(f => f()); Q.forEach(q => { some(q.g); some(q.m) }); if (maior) some(maior.m) }
+    function larga() { vivo = false; soltaPasso(); palco.classList.remove("md-fg"); cancelAnimationFrame(raf); solta.forEach(f => f()); Q.forEach(q => { some(q.g); some(q.m) }); if (maior) some(maior.m) }
     function fecha() { if (!vivo) return; larga(); raiz.remove(); fi.remove(); palco.classList.remove("md-palco"); if (aqui === eu1) aqui = null; if (C.aoFechar) C.aoFechar() }
-    function passa() { fechaFoto(true); larga(); [ap, bV, av, fi].forEach(e => e && e.remove()); return { raiz, pr } }   // deixa só a foto do prédio para o próximo lugar
+    function passa() { fechaFoto(true); larga(); [ap, bV, av, sAn, sPx, fi].forEach(e => e.remove()); return { raiz, pr } }   // deixa só a foto do prédio para o próximo lugar
     const eu1 = { fecha, passa, volta: () => gr ? fechaFoto() : modo === "ap" ? volta1() : fechaAp(), estado: () => ({ modo, lugar: EU, A: st.A, z: st.z, sel, S, W, H, lado, prontos: Q.filter(q => q.m).length, cheios: Q.filter(q => q.g).length, movendo: !!(an || iner), pontos: (B.pos || []).map(p => p.slice()), moldura: (b => [X0 + b[0] * S, Y0 + b[1] * S, X0 + b[2] * S, Y0 + b[3] * S])(moldura(st.A, CAN)) }) };
     modo = pr ? "pred" : ""; mede(); ficha(); if (!pr) { bV.hidden = false; rotulo(); raiz.dataset.abre = { es: "Abriendo", en: "Opening" }[lg] || "Abrindo" } if (!pr || her) abreAp(her ? her.foco : C.foco); return eu1;
   }

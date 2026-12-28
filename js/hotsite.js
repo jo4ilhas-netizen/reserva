@@ -252,7 +252,7 @@
     ? T("quero visitar o apartamento " + un + " decorado do Reserva Araucária. Quais horários você tem?", "quiero visitar el departamento " + un + " decorado del Reserva Araucária. ¿Qué horarios tienes?", "I would like to visit show apartment " + un + " at Reserva Araucária. What times do you have?")
     : T("vi na maquete da sua página a unidade " + un + " do Reserva Araucária. Pode me mandar o valor e as condições?", "vi en la maqueta de tu página la unidad " + un + " del Reserva Araucária. ¿Me puedes enviar el precio y las condiciones?", "I saw unit " + un + " at Reserva Araucária in the 3D model on your page. Could you send me the price and terms?"));
   maq.rmHS = {
-    chama: un => decoA(un) ? T("Combinar visita ao ", "Coordinar visita al ", "Arrange a visit to ") + un : T("Pedir o valor do ", "Pedir el precio del ", "Ask the price of ") + un,
+    chama: un => decoA(un) ? T("Combinar visita ao ", "Coordinar visita al ", "Arrange a visit to ") + un : T("Pedir o valor " + (/^60/.test(un) ? "da " : "do "), "Pedir el precio del ", "Ask the price of ") + un,
     wa: un => "https://wa.me/" + b.fone + "?text=" + encodeURIComponent(falaA(un)), fala: un => wa(falaA(un)),
     temFotos: un => !decoA(un) && fotosDe(E.araucaria, unA(un)).length > 0, fotos: un => abrir(E.araucaria, unA(un)),
     link: un => { const p = new URLSearchParams(); if (isB) { p.set("n", b.nome); p.set("f", b.fone); if (b.creci) p.set("cr", b.creci); } if (LG !== "pt") p.set("lang", LG); ["utm_source", "utm_medium", "utm_campaign"].forEach(x => { if (q.get(x)) p.set(x, q.get(x)); }); p.set("apto", un); return "corretor-araucaria.html?" + p; }
@@ -265,8 +265,9 @@
   function carregaMaq() {
     if (pedidaM) return; pedidaM = true;
     const falha = () => { pedidaM = false; vistaA = "esp"; if (!maq.hidden) vista("esp"); };
-    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/maquete.css?v=9"; c.onerror = falha;
-    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=14"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+    const f = new Image(); f.fetchPriority = "high"; f.src = "img/araucaria/volta/m/v" + (maq.clientWidth < 560 ? 308 : 326) + ".webp";   // a primeira imagem do prédio vem junto com o código
+    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/maquete.css?v=10"; c.onerror = falha;
+    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=15"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
     document.head.appendChild(c);
   }
   document.getElementById("unVt").onclick = e => { const x = e.target.closest("button"); if (x) { vistaA = x.dataset.v; vista(vistaA); } };

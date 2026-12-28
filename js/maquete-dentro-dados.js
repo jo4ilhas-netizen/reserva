@@ -1,4 +1,4 @@
-/* Visão por dentro da maquete do Reserva Araucária: 302 decorado, 306, showroom da construtora e as unidades sem mobília.
+/* Visão por dentro da maquete do Reserva Araucária: 302 decorado, 306, Espaço Reserva Mariscal (pasta showroom) e as unidades sem mobília.
    Medidas em metros. Só carrega quando a pessoa toca em Ver por dentro (js/maquete.js). Imagens em img/araucaria/dentro. */
 /* CHAVE DO "POR DENTRO": as unidades que abrem por dentro no site. É o único lugar para ligar ou desligar.
    Para ligar uma unidade, ponha o número aqui (ex.: "308", "408") e rode ferramentas/gerar-unidades.ps1,
@@ -116,10 +116,10 @@ window.DENTRO_306 = {
 };
 window.DENTRO_SHOWROOM = {
   id: "showroom",
-  numero: { pt: "Showroom da\nconstrutora", es: "Showroom de la\nconstructora", en: "Developer\nshowroom" }, lista: "Showroom",
-  nome: { pt: "Showroom da construtora", es: "Showroom de la constructora", en: "Developer showroom" },
+  numero: { pt: "Espaço Reserva\nMariscal", es: "Espacio Reserva\nMariscal", en: "Espaço Reserva\nMariscal" }, lista: { pt: "Espaço Reserva", es: "Espacio Reserva", en: "Espaço Reserva" },
+  nome: { pt: "Espaço Reserva Mariscal", es: "Espacio Reserva Mariscal", en: "Espaço Reserva Mariscal" },
   aviso: { pt: "Previsão 2027", es: "Previsto para 2027", en: "Expected in 2027" },
-  tipo: { pt: "Sala de esquina no térreo", es: "Local de esquina en planta baja", en: "Corner space on the ground floor" },
+  tipo: { pt: "Escritório da construtora, na esquina do térreo", es: "Oficina de la constructora, en la esquina de la planta baja", en: "Developer office, on the ground floor corner" },
   espelhado: false,
   quadros: { pasta: "showroom/g", fim: ".webp", passo: 6, grande: "showroom/z", giros: [24, 84, 330] },
   camera: { alt: 52, dist: 28, lente: 70, sensor: 36, alvo: [5.12, 4.26, .35] },
@@ -130,43 +130,43 @@ window.DENTRO_SHOWROOM = {
     { id: "estar", p: [8.4, 1.9, .5], area: [5.45, 10.09, .15, 4], ver: [-70, 130],
       nome: { pt: "Estar", es: "Estar", en: "Lounge" },
       texto: { pt: "Sofás curvos e poltrona verde, junto ao vidro da esquina.", es: "Sofás curvos y sillón verde, junto al vidrio de la esquina.", en: "Curved sofas and a green armchair, next to the corner glass." },
-      fotos: [{ arq: "showroom/estar.jpg", w: 1800, h: 1010, alt: { pt: "Estar do showroom da construtora", es: "Estar del showroom de la constructora", en: "Lounge of the developer showroom" } }] },
+      fotos: [{ arq: "showroom/estar.jpg", w: 1800, h: 1010, alt: { pt: "Estar do Espaço Reserva Mariscal", es: "Estar del Espacio Reserva Mariscal", en: "Lounge of Espaço Reserva Mariscal" } }] },
     { id: "recepcao", p: [4.19, 3.64, .85], area: [2.8, 5.45, 2.1, 5], ver: [-60, 130],
       nome: { pt: "Recepção", es: "Recepción", en: "Reception" },
       texto: { pt: "Mesa de tampo claro com cinco cadeiras, logo depois da entrada.", es: "Mesa de tapa clara con cinco sillas, justo después de la entrada.", en: "A light-top table with five chairs, right after the entrance." },
-      fotos: [{ arq: "showroom/recepcao.jpg", w: 1800, h: 1010, alt: { pt: "Recepção do showroom da construtora", es: "Recepción del showroom de la constructora", en: "Reception of the developer showroom" } }] },
+      fotos: [{ arq: "showroom/recepcao.jpg", w: 1800, h: 1010, alt: { pt: "Recepção do Espaço Reserva Mariscal", es: "Recepción del Espacio Reserva Mariscal", en: "Reception of Espaço Reserva Mariscal" } }] },
     { id: "escritorio", p: [1.2, 1.62, .8], area: [.2, 2.55, .15, 3.52], ver: [-60, 50],
       nome: { pt: "Escritório", es: "Oficina", en: "Office" }, medida: { pt: "2,35 x 3,37 m", es: "2,35 x 3,37 m", en: "2.35 x 3.37 m" },
       texto: { pt: "Mesa redonda com quatro cadeiras e tela na parede.", es: "Mesa redonda con cuatro sillas y pantalla en la pared.", en: "A round table with four chairs and a screen on the wall." },
-      fotos: [{ arq: "showroom/escritorio.jpg", w: 1800, h: 1010, alt: { pt: "Escritório do showroom da construtora", es: "Oficina del showroom de la constructora", en: "Office of the developer showroom" } }] },
+      fotos: [{ arq: "showroom/escritorio.jpg", w: 1800, h: 1010, alt: { pt: "Escritório do Espaço Reserva Mariscal", es: "Oficina del Espacio Reserva Mariscal", en: "Office of Espaço Reserva Mariscal" } }] },
     { id: "copa", p: [1.6, 4.9, .5], area: [.2, 2.59, 3.67, 6.39], ver: [80, 245],
       nome: { pt: "Copa", es: "Office de café", en: "Coffee bar" },
       texto: { pt: "Bancada clara com pia, armários de madeira e máquina de café.", es: "Mesada clara con pileta, muebles de madera y máquina de café.", en: "A light counter with a sink, wooden cabinets and a coffee machine." },
-      fotos: [{ arq: "showroom/copa.jpg", w: 1800, h: 1010, alt: { pt: "Copa do showroom da construtora", es: "Office de café del showroom de la constructora", en: "Coffee bar of the developer showroom" } }] },
+      fotos: [{ arq: "showroom/copa.jpg", w: 1800, h: 1010, alt: { pt: "Copa do Espaço Reserva Mariscal", es: "Office de café del Espacio Reserva Mariscal", en: "Coffee bar of Espaço Reserva Mariscal" } }] },
     { id: "lavabo", p: [1.2, 7.5, .5], area: [.2, 2.55, 6.62, 8.32], ver: [-130, -30],
       nome: { pt: "Lavabo", es: "Toilette", en: "Powder room" }, medida: { pt: "2,35 x 1,70 m", es: "2,35 x 1,70 m", en: "2.35 x 1.70 m" },
       texto: { pt: "Bancada clara, barras de apoio e piso de porcelanato claro.", es: "Mesada clara, barras de apoyo y piso de porcelanato claro.", en: "A light counter, grab bars and a light porcelain floor." },
-      fotos: [{ arq: "showroom/lavabo.jpg", w: 1350, h: 1800, alt: { pt: "Lavabo do showroom da construtora", es: "Toilette del showroom de la constructora", en: "Powder room of the developer showroom" } }] },
+      fotos: [{ arq: "showroom/lavabo.jpg", w: 1350, h: 1800, alt: { pt: "Lavabo do Espaço Reserva Mariscal", es: "Toilette del Espacio Reserva Mariscal", en: "Powder room of Espaço Reserva Mariscal" } }] },
     { id: "sala-1", p: [3.72, 7.3, .85], area: [2.7, 4.75, 5.72, 8.32], ver: [-60, 45],
       nome: { pt: "Sala 1", es: "Sala 1", en: "Room 1" },
       texto: { pt: "Mesa com três cadeiras e tela na parede.", es: "Mesa con tres sillas y pantalla en la pared.", en: "A desk with three chairs and a screen on the wall." },
-      fotos: [{ arq: "showroom/sala-1.jpg", w: 1800, h: 1010, alt: { pt: "Sala 1 do showroom da construtora", es: "Sala 1 del showroom de la constructora", en: "Room 1 of the developer showroom" } }] },
+      fotos: [{ arq: "showroom/sala-1.jpg", w: 1800, h: 1010, alt: { pt: "Sala 1 do Espaço Reserva Mariscal", es: "Sala 1 del Espacio Reserva Mariscal", en: "Room 1 of Espaço Reserva Mariscal" } }] },
     { id: "sala-2", p: [5.92, 7.3, .85], area: [4.9, 6.94, 5.72, 8.32], ver: [-60, 45],
       nome: { pt: "Sala 2", es: "Sala 2", en: "Room 2" },
       texto: { pt: "Mesa com três cadeiras e tela na parede.", es: "Mesa con tres sillas y pantalla en la pared.", en: "A desk with three chairs and a screen on the wall." },
-      fotos: [{ arq: "showroom/sala-2.jpg", w: 1800, h: 1010, alt: { pt: "Sala 2 do showroom da construtora", es: "Sala 2 del showroom de la constructora", en: "Room 2 of the developer showroom" } }] },
+      fotos: [{ arq: "showroom/sala-2.jpg", w: 1800, h: 1010, alt: { pt: "Sala 2 do Espaço Reserva Mariscal", es: "Sala 2 del Espacio Reserva Mariscal", en: "Room 2 of Espaço Reserva Mariscal" } }] },
     { id: "reuniao", p: [8.6, 6.55, .85], area: [7.09, 10.09, 4.27, 8.32], ver: [-60, 100],
       nome: { pt: "Sala de reunião", es: "Sala de reuniones", en: "Meeting room" }, medida: { pt: "3,00 x 4,05 m", es: "3,00 x 4,05 m", en: "3.00 x 4.05 m" },
       texto: { pt: "Mesa para oito pessoas e tela na parede.", es: "Mesa para ocho personas y pantalla en la pared.", en: "A table for eight and a screen on the wall." },
-      fotos: [{ arq: "showroom/reuniao.jpg", w: 1800, h: 1010, alt: { pt: "Sala de reunião do showroom da construtora", es: "Sala de reuniones del showroom de la constructora", en: "Meeting room of the developer showroom" } }] }
+      fotos: [{ arq: "showroom/reuniao.jpg", w: 1800, h: 1010, alt: { pt: "Sala de reunião do Espaço Reserva Mariscal", es: "Sala de reuniones del Espacio Reserva Mariscal", en: "Meeting room of Espaço Reserva Mariscal" } }] }
   ],
   textos: Object.assign({}, window.DENTRO_302.textos, {
     toque: { pt: "Toque num número para ver o ambiente.", es: "Toca un número para ver el ambiente.", en: "Tap a number to see the room." },
-    inteiro: { pt: "Ver o showroom", es: "Ver el showroom", en: "See the showroom" },
+    inteiro: { pt: "Ver o espaço", es: "Ver el espacio", en: "See the space" },
     comodos: { pt: "Ambientes", es: "Ambientes", en: "Rooms" },
     legenda: { pt: "Imagem ilustrativa.", es: "Imagen ilustrativa.", en: "Illustrative image." },
     nota: { pt: "Imagem ilustrativa.", es: "Imagen ilustrativa.", en: "Illustrative image." },
-    palco: { pt: "Showroom da construtora visto de cima, mobiliado, previsão 2027. Use as setas para girar, mais e menos para aproximar e Esc para voltar.", es: "Showroom de la constructora visto desde arriba, amueblado, previsto para 2027. Usa las flechas para girar, más y menos para acercar y Esc para volver.", en: "Developer showroom seen from above, furnished, expected in 2027. Use the arrow keys to rotate, plus and minus to zoom and Esc to go back." }
+    palco: { pt: "Espaço Reserva Mariscal visto de cima, mobiliado, previsão 2027. Use as setas para girar, mais e menos para aproximar e Esc para voltar.", es: "Espacio Reserva Mariscal visto desde arriba, amueblado, previsto para 2027. Usa las flechas para girar, más y menos para acercar y Esc para volver.", en: "Espaço Reserva Mariscal seen from above, furnished, expected in 2027. Use the arrow keys to rotate, plus and minus to zoom and Esc to go back." }
   })
 };
 
@@ -181,7 +181,7 @@ window.DENTRO_SHOWROOM = {
   "use strict";
   const t = (pt, es, en) => ({ pt, es, en });
 
-  /* >>> PROVISÓRIO: trocar pelas medidas finais do 3D. É a única parte com números de câmera.
+  /* >>> medidas finais do 3D. É a única parte com números de câmera.
      camera = a mesma dos quadros. caixa = [x0, x1, y0, y1, z0, z1] do que aparece, folgada, para nada encostar na borda. chao = [x0, x1, y0, y1, z] da sombra. giros = os que têm zNNN.webp.
      c = cômodos: p = lugar do número, area = [x0, x1, y0, y1], ver = de que giro até que giro o cômodo fica à vista.
      Fontes: vazio1_monta.py, vazio2_monta.py, cob601_monta.py, cob603_monta.py e os arquivos de medidas, em 27/12/2026. */
@@ -238,10 +238,10 @@ window.DENTRO_SHOWROOM = {
       }
     }
   };
-  /* tamanho das fotos em px. PROVISÓRIO: conferir com os arquivos finais (nome do arquivo = [largura, altura]) */
+  /* tamanho das fotos em px (nome do arquivo = [largura, altura]) */
   const FOTO = { padrao: { w: 1800, h: 1125 }, "308/sacada": { w: 1350, h: 1800 }, "308/banheiro": { w: 1350, h: 1800 }, "301/banheiro-frente": { w: 1350, h: 1800 }, "301/banheiro-lateral": { w: 1350, h: 1800 }, "301/lavabo": { w: 1350, h: 1800 },
-    "601/banheiro-frente": { w: 1800, h: 1350 }, "601/banheiro-lateral": { w: 1800, h: 1350 }, "601/lavabo": { w: 1800, h: 1350 }, "603/spa": { w: 1800, h: 1188 }, "603/banheiro-suite": { w: 1800, h: 1350 }, "603/banheiro-social": { w: 1800, h: 1350 } };
-  /* <<< FIM DO PROVISÓRIO */
+    "601/churrasqueira": { w: 1800, h: 1260 }, "601/banheiro-frente": { w: 1350, h: 1800 }, "601/banheiro-lateral": { w: 1350, h: 1800 }, "601/lavabo": { w: 1350, h: 1800 }, "603/spa": { w: 1800, h: 1188 }, "603/spa-terraco": { w: 1440, h: 1800 }, "603/suite-spa": { w: 1800, h: 1188 }, "603/banheiro-suite": { w: 1350, h: 1800 }, "603/banheiro-social": { w: 1350, h: 1800 } };
+  /* <<< FIM DOS NÚMEROS DE CÂMERA */
 
   const vaso = t("Entregue com vaso e com piso de porcelanato claro.", "Se entrega con inodoro y con piso de porcelanato claro.", "Delivered with a toilet and a light porcelain floor.");
   const SALA = t("Sala", "Living", "Living room"), COZ = t("Cozinha", "Cocina", "Kitchen"), SAC = t("Sacada", "Balcón", "Balcony"), LAV = t("Lavabo", "Toilette", "Guest washroom");
@@ -283,9 +283,9 @@ window.DENTRO_SHOWROOM = {
         ["terraco-lateral", t("Terraço lateral", "Terraza lateral", "Side terrace"), null, t("Continua pela lateral, até a porta da segunda suíte.", "Sigue por el lateral, hasta la puerta de la segunda suite.", "It continues along the side, up to the door of the second suite.")],
         ["sala", SALA, m2("29,49", " com jantar e cozinha", " con comedor y cocina", " with dining and kitchen"), t("Porta de vidro larga para o terraço e piso de porcelanato.", "Puerta de vidrio amplia a la terraza y piso de porcelanato.", "A wide glass door to the terrace and a porcelain floor."), ["sala", "sala-2"]],
         ["jantar", t("Jantar", "Comedor", "Dining"), null, t("Ao lado da entrada e do lavabo, no mesmo ambiente da sala.", "Junto a la entrada y al toilette, en el mismo ambiente del living.", "Next to the entrance and the guest washroom, in the same room as the living area."), []],
-        ["suite-frente", SF, m2("10,65"), t("Piso vinílico e porta de vidro para o terraço.", "Piso vinílico y puerta de vidrio a la terraza.", "Vinyl floor and a glass door to the terrace.")],
+        ["suite-frente", SF, m2("10,65"), t("Porta de vidro para o terraço.", "Puerta de vidrio a la terraza.", "A glass door to the terrace.")],
         ["banheiro-frente", BF, m2("2,82"), vaso],
-        ["suite-lateral", SL, m2("11,04"), t("Piso vinílico e porta de vidro para o terraço lateral.", "Piso vinílico y puerta de vidrio a la terraza lateral.", "Vinyl floor and a glass door to the side terrace.")],
+        ["suite-lateral", SL, m2("11,04"), t("Porta de vidro para o terraço lateral.", "Puerta de vidrio a la terraza lateral.", "A glass door to the side terrace.")],
         ["banheiro-lateral", BL, m2("3,60"), vaso],
         ["lavabo", LAV, m2("2,34"), vaso]
       ]
@@ -297,9 +297,9 @@ window.DENTRO_SHOWROOM = {
         ["terraco", TER, m2("16,96", " no total", " en total", " in total"), t("Com churrasqueira e saída pela sala e pelo dormitório.", "Con parrilla y salida desde el living y el dormitorio.", "With a barbecue, open to the living room and the bedroom."), ["terraco", "churrasqueira"]],
         ["sala", SALA, m2("21,59", ...coz), t("Porta de vidro para o terraço e piso de porcelanato.", "Puerta de vidrio a la terraza y piso de porcelanato.", "A glass door to the terrace and a porcelain floor.")],
         ["cozinha", COZ, null, t("Aberta para a sala, com a área de serviço logo ao lado.", "Abierta al living, con el lavadero justo al lado.", "Open to the living room, with the laundry area right next to it.")],
-        ["dormitorio", t("Dormitório", "Dormitorio", "Bedroom"), m2("9,10"), t("Piso vinílico e porta de vidro para o terraço.", "Piso vinílico y puerta de vidrio a la terraza.", "Vinyl floor and a glass door to the terrace.")],
+        ["dormitorio", t("Dormitório", "Dormitorio", "Bedroom"), m2("9,10"), t("Porta de vidro para o terraço.", "Puerta de vidrio a la terraza.", "A glass door to the terrace.")],
         ["banheiro-social", t("Banheiro social", "Baño social", "Main bathroom"), m2("3,02"), vaso],
-        ["suite", t("Suíte", "Suite", "Suite"), m2("10,85"), t("Piso vinílico e janela voltada para o spa.", "Piso vinílico y ventana hacia el spa.", "Vinyl floor and a window overlooking the spa."), ["suite", "suite-spa"]],
+        ["suite", t("Suíte", "Suite", "Suite"), m2("10,85"), t("Janela voltada para o spa.", "Ventana hacia el spa.", "A window overlooking the spa."), ["suite", "suite-spa"]],
         ["banheiro-suite", t("Banheiro da suíte", "Baño de la suite", "Suite bathroom"), m2("3,06"), vaso]
       ]
     }

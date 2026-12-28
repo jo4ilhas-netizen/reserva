@@ -31,6 +31,10 @@
 @media(hover:hover){.md-p[aria-pressed=false]:hover span{border-color:var(--ol);background:#fff}}
 .md-volta{position:absolute;left:.9rem;top:.9rem;min-height:44px;padding:0 1.05rem;border:1px solid var(--fio);border-radius:4px;background:rgba(251,249,246,.94);color:var(--ol);font-size:.92rem;white-space:nowrap;transition:opacity .3s,color .3s,background .3s}
 @media(hover:hover){.md-volta:hover,.md-x:hover{background:#fff;color:#86512D}}
+/* setas dos cômodos, nos cantos de baixo do palco */
+.md-lado{position:absolute;bottom:.9rem;width:46px;height:46px;padding:0;display:grid;place-items:center;border:1px solid var(--fio);border-radius:4px;background:rgba(251,249,246,.94);color:var(--ol);transition:color .3s,background .3s}
+.md-lan{left:.9rem}.md-lpx{right:.9rem}
+@media(hover:hover){.md-lado:hover{background:#fff;color:#86512D}}
 .md-dica{position:absolute;left:50%;bottom:.75rem;transform:translateX(-50%);margin:0;font-size:.86rem;color:#5F6054;pointer-events:none;transition:opacity .6s;white-space:nowrap}
 .md-dica.foi{opacity:0}
 /* foto grande no palco */
@@ -49,6 +53,7 @@
 .md-t{text-align:center;text-wrap:balance;line-height:1.5;min-height:6.4rem;padding-top:.35rem}
 .md-t b{display:block;font-size:1.35rem;font-weight:400;color:var(--ol);line-height:1.25}
 .md-t i{display:block;font-style:normal;font-size:.9rem;color:#86512D;margin-top:.1rem}
+.md-t .md-m{color:#4A4B40}
 .md-t p{margin:.35rem auto 0;max-width:30rem;color:#4A4B40}
 .md-j{white-space:nowrap}
 /* convite de visita na ficha do 302 (config.convite). O botão que abre o WhatsApp é sempre marinho */
@@ -62,18 +67,17 @@
 .md-f.pe{flex-basis:min(64%,300px)}
 .md-fs.dupla .md-f{flex:1 1 0;max-width:300px}.md-fs.dupla img{aspect-ratio:4/3;object-fit:cover}
 .md-n{text-wrap:balance;margin:1rem 0 0;text-align:center;font-size:.8rem;color:#5F6054}
-@media(max-width:899px){.md-l:not(.so) .md-t p{margin:.45rem -66px 0;max-width:none}.md-l:not(.so) .md-t.sm b{padding:.72rem 0 .55rem}}
+.md-l.foto{grid-template-columns:minmax(0,1fr)}
+@media(max-width:899px){.md-l.viz .md-t :is(.md-m,p,.md-cta){margin-left:-66px;margin-right:-66px;max-width:none}}
 @media(min-width:900px){
-.md-l.foto{grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:1.6rem;max-width:940px;margin:0 auto}
-.md-l:not(.foto){max-width:940px;margin:0 auto;align-items:center}
-.md-l.foto .md-fs{grid-column:3;grid-row:1;margin:0}.md-l.foto .md-px{grid-column:4}
+.md-l.foto{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:1.6rem;max-width:760px;margin:0 auto}
+.md-l:not(.foto){max-width:600px;margin:0 auto;align-items:center}
+.md-l.foto .md-fs{margin:0}
 .md-f,.md-f.pe,.md-fs.dupla .md-f{flex:none;max-width:none}.md-f img,.md-fs.dupla img{width:auto;height:170px;aspect-ratio:auto;max-width:300px;object-fit:cover}.md-fs.dupla img{max-width:220px}
 .md-t{min-height:7rem;align-content:center}
 }
 /* celular em pé: o apartamento é comprido, o palco cresce */
-@media(max-width:760px) and (orientation:portrait){.md-palco:not(.mq-cheia *){min-height:min(66vh,140vw)}@supports(height:1svh){.md-palco:not(.mq-cheia *){min-height:min(66svh,140vw)}}
-.md-l.foto{grid-template-areas:"a t p" "f f f"}.md-l.foto .md-an{grid-area:a}.md-l.foto .md-t{grid-area:t}.md-l.foto .md-px{grid-area:p}.md-l.foto .md-fs{grid-area:f}}
-@media(min-width:761px) and (max-width:899px),(max-width:899px) and (orientation:landscape){.md-l.foto .md-fs{grid-column:1/-1;grid-row:2}}
+@media(max-width:760px) and (orientation:portrait){.md-palco:not(.mq-cheia *){min-height:min(66vh,140vw)}@supports(height:1svh){.md-palco:not(.mq-cheia *){min-height:min(66svh,140vw)}}}
 @media(prefers-reduced-motion:reduce){.md *,.md-fi *{transition-duration:.01s!important;transition-delay:0s!important}}
 /* vários lugares no mesmo prédio */
 .md-302.duas span{white-space:pre;text-align:center;line-height:1.12}
@@ -86,21 +90,35 @@
 @media(hover:hover){.md-lg button:hover,.md-lg button:hover b{color:#86512D}}
 .md-av{position:absolute;right:.9rem;top:.9rem;z-index:2;min-height:44px;margin:0;padding:.15rem .7rem;display:grid;align-content:center;text-align:right;line-height:1.25;border-radius:4px;background:rgba(251,249,246,.94);pointer-events:none;white-space:nowrap}
 .md-av b{font-size:.92rem;font-weight:700;color:var(--ol)}
-.md-av span{font-size:.84rem;color:#86512D}
+.md-av span{font-size:.84rem;color:#86512D}.md-av span:empty{display:none}
 .md-av.so{right:auto;left:.9rem;text-align:left;padding-left:0;background:none}
-/* dentro da maquete do site: abre e fecha suave por cima do prédio */
-.mq .md{animation:md-vem .35s ease-out;transition:opacity .25s linear}
+/* dentro da maquete do site: a foto do prédio fica à vista até o primeiro quadro chegar, e um se dissolve no outro. Ao fechar, o mesmo */
+.mq .md{background:none;transition:opacity .25s linear}
+.mq .md::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 44%,#FBF9F5 0,#F1EEE9 100%);transition:opacity .28s ease-out}
+.mq .md[data-abre]::before{opacity:0}
+.mq .md[data-abre]{pointer-events:none}.mq .md[data-abre] .md-volta{pointer-events:auto}
+.mq .md-ap{transition:opacity .28s ease-out,transform .5s cubic-bezier(.22,.8,.28,1)}
+.mq .md-ap.fora{transform:translateY(12px) scale(.97)}
 .mq .md-some{opacity:0;pointer-events:none}
-@keyframes md-vem{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){.mq .md{animation:none}}
+.mq.mq-dentro :is(.mq-volta,.mq-ir,.mq-lados,.mq-dica){visibility:hidden}
+/* a tela cheia continua no lugar de sempre, por cima. Na foto grande, o X é o da foto */
+.mq.mq-dentro .mq-tela{z-index:7}.md-fg .mq-tela{visibility:hidden}
+.mq .md-av:not(.so){right:calc(.9rem + 52px);min-height:46px}
+/* celular estreito: o botão, o nome do cômodo e a tela cheia cabem na mesma linha */
+@media(max-width:389px){.mq .md-volta{padding:0 .75rem;font-size:.86rem}.mq .md-av:not(.so){padding:.15rem .45rem}.md-av b{font-size:.86rem}.md-av span{font-size:.8rem}}
+@media(max-width:345px){.mq .md-av:not(.so){max-width:5.4rem;white-space:normal}}
+/* trocando de apartamento: o que estava na tela espera por baixo o próximo chegar */
+.md-tapa{position:absolute;inset:0;z-index:5;background:radial-gradient(ellipse 75% 70% at 50% 44%,#FBF9F5 0,#F1EEE9 100%)}
+.md-tapa canvas{position:absolute;inset:0;width:100%;height:100%}
 /* internet lenta: avisa que está abrindo, só se passar de um instante */
 .md[data-abre]::after{content:attr(data-abre);position:absolute;left:0;right:0;top:50%;text-align:center;font-size:.95rem;color:#5F6054;opacity:0}
+.mq .md[data-abre]::after{left:50%;right:auto;top:62%;transform:translateX(-50%);padding:.3rem .9rem;border-radius:4px;background:rgba(251,249,246,.92);font-size:.88rem;white-space:nowrap}
 @keyframes md-avisa{to{opacity:1}}
 .md[data-abre]::after{animation:md-avisa .4s .7s ease-out forwards}
 /* tela cheia no computador e página dos corretores: a coluna é estreita, então a foto desce para baixo do texto */
 @media(min-width:900px){
-:is(.mq-cheia,.mq[data-corretor]) .md-l.foto{grid-template:"a t p" auto "f f f" auto/auto minmax(0,1fr) auto;column-gap:.3rem}
-:is(.mq-cheia,.mq[data-corretor]) .md-l.foto .md-an{grid-area:a}:is(.mq-cheia,.mq[data-corretor]) .md-l.foto .md-t{grid-area:t}:is(.mq-cheia,.mq[data-corretor]) .md-l.foto .md-px{grid-area:p}:is(.mq-cheia,.mq[data-corretor]) .md-l.foto .md-fs{grid-area:f;margin:.8rem auto 0;width:100%;max-width:520px}
+:is(.mq-cheia,.mq[data-corretor]) .md-l.foto{grid-template-columns:minmax(0,1fr)}
+:is(.mq-cheia,.mq[data-corretor]) .md-l.foto .md-fs{margin:.8rem auto 0;width:100%;max-width:520px}
 :is(.mq-cheia,.mq[data-corretor]) .md-f,:is(.mq-cheia,.mq[data-corretor]) .md-fs.dupla .md-f{flex:1 1 0;min-width:0}:is(.mq-cheia,.mq[data-corretor]) .md-f.pe{flex:0 1 240px}
 :is(.mq-cheia,.mq[data-corretor]) .md-f img,:is(.mq-cheia,.mq[data-corretor]) .md-fs.dupla img{width:100%;height:auto;max-width:none}:is(.mq-cheia,.mq[data-corretor]) .md-fs.dupla img{aspect-ratio:16/10}
 }

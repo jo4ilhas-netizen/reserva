@@ -48,7 +48,7 @@
   ["10", "9", "8", "7", "6"].forEach((v, i) => VAGAS_T[v] = [2.5 + i * 2.51, 2.5 + (i + 1) * 2.51, -3, 1.8]);
   ["5", "4", "3", "2", "1"].forEach((v, i) => { VAGAS_T[v + "B"] = [19.2 + i * 2.51, 19.2 + (i + 1) * 2.51, 6.8, 11.7]; VAGAS_T[v + "A"] = [19.2 + i * 2.51, 19.2 + (i + 1) * 2.51, 1.95, 6.7] });
   const VAGAS_LIVRES = ["14A", "14B", "2A", "2B", "3A", "3B", "4A", "4B", "7", "8", "9", "10", "11A", "11B", "12A", "12B"];
-  const SALAS = { "Sala 01": [42.05, 52.1, 2.9, 11.9, T("Showroom da construtora, previsto para 2027", "Showroom de la constructora, previsto para 2027", "Developer showroom, expected in 2027")], "Sala 02": [36.9, 42.05, 2.9, 11.9, T("Indisponível", "No disponible", "Not available")], "Sala 03": [31.83, 36.9, 2.9, 11.9, T("Vendida", "Vendido", "Sold")] };
+  const SALAS = { "Sala 01": [42.05, 52.1, 2.9, 11.9, T("Espaço Reserva Mariscal, escritório da construtora, previsto para 2027", "Espacio Reserva Mariscal, oficina de la constructora, previsto para 2027", "Espaço Reserva Mariscal, the developer's office, expected in 2027")], "Sala 02": [36.9, 42.05, 2.9, 11.9, T("Indisponível", "No disponible", "Not available")], "Sala 03": [31.83, 36.9, 2.9, 11.9, T("Vendida", "Vendido", "Sold")] };
 
   /* ---------- textos ---------- */
   const ONDE = {
@@ -79,7 +79,7 @@
     '<button type="button" class="mq-volta" hidden></button><a class="mq-ir" hidden></a></div>' +
     '<div class="mq-lat"><div class="mq-dfi"></div><div class="mq-dl"></div><div class="mq-lg"></div><div class="mq-fi" role="group" aria-label="' + T("Tipo de apartamento", "Tipo de departamento", "Apartment type") + '"></div>' +
     '<div class="mq-col mq-c1"><div class="mq-res"><button type="button" class="mq-ant">' + ico("M15 5l-7 7 7 7") + "<span>" + T("Anterior", "Anterior", "Previous") + '</span></button><div class="mq-rt" aria-live="polite"></div><button type="button" class="mq-prox">' + ico("M9 5l7 7-7 7") + "<span>" + T("Próximo", "Siguiente", "Next") + '</span></button></div><div class="mq-pn" hidden></div></div>' +
-    '<div class="mq-col mq-c2"><div class="mq-sol"><button type="button" class="mq-st" aria-expanded="false"><span></span>' + ico("M6 9l6 6 6-6") + '</button><div class="mq-sc"><span class="mq-est" role="group" aria-label="' + T("Estação do ano", "Estación del año", "Season") + '"><button type="button" data-e="v">' + T("Verão", "Verano", "Summer") + '</button><button type="button" data-e="i">' + T("Inverno", "Invierno", "Winter") + '</button></span><input type="range" min="0" max="100" value="76" aria-label="' + T("Hora do dia", "Hora del día", "Time of day") + '"><output class="mq-hora" aria-live="off"></output></div><p class="mq-nota mq-solap" hidden></p><p class="mq-nota">' + T("Calculado para 21 de dezembro e 21 de junho, sem a sombra dos prédios vizinhos.", "Calculado para el 21 de diciembre y el 21 de junio, sin la sombra de los edificios vecinos.", "Calculated for 21 December and 21 June, not counting shade from neighbouring buildings.") + '</p><button type="button" class="mq-real" hidden>' + T("Voltar à imagem realista", "Volver a la imagen realista", "Back to the realistic view") + '</button></div>' +
+    '<div class="mq-col mq-c2"><div class="mq-sol"><button type="button" class="mq-st" aria-expanded="false"><span></span>' + ico("M6 9l6 6 6-6") + '</button><div class="mq-sc"><span class="mq-est" role="group" aria-label="' + T("Estação do ano", "Estación del año", "Season") + '"><button type="button" data-e="v">' + T("Verão", "Verano", "Summer") + '</button><button type="button" data-e="i">' + T("Inverno", "Invierno", "Winter") + '</button></span><input type="range" min="0" max="100" value="76" aria-label="' + T("Hora do dia", "Hora del día", "Time of day") + '"><output class="mq-hora" aria-live="off"></output></div><p class="mq-nota mq-solx" hidden></p><p class="mq-nota mq-solap" hidden></p><p class="mq-nota">' + T("Calculado para 21 de dezembro e 21 de junho, sem a sombra dos prédios vizinhos.", "Calculado para el 21 de diciembre y el 21 de junio, sin la sombra de los edificios vecinos.", "Calculated for 21 December and 21 June, not counting shade from neighbouring buildings.") + '</p></div>' +
     '<div class="mq-esc"><div class="mq-ch" role="group"></div></div></div>' +
     '<p class="mq-ob">' + T("Maquete e plantas ilustrativas. Disponibilidade sujeita a alteração sem aviso.", "Maqueta y planos ilustrativos. Disponibilidad sujeta a cambios sin aviso.", "Illustrative model and floor plans. Availability subject to change without notice.") + "</p></div>";
 
@@ -90,11 +90,11 @@
   const parado = matchMedia("(prefers-reduced-motion:reduce)"), calmo = () => parado.matches || html.classList.contains("a11y-calmo");
 
   /* ---------- estado ---------- */
-  const st = { ft: 0, yaw: -34, pit: 23, luz: .76, op1: 0, op0: 0, q: 0, gav: 0, luzes: calmo() ? 9 : 0, topo: 0, zm: 1, ox: 0, oy: 0 };
-  const al = { ft: 0, yaw: -34, pit: 23, luz: .76, op1: 0, op0: 0, q: 0, gav: 0, topo: 0, zm: 1, ox: 0, oy: 0 };
+  const st = { ft: 1, yaw: -34, pit: 17, luz: .76, op1: 0, op0: 0, q: 0, gav: 0, luzes: calmo() ? 9 : 0, topo: 0, zm: 1, ox: 0, oy: 0 };
+  const al = { ft: 1, yaw: -34, pit: 17, luz: .76, op1: 0, op0: 0, q: 0, gav: 0, topo: 0, zm: 1, ox: 0, oy: 0 };
   let modo = "apt", sel = null, aberta = null, fila = null, foco = null, fv = null, W = 0, H = 0, D = 1, k = 8, OX = 0, OY = 0, raf = 0, ult = 0, visto = calmo();
   let s = 0, c = 1, cz = 1, sz = 0, dx = 0, dy = 0, dz = 0, alvosToque = [];
-  let cheia = false, nativa = false, sair = null, intro = null, filtro = "*", ladoV = "", meuSol = false;
+  let cheia = false, nativa = false, sair = null, intro = null, filtro = "*", ladoV = "", meuSol = false, desliza = false, tampa = false;   // meuSol = a pessoa escolheu a hora, tampa = o apartamento por dentro cobre o prédio, que para de se redesenhar
   const zera = () => { al.zm = 1; al.ox = al.oy = 0 }, para = () => { if (intro !== null) { intro = null; al.yaw = st.yaw } };
   const img = {};
   function pega(n, arq, fim) { if (img[n]) return; img[n] = { ok: 0 }; const i = new Image(); i.onerror = () => { delete img[n] }; i.onload = () => { img[n].i = fim ? fim(i) : i; img[n].ok = 1; pede() }; i.src = BASE + arq }
@@ -131,19 +131,26 @@
   /* ---------- volta realista ----------
      60 imagens do prédio, uma a cada 6 graus, feitas no computador com a mesma câmera da maquete (17 graus de altura, 130 m de distância).
      Entre uma imagem e outra, a mais próxima é ajustada ao ângulo do dedo. Quando a pessoa para, a imagem encaixa no ângulo exato.
-     Se as imagens não carregarem, ou se a pessoa mexer no sol, aparece a maquete desenhada. */
-  const FP = 17, FD = 130, FW = 84, FZ = 8.045, FT = 24.01, PASTA = "img/araucaria/volta/", VO = { m: {}, g: {}, b: {}, aqui: true, abrindo: 0, rumo: 1, lim: 0, on: false, ruim: 0, indo: 0, quer: false, tudo: false, av: 0, ng: [] };
+     Na aba Apartamentos o prédio é sempre a imagem. O palco fica claro até a primeira chegar, e o giro espera a imagem do lado que ainda não veio.
+     A maquete desenhada só aparece ali se as imagens falharem ou demorarem 7 segundos (VO.sem). */
+  const FP = 17, FD = 130, FW = 84, FZ = 8.045, FT = 24.01, PASTA = "img/araucaria/volta/", VO = { m: {}, g: {}, b: {}, aqui: true, abrindo: 0, rumo: 1, lim: 0, on: false, ruim: 0, indo: 0, quer: false, tudo: false, sem: false, preso: false, bom: 0, ng: [] };
   const angulo = i => 2 + 6 * (((i % 60) + 60) % 60), snap = y => Math.round((y - 2) / 6) * 6 + 2, qual = y => ((Math.round((y - 2) / 6) % 60) + 60) % 60, dif = (i, y) => ((angulo(i) - y) % 360 + 540) % 360 - 180;
-  const eco = () => !!(navigator.connection && navigator.connection.saveData), foto = () => VO.on && !meuSol, PB = () => foto() ? FP : 23;
+  const eco = () => !!(navigator.connection && navigator.connection.saveData), foto = () => !VO.sem, PB = () => foto() ? FP : 23, detalhe = () => modo === "apt" && foto() && !al.gav;
+  function semFoto() { if (VO.sem) return; VO.sem = true; host.classList.remove("mq-espera"); geral() }
   function traz(i, t) {
-    const o = VO[t]; if (o[i] || VO.ruim > 3 && !VO.on) return; if (t === "g") { VO.ng.push(i); if (VO.ng.length > 3) delete o[VO.ng.shift()] } o[i] = { ok: 0 }; VO.indo++; const im = new Image(); im.decoding = "async";
-    im.onload = () => { VO.indo--; if (!o[i]) return; o[i].i = im; VO.ruim = 0; if (t === "g") { const q = o[i], f = () => { q.ok = 1; pede() }; im.decode ? im.decode().then(f, f) : f(); return } o[i].ok = 1; abreImgs(); if (!VO.on) { VO.on = true; geral() } comeca(); traMais(); pede() };
-    im.onerror = () => { delete o[i]; VO.indo--; if (t === "g") return; VO.ruim++; if (VO.ruim < 4 || VO.on) setTimeout(traMais, Math.min(30000, 1500 * VO.ruim)) };
+    const o = VO[t]; if (o[i] || VO.ruim > 3 && !VO.on) return; if (t === "g") { VO.ng.push(i); if (VO.ng.length > 3) delete o[VO.ng.shift()] } o[i] = { ok: 0 }; VO.indo++; const im = new Image(); im.decoding = "async"; if (!VO.on) im.fetchPriority = "high";
+    im.onload = () => { VO.indo--; if (!o[i]) return; o[i].i = im; VO.ruim = 0; if (t === "g") { const q = o[i], f = () => { q.ok = 1; pede() }; im.decode ? im.decode().then(f, f) : f(); return }
+      const f = () => { o[i].ok = 1; abreImgs(); if (!VO.on || VO.sem) { VO.on = true; VO.sem = false; VO.bom = st.yaw + dif(i, st.yaw); host.classList.remove("mq-espera"); geral() } comeca(); traMais(); pede() }; !VO.on && im.decode ? im.decode().then(f, f) : f() };
+    im.onerror = () => { delete o[i]; VO.indo--; if (t === "g") return; VO.ruim++; if (VO.ruim > 3 && (!VO.on || VO.preso)) semFoto(); if (VO.ruim < 4 || VO.on) setTimeout(traMais, Math.min(30000, 1500 * VO.ruim)) };
     im.src = BASE + PASTA + t + "/v" + String(angulo(i)).padStart(3, "0") + ".webp";
   }
-  // primeiro a imagem da tela, depois as vizinhas, sempre a partir do ângulo em que a pessoa está
+  // primeiro a imagem da tela, sozinha. Depois as vizinhas, uma a cada 24 graus para o giro nunca ficar sem imagem, e por fim o resto
   // no celular, quem ainda não chegou à maquete baixa só as imagens da frente; o resto vem quando ela aparece na tela
-  function traMais() { if (!VO.tudo) return; const a = qual(st.yaw), ate = toqueTela && !(visto && !sel) ? 12 : 30; for (let d = 0; d <= ate && VO.indo < 4; d++) [a + d, a - d].forEach(j => { j = (j + 60) % 60; if (VO.indo < 4 && !VO.m[j]) traz(j, "m") }) }
+  function traMais() {
+    if (dOn || !VO.on && VO.indo) return; if (!VO.tudo) { if (!VO.on && W) traz(qual(st.yaw), "m"); return } const a = qual(st.yaw), ate = toqueTela && !visto ? 12 : 30, F = [0, 1, 2, 3, 4]; for (let d = 8; d <= ate; d += 4) F.push(d); for (let d = 5; d <= ate; d++) if (d % 4) F.push(d);
+    const v = al.yaw - st.yaw, sg = Math.sign(v), nv = Math.round(Math.abs(v) / 6); if (nv > 3) for (let d = 4; d < nv + 4 && VO.indo < 4; d += 4) { const j = (a + sg * Math.min(d, nv) + 600) % 60; if (!VO.m[j]) traz(j, "m") }   // a caminho de outro lado: primeiro as do trajeto
+    for (const d of F) for (const n of [a + d, a - d]) { if (VO.indo > 3) return; const j = (n + 60) % 60; if (!VO.m[j]) traz(j, "m") }
+  }
   /* Imagens abertas na memória antes de aparecer. O celular abre o arquivo na hora de pintar e isso travava o giro.
      Ficam abertas só as vizinhas do ângulo atual, primeiro as do lado para onde a pessoa gira. As de trás são fechadas. */
   const PERTO = toqueTela ? 9 : 13, pronta = i => VO.b[i] && VO.b[i].i, longe = (i, a) => { const d = Math.abs(i - a) % 60; return Math.min(d, 60 - d) };
@@ -170,11 +177,10 @@
     const im = VO.m[i].i, x = VO.b[i] = {}; VO.abrindo++; const copia = () => { const o = document.createElement("canvas"); o.width = im.naturalWidth; o.height = im.naturalHeight; o.getContext("2d").drawImage(im, 0, 0); return o };
     noAjudante(im.src).then(b => b || (im.decode ? im.decode() : Promise.resolve()).then(() => window.createImageBitmap ? createImageBitmap(im).catch(copia) : copia())).then(b => { VO.abrindo--; if (VO.b[i] !== x) { if (b.close) b.close() } else { x.i = b; comeca(); if (longe(i, qual(st.yaw)) < 3) pede() } abreImgs() }, () => { VO.abrindo--; setTimeout(() => { if (VO.b[i] === x) { delete VO.b[i]; abreImgs(); pede() } }, 4000); abreImgs() });
   }
-  function poeReal() { $(".mq-real").hidden = !(VO.on && meuSol && modo === "apt" && !al.gav) }
-  function geral() { if (modo === "apt" && !al.gav) al.pit = sel && !foto() ? 26 : PB(); poeReal(); pede() }
+  function geral() { if (modo === "apt" && !al.gav) al.pit = sel && !foto() ? 26 : PB(); pede() }
   const pertoOk = () => { const a = qual(st.yaw); for (let d = -4; d <= 4; d++) { if (!pronta((a + d + 60) % 60)) return false } return true };
   function comeca() { if (VO.quer && pertoOk()) { VO.quer = false; if (!calmo() && foto() && modo === "apt" && !sel && !host.classList.contains("mexeu")) { intro = 0; pede() } } }
-  function chegaPerto() { if (VO.tudo || !W) return; traz(qual(al.yaw), "m"); if (!eco()) { VO.tudo = true; setTimeout(traMais, 60) } }
+  function chegaPerto() { VO.perto = true; if (VO.pediu || !W) return; VO.pediu = true; VO.tudo = !eco(); traz(qual(al.yaw), "m"); setTimeout(() => { if (!VO.on) semFoto() }, 7000) }
   const proj = (y, q) => { const t = y * RAD, a = Math.sin(t), b = Math.cos(t), p = FP * RAD, x = q[0] - 27, w = q[1] - 5, z = q[2] - FZ, f1 = x * a + w * b, e = z * Math.sin(p) - f1 * Math.cos(p), f = FD / (FD - e); return [(x * b - w * a) * f, (z * Math.cos(p) + f1 * Math.sin(p)) * f, e] };
   const REF = [[0, 0, 0], [54, 0, 0], [54, 12, 0], [0, 12, 0], [0, 0, 17], [54, 0, 17], [54, 12, 17], [0, 12, 17], [27, 0, 0], [27, 0, 17], [27, 12, 17]];
   // leva a imagem do ângulo i para o ângulo y: a melhor correção pelos cantos do prédio, os mais próximos pesam mais
@@ -190,7 +196,8 @@
   }
   const tem = i => VO.m[i] && VO.m[i].ok;
   // as duas imagens vizinhas do ângulo atual. No meio do caminho uma se dissolve na outra
-  function vizinhas() { const a = qual(st.yaw), d = dif(a, st.yaw), b = (a + (d > 0 ? -1 : 1) + 60) % 60; if (pronta(a)) { const t = (Math.abs(d) - 1.8) / 2.4; return t > 0 && pronta(b) ? [a, b, t] : [a, a, 0] } for (const n of [b, 2 * a - b, 2 * b - a]) { const j = (n + 120) % 60; if (pronta(j)) return [j, j, 0] } return tem(a) ? [a, a, 0] : tem(b) ? [b, b, 0] : null }
+  const cand = y => { const a = qual(y), b = a + (dif(a, y) > 0 ? -1 : 1); return [a, b, 2 * a - b, 2 * b - a].map(n => (n + 120) % 60) }, coberto = y => cand(y).some(tem);
+  function vizinhas() { const L = cand(st.yaw), [a, b] = L, d = dif(a, st.yaw); if (pronta(a)) { const t = (Math.abs(d) - 1.8) / 2.4; return t > 0 && pronta(b) ? [a, b, t] : [a, a, 0] } let j = L.find(pronta); if (j === undefined) j = L.find(tem); return j === undefined ? null : [j, j, 0] }
   // a sombra é um borrão: calculada em um quinto do tamanho fica igual e não pesa no giro
   const gS = document.createElement("canvas").getContext("2d");
   function sombra(b) { const q = .2, w = Math.ceil(W * q), h = Math.ceil(H * q), o = g; if (gS.canvas.width !== w || gS.canvas.height !== h) { gS.canvas.width = w; gS.canvas.height = h } gS.setTransform(1, 0, 0, 1, 0, 0); gS.clearRect(0, 0, w, h); gS.shadowColor = "rgba(70,60,40,.26)"; gS.shadowBlur = 26 * q; gS.shadowOffsetX = 8 * w; gS.shadowOffsetY = 14 * q; gS.setTransform(q, 0, 0, q, -8 * w, 0); g = gS; caminho(b); g.fillStyle = "#000"; g.fill(); g = o; g.drawImage(gS.canvas, 0, 0, w / q, h / q) }
@@ -390,8 +397,9 @@
     // vista limpa: vendido não leva etiqueta. Disponível e decorado levam só o número, branco e pequeno, no mesmo traço do nome das avenidas. O tipo aparece no escolhido e sob o mouse
   const ehAp = e => !!e[0] && /^\d/.test(e[0]), ponto = e => ehAp(e) && e[3] && e[0] !== pairo;
   function escreve() {
-    g.textAlign = "center"; g.textBaseline = "middle"; const pq = W < 560, tam = pq ? (st.ft > .5 && st.zm < 1.3 ? 9.6 : 10.5) : 14; etiq = etiq.filter(e => !(ehAp(e) && e[3] === 0)); const tn = pq ? 9.8 : 13, comTipo = etiq.filter(e => e[3] && UN[e[0]]); comTipo.forEach(e => { e.tp = e[0] === pairo ? tipoEt(e[0]) : ""; e.w = ponto(e) ? larg(e[2], tn, "") * .92 : larg(e[2], tam, e.tp) }); afasta(comTipo, tam * 1.62); ocup = etiq.filter(e => e[3]).map(e => [e.w ? e.x : e[1][0], e[1][1], e.w || tam * 2.1, tam * 1.6]);
-    etiq.sort((a, b) => a[3] - b[3]).forEach(e => { if (e[3] === 0) { if (e[4] < 30 || ocup.some(o => Math.abs(o[0] - e[1][0]) < o[2] / 2 + tam && Math.abs(o[1] - e[1][1]) < tam * 1.35)) return; if (st.ft > .5) { pilula(e[1][0], e[1][1], e[2], "rgba(214,209,201,.86)", "#3A3832", pq ? 8.8 : 11.5); return } g.font = "700 " + (pq ? 10.5 : 12.5) + "px Lato,system-ui,sans-serif"; g.lineWidth = 2.4; g.strokeStyle = "rgba(226,221,211,.5)"; g.lineJoin = "round"; g.strokeText(e[2], e[1][0], e[1][1]); g.fillStyle = "#2F2E29"; g.fillText(e[2], e[1][0], e[1][1]) } else if (pq && /^[GT]/.test(e[0]) && e[3] === 1) { g.font = "700 " + (st.q > .5 ? 13 : 10) + "px Lato,system-ui,sans-serif"; g.fillStyle = "#4F5243"; g.fillText(e[2], e[1][0], e[1][1]) } else { const fora = modo === "apt" && !passa(e[0]); if (fora) g.globalAlpha = .28; if (ponto(e)) { const dec = e[3] === 3; g.font = FN(700, tn); g.lineJoin = "round"; g.lineWidth = tn * .3; g.strokeStyle = dec ? "rgba(58,42,14,.78)" : "rgba(47,46,41,.55)"; g.strokeText(e[2], e.x, e[1][1]); g.fillStyle = dec ? "#F6D08A" : "#FFFFFF"; g.fillText(e[2], e.x, e[1][1]); if (fora) g.globalAlpha = 1; return } pilula(e.w ? e.x : e[1][0], e[1][1], e[2], e[3] === 2 ? "#9A5A30" : e[3] === 3 ? "#866019" : "#4F5243", "#FFFFFF", modo === "apt" || modo === "roof" ? tam : pq ? 9.5 : 12.5, "#FFFFFF", e.tp); if (fora) g.globalAlpha = 1 } });
+    // o vendido só leva nome enquanto está escolhido
+    g.textAlign = "center"; g.textBaseline = "middle"; const pq = W < 560, tam = pq ? (st.ft > .5 && st.zm < 1.3 ? 9.6 : 10.5) : 14; etiq = etiq.filter(e => { if (sel && UN[sel] && e[0] === sel && e[3] === 0) { e[2] = sel + " " + (UN[sel].status === "reservado" ? T("Reservado", "Reservado", "Reserved") : VEND); e[3] = 1 } return !(ehAp(e) && e[3] === 0) }); const tn = pq ? 9.8 : 13, comTipo = etiq.filter(e => e[3] && UN[e[0]]); comTipo.forEach(e => { e.tp = e[0] === pairo ? tipoEt(e[0]) : ""; e.w = ponto(e) ? larg(e[2], tn, "") * .92 : larg(e[2], tam, e.tp) }); afasta(comTipo, tam * 1.62); ocup = etiq.filter(e => e[3]).map(e => [e.w ? e.x : e[1][0], e[1][1], e.w || tam * 2.1, tam * 1.6]);
+    etiq.sort((a, b) => a[3] - b[3]).forEach(e => { if (e[3] === 0) { if (e[4] < 30 || ocup.some(o => Math.abs(o[0] - e[1][0]) < o[2] / 2 + tam && Math.abs(o[1] - e[1][1]) < tam * 1.35)) return; if (st.ft > .5) { pilula(e[1][0], e[1][1], e[2], "rgba(214,209,201,.86)", "#3A3832", pq ? 8.8 : 11.5); return } g.font = "700 " + (pq ? 10.5 : 12.5) + "px Lato,system-ui,sans-serif"; g.lineWidth = 2.4; g.strokeStyle = "rgba(226,221,211,.5)"; g.lineJoin = "round"; g.strokeText(e[2], e[1][0], e[1][1]); g.fillStyle = "#2F2E29"; g.fillText(e[2], e[1][0], e[1][1]) } else if (pq && /^[GT]/.test(e[0]) && e[3] === 1) { g.font = "700 " + (st.q > .5 ? 13 : 10) + "px Lato,system-ui,sans-serif"; g.fillStyle = "#4F5243"; g.fillText(e[2], e[1][0], e[1][1]) } else { const fora = modo === "apt" && !passa(e[0]); if (fora) g.globalAlpha = .28; if (ponto(e)) { const dec = e[3] === 3; g.font = FN(700, e[0] === sel ? tn + 2.5 : tn); g.lineJoin = "round"; g.lineWidth = tn * .3; g.strokeStyle = dec ? "rgba(58,42,14,.78)" : "rgba(47,46,41,.55)"; g.strokeText(e[2], e.x, e[1][1]); g.fillStyle = dec ? "#F6D08A" : "#FFFFFF"; g.fillText(e[2], e.x, e[1][1]); if (fora) g.globalAlpha = 1; return } pilula(e.w ? e.x : e[1][0], e[1][1], e[2], e[3] === 2 ? "#9A5A30" : e[3] === 3 ? "#866019" : "#4F5243", "#FFFFFF", modo === "apt" || modo === "roof" ? tam : pq ? 9.5 : 12.5, "#FFFFFF", e.tp); if (fora) g.globalAlpha = 1 } });
     if (aberta && st.gav > .3) { const m = sai(aberta), r = andar(aberta) === 6 ? (PLANTA[aberta] && PLANTA[aberta].a || COB[aberta]) : TIPO[fin(aberta)], z = andar(aberta) === 6 ? 17 : 7.7 + (andar(aberta) - 3) * 3.1 + 1.35, l = andar(aberta) === 6 ? (vis("o") ? "o" : "l") : ladosDe(r)[0] || "o", f = plano(l, r); [dx, dy, dz] = m; const p = P(...f(l === "o" || l === "l" ? (r[0] + r[1]) / 2 : 5, z, 0)); dx = dy = dz = 0; g.globalAlpha = Math.min(1, (st.gav - .3) * 3); const tp = tipoEt(aberta), wa = larg(aberta, tam + 1.5, tp); pilula(Math.max(wa / 2 + 4, Math.min(W - wa / 2 - 4, p[0])), p[1], aberta, "#9A5A30", "#FFFFFF", tam + 1.5, "#FFFFFF", tp); g.globalAlpha = 1 }
     rotulos.forEach(r => { const t = pq ? 9.5 : 12.5; g.font = "700 " + t + "px Lato,system-ui,sans-serif"; if (!cabe(r[1][0], r[1][1], g.measureText(r[0]).width + t, t * 1.62)) return; g.globalAlpha = Math.max(0, Math.min(1, r[2])); pilula(r[1][0], r[1][1], r[0], "rgba(251,249,246,.94)", "#4F5243", pq ? 9.5 : 12.5); g.globalAlpha = 1 });
     // nomes das avenidas acompanham a direção da rua
@@ -413,35 +421,45 @@
   }
   let solta = [];   // contorno do apartamento que está fora do prédio
   function desenha() {
-    if (!W) return; SOL = sol(est, horaDe(st.luz)); const fr = vizinhas() ? st.ft * st.ft * (3 - 2 * st.ft) * VO.av : 0; g = gT; g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H); if (fr > .995) g = gN; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = "round"; dx = dy = dz = 0; alvosToque = []; etiq = []; rotulos = []; camera();
+    if (!W) return; SOL = sol(est, horaDe(st.luz)); const real = st.ft === 1; g = gT; g.setTransform(D, 0, 0, D, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, W, H); if (real) g = gN; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = "round"; dx = dy = dz = 0; alvosToque = []; etiq = []; rotulos = []; camera();
     const some = e => Math.max(0, 1 - Math.max(0, e - .25) / .6), a0 = some(st.op0), a1 = some(st.op1) * a0, arv = .35 + .65 * (1 - Math.max(st.op0, st.op1 * .5));
     chao(); g.globalAlpha = arv; ARV.filter(a => !naFrente(a)).forEach(a => arvore(...a)); g.globalAlpha = 1; terreo();
     if (a0 > .01) { g.globalAlpha = a0; dz = 24 * st.op0; garagem(); g.globalAlpha = 1 }
     if (a1 > .01) { const n = alvosToque.length; g.globalAlpha = a1; dz = 24 * Math.max(st.op0, st.op1); apartamentos(); rooftop(); g.globalAlpha = 1; if (a1 < .9) { alvosToque.length = n; etiq = etiq.filter(e => /^[GT]/.test(e[0])) } }
     if (st.op0 < .5) etiq = etiq.filter(e => e[0][0] !== "T"), alvosToque = alvosToque.filter(e => e[0][0] !== "T" && e[0][0] !== "S"); if (st.op1 < .5) etiq = etiq.filter(e => e[0][0] !== "G"), alvosToque = alvosToque.filter(e => e[0][0] !== "G"); solta = [];
-    dz = 0; g.globalAlpha = arv; ARV.filter(naFrente).forEach(a => arvore(...a)); g.globalAlpha = 1; if (a1 > .9 && aberta && st.gav > .01) { const n = alvosToque.length; gaveta(); solta = alvosToque.slice(n).map(e => e[1]); etiq = etiq.filter(e => !solta.some(p => dentro(e[1], p))) } g = gT; if (fr > .004) realista(Math.min(1, fr > .995 ? 1 : fr)); escreve();
+    dz = 0; g.globalAlpha = arv; ARV.filter(naFrente).forEach(a => arvore(...a)); g.globalAlpha = 1; if (a1 > .9 && aberta && st.gav > .01) { const n = alvosToque.length; gaveta(); solta = alvosToque.slice(n).map(e => e[1]); etiq = etiq.filter(e => !solta.some(p => dentro(e[1], p))) } g = gT; if (real) realista(1); if (!real || VO.on) escreve();
+  }
+  // da imagem para o desenho e de volta (Rooftop, Garagem, Térreo): o que estava na tela se dissolve no que chega
+  function dissolve() {
+    if (calmo() || !W || host.classList.contains("mq-espera") || !cv.animate) return; const o = document.createElement("canvas"); o.className = "mq-veu"; o.width = cv.width; o.height = cv.height; o.getContext("2d").drawImage(cv, 0, 0); o.style.height = H + "px"; host.querySelectorAll(".mq-veu").forEach(x => x.remove());
+    cv.insertAdjacentElement("afterend", o); o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, easing: "ease-in-out" }).onfinish = () => o.remove();
   }
   function anda(t) {
     raf = 0; const dt = Math.max(0, Math.min(.05, ult ? (t - ult) / 1000 : .016)); ult = t; let vivo = false;
-    const TAU = { ft: st.ft > al.ft ? .1 : .16, yaw: .24, pit: .3, luz: .28, op1: .32, op0: .32, q: .34, gav: .3, topo: .3, zm: .2, ox: .2, oy: .2 };
+    const TAU = { yaw: desliza ? .17 : .24, pit: .3, luz: .28, op1: .32, op0: .32, q: .34, gav: .3, topo: .3, zm: .2, ox: .2, oy: .2 };
+    { const q = detalhe() ? 1 : 0; if (q !== st.ft) { dissolve(); st.ft = al.ft = q; if (q) al.pit = FP; Object.keys(TAU).forEach(n => { st[n] = al[n] }); if (foco) fv = foco.slice() } }
     // abertura: um giro lento, uma vez só, para mostrar que o prédio se mexe
     if (intro !== null) { intro = Math.min(1, intro + dt / 4.6); const p = intro * intro * (3 - 2 * intro); st.yaw = al.yaw = (W < 560 ? YM : -34) + 24 * Math.sin(p * 2 * Math.PI); if (intro === 1) intro = null; vivo = true }
-    const mexe = !!(ini && giro); VO.gira = mexe || intro !== null || !calmo() && Math.abs(al.yaw - st.yaw) > .06; { const i = qual(st.yaw); if (i !== VO.lim) { VO.rumo = ((i - VO.lim + 90) % 60) - 30 < 0 ? -1 : 1; VO.lim = i; abreImgs() } } if (foto() && intro === null && !mexe && modo === "apt" && !al.gav) al.yaw = snap(al.yaw);
-    const quieto = al.pit === FP && modo === "apt" && !al.gav && !al.op0 && !al.op1 && foto(); al.ft = quieto && (st.ft > .5 || Math.abs(st.pit - FP) < 1.2 && st.gav < .02 && st.op0 < .02 && st.op1 < .02) ? 1 : 0; if (quieto && !al.ft) vivo = true;
+    const mexe = !!(ini && giro); VO.gira = mexe || intro !== null || !calmo() && Math.abs(al.yaw - st.yaw) > .06; { const i = qual(st.yaw); if (i !== VO.lim) { VO.rumo = ((i - VO.lim + 90) % 60) - 30 < 0 ? -1 : 1; VO.lim = i; abreImgs() } } if (st.ft && VO.on && intro === null && !ini) al.yaw = snap(al.yaw);
     Object.keys(TAU).forEach(n => { const d = al[n] - st[n], fim = n === "yaw" || n === "pit" ? .05 : n === "ox" || n === "oy" ? .2 : .002; if (Math.abs(d) < fim || calmo()) st[n] = al[n]; else { st[n] += d * (1 - Math.exp(-dt / TAU[n])); vivo = true } });
-    { const q = VO.on && vizinhas() ? 1 : 0; if (Math.abs(q - VO.av) < .01 || calmo()) VO.av = q; else { VO.av += (q - VO.av) * (1 - Math.exp(-dt / .12)); vivo = true } if (al.ft && !tem(qual(st.yaw)) && VO.tudo) traMais(); if (al.ft && !mexe && intro === null && Math.abs(al.yaw - st.yaw) < .06) { const i = qual(st.yaw); if (eco()) traz(i, "m"); else if (FW * k * D > 1450 && !(toqueTela && W < 560 && st.zm < 1.15)) traz(i, "g") } }
+    if (Math.abs(al.yaw - st.yaw) < .06) desliza = false;
+    if (st.ft && VO.on) {
+      // o giro só vai até onde já há imagem. Quando ela chega, continua sozinho
+      if (coberto(st.yaw)) { VO.bom = st.yaw; if (Math.abs(al.yaw - st.yaw) < 1) VO.preso = false } else { st.yaw = VO.bom; VO.preso = true; if (!VO.tudo) traz(qual(VO.bom + 12 * Math.sign(al.yaw - VO.bom)), "m"); if (VO.ruim > 3) semFoto() }
+      if (!tem(qual(st.yaw))) traMais(); if (!mexe && !dOn && !(sel && temD(sel)) && intro === null && Math.abs(al.yaw - st.yaw) < .06) { const i = qual(st.yaw); if (eco()) traz(i, "m"); else if (FW * k * D > 1450 && !(toqueTela && W < 560 && st.zm < 1.15)) traz(i, "g") }
+    }
     if (foco) { if (!fv || st.q < .01 || calmo()) fv = foco.slice(); else { const f = 1 - Math.exp(-dt / .3); foco.forEach((v, i) => { if (Math.abs(v - fv[i]) < .01) fv[i] = v; else { fv[i] += (v - fv[i]) * f; vivo = true } }) } }
     if (visto && st.luzes < 3) { st.luzes += dt; vivo = true } if (al.gav === 0 && st.gav < .01) aberta = sel && abre(sel) ? aberta : null;
-    poeLado(); if (!arrasta) faixa.value = Math.round(st.luz * 100); mostraHora(); desenha(); if (vivo) pede(); else ult = 0;
+    if (!arrasta) faixa.value = Math.round(st.luz * 100); mostraHora(); desenha(); poeLado(); if (vivo) pede(); else ult = 0;
   }
   function mostraHora() { const t = hh(Math.round(horaDe(st.luz) * 6) / 6); if (hora.textContent !== t) { hora.textContent = t; faixa.setAttribute("aria-valuetext", t) } }
   function poeLado() { const l = vis("o") ? "o" : "l"; if (l !== ladoV) { ladoV = l; host.querySelectorAll(".mq-lados button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l)) } }
-  function pede() { if (!raf) raf = requestAnimationFrame(anda) }
-  function mede() { const w = $(".mq-palco").clientWidth; if (!w) return; const h = cheia ? $(".mq-palco").clientHeight : Math.round(w < 560 ? w : Math.min(w * (w < 900 ? .7 : .62), 660)), dpr = Math.min(2.5, devicePixelRatio || 1), antes = W; if (!h || w === W && h === H && dpr === D) return; if (!W && w < 560) st.yaw = al.yaw = YM; W = w; H = h; D = dpr; cv.style.height = H + "px"; cv.width = W * D; cv.height = H * D; prende(); poeZoom(); if (antes) { segue(); desenha() } pede() }
+  function pede() { if (!raf && !tampa) raf = requestAnimationFrame(anda) }
+  function mede() { const w = $(".mq-palco").clientWidth; if (!w) return; const h = cheia ? $(".mq-palco").clientHeight : Math.round(w < 560 ? w : Math.min(w * (w < 900 ? .7 : .62), 660)), dpr = Math.min(2.5, devicePixelRatio || 1), antes = W; if (!h || w === W && h === H && dpr === D) return; if (!W && w < 560) st.yaw = al.yaw = YM; W = w; H = h; D = dpr; cv.style.height = H + "px"; cv.width = W * D; cv.height = H * D; prende(); poeZoom(); if (antes) { segue(); desenha() } else if (VO.perto) chegaPerto(); pede() }
 
   /* ---------- escolhas ---------- */
   const YM = -52, vira = l => { para(); giraAte(l === "o" ? (W < 560 ? YM : -34) : W < 560 ? 220 : 212); if (!meuSol) al.luz = l === "o" ? .76 : .22 };
-  const giraAte = a => { al.yaw = st.yaw + (((a - st.yaw) % 360) + 540) % 360 - 180 };
+  const giraAte = a => { desliza = false; al.yaw = st.yaw + (((a - st.yaw) % 360) + 540) % 360 - 180 };
   const VEND = T("Vendido", "Vendido", "Sold"), DECOR = T("Decorado", "Decorado", "Show apartment");
   const LG = { apt: '<span><i style="background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #4F5243"></i>' + T("Disponível", "Disponible", "Available") + '</span><span><i style="background:#F6D08A;box-shadow:inset 0 0 0 1.5px #8A5F12"></i>' + DECOR + "</span>", roof: "", g1: '<span><i style="background:#C3C7B4;box-shadow:inset 0 0 0 1.5px #4F5243"></i>' + T("Vaga livre", "Cochera libre", "Available space") + '</span><span><i style="background:#8D8B85"></i>' + T("Vaga reservada", "Cochera reservada", "Reserved space") + "</span>" }; LG.ter = LG.g1; LG.roof = LG.apt;
   const nLivres = Object.keys(UN).filter(livre);
@@ -449,19 +467,20 @@
   // tipo curto e filtro
   const grupo = u => UN[u].tipo === "Cobertura" ? "c" : UN[u].tipo === "Flat" ? "f" : "s" + UN[u].suites, curto = u => { const q = grupo(u); return q === "c" ? T("Cobertura", "Penthouse", "Penthouse") : q === "f" ? nDo(1) : nSu(UN[u].suites) };
   const passa = u => filtro === "*" || !UN[u] || grupo(u) === filtro, ordem = () => (modo === "roof" ? nLivres.filter(u => andar(u) === 6) : nLivres.filter(passa).concat(passa(DECO) ? DECO : []));
-  function passa1(p) { const L = ordem(); if (!L.length) return; let i = L.indexOf(sel); if (i < 0) { if (!sel) i = p > 0 ? -1 : 0; else { i = L.findIndex(u => u !== DECO && +u > +sel); if (i < 0) i = 0; if (p > 0) i-- } } const id = L[(i + p + L.length) % L.length]; escolhe(id); if (window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" }) }
+  function passa1(p) { const L = ordem(); if (!L.length) return; let i = L.indexOf(sel); if (i < 0) { if (!sel) i = p > 0 ? -1 : 0; else { i = L.findIndex(u => u !== DECO && +u > +sel); if (i < 0) i = 0; if (p > 0) i-- } } const id = L[(i + p + L.length) % L.length]; escolhe(id); entra(id); if (window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" }) }
   const diz = h => { rt.innerHTML = h; pn.innerHTML = ""; pn.hidden = true };
   /* ---------- ver por dentro ----------
      302 decorado, 306 e showroom abrem vistos de cima, por cima do prédio (js/maquete-dentro.js). As imagens só chegam quando a pessoa toca.
+     A imagem do prédio se aproxima do apartamento e se dissolve nele. "Ver o prédio", Esc e o voltar do celular fazem o caminho contrário num passo só.
      As outras unidades, sem mobília, entram quando o número está em window.DENTRO_LIGADAS, que mora só em js/maquete-dentro-dados.js. Esse arquivo vem
      em segundo plano, depois de a maquete desenhar. Sem dados próprios (DENTRO_408, por exemplo), a unidade usa os da igual, em MOLDE. */
-  const DENTRO = { "302": ["302", "302", DECOR], "306": ["306", "306", T("Disponível", "Disponible", "Available")], "Sala 01": ["SHOWROOM", "Showroom", T("Previsão 2027", "Previsto para 2027", "Expected in 2027")] };
+  const DENTRO = { "302": ["302", "302", DECOR], "306": ["306", "306", T("Disponível", "Disponible", "Available")], "Sala 01": ["SHOWROOM", T("Espaço Reserva", "Espacio Reserva", "Espaço Reserva"), T("Previsão 2027", "Previsto para 2027", "Expected in 2027")] };
   const MOLDE = { "308": "308", "309": "309", "408": "308", "409": "309", "301": "301", "401": "301", "501": "301", "601": "601", "603": "603" };
   const temD = id => !!DENTRO[id] && (!UN[id] || abre(id)), VPD = T("Ver por dentro", "Ver por dentro", "See inside"), botD = id => temD(id) ? '<button type="button" class="mq-db" data-d="' + id + '">' + VPD + "</button>" : "";
   $(".mq-dl").innerHTML = "<p>" + T("Veja por dentro", "Míralo por dentro", "See inside") + '</p><div role="group" aria-label="' + VPD + '">' + Object.keys(DENTRO).filter(temD).map(id => '<button type="button" data-d="' + id + '"><b>' + DENTRO[id][1] + "</b><small>" + DENTRO[id][2] + "</small></button>").join("") + "</div>";
   // as sem mobília numa linha só, agrupadas por tipo. No celular ela abre no toque. Sem nenhuma ligada, nada muda na página
   function poeLig() {
-    const L = [...new Set((window.DENTRO_LIGADAS || []).map(String))].filter(n => MOLDE[n] && !DENTRO[n] && livre(n) && window["DENTRO_" + MOLDE[n]]).sort(); if (!L.length) return; L.forEach(n => { DENTRO[n] = [MOLDE[n]] });
+    const J = window.DENTRO_LIGADAS, L = [...new Set((J || (typeof RM_ARA_DENTRO !== "undefined" ? RM_ARA_DENTRO : [])).map(String))].filter(n => MOLDE[n] && !DENTRO[n] && livre(n) && (!J || window["DENTRO_" + MOLDE[n]])).sort(); if (!L.length) return; L.forEach(n => { DENTRO[n] = [MOLDE[n]] });
     const t = T("Outros apartamentos, sem mobília", "Otros departamentos, sin muebles", "Other apartments, unfurnished"), G = [["f", nDo(1)], ["s2", nSu(2)], ["c", T("Coberturas", "Penthouses", "Penthouses")]].map(([g, n]) => [n, L.filter(u => grupo(u) === g)]).filter(g => g[1].length), x = document.createElement("div"); x.className = "mq-dx";
     x.innerHTML = '<button type="button" class="mq-dxa" aria-expanded="false">' + t + ico("M6 9.5l6 6 6-6") + '</button><p>' + t + '</p><div class="mq-dxl">' + G.map(([n, us]) => '<div role="group" aria-label="' + n + '"><span>' + n + "</span>" + us.map(u => '<button type="button" data-d="' + u + '" aria-label="' + VPD + ", " + u + '">' + u + "</button>").join("") + "</div>").join("") + "</div>";
     x.firstChild.addEventListener("click", e => e.currentTarget.setAttribute("aria-expanded", x.classList.toggle("aberto"))); $(".mq-dl").append(x);
@@ -473,33 +492,63 @@
     const troca = (v, c) => c === "quadros" || c === "arq" ? v : typeof v === "string" ? v.replace(re, id) : Array.isArray(v) ? v.map(x => troca(x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([n, x]) => [n, troca(x, n)])) : v;
     return troca(d);
   }
-  let dPed = null, dOn = "", dSai = null, dVez = 0;
+  let dPed = null, dOn = "", dSai = null, dVez = 0, trocando = false, sSai = null, hN = 0;
+  // um passo no histórico: o voltar do celular desfaz a última escolha em vez de sair da página, e a página não pula
+  const hEra = "scrollRestoration" in history ? history.scrollRestoration : "", passoH = f => {
+    if (!window.rmVoltar) return null; if (!hN++ && hEra) history.scrollRestoration = "manual"; const fim = () => { if (!--hN && hEra) setTimeout(() => { if (!hN) history.scrollRestoration = hEra }, 700) }, sai = window.rmVoltar(() => { fim(); f() }); return () => { fim(); sai() };
+  }, soltaS = () => { if (sSai) { const f = sSai; sSai = null; f() } };
   const vem = (t, a) => new Promise((ok, no) => { const e = document.createElement(t); Object.assign(e, a); e.onload = ok; e.onerror = () => { e.remove(); no() }; document.head.append(e) });
-  let dDad = null; const trazDados = () => dDad || (dDad = vem("script", { src: BASE + "js/maquete-dentro-dados.js?v=4" }).then(poeLig, e => { dDad = null; throw e }));
-  setTimeout(() => (window.requestIdleCallback || (f => f()))(() => trazDados().catch(() => { }), { timeout: 2500 }), 400);
-  const trazD = () => dPed || (dPed = Promise.all([vem("link", { rel: "stylesheet", href: BASE + "css/maquete-dentro.css?v=2" }), trazDados(), vem("script", { src: BASE + "js/maquete-dentro.js?v=4" })]).catch(e => { dPed = null; throw e }));
-  const fechaD = () => { dVez++; if (dOn) window.MaqueteDentro.fecha() };
+  poeLig(); // a linha entra já no primeiro desenho, para a lista de números não descer depois
+  let dDad = null; const trazDados = () => dDad || (dDad = vem("script", { src: BASE + "js/maquete-dentro-dados.js?v=5" }).then(poeLig, e => { dDad = null; throw e }));
+  setTimeout(() => (window.requestIdleCallback || (f => f()))(() => trazDados().then(() => eco() || trazD()).catch(() => { }), { timeout: 2500 }), 400);
+  const trazD = () => dPed || (dPed = Promise.all([vem("link", { rel: "stylesheet", href: BASE + "css/maquete-dentro.css?v=3" }), trazDados(), vem("script", { src: BASE + "js/maquete-dentro.js?v=5" })]).catch(e => { dPed = null; throw e }));
+  const aCaminho = v => { host.classList.toggle("mq-vai", v); $(".mq-palco").dataset.vai = T("Abrindo", "Abriendo", "Opening") }, fechaD = () => { dVez++; aCaminho(false); if (dOn) window.MaqueteDentro.fecha() };
   // convite de visita na ficha do 302, só na página do Araucária. Na dos corretores e na que o corretor manda ao cliente, a visita é com ele
-  const convida = id => HS || PARC || !pagina(id) ? null : id !== DECO ? { ver: chama(id), href: pagina(id) } : { wa: "visita ao apartamento " + DECO + " decorado do Reserva Araucária", texto: T("Agendar minha visita", "Agendar mi visita", "Book my visit"), ver: T("Ver todas as fotos e detalhes", "Ver todas las fotos y detalles", "See all photos and details"), href: pagina(id) };
+  // na página que o corretor manda ao cliente, o botão fala com o corretor
+  const convida = id => HS && UN[id] ? { texto: HS.chama(id), faz: () => { if (cheia) tela(false); HS.fala(id) } } : HS || PARC || !pagina(id) ? null : id !== DECO ? { ver: chama(id), href: pagina(id) } : { wa: "visita ao apartamento " + DECO + " decorado do Reserva Araucária", texto: T("Agendar minha visita", "Agendar mi visita", "Book my visit"), ver: T("Ver todas as fotos e detalhes", "Ver todas las fotos y detalles", "See all photos and details"), href: pagina(id) };
   host.addEventListener("click", e => { if (cheia && e.target.closest("[data-wa]")) tela(false); if (e.target.closest(".md-det")) try { sessionStorage.setItem("mqVolta", location.pathname + "|" + Math.round(scrollY)) } catch (x) {} });   // a janela do WhatsApp abre por cima da página
-  async function porDentro(id, b) {
-    if (dOn || !temD(id) || b && b.getAttribute("aria-busy")) return; para(); const eu = ++dVez, palco = $(".mq-palco"); if (b) b.setAttribute("aria-busy", "true");
-    try { await trazD() } catch (e) { if (b) { const t = b.querySelector("small") || (b.closest(".mq-dxl") ? b.parentNode.firstChild : b), era = t.dataset.era || (t.dataset.era = t.textContent); clearTimeout(t.vez); t.textContent = T("Sem conexão, tente de novo", "Sin conexión, prueba otra vez", "No connection, try again"); t.vez = setTimeout(() => { t.textContent = era }, 2600) } return } finally { if (b) b.removeAttribute("aria-busy") }
-    if (eu !== dVez || dOn) return; dOn = id; host.classList.add("mq-dentro", "mexeu"); const outros = [...palco.children]; let rola = ""; outros.forEach(x => { x.inert = true });
-    window.MaqueteDentro.abre(palco, Object.assign({}, dadosD(id), { ficha: $(".mq-dfi"), base: BASE + "img/araucaria/dentro/", idioma: ["pt", "es", "en"][LI], foco: true, convite: convida(id), aoFechar() {
-      dOn = ""; host.classList.remove("mq-dentro"); outros.forEach(x => { x.inert = false }); if (dSai) { const f = dSai; dSai = null; f() } mede(); pede(); if (rola) setTimeout(() => { history.scrollRestoration = rola }, 700);
-      const f = document.activeElement; if (f && f !== document.body && f !== document.documentElement && f.tagName !== "DIALOG") return;   // trocou de aba pelo teclado: o foco fica lá
-      const v = [...host.querySelectorAll('[data-d="' + id + '"]')].find(x => x.offsetParent) || cv; v.focus({ preventScroll: true });
-    } }));
-    if (window.rmVoltar) { if ("scrollRestoration" in history) { rola = history.scrollRestoration; history.scrollRestoration = "manual" } dSai = window.rmVoltar(() => { dSai = null; fechaD() }) }   // ao voltar, a página não pula
-    if (!cheia) { const r = palco.getBoundingClientRect(), j = host.closest("dialog"); if (r.top < (j ? j.getBoundingClientRect().top : 0) || r.bottom > innerHeight) host.scrollIntoView({ behavior: calmo() ? "instant" : "smooth", block: "start" }) }
+  const area = d => nm(d.priv) + T(" m² privativos · ", " m² privados · ", " m² private area · ") + d.vagas + (d.vagas > 1 ? T(" vagas", " cocheras", " parking spaces") : T(" vaga", " cochera", " parking space"));
+  const VERP = { ter: { pt: "Ver o térreo", es: "Ver la planta baja", en: "See the ground floor" }, roof: { pt: "Ver o rooftop", es: "Ver el rooftop", en: "See the rooftop" } };
+  // o anterior e o próximo que também abrem por dentro, dos dois lados do nome na ficha
+  const ladosD = id => { const L = UN[id] ? ordem().filter(temD).sort() : [], i = L.indexOf(id); return i < 0 || L.length < 2 ? null : [-1, 1].map(k => { const n = L[(i + k + L.length) % L.length]; return { n, faz: () => troca(n) } }) };
+  // de um apartamento direto para outro: o que estava na tela fica por baixo até o próximo chegar
+  function troca(id) {
+    const v = $(".md-cv"), t = document.createElement("div"), c = document.createElement("canvas"); t.className = "md-tapa"; c.width = v.width; c.height = v.height; c.getContext("2d").drawImage(v, 0, 0); t.append(c); $(".mq-palco").append(t);
+    trocando = true; escolhe(id); trocando = false; porDentro(id, rt.querySelector(".mq-db"), t); if (window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" });
   }
-  // escolher um apartamento na maquete já entra nele. Quem ainda não tem a vista por dentro fica na planta. Ao fechar, volta para o apartamento fora do prédio
-  const entra = id => { const v = dVez, vai = () => { if (v === dVez && (sel === id || fila === id)) porDentro(id, rt.querySelector(".mq-db")) }; if (temD(id)) vai(); else if (MOLDE[id] && UN[id] && abre(id)) trazDados().then(vai, () => { }) };
+  // o primeiro quadro começa a chegar assim que o dedo encosta no número
+  const aqueceu = {};
+  function aquece(id) {
+    if (!UN[id] || aqueceu[id] || eco() || !temD(id)) return; const d = dadosD(id); if (!d || !d.quadros) return; const h = cheia || W > 760 || innerWidth > innerHeight ? H : Math.max(H, Math.min(innerHeight * .66, W * 1.4)), p = d.quadros.passo || 6, n = Math.round(360 / p), i = ((Math.round((W / h < .95 && d.giroEmPe !== undefined ? d.giroEmPe : d.giro) / p) % n) + n) % n;
+    aqueceu[id] = 1; fetch(BASE + "img/araucaria/dentro/" + d.quadros.pasta + String(i * p).padStart(3, "0") + d.quadros.fim).catch(() => { delete aqueceu[id] });
+  }
+  async function porDentro(id, b, tapa) {
+    if (!temD(id)) aCaminho(false); if (dOn || !temD(id) || b && b.getAttribute("aria-busy")) return; para(); const eu = ++dVez, palco = $(".mq-palco"); if (b) b.setAttribute("aria-busy", "true");
+    try { await trazD() } catch (e) { if (eu === dVez) aCaminho(false); if (b) { const t = b.querySelector("small") || (b.closest(".mq-dxl") ? b.parentNode.firstChild : b), era = t.dataset.era || (t.dataset.era = t.textContent); clearTimeout(t.vez); t.textContent = T("Sem conexão, tente de novo", "Sin conexión, prueba otra vez", "No connection, try again"); t.vez = setTimeout(() => { t.textContent = era }, 2600) } return } finally { if (b) b.removeAttribute("aria-busy") }
+    if (eu !== dVez || dOn) { if (tapa) tapa.remove(); return } dOn = id; host.classList.add("mq-dentro", "mexeu"); aCaminho(false); const outros = [...palco.children].filter(x => x !== tapa && !x.classList.contains("mq-tela")), h0 = palco.offsetHeight, D3 = dadosD(id); outros.forEach(x => { x.inert = true });
+    // no celular o palco cresce. A altura muda junto com a passagem, sem pulo, e o apartamento não é redesenhado no caminho
+    let raiz = null, h1 = 0, cresce = false; const estica = (a, b, fim) => { const x = palco.animate([{ minHeight: a + "px" }, { minHeight: b + "px" }], { duration: 280, easing: "cubic-bezier(.4,0,.2,1)" }); if (fim) x.onfinish = fim };
+    window.MaqueteDentro.abre(palco, Object.assign({}, D3, { ficha: $(".mq-dfi"), base: BASE + "img/araucaria/dentro/", idioma: ["pt", "es", "en"][LI], foco: true, convite: convida(id), linha: UN[id] && id !== DECO ? area(UN[id]) : "", lados: ladosD(id), textos: VERP[modo] ? Object.assign({}, D3.textos, { predio: VERP[modo] }) : D3.textos,
+      aoComodo(i) { host.classList.toggle("mq-comodo", i >= 0) },
+      aoPronto() { if (cresce) { palco.style.minHeight = ""; estica(h0, h1, () => { raiz.style.height = "" }) } if (tapa) setTimeout(() => tapa.remove(), 320); setTimeout(() => { if (eu === dVez && dOn === id && host.classList.contains("mq-dentro")) tampa = true }, 340) },
+      aoSair() { tampa = false; const a = palco.offsetHeight; if (tapa) tapa.remove(); palco.style.minHeight = cheia ? "" : H + "px"; if (!cheia && a !== H && !calmo() && palco.animate) { raiz.style.height = raiz.offsetHeight + "px"; estica(a, H) } host.classList.remove("mq-dentro", "mq-comodo"); inteiro() },
+      aoFechar() {
+        dOn = ""; tampa = false; palco.style.minHeight = ""; if (tapa) tapa.remove(); host.classList.remove("mq-dentro", "mq-comodo"); outros.forEach(x => { x.inert = false }); if (dSai) { const f = dSai; dSai = null; f() } mede(); traMais(); pede(); if (trocando) return;
+        const f = document.activeElement; if (f && f !== document.body && f !== document.documentElement && f.tagName !== "DIALOG") return;   // trocou de aba pelo teclado: o foco fica lá
+        const v = [...host.querySelectorAll('[data-u="' + id + '"],[data-d="' + id + '"]')].filter(x => x.offsetParent).pop() || cv; v.focus({ preventScroll: true });
+      } }));
+    raiz = palco.querySelector(".md"); h1 = palco.offsetHeight; cresce = !tapa && h1 !== h0 && !calmo() && !!palco.animate; if (cresce) { raiz.style.height = h1 + "px"; palco.style.minHeight = h0 + "px" }
+    dSai = passoH(() => { dSai = null; window.MaqueteDentro.volta() });
+    if (!cheia && !tapa) { const r = palco.getBoundingClientRect(), j = host.closest("dialog"); if (r.top < (j ? j.getBoundingClientRect().top : 0) || r.top + h1 > innerHeight) host.scrollIntoView({ behavior: calmo() ? "instant" : "smooth", block: "start" }) }
+  }
+  // enquanto o 3D está a caminho (mq-vai), os botões da ficha que ele vai cobrir não aparecem. Se faltar rede, voltam
+  // escolher um apartamento na maquete já entra nele. Ao fechar, volta direto para o prédio inteiro
+  const entra = id => { const v = dVez, vai = () => { if (v === dVez && (sel === id || fila === id)) porDentro(id, rt.querySelector(".mq-db")) }; if (temD(id)) { aCaminho(true); vai() } else if (MOLDE[id] && UN[id] && abre(id)) { aCaminho(true); trazDados().then(vai, () => { if (v === dVez) aCaminho(false) }) } };
   // a maquete sumiu (outra vista, janela fechada): a visão por dentro fecha junto. Esc na janela dos corretores volta um passo por vez
-  if (window.ResizeObserver) new ResizeObserver(() => { if (!host.offsetWidth) fechaD() }).observe(host);
-  if (host.closest("dialog")) host.closest("dialog").addEventListener("cancel", e => { if (dOn) { e.preventDefault(); window.MaqueteDentro.volta() } });
-  host.addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) porDentro(b.dataset.d, b) });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (!host.offsetWidth) { fechaD(); soltaS() } }).observe(host);
+  if (host.closest("dialog")) host.closest("dialog").addEventListener("cancel", e => { if (dOn) { e.preventDefault(); window.MaqueteDentro.volta() } else if (sel || fila) { e.preventDefault(); muda(modo) } });
+  host.addEventListener("click", e => { const b = e.target.closest("[data-d]"), id = b && b.dataset.d; if (!b) return; if (UN[id] && id !== sel) { escolhe(id); porDentro(id, rt.querySelector(".mq-db")) } else porDentro(id, b) });
+  host.addEventListener("pointerdown", e => { const b = e.target.closest("[data-d],[data-u]"); if (b) aquece(b.dataset.d || b.dataset.u) });
   const POS = '<p class="mq-onde">' + T("Posição das vagas em 08/12/2026.", "Posición de las cocheras al 08/12/2026.", "Parking status as of 8 December 2026.") + "</p>";   // atualizar junto com VAGAS_LIVRES
   const ABRE = {
     apt: "<p class=\"mq-cv1\">" + T("Toque em um número para ver o apartamento.", "Toca un número para ver el departamento.", "Tap a number to see the apartment.") + "</p><b class=\"mq-gr\">" + T(nLivres.length + " apartamentos disponíveis", nLivres.length + " departamentos disponibles", nLivres.length + " apartments available") + "</b><p class=\"mq-gr\">" + (nFr && nFu ? T(nFr + " de frente e " + nFu + " nos fundos. ", nFr + " al frente y " + nFu + " en la parte de atrás. ", nFr + " at the front and " + nFu + " at the back. ") : "") + T("Toque em um número para ver o apartamento.", "Toca un número para ver el departamento.", "Tap a number to see the apartment.") + "</p>",
@@ -508,16 +557,17 @@
     ter: "<b>" + T("Térreo", "Planta baja", "Ground floor") + "</b><p>" + T("Recepção, minimercado 24h só para moradores, três salas comerciais e vagas. No térreo, as vagas A e B ficam em fila, uma atrás da outra.", "Recepción, minimercado 24 h solo para residentes, tres locales comerciales y cocheras. En la planta baja, las cocheras A y B quedan en fila, una detrás de la otra.", "Reception, 24-hour residents-only mini market, three commercial units and parking. On the ground floor, spaces A and B are in line, one behind the other.") + "</p>" + POS
   };
   const botao = (id, t, x) => '<button type="button" data-u="' + id + (UN[id] ? '" data-un="' + id : "") + '" aria-pressed="' + (id === sel || id === fila) + '" aria-label="' + x + (UN[id] ? ", " + curto(id) : "") + '">' + t + (UN[id] ? "<small>" + (id === DECO ? DECOR : curto(id)) + "</small>" : "") + "</button>";
+  const ehCob = id => /^60/.test(id);
   // página do apartamento, com fotos e informações
   const PG = window.EMPREENDIMENTOS.araucaria.paginas || {}, pagina = id => (livre(id) || id === DECO) && PG[id] ? BASE + PG[id].replace(/\.html$/, ["", "-es", "-en"][LI] + ".html") : "";
-  const alvo = host.dataset.alvo ? ' target="' + host.dataset.alvo + '" rel="noopener"' : "", chama = id => T("Imagens e informações do ", "Imágenes e información del ", "Images and details of ") + id;
+  const alvo = host.dataset.alvo ? ' target="' + host.dataset.alvo + '" rel="noopener"' : "", chama = id => T("Imagens e informações " + (ehCob(id) ? "da " : "do "), "Imágenes e información del ", "Images and details of ") + id;
   /* ---------- enviar o apartamento ----------
-     O link abre a página já com o apartamento fora do prédio (?apto=308). Se a visita veio pelo link de um corretor, o nome dele segue junto.
+     O link abre a página já no apartamento (?apto=308): o prédio se aproxima e a vista por dentro abre. Se a visita veio pelo link de um corretor, o nome dele segue junto.
      Na página dos corretores (data-corretor), ele põe o nome e o WhatsApp e o cliente fala com ele. Nada fica gravado. */
   // Na página que o corretor manda ao cliente (js/hotsite.js), host.rmHS diz o que cada botão faz: valor e visita vão para o WhatsApp do corretor, e o link enviado é o da página dele.
   const HS = host.rmHS || null;
   const PARC = host.hasAttribute("data-corretor"), cor = { n: "", f: "" }; let avisou = false;
-  const acoes = a => '<div class="mq-ac">' + a + (PARC ? '<div class="mq-cor"><p>' + "Mande este apartamento ao cliente. Com o seu nome e WhatsApp, quem abrir o link fala com você." + '</p><input data-c="n" maxlength="40" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" value="' + cor.n.replace(/[&"<>]/g, "") + '"><input data-c="f" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp com DDD" aria-label="Seu WhatsApp com DDD" value="' + cor.f.replace(/[&"<>]/g, "") + '"><p class="mq-av" role="alert"></p></div>' : "") + '<button type="button" class="mq-env">' + (PARC ? "Enviar ao cliente" : T("Enviar este apartamento", "Enviar este departamento", "Share this apartment")) + "</button></div>";
+  const acoes = a => '<div class="mq-ac">' + a + (PARC ? '<div class="mq-cor"><p>' + "Mande " + (ehCob(sel) ? "esta cobertura" : "este apartamento") + " ao cliente. Com o seu nome e WhatsApp, quem abrir o link fala com você." + '</p><input data-c="n" maxlength="40" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" value="' + cor.n.replace(/[&"<>]/g, "") + '"><input data-c="f" inputmode="tel" autocomplete="tel-national" placeholder="WhatsApp com DDD" aria-label="Seu WhatsApp com DDD" value="' + cor.f.replace(/[&"<>]/g, "") + '"><p class="mq-av" role="alert"></p></div>' : "") + '<button type="button" class="mq-env">' + (PARC ? "Enviar ao cliente" : (ehCob(sel) ? T("Enviar esta cobertura", "Enviar este penthouse", "Share this penthouse") : T("Enviar este apartamento", "Enviar este departamento", "Share this apartment"))) + "</button></div>";
   function envia(b) {
     const u = HS ? new URL(HS.link(sel), location.href) : new URL(BASE + ["araucaria.html", "araucaria-es.html", "araucaria-en.html"][LI], location.href); if (!HS) u.searchParams.set("apto", sel);
     if (PARC) {
@@ -525,7 +575,7 @@
       if (!ok && (n || f)) { av.textContent = "Confira o nome e o WhatsApp com DDD."; return } if (!ok && !avisou) { avisou = true; av.textContent = "Sem os seus dados, o cliente fala com a construtora. Preencha, ou toque de novo para enviar assim."; pn.querySelector("[data-c=n]").focus({ preventScroll: true }); return }
       if (ok) { u.searchParams.set("n", n); u.searchParams.set("f", f) }
     } else if (!HS) try { const q = new URLSearchParams(location.search), x = JSON.parse(sessionStorage.getItem("rm-corretor-x") || "null"), k = q.get("c") || sessionStorage.getItem("rm-corretor"); if (k) u.searchParams.set("c", k); else if (x && x.nome && x.fone) { u.searchParams.set("n", x.nome); u.searchParams.set("f", x.fone) } } catch (e) { }
-    const t = T("Reserva Araucária, apto " + sel + ". Veja onde ele fica no prédio e a planta.", "Reserva Araucária, depto. " + sel + ". Mira dónde queda en el edificio y su plano.", "Reserva Araucária, apt. " + sel + ". See where it sits in the building and its floor plan."), era = b.dataset.t || (b.dataset.t = b.textContent);
+    const t = ehCob(sel) ? T("Reserva Araucária, cobertura " + sel + ". Veja onde ela fica no prédio e como é por dentro.", "Reserva Araucária, penthouse " + sel + ". Mira dónde queda en el edificio y cómo es por dentro.", "Reserva Araucária, penthouse " + sel + ". See where it sits in the building and what it looks like inside.") : T("Reserva Araucária, apto " + sel + ". Veja onde ele fica no prédio e como é por dentro.", "Reserva Araucária, depto. " + sel + ". Mira dónde queda en el edificio y cómo es por dentro.", "Reserva Araucária, apt. " + sel + ". See where it sits in the building and what it looks like inside."), era = b.dataset.t || (b.dataset.t = b.textContent);
     const feito = () => { b.textContent = T("Link copiado", "Enlace copiado", "Link copied"); setTimeout(() => { b.textContent = era }, 2200) }, copia = () => { const p = () => prompt(T("Copie o link", "Copia el enlace", "Copy the link"), u.href); if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(u.href).then(feito, p); else p() };
     if (window.rmTrack) window.rmTrack("envia_unidade", { unidade: sel, empreendimento: "araucaria" });
     if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: "Reserva Araucária", text: t, url: u.href }).catch(e => { if (e && e.name !== "AbortError") copia() }); else copia();
@@ -538,51 +588,61 @@
   function poeLink() {
     if (HS) { const t = sel && abre(sel) ? HS.chama(sel) : ""; ir.hidden = !t; if (t) { ir.href = HS.wa(sel); ir.target = "_blank"; ir.rel = "noopener"; ir.textContent = t } else ir.removeAttribute("href"); return }
     const u = sel ? pagina(sel) : ""; ir.hidden = !u; if (u) { ir.href = u; ir.textContent = chama(sel); if (host.dataset.alvo) { ir.target = host.dataset.alvo; ir.rel = "noopener" } } else ir.removeAttribute("href") }
-  function lista() { poeReal();
+  function lista() {
     const L = modo === "g1" ? VAGAS_LIVRES.filter(v => VAGAS_G1[v]).map(v => botao("G" + v, v, T("Vaga " + v + ", livre", "Cochera " + v + ", libre", "Space " + v + ", available"))) : modo === "ter" ? VAGAS_LIVRES.filter(v => VAGAS_T[v]).map(v => botao("T" + v, v, T("Vaga " + v + ", livre", "Cochera " + v + ", libre", "Space " + v + ", available"))).concat(Object.keys(SALAS).map(n => botao(n, nSala(n), nSala(n) + ", " + SALAS[n][4]))) : modo === "roof" ? nLivres.filter(u => andar(u) === 6).map(u => botao(u, u, T("Cobertura " + u + ", disponível", "Penthouse " + u + ", disponible", "Penthouse " + u + ", available"))) : ordem().filter(u => u !== DECO).map(u => botao(u, u, T("Apartamento " + u + ", disponível", "Departamento " + u + ", disponible", "Apartment " + u + ", available"))).concat(passa(DECO) ? botao(DECO, DECO, T("Apartamento ", "Departamento ", "Apartment ") + DECO + ", " + DECOR.toLowerCase()) : []);
     ch.innerHTML = L.join(""); ch.setAttribute("aria-label", modo === "g1" ? T("Vagas livres da garagem G1", "Cocheras libres del nivel G1", "Available spaces on level G1") : modo === "ter" ? T("Vagas livres e salas do térreo", "Cocheras libres y locales de la planta baja", "Available spaces and ground floor units") : T("Apartamentos disponíveis e decorado", "Departamentos disponibles y decorado", "Available apartments and show apartment")); { const p = $(".mq-solap"), on = !!sel && livre(sel); p.hidden = !on; p.textContent = on ? solDe(sel) : "" } $(".mq-lg").innerHTML = LG[modo]; host.classList.toggle("mq-predio", modo === "apt" || modo === "roof"); host.classList.toggle("mq-livre", !sel && !fila);
     const ap = modo === "apt" || modo === "roof", GR = [...new Set(nLivres.map(grupo))].sort((a, b) => "fsc".indexOf(a[0]) - "fsc".indexOf(b[0]));
     $(".mq-fi").hidden = modo !== "apt"; $(".mq-fi").innerHTML = ["*"].concat(GR).map(q => '<button type="button" data-f="' + q + '" aria-pressed="' + (q === filtro) + '">' + (q === "*" ? T("Todos", "Todos", "All") : curto(nLivres.find(u => grupo(u) === q))) + "</button>").join("");
     $(".mq-sol").hidden = !ap; tit.textContent = sel ? T("Veja o sol no apartamento", "Mira el sol en el departamento", "See the sun on the apartment") : T("Veja o sol no prédio", "Mira el sol en el edificio", "See the sun on the building"); res.classList.toggle("mq-so", !ap); $(".mq-lados").hidden = !ap || !!sel; poeZoom();
-    volta.hidden = !(sel || fila); volta.textContent = modo === "g1" || modo === "ter" ? T("Ver o andar inteiro", "Ver el piso completo", "See the whole floor") : T("Ver o prédio inteiro", "Ver el edificio completo", "See the whole building"); poeLink(); host.querySelectorAll(".mq-abas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === modo));
+    volta.hidden = !(sel || fila); volta.textContent = modo === "g1" || modo === "ter" ? T("Ver o andar inteiro", "Ver el piso completo", "See the whole floor") : modo === "roof" ? T("Ver o rooftop inteiro", "Ver todo el rooftop", "See the whole rooftop") : T("Ver o prédio inteiro", "Ver el edificio completo", "See the whole building"); poeLink(); host.querySelectorAll(".mq-abas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === modo));
     cv.setAttribute("aria-label", T("Maquete do Reserva Araucária. Disponíveis ", "Maqueta del Reserva Araucária. Disponibles ", "Model of Reserva Araucária. Available ") + nLivres.join(", ") + T(". O " + DECO + " é o decorado.", ". El " + DECO + " es el decorado.", ". " + DECO + " is the show apartment."));
   }
-  function limpa() { sel = fila = null; al.q = 0; al.gav = 0; zera() }
+  function limpa() { soltaS(); sel = fila = null; al.q = 0; al.gav = 0; zera() }
+  const TOPO = [0, 28, 0, 10, 17, 21];
+  // do apartamento de volta ao prédio inteiro, no mesmo lado em que ele fica
+  function inteiro() { limpa(); if (modo === "apt") al.pit = PB(); if (modo === "roof") { foco = TOPO; al.q = al.topo = 1; giraAte(26) } viraSol(); resumo(); lista(); pede() }
   // com um tipo escolhido, o resumo conta e nomeia só os daquele tipo
   function resumo() {
     const L = nLivres.filter(passa), n = L.length, q = filtro[0]; if (modo !== "apt" || filtro === "*" || !n) return diz(ABRE[modo]);
     const t = q === "f" ? n + (n > 1 ? T(" apartamentos de 1\u00a0dormitório", " departamentos de 1\u00a0dormitorio", " one-bedroom apartments") : T(" apartamento de 1 dormitório", " departamento de 1 dormitorio", " one-bedroom apartment")) : q === "c" ? n + (n > 1 ? T(" coberturas", " penthouses", " penthouses") : T(" cobertura", " penthouse", " penthouse")) : n + (n > 1 ? T(" apartamentos de ", " departamentos de ", " apartments with ") : T(" apartamento de ", " departamento de ", " apartment with ")) + curto(L[0]);
     diz("<p class=\"mq-cv1\">" + T("Toque em um número para ver o apartamento.", "Toca un número para ver el departamento.", "Tap a number to see the apartment.") + "</p><b class=\"mq-gr\">" + t + "</b><p class=\"mq-gr\">" + (n > 1 ? L.slice(0, -1).join(", ") + T(" e ", " y ", " and ") + L[n - 1] : L[0]) + ".<br>" + (toqueTela ? T("Toque em um para ver o apartamento.", "Toca uno para ver el departamento.", "Tap one to see the apartment.") : T("Clique em um para ver o apartamento.", "Haz clic en uno para ver el departamento.", "Click one to see the apartment.")) + "</p>");
   }
-  function muda(m) { fechaD(); para(); if (m !== modo) { filtro = "*"; host.classList.add("mexeu") } modo = m; limpa(); al.op1 = m === "g1" ? 1 : 0; al.op0 = m === "ter" ? 1 : 0; al.topo = m === "roof" ? 1 : 0; al.pit = m === "g1" || m === "ter" ? (W < 560 ? 58 : 50) : m === "roof" ? 40 : PB(); if (m === "apt") vira(ordem().some(u => livre(u) && naFrenteAp(u)) ? "o" : "l"); else { giraAte(m === "roof" ? 26 : W < 560 ? -62 : -16); if (!meuSol) al.luz = .76 } if (m === "roof") { foco = [0, 28, 0, 10, 17, 21]; al.q = 1 } resumo(); lista(); pede() }
+  function muda(m) { fechaD(); para(); if (m !== modo) { filtro = "*"; host.classList.add("mexeu") } modo = m; limpa(); al.op1 = m === "g1" ? 1 : 0; al.op0 = m === "ter" ? 1 : 0; al.topo = m === "roof" ? 1 : 0; al.pit = m === "g1" || m === "ter" ? (W < 560 ? 58 : 50) : m === "roof" ? 40 : PB(); if (m === "apt") vira(ordem().some(u => livre(u) && naFrenteAp(u)) ? "o" : "l"); else { giraAte(m === "roof" ? 26 : W < 560 ? -62 : -16); if (!meuSol) al.luz = .76 } if (m === "roof") { foco = TOPO; al.q = 1 } viraSol(); resumo(); lista(); pede() }
   function escolhe(id) {
-    fechaD(); para(); zera();
+    fechaD(); para(); zera(); if (!sSai && !temD(id) && (UN[id] || SALAS[id] || /^[GT]\d/.test(id))) sSai = passoH(() => { sSai = null; muda(modo) });
     if (/^[GT]\d/.test(id) || SALAS[id]) {
-      fila = id; sel = null; const S = SALAS[id], v = id.slice(1), G = id[0] === "G", r = S || (G ? VAGAS_G1 : VAGAS_T)[v], L = VAGAS_LIVRES.includes(v), z = G ? 4.4 : 0; foco = [r[0] - 7, r[1] + 7, r[2] - 4, r[3] + 4, z, z + 1]; al.q = 1;
+      $(".mq-lat").scrollTop = 0; fila = id; sel = null; const S = SALAS[id], v = id.slice(1), G = id[0] === "G", r = S || (G ? VAGAS_G1 : VAGAS_T)[v], L = VAGAS_LIVRES.includes(v), z = G ? 4.4 : 0; foco = [r[0] - 7, r[1] + 7, r[2] - 4, r[3] + 4, z, z + 1]; al.q = 1;
       diz(S ? "<b>" + nSala(id) + "</b><p>" + S[4] + T(". Fica no térreo, com vitrine para a Avenida Araucária", ". En la planta baja, con vitrina hacia la Avenida Araucária", ". On the ground floor, with a shop window facing Avenida Araucária") + (id === "Sala 01" ? T(" e para a Avenida Inajá", " y la Avenida Inajá", " and Avenida Inajá") : "") + ".</p>" + botD(id) : "<b>" + T("Vaga ", "Cochera ", "Space ") + v + "</b><p>" + (G ? T("Garagem G1, no 2º pavimento", "Cocheras G1, en el 2.º nivel", "Garage G1, on the 2nd level") : T("No térreo", "En la planta baja", "On the ground floor")) + ". " + (L ? T("Está livre. A escolha vale depois de confirmada por escrito.", "Está libre. La elección es válida una vez confirmada por escrito.", "Available. Your choice is valid once confirmed in writing.") : T("Já está reservada.", "Ya está reservada.", "Already reserved.")) + "</p>" + POS); lista(); pede(); return;
     }
-    const d = UN[id]; if (!d) return; host.classList.add("mexeu"); const L = abre(id), n = fin(id), a6 = andar(id) === 6; if (modo !== "apt" && !(modo === "roof" && a6)) { modo = "apt"; al.op1 = al.op0 = 0; al.topo = 0 } if (!passa(id)) filtro = "*";
-    fila = null; if (sel !== id) { sel = id; if (L) { if (aberta !== id) st.gav = 0; aberta = id; al.gav = 1; const p = PLANTA[id] || PLANTA[n]; if (p) pega(p.f, "img/araucaria/" + p.f, reduz(p.r)) } else { al.gav = 0; } }
+    // L = puxa o apartamento para fora no desenho, só quando faltam as imagens
+    const d = UN[id]; if (!d) return; host.classList.add("mexeu"); const livreA = abre(id), L = livreA && !foto() && !temD(id), n = fin(id), a6 = andar(id) === 6; if (modo !== "apt" && !(modo === "roof" && a6)) { modo = "apt"; al.op1 = al.op0 = 0; al.topo = 0 } if (!passa(id)) filtro = "*";
+    fila = null; if (sel !== id) { sel = id; if (!L) al.gav = 0; if (L) { if (aberta !== id) st.gav = 0; aberta = id; al.gav = 1; const p = PLANTA[id] || PLANTA[n]; if (p) pega(p.f, "img/araucaria/" + p.f, reduz(p.r)) } }
     const r = a6 ? PLANTA[id] && PLANTA[id].a || COB[id] : TIPO[n], z = a6 ? 17 : 7.7 + (andar(id) - 3) * 3.1, b = !a6 && +n >= 7;
-    giraAte(a6 ? -30 : n === "01" ? -46 : n === "06" ? 46 : b ? (n === "07" ? 154 : 206) : n === "05" ? 24 : -26); al.pit = L ? 42 : foto() && modo === "apt" ? FP : 26; al.luz = b ? .22 : .76; al.topo = 0;
+    giraAte(a6 ? -30 : n === "01" ? -46 : n === "06" ? 46 : b ? (n === "07" ? 154 : 206) : n === "05" ? 24 : -26); al.pit = L ? 42 : foto() && modo === "apt" ? FP : modo === "roof" ? 40 : 26; if (!meuSol) al.luz = b ? .22 : .76; al.topo = 0;
     foco = L ? (a6 ? [r[0] - 1, r[1] + 1, r[2] - 1, r[3], z, z + 6] : n === "01" ? [r[0] - 3, r[1] + 8.6, 0, 10, z - 1, z + 3] : n === "06" ? [-9.8, 11, 0, 10, z - 1, z + 3] : b ? [r[0] - 1, r[1] + 1, 7, 15.6, z - 1, z + 3] : [r[0] - 1, r[1] + 1, -5.8, 3, z - 1, z + 3]) : [r[0] - 6, r[1] + 6, r[2] - 2, r[3] + 2, z - 5, z + 6]; al.q = 1;
     const url = pagina(id), nome = "<b>" + T("Apto ", "Depto. ", "Apt. ") + id;
-    const st0 = id === DECO ? DECOR : L ? "" : d.status === "reservado" ? T("Reservado", "Reservado", "Reserved") : VEND;
-    rt.innerHTML = nome + (st0 ? " <small>" + st0 + "</small>" : "") + "</b><p>" + tipo(d) + "</p>" + (id === DECO ? "" : "<p>" + nm(d.priv) + T(" m² privativos · ", " m² privados · ", " m² private area · ") + d.vagas + (d.vagas > 1 ? T(" vagas", " cocheras", " parking spaces") : T(" vaga", " cochera", " parking space")) + "</p>") + botD(id); pn.hidden = false;
-    const deco = id === DECO ? "<p>" + T("Interiores da VOO Arquitetura. ", "Interiores de VOO Arquitetura. ", "Interiors by VOO Arquitetura. ") + (d.status === "vendido" ? T("Esta unidade já foi vendida. ", "Esta unidad ya está vendida. ", "This unit has already been sold. ") : "") + (new Date() < DECO_ABRE ? T("Está pronto e abre para visitas em 28 de dezembro.", "Está listo y abre para visitas el 28 de diciembre.", "It is ready and opens for visits on 28 December.") : T("Está aberto para visitas.", "Está abierto para visitas.", "It is open for visits.")) + "</p>" : "";
-    pn.innerHTML = deco + '<p class="mq-onde">' + onde(id) + "</p>" + (L ? '<p class="mq-onde mq-sp">' + solDe(id) + "</p>" + acoes(HS ? HS.temFotos(id) ? '<button type="button" class="mq-env mq-ft">' + T("Fotos e planta", "Fotos y plano", "Photos and floor plan") + "</button>" : "" : url ? '<a href="' + url + '"' + alvo + ">" + chama(id) + "</a>" : "") : ""); lista(); pede();
+    const st0 = id === DECO ? DECOR : livreA ? "" : d.status === "reservado" ? T("Reservado", "Reservado", "Reserved") : VEND;
+    rt.innerHTML = nome + (st0 ? " <small>" + st0 + "</small>" : "") + "</b><p>" + tipo(d) + "</p>" + (id === DECO ? "" : "<p>" + area(d) + "</p>") + botD(id); pn.hidden = false;
+    const deco = id === DECO ? "<p>" + T("Interiores da VOO Arquitetura. ", "Interiores de VOO Arquitetura. ", "Interiors by VOO Arquitetura. ") + (d.status === "vendido" ? '<span class="mq-vd">' + T("Esta unidade já foi vendida. ", "Esta unidad ya está vendida. ", "This unit has already been sold. ") + "</span>" : "") + (new Date() < DECO_ABRE ? T("Está pronto e abre para visitas em 28 de dezembro.", "Está listo y abre para visitas el 28 de diciembre.", "It is ready and opens for visits on 28 December.") : T("Está aberto para visitas.", "Está abierto para visitas.", "It is open for visits.")) + "</p>" : "";
+    pn.innerHTML = deco + '<p class="mq-onde">' + onde(id) + "</p>" + (livreA ? '<p class="mq-onde mq-sp">' + solDe(id) + "</p>" + acoes(HS ? HS.temFotos(id) ? '<button type="button" class="mq-env mq-ft">' + T("Fotos e planta", "Fotos y plano", "Photos and floor plan") + "</button>" : "" : url ? '<a href="' + url + '"' + alvo + ">" + chama(id) + "</a>" : "") : ""); lista(); $(".mq-lat").scrollTop = 0; pede();
   }
   host.querySelector(".mq-abas").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) { muda(b.dataset.m); host.querySelector(".mq-lat").scrollTop = 0 } });
   ch.addEventListener("click", e => { const b = e.target.closest("[data-u]"); if (!b) return; const id = b.dataset.u; if (id === sel || id === fila) volta.click(); else { escolhe(id); entra(id) } const n = ch.querySelector('[data-u="' + id + '"]'); if (n) n.focus({ preventScroll: true }) });
   volta.addEventListener("click", () => { const era = sel || fila, tinha = document.activeElement === volta; muda(modo); if (tinha) (ch.querySelector('[data-u="' + era + '"]') || cv).focus({ preventScroll: true }) });
-  $(".mq-st").addEventListener("click", e => { const b = e.currentTarget, on = $(".mq-sol").classList.toggle("aberto"); b.setAttribute("aria-expanded", on) });
-  const real = $(".mq-real"); addEventListener("online", () => { VO.ruim = 0; traMais() });
-  // mexer no sol troca a imagem pela maquete desenhada, que tem a luz e a sombra de cada hora
-  const solMeu = () => { if (meuSol) return; meuSol = true; para(); geral() };
-  real.addEventListener("click", () => { meuSol = false; al.luz = vis("o") ? .76 : .22; geral(); cv.focus({ preventScroll: true }) });
-  const poeEst = e => { est = e; host.querySelectorAll(".mq-est button").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === e)); pede() }; host.querySelector(".mq-est").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (b) { solMeu(); poeEst(b.dataset.e) } });
-  let arrasta = false; faixa.addEventListener("input", () => { arrasta = true; solMeu(); al.luz = st.luz = faixa.value / 100; pede() }); ["change", "pointerup", "pointercancel", "blur"].forEach(n => faixa.addEventListener(n, () => { arrasta = false }));
-  $(".mq-e").addEventListener("click", () => { al.yaw = Math.round((al.yaw + 40) / 10) * 10; pede() }); $(".mq-d").addEventListener("click", () => { al.yaw = Math.round((al.yaw - 40) / 10) * 10; pede() });
+  $(".mq-st").addEventListener("click", e => { const b = e.currentTarget, on = $(".mq-sol").classList.toggle("aberto"); b.setAttribute("aria-expanded", on); if (!on) { meuSol = false; solL = ""; al.luz = vis("o") ? .76 : .22; poeSolx(); geral() } });
+  addEventListener("online", () => { VO.ruim = 0; traMais() });
+  // mexer no sol mantém a imagem do prédio: ele vira para o lado iluminado e o texto diz onde o sol bate naquela hora.
+  let solL = ""; const solMeu = () => { if (!meuSol) { meuSol = true; para() } };
+  function poeSolx() {
+    const p = $(".mq-solx"); p.hidden = !meuSol; if (!meuSol) return; const h = Math.round(horaDe(al.luz) * 6) / 6, s = sol(est, h), F = [["o", T("na frente", "en el frente", "the front")], ["l", T("nos fundos", "en la parte de atrás", "the back")], ["s", T("na lateral da Avenida Inajá", "en el lateral de la Avenida Inajá", "the Avenida Inajá side")], ["n", T("na lateral da Avenida Amendoeira", "en el lateral de la Avenida Amendoeira", "the Avenida Amendoeira side")]].filter(f => s.alt > 0 && bate(f[0], s) > .04);
+    p.textContent = F.length ? T("Às " + hh(h) + ", o sol bate ", "A las " + hh(h) + ", el sol da ", "At " + hh(h) + ", the sun reaches ") + F.map(f => f[1]).join(T(" e ", " y ", " and ")) + "." : s.alt > 45 ? T("Sol alto, quase sem luz direta nas fachadas.", "Sol alto, casi sin luz directa en las fachadas.", "The sun is high, with almost no direct light on the facades.") : T("Sol no horizonte, sem luz direta nas fachadas.", "Sol en el horizonte, sin luz directa en las fachadas.", "The sun is on the horizon, with no direct light on the facades.");
+    const l = F.length && /[ol]/.test(F[0][0]) ? F[0][0] : ""; if (l && l !== solL) { solL = l; if (detalhe() && !sel && l !== (Math.cos(al.yaw * RAD) > 0 ? "o" : "l")) giraAte(l === "o" ? (W < 560 ? YM : -34) : W < 560 ? 220 : 212) }
+  }
+  // de volta ao prédio com uma hora escolhida, ele mostra o lado em que o sol bate, como diz o texto
+  function viraSol() { if (meuSol) { solL = ""; poeSolx() } }
+  const poeEst = e => { est = e; host.querySelectorAll(".mq-est button").forEach(b => b.setAttribute("aria-pressed", b.dataset.e === e)); pede() }; host.querySelector(".mq-est").addEventListener("click", e => { const b = e.target.closest("[data-e]"); if (b) { solMeu(); poeEst(b.dataset.e); poeSolx() } });
+  let arrasta = false; faixa.addEventListener("input", () => { arrasta = true; solMeu(); al.luz = st.luz = faixa.value / 100; poeSolx(); pede() }); ["change", "pointerup", "pointercancel", "blur"].forEach(n => faixa.addEventListener(n, () => { arrasta = false }));
+  $(".mq-e").addEventListener("click", () => { desliza = false; al.yaw = Math.round((al.yaw + 40) / 10) * 10; pede() }); $(".mq-d").addEventListener("click", () => { desliza = false; al.yaw = Math.round((al.yaw - 40) / 10) * 10; pede() });
   cv.addEventListener("keydown", e => { const d = { ArrowLeft: 15, ArrowRight: -15 }[e.key]; if (d) { al.yaw += d; e.preventDefault(); pede() } else if (e.key === "+" || e.key === "=" || e.key === "-") { e.preventDefault(); e.key === "-" ? $(".mq-menos").click() : zoom(1.5) } else if (e.key === "Escape" && (sel || fila)) { e.preventDefault(); e.stopPropagation(); volta.click() } });
 
   /* ---------- aproximar ----------
@@ -595,7 +655,7 @@
   $(".mq-mais").addEventListener("click", () => zoom(1.5)); $(".mq-menos").addEventListener("click", () => { if (al.zm > 1) zoom(1 / 1.5); else if (sel || fila) { muda(modo) } });
   host.querySelector(".mq-lados").addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (!b) return; host.classList.add("mexeu"); zera(); poeZoom(); vira(b.dataset.l); pede() });
   $(".mq-ant").addEventListener("click", () => passa1(-1)); $(".mq-prox").addEventListener("click", () => passa1(1));
-  $(".mq-fi").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; filtro = b.dataset.f; if (sel && !passa(sel)) muda(modo); else lista(); if (!sel) { resumo(); zera(); poeZoom(); vira(ordem().some(u => livre(u) && naFrenteAp(u)) ? "o" : "l") } host.classList.add("mexeu"); const n = $('.mq-fi [data-f="' + filtro + '"]'); if (n) n.focus({ preventScroll: true }); pede() });
+  $(".mq-fi").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; filtro = b.dataset.f; if (sel && !passa(sel)) muda(modo); else lista(); if (!sel) { resumo(); zera(); poeZoom(); vira(ordem().some(u => livre(u) && naFrenteAp(u)) ? "o" : "l"); if (filtro === "*") viraSol() } host.classList.add("mexeu"); const n = $('.mq-fi [data-f="' + filtro + '"]'); if (n) n.focus({ preventScroll: true }); pede() });
 
   /* ---------- tela cheia ----------
      No iPhone a página não pode pedir a tela inteira do aparelho, então a maquete cobre a página. */
@@ -613,17 +673,19 @@
   }
   function poeTela() { const b = $(".mq-tela"), t = cheia ? T("Sair da tela cheia", "Salir de pantalla completa", "Exit full screen") : T("Ver em tela cheia", "Ver en pantalla completa", "View full screen"); b.innerHTML = ico(cheia ? "M6 6l12 12M18 6L6 18" : "M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"); b.setAttribute("aria-label", t); b.title = t }
   $(".mq-tela").addEventListener("click", () => tela(!cheia)); document.addEventListener("fullscreenchange", () => { if (nativa && cheia && !document.fullscreenElement) tela(false) });
-  host.addEventListener("keydown", e => { if (e.key === "Escape" && cheia && !document.fullscreenElement) { e.preventDefault(); e.stopPropagation(); tela(false) } });
+  host.addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented && !dOn && (sel || fila)) { e.preventDefault(); e.stopPropagation(); volta.click() } else if (e.key === "Escape" && cheia && !document.fullscreenElement) { e.preventDefault(); e.stopPropagation(); tela(false) } });
   ["pointerdown", "keydown"].forEach(n => host.addEventListener(n, para, true));
 
   /* ---------- dedo e mouse ---------- */
   function dentro(p, a) { return emPol(p, a) }
   const emPol = (p, a) => { let r = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if (a[i][1] > p[1] !== a[j][1] > p[1] && p[0] < (a[j][0] - a[i][0]) * (p[1] - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) r = !r; return r };
   function acha(x, y, dedo) { if (aberta && st.gav > .5 && solta.some(p => dentro([x, y], p))) return aberta; const e = etiq.filter(e => e[3]).map(e => [e[0], Math.hypot(e[1][0] - x, (e[1][1] - y) * 1.4)]).sort((a, b) => a[1] - b[1])[0]; if (e && e[1] < (dedo ? 20 : 13)) return e[0]; for (let i = alvosToque.length - 1; i >= 0; i--) if (dentro([x, y], alvosToque[i][1])) return alvosToque[i][0]; return null }
-  let ini = null, mov = 0, giro = false, rasto = [], rato = true, pinca = null; const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] };
+  let ini = null, mov = 0, giro = false, rasto = [], rato = true, pinca = null, parou = false; const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] };
   const dedos = new Map(), par = () => { const [a, b] = [...dedos.values()]; return { d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 } }, solto = e => { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; ini = null; pede() };
   cv.addEventListener("pointerdown", e => {
     if (e.isPrimary) { rato = e.pointerType === "mouse"; dedos.clear(); pinca = null } if (e.pointerType !== "mouse") dedos.set(e.pointerId, pos(e));
+    parou = !calmo() && Math.abs(al.yaw - st.yaw) > 4; if (Math.abs(al.yaw - st.yaw) > .06) { al.yaw = st.yaw; desliza = false }   // encostar o dedo para o giro, e esse toque não escolhe nada
+    if (!parou && dedos.size < 2 && !e.button) { const id = acha(...pos(e), !rato); if (id) aquece(id) }
     if (dedos.size === 2) { pinca = par(); ini = null; mov = 99; return } if (!e.isPrimary || e.button) { ini = null; return } ini = [e.clientX, st.yaw, e.clientY, al.ox, al.oy]; mov = 0; giro = false
   });
   cv.addEventListener("pointerleave", () => { if (pairo) { pairo = ""; pede() } });
@@ -633,25 +695,25 @@
     if (!ini) { if (e.pointerType === "mouse") { const a = acha(...pos(e)); cv.style.cursor = a ? "pointer" : "grab"; const n = UN[a] ? a : ""; if (n !== pairo) { pairo = n; pede() } } return } if (e.pointerType === "mouse" && !e.buttons) { ini = null; return }
     const d = e.clientX - ini[0], v = e.clientY - ini[2], lim = e.pointerType === "mouse" ? 4 : 6; mov = Math.max(mov, Math.hypot(d, v)); if (!giro) { if (Math.abs(d) > lim || al.zm > 1 && mov > lim) { giro = true; ini = [e.clientX, st.yaw, e.clientY, al.ox, al.oy]; rasto = [[e.timeStamp, e.clientX]] } return } rasto.push([e.timeStamp, e.clientX]); if (rasto.length > 6) rasto.shift();
     host.classList.add("mexeu"); try { cv.setPointerCapture(e.pointerId) } catch (x) { }
-    if (al.zm > 1) { al.ox = ini[3] + d; al.oy = ini[4] + v; prende(); segue() } else al.yaw = st.yaw = ini[1] + d * (W < 560 ? .5 : .32); pede()
+    if (al.zm > 1) { al.ox = ini[3] + d; al.oy = ini[4] + v; prende(); segue() } else { al.yaw = ini[1] + d * (W < 560 ? .5 : .32); if (!VO.preso) st.yaw = al.yaw } pede()
   });
-  // ao soltar, o prédio segue um pouco na velocidade do dedo e assenta
-  cv.addEventListener("pointerup", e => { if (!ini || !giro || al.zm > 1 || calmo() || rasto.length < 2) return; const R = rasto.filter(r => e.timeStamp - r[0] < 110); if (R.length < 2) return; const dt = Math.max(16, e.timeStamp - R[0][0]) / 1000, v = (R[R.length - 1][1] - R[0][1]) / dt * (W < 560 ? .5 : .32); al.yaw = st.yaw + Math.max(-45, Math.min(45, v * .16)) });
+  // ao soltar, o prédio segue na mesma velocidade do dedo e assenta, com a mesma conta do apartamento por dentro (constante de 0,17 s)
+  cv.addEventListener("pointerup", e => { if (!ini || !giro || al.zm > 1 || calmo() || rasto.length < 2) return; const R = rasto.filter(r => e.timeStamp - r[0] < 110); if (R.length < 2) return; const dt = Math.max(16, e.timeStamp - R[0][0]) / 1000, v = (R[R.length - 1][1] - R[0][1]) / dt * (W < 560 ? .5 : .32); al.yaw = st.yaw + Math.max(-110, Math.min(110, v * .17)); desliza = true });
   cv.addEventListener("pointerup", solto); cv.addEventListener("pointercancel", solto);
   ["touchstart", "touchmove"].forEach(n => cv.addEventListener(n, e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault() }, { passive: false })); cv.addEventListener("gesturestart", e => e.preventDefault());
   // a roda do mouse continua rolando a página. Só aproxima na tela cheia, com Ctrl ou com a pinça do touchpad
   cv.addEventListener("wheel", e => { if (!cheia && !e.ctrlKey) return; e.preventDefault(); para(); zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 20 : 1))) * (e.ctrlKey ? .012 : .004)), ...pos(e), true) }, { passive: false });
   // escolhe no clique, e não ao soltar o dedo: o botão que nasce embaixo do dedo não recebe o mesmo toque
-  cv.addEventListener("click", e => { if (mov > (rato ? 4 : 9)) return; const id = acha(...pos(e), !rato); if (!id) return; if (id === sel && id === aberta && st.gav > .9 && (temD(id) || !ir.hidden)) temD(id) ? porDentro(id, rt.querySelector(".mq-db")) : HS ? fotos() : ir.click(); else if (id !== sel && id !== fila) { escolhe(id); entra(id); if (UN[id] && window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" }) } });
+  cv.addEventListener("click", e => { if (parou && e.detail) { parou = false; return } if (mov > (rato ? 4 : 9)) return; const id = acha(...pos(e), !rato); if (!id) return; if (id === sel && (temD(id) || !ir.hidden)) temD(id) ? porDentro(id, rt.querySelector(".mq-db")) : HS ? fotos() : ir.click(); else if (id !== sel && id !== fila) { escolhe(id); entra(id); if (UN[id] && window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" }) } });
 
   pega("logo", "img/logos/araucaria-logo-cobre.png", tinge("#FFE3AE", 420)); pega("rm", "img/logo-rm-simbolo.png", tinge("", 260));
-  poeEst(est); diz(ABRE.apt); poeTela(); lista(); if (window.ResizeObserver) new ResizeObserver(mede).observe($(".mq-palco")); else addEventListener("resize", mede); mede(); if (document.fonts && document.fonts.load) document.fonts.load("700 14px Lato").then(pede, () => { });
+  host.classList.add("mq-espera"); $(".mq-palco").dataset.abre = T("Abrindo o prédio", "Abriendo el edificio", "Opening the building"); poeEst(est); diz(ABRE.apt); poeTela(); lista(); if (window.ResizeObserver) new ResizeObserver(mede).observe($(".mq-palco")); else addEventListener("resize", mede); mede(); if (document.fonts && document.fonts.load) document.fonts.load("700 14px Lato").then(pede, () => { });
   // as imagens começam a chegar quando a maquete está perto da tela
   if ("IntersectionObserver" in window) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { io.disconnect(); chegaPerto() } }, { rootMargin: "900px 0px" }); io.observe(cv) } else chegaPerto();
   // longe da tela, as imagens abertas são fechadas para não ocupar a memória do celular
   if ("IntersectionObserver" in window) new IntersectionObserver(x => { VO.aqui = x[x.length - 1].isIntersecting; if (VO.aqui) abreImgs(); else Object.keys(VO.b).forEach(j => fecha(j)) }, { rootMargin: "1200px 0px" }).observe(cv);
   document.addEventListener("visibilitychange", () => { if (document.hidden) Object.keys(VO.b).forEach(j => fecha(j)); else { abreImgs(); pede() } });
-  // ?apto=308 abre já com o apartamento fora do prédio, depois que as luzes acendem. ?apto=306&dentro=1 entra nele
-  const QA = PARC ? "" : new URLSearchParams(location.search).get("apto") || "", QD = new URLSearchParams(location.search).has("dentro"), chega = () => { if (UN[QA] && !sel && !fila) setTimeout(() => { if (sel || fila || dOn) return; escolhe(QA); if (QD) { const d = temD(QA) ? null : trazDados().catch(() => { }); setTimeout(() => Promise.resolve(d).then(() => { if (sel === QA) porDentro(QA) }), calmo() ? 0 : 1100) } }, calmo() ? 0 : 1300) };
+  // ?apto=308 aproxima o prédio e entra no apartamento, como no toque. Se a pessoa já rolou para outra parte da página, fica só a escolha. ?dentro=1 faz o mesmo
+  const QA = PARC ? "" : new URLSearchParams(location.search).get("apto") || "", chega = () => { if (UN[QA] && !sel && !fila) setTimeout(() => { if (sel || fila || dOn) return; escolhe(QA); aCaminho(temD(QA) || !!MOLDE[QA] && abre(QA)); const d = temD(QA) ? null : trazDados().catch(() => { }); aquece(QA); setTimeout(() => Promise.resolve(d).then(() => { const r = cv.getBoundingClientRect(); if (sel === QA && r.bottom > H * .4 && r.top < innerHeight - H * .4) porDentro(QA); else if (sel === QA) aCaminho(false) }), calmo() ? 0 : 1100) }, calmo() ? 0 : 1300) };
   if ("IntersectionObserver" in window && !visto) { const io = new IntersectionObserver(x => { if (x[0].isIntersecting) { visto = true; io.disconnect(); traMais(); if (!UN[QA] && !calmo() && modo === "apt" && !sel && !host.classList.contains("mexeu")) { if (VO.ruim && !VO.on) intro = 0; else if (!eco()) { VO.quer = true; comeca(); setTimeout(() => { VO.quer = false }, 9000) } } pede(); chega() } }, { threshold: .35 }); io.observe(cv) } else { visto = true; chega() }
 })();

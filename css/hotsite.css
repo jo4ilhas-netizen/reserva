@@ -165,7 +165,8 @@
 .hs-hero-araucaria .hs-card{background:#F5F0EA;border-top:3px solid #A35C2C;border-radius:6px;box-shadow:0 30px 60px -34px rgba(54,72,104,.45)}
 @media (max-width:700px){
   .hs-hero-araucaria{--vh:min(125vw,62svh)}
-  .hs-hero-araucaria::after{background:linear-gradient(180deg,rgba(12,18,28,.35) 0,rgba(12,18,28,0) 12%,rgba(239,232,222,0) calc(var(--vh) * .42),rgba(239,232,222,.92) calc(var(--vh) * .7),#EFE8DE var(--vh),#EFE8DE 100%)}
+  .hs-hero-araucaria::after{background:linear-gradient(180deg,rgba(12,18,28,.35) 0,rgba(12,18,28,0) 12%,rgba(239,232,222,0) calc(var(--vh) * .3),rgba(239,232,222,.86) calc(var(--vh) * .5),rgba(239,232,222,.96) calc(var(--vh) * .7),#EFE8DE var(--vh),#EFE8DE 100%)}
+  .hs-hero-araucaria .hs-eye{color:#86512D;opacity:1;font-size:.64rem;letter-spacing:.08em;padding-right:0;white-space:nowrap}
 }
 
 /* Corretor Araucária: o texto escuro segue o de antes; o marinho único vale só para a Reserva Mariscal */

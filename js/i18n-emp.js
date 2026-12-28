@@ -322,6 +322,7 @@ const D = {
   /* galeria das unidades do Araucária, no modelo do DWV (dez/2026): plantas com medidas e o lazer do prédio */
   "Planta com medidas, 2 suítes final 01":["Plano con medidas, 2 suites final 01","Floor plan with dimensions, two-suite 01-line units"],
   "Planta com medidas, 2 suítes final 06":["Plano con medidas, 2 suites final 06","Floor plan with dimensions, two-suite 06-line unit"],
+  "Planta com medidas do final 09. O final 08 é igual, espelhado":["Plano con medidas del final 09. El final 08 es igual, en espejo","Floor plan of units ending in 09, with dimensions. Units ending in 08 are the mirror image"],
   "Planta com medidas do apartamento de 1 dormitório":["Plano con medidas del departamento de 1 dormitorio","Floor plan of the one-bedroom apartment with dimensions"],
   "Piscina climatizada no rooftop, perspectiva ilustrativa":["Piscina climatizada en el rooftop, perspectiva ilustrativa","Heated rooftop pool, illustrative rendering"],
   "Salão gourmet ao pôr do sol, perspectiva ilustrativa":["Salón gourmet al atardecer, perspectiva ilustrativa","Gourmet lounge at sunset, illustrative rendering"],
