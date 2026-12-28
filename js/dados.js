@@ -18,7 +18,7 @@ const RM_ARA_LAZER = [
 ];
 /* Unidades do Araucária que abrem por dentro. NÃO editar aqui: quem manda é DENTRO_LIGADAS, em js/maquete-dentro-dados.js;
    ferramentas/gerar-unidades.ps1 copia a lista para cá. Ligada, a unidade sem mobília ganha as fotos dela na galeria. */
-const RM_ARA_DENTRO = ["302", "306", "301", "401", "501", "308", "309", "408", "409"];
+const RM_ARA_DENTRO = ["302", "306", "301", "401", "501", "308", "309", "408", "409", "601", "603"];
 window.EMPREENDIMENTOS = {
   mariscal: {
     nome: "Reserva Mariscal",

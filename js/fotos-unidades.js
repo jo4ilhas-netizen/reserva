@@ -19,8 +19,8 @@ window.RM_FOTOS_PG={
   "309":{"abre":["img/araucaria/dentro/308/sala.jpg#espelho","Sala do 309, imagem ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
   "408":{"abre":["img/araucaria/dentro/308/sala.jpg","Sala do 408, imagem ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
   "409":{"abre":["img/araucaria/dentro/308/sala.jpg#espelho","Sala do 409, imagem ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
-  "601":{"abre":["img/araucaria/cob-living.jpg","Living, perspectiva ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
-  "603":{"abre":["img/araucaria/cob-living.jpg","Living, perspectiva ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]}
+  "601":{"abre":["img/araucaria/dentro/601/spa.jpg","Terraço da 601, imagem ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]},
+  "603":{"abre":["img/araucaria/dentro/603/spa.jpg","Terraço da 603, imagem ilustrativa"],"amb":[["img/araucaria-piscina.jpg","A piscina climatizada"],["img/araucaria/fachada-noturna.jpg","A chegada"],["img/araucaria-salao.jpg","O salão gourmet"]]}
  }
 };
 window.RM_FOTOS_PG_TR={
@@ -51,5 +51,6 @@ window.RM_FOTOS_PG_TR={
  "Sala do 309, imagem ilustrativa":["Living del 309, imagen ilustrativa","Living room of 309, illustrative image"],
  "Sala do 408, imagem ilustrativa":["Living del 408, imagen ilustrativa","Living room of 408, illustrative image"],
  "Sala do 409, imagem ilustrativa":["Living del 409, imagen ilustrativa","Living room of 409, illustrative image"],
- "Living, perspectiva ilustrativa":["Living, perspectiva ilustrativa","Living room, illustrative rendering"]
+ "Terraço da 601, imagem ilustrativa":["Terraza del 601, imagen ilustrativa","Terrace of 601, illustrative image"],
+ "Terraço da 603, imagem ilustrativa":["Terraza del 603, imagen ilustrativa","Terrace of 603, illustrative image"]
 };

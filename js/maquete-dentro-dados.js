@@ -4,7 +4,7 @@
    Para ligar uma unidade, ponha o número aqui (ex.: "308", "408") e rode ferramentas/gerar-unidades.ps1,
    que copia a lista para js/dados.js (galeria) e põe a seção na página da unidade. Só depois de as imagens estarem na pasta.
    Prontas para ligar: "301", "401", "501", "308", "309", "408", "409", "601" e "603". */
-window.DENTRO_LIGADAS = ["302", "306", "301", "401", "501", "308", "309", "408", "409"];
+window.DENTRO_LIGADAS = ["302", "306", "301", "401", "501", "308", "309", "408", "409", "601", "603"];
 window.DENTRO_302 = {
   id: "302",
   numero: "302",
@@ -240,7 +240,7 @@ window.DENTRO_SHOWROOM = {
   };
   /* tamanho das fotos em px (nome do arquivo = [largura, altura]) */
   const FOTO = { padrao: { w: 1800, h: 1125 }, "308/sacada": { w: 1350, h: 1800 }, "308/banheiro": { w: 1350, h: 1800 }, "301/banheiro-frente": { w: 1350, h: 1800 }, "301/banheiro-lateral": { w: 1350, h: 1800 }, "301/lavabo": { w: 1350, h: 1800 },
-    "601/churrasqueira": { w: 1800, h: 1260 }, "601/banheiro-frente": { w: 1350, h: 1800 }, "601/banheiro-lateral": { w: 1350, h: 1800 }, "601/lavabo": { w: 1350, h: 1800 }, "603/spa": { w: 1800, h: 1188 }, "603/spa-terraco": { w: 1440, h: 1800 }, "603/suite-spa": { w: 1800, h: 1188 }, "603/banheiro-suite": { w: 1350, h: 1800 }, "603/banheiro-social": { w: 1350, h: 1800 } };
+    "601/churrasqueira": { w: 1800, h: 1188 }, "601/banheiro-frente": { w: 1350, h: 1800 }, "601/banheiro-lateral": { w: 1350, h: 1800 }, "601/lavabo": { w: 1350, h: 1800 }, "603/spa": { w: 1800, h: 1188 }, "603/spa-terraco": { w: 1440, h: 1800 }, "603/suite-spa": { w: 1440, h: 1800 }, "603/banheiro-suite": { w: 1350, h: 1800 }, "603/banheiro-social": { w: 1350, h: 1800 } };
   /* <<< FIM DOS NÚMEROS DE CÂMERA */
 
   const vaso = t("Entregue com vaso e com piso de porcelanato claro.", "Se entrega con inodoro y con piso de porcelanato claro.", "Delivered with a toilet and a light porcelain floor.");

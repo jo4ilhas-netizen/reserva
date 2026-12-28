@@ -499,7 +499,7 @@
   }, soltaS = () => { if (sSai) { const f = sSai; sSai = null; f() } };
   const vem = (t, a) => new Promise((ok, no) => { const e = document.createElement(t); Object.assign(e, a); e.onload = ok; e.onerror = () => { e.remove(); no() }; document.head.append(e) });
   poeLig(); // a linha entra já no primeiro desenho, para a lista de números não descer depois
-  let dDad = null; const trazDados = () => dDad || (dDad = vem("script", { src: BASE + "js/maquete-dentro-dados.js?v=5" }).then(poeLig, e => { dDad = null; throw e }));
+  let dDad = null; const trazDados = () => dDad || (dDad = vem("script", { src: BASE + "js/maquete-dentro-dados.js?v=6" }).then(poeLig, e => { dDad = null; throw e }));
   setTimeout(() => (window.requestIdleCallback || (f => f()))(() => trazDados().then(() => eco() || trazD()).catch(() => { }), { timeout: 2500 }), 400);
   const trazD = () => dPed || (dPed = Promise.all([vem("link", { rel: "stylesheet", href: BASE + "css/maquete-dentro.css?v=3" }), trazDados(), vem("script", { src: BASE + "js/maquete-dentro.js?v=5" })]).catch(e => { dPed = null; throw e }));
   const aCaminho = v => { host.classList.toggle("mq-vai", v); $(".mq-palco").dataset.vai = T("Abrindo", "Abriendo", "Opening") }, fechaD = () => { dVez++; aCaminho(false); if (dOn) window.MaqueteDentro.fecha() };
