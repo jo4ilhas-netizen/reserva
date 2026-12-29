@@ -394,7 +394,7 @@ footer.ft{background:#E8E0D5;color:#5C5752;padding:9vh 0 3.5vh;font-size:.88rem}
 .vdock.on.fora *{pointer-events:none}
 .vdock .vbub{position:relative;left:auto;bottom:auto;opacity:1;transform:none;pointer-events:auto}
 .vdock.exp .vbub.mini{opacity:0;pointer-events:none;width:0;margin:0}
-.vdock .vb-x{position:absolute;top:-8px;right:-8px;z-index:2;width:22px;height:22px;border-radius:50%;background:#fff;color:#1d2229;font-size:14px;line-height:20px;border:0;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.vdock .vb-x{position:absolute;top:-8px;right:-8px;z-index:90;width:22px;height:22px;border-radius:50%;background:#fff;color:#1d2229;font-size:14px;line-height:20px;border:0;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
 .vdock.exp .vb-x{opacity:0;pointer-events:none}
 .vb-snd{position:absolute;top:10px;right:10px;z-index:1;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z'/%3E%3C/svg%3E") center/14px no-repeat}
 /* na bolinha o ícone de som saía cortado pela borda redonda; ele aparece só no balão aberto */

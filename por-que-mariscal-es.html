@@ -28,7 +28,7 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=147">
+<link rel="stylesheet" href="css/site.css?v=148">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <style>
 /* Vídeo da praia (só nesta página): o cartão vertical da home, centralizado */
@@ -120,6 +120,7 @@
 .wy-s.on{opacity:1}
 .wy-s picture{position:absolute;inset:0}
 .wy-car .wy-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* cor da foto enquanto ela baixa */.wy-pds picture{background:url("data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABwBQCdASogABMAPu1qr1AppiSiqAqpMB2JbACdMoR5aBTcL+wf7xYYf94O/k5K/UqGddqQAP7QwDdylDKpW7ec8TjHLyNfCdUysiMPYr1LdrCsCMgIVOYZDjLahD7yBztelMpspgLk5P3GanfU5dGwSKEW8sWUhssdbpTPEZCJMqhTykNlNQi4snel1uU8qWepXWvw5h90K8n/vqVtqExs/olAqN32G8gCFutaGS9j5Ik1OSsFzjgoAAA=") 50% 42%/cover}@media (max-width:700px){.wy-pds picture{background-position:0 0;background-size:auto 100%}}
 .wy-pds img{object-position:50% 42%;transform-origin:42% 38%}
 .wy-pen img{transform-origin:50% 55%}
 @keyframes wyZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
@@ -172,7 +173,7 @@ html.a11y-calmo .wy-s img{animation:none!important;transform:none!important}
 <section class="why" id="por-que">
   <figure class="why-hero wy-car" id="wyCar" aria-roledescription="carrossel" aria-label="Canto Grande">
     <div class="wy-slides">
-      <div class="wy-s wy-pds on"><picture><source media="(max-width:700px)" srcset="img/abertura-por-do-sol-pan.jpg?v=1" width="4096" height="2381"><img fetchpriority="high" decoding="async" src="img/abertura-por-do-sol.jpg?v=1" alt="Canto Grande al atardecer visto desde lo alto, con el cerro, la bahía de los barcos y el mar abierto" width="2560" height="1488"></picture></div>
+      <div class="wy-s wy-pds on"><picture><source media="(max-width:700px)" type="image/webp" srcset="img/abertura-por-do-sol-cel.webp?v=1" width="2800" height="1628"><img fetchpriority="high" decoding="async" src="img/abertura-por-do-sol.jpg?v=1" alt="Canto Grande al atardecer visto desde lo alto, con el cerro, la bahía de los barcos y el mar abierto" width="2560" height="1488"></picture></div>
       <div class="wy-s wy-pen"><picture><source media="(max-width:700px)" srcset="img/peninsula-mobile.jpg" width="1200" height="1411"><img decoding="async" src="img/peninsula-dia.jpg" alt="Península de Canto Grande entre el mar abierto de Mariscal y la bahía" width="2400" height="1350"></picture></div>
       <div class="wy-ctl">
         <span class="wy-cap"><b class="on" data-i18n="wyC1">Canto Grande ao pôr do sol</b><b data-i18n="wyC2">Península do Canto Grande entre os dois mares</b></span>

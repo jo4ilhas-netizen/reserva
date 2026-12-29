@@ -19,7 +19,7 @@ window.DENTRO_302 = {
   sombra: true,
   comodos: [
     { id: "sala", p: [3.3, 1.2, .5], area: [2.45, 5.2, 0, 2.9], ver: [-60, 75],
-      nome: { pt: "Sala", es: "Living", en: "Living room" }, medida: { pt: "2,75 x 2,90 m", es: "2,75 x 2,90 m", en: "2.75 x 2.90 m" },
+      nome: { pt: "Sala", es: "Living", en: "Living room" },
       texto: { pt: "Sofá de dois módulos, banco revestido de pastilhas e piso em espinha de peixe.", es: "Sofá de dos módulos, banco revestido en venecitas y piso en espiga.", en: "A two-module sofa, a bench clad in mosaic tiles and a herringbone floor." },
       fotos: [{ arq: "302/sala.jpg", w: 1800, h: 1010, alt: { pt: "Sala do 302 decorado", es: "Living del 302 decorado", en: "Living room of the 302 show apartment" } }] },
     { id: "jantar", p: [4.42, 2.45, .8], area: [3.5, 5.2, 1.6, 3.4], ver: [-60, 75],
@@ -35,11 +35,11 @@ window.DENTRO_302 = {
       texto: { pt: "Churrasqueira, banco baú e bancada de apoio.", es: "Parrilla, banco baúl y mesada de apoyo.", en: "A barbecue, a storage bench and a side counter." },
       fotos: [{ arq: "302/varanda.jpg", w: 1347, h: 1800, alt: { pt: "Varanda do 302 decorado", es: "Balcón del 302 decorado", en: "Balcony of the 302 show apartment" } }] },
     { id: "quarto", p: [8.05, 1.6, .6], area: [5.35, 9.4, 0, 2.75], ver: [-60, 75],
-      nome: { pt: "Quarto", es: "Dormitorio", en: "Bedroom" }, medida: { pt: "4,02 x 2,75 m", es: "4,02 x 2,75 m", en: "4.02 x 2.75 m" },
+      nome: { pt: "Quarto", es: "Dormitorio", en: "Bedroom" },
       texto: { pt: "Cabeceira de palhinha e guarda-roupa de três portas.", es: "Cabecera de esterilla y placard de tres puertas.", en: "A cane headboard and a three-door wardrobe." },
       fotos: [{ arq: "302/quarto.jpg", w: 1800, h: 1011, alt: { pt: "Quarto do 302 decorado, com a cama", es: "Dormitorio del 302 decorado, con la cama", en: "Bedroom of the 302 show apartment, with the bed" } }, { arq: "302/quarto2.jpg", w: 1800, h: 1010, alt: { pt: "Quarto do 302 decorado, com o guarda-roupa", es: "Dormitorio del 302 decorado, con el placard", en: "Bedroom of the 302 show apartment, with the wardrobe" } }] },
     { id: "banheiro", p: [7.9, 3.45, .6], area: [6.8, 9.4, 2.9, 4.1], ver: [40, 120],
-      nome: { pt: "Banheiro", es: "Baño", en: "Bathroom" }, medida: { pt: "2,40 x 1,20 m", es: "2,40 x 1,20 m", en: "2.40 x 1.20 m" },
+      nome: { pt: "Banheiro", es: "Baño", en: "Bathroom" },
       texto: { pt: "Gabinete suspenso com tampo de pedra, box de vidro e piso de porcelanato claro.", es: "Mueble suspendido con mesada de piedra, mampara de vidrio y piso de porcelanato claro.", en: "A wall-hung cabinet with a stone top, a glass shower and a light porcelain floor." }
       , fotos: [{ arq: "302/banheiro3d.jpg", w: 1350, h: 1800, alt: { pt: "Banheiro do 302 decorado", es: "Baño del 302 decorado", en: "Bathroom of the 302 show apartment" }, legenda: { pt: "Imagem ilustrativa.", es: "Imagen ilustrativa.", en: "Illustrative image." } }]
     }

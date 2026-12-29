@@ -119,7 +119,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=147','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/mariscal-id.css?v=5','css/unidade.css?v=10')
+    css  = @('css/site.css?v=148','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/mariscal-id.css?v=5','css/unidade.css?v=10')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -147,7 +147,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=147','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/araucaria-id.css?v=7','css/unidade.css?v=10')
+    css  = @('css/site.css?v=148','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/araucaria-id.css?v=7','css/unidade.css?v=10')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -473,16 +473,16 @@ foreach ($a in $ARA) {
       $u.nome  = P 'o apartamento 302 decorado do Reserva Araucária' 'el departamento 302 decorado del Reserva Araucária' 'the 302 show apartment at Reserva Araucária'
       $u.crumb = P 'Apartamento 302' 'Departamento 302' 'Apartment 302'
       $u.title = P 'Apartamento 302 decorado, de 1 dormitório, no Canto Grande, Bombinhas | Reserva Araucária' 'Departamento 302 decorado, de 1 dormitorio, en Canto Grande, Bombinhas | Reserva Araucária' 'Apartment 302, the 1-bedroom show apartment in Canto Grande, Bombinhas | Reserva Araucária'
-      $u.desc  = P 'Veja por dentro o apartamento 302, o decorado de 1 dormitório do Reserva Araucária, com interiores da VOO Arquitetura, no Canto Grande, Bombinhas, SC. Visitas com hora marcada a partir de 28 de dezembro de 2026.' 'Mira por dentro el departamento 302, el decorado de 1 dormitorio del Reserva Araucária, con interiores de VOO Arquitetura, en Canto Grande, Bombinhas, Brasil. Visitas con cita previa desde el 28 de diciembre de 2026.' 'See inside apartment 302, the 1-bedroom show apartment at Reserva Araucária, with interiors by VOO Arquitetura, in Canto Grande, Bombinhas, Brazil. Visits by appointment from December 28, 2026.'
+      $u.desc  = P 'Veja por dentro o apartamento 302, o decorado de 1 dormitório do Reserva Araucária, com interiores da VOO Arquitetura, no Canto Grande, Bombinhas, SC. Aberto para visitas, com hora marcada.' 'Mira por dentro el departamento 302, el decorado de 1 dormitorio del Reserva Araucária, con interiores de VOO Arquitetura, en Canto Grande, Bombinhas, Brasil. Abierto para visitas, con cita previa.' 'See inside apartment 302, the 1-bedroom show apartment at Reserva Araucária, with interiors by VOO Arquitetura, in Canto Grande, Bombinhas, Brazil. Open for visits, by appointment.'
       $u.ogt   = P 'Apartamento 302 decorado | Reserva Araucária' 'Departamento 302 decorado | Reserva Araucária' '302 show apartment | Reserva Araucária'
       $u.ogd   = P 'O decorado de 1 dormitório no Canto Grande, a 3 minutos a pé da praia, em Bombinhas, SC.' 'El decorado de 1 dormitorio en Canto Grande, a 3 minutos a pie de la playa, en Bombinhas, Brasil.' 'The 1-bedroom show apartment in Canto Grande, a 3-minute walk from the beach, in Bombinhas, Brazil.'
       $u.h1    = P 'Apartamento 302,' 'Departamento 302,' 'Apartment 302,'
       $u.h1em  = P 'o decorado do Araucária.' 'el decorado del Araucária.' 'the Araucária show apartment.'
-      $u.texto = P 'Um apartamento de 1 dormitório montado, com interiores da VOO Arquitetura, para você ver de perto o acabamento e o tamanho de cada ambiente. Visitas com hora marcada a partir de 28 de dezembro de 2026.' 'Un departamento de 1 dormitorio montado, con interiores de VOO Arquitetura, para que veas de cerca las terminaciones y el tamaño de cada ambiente. Visitas con cita previa desde el 28 de diciembre de 2026.' 'A furnished 1-bedroom apartment, with interiors by VOO Arquitetura, where you can see the finishes and the size of each room up close. Visits by appointment from December 28, 2026.'
+      $u.texto = P 'Um apartamento de 1 dormitório montado, com interiores da VOO Arquitetura, para você ver de perto o acabamento e o tamanho de cada ambiente. Aberto para visitas, com hora marcada.' 'Un departamento de 1 dormitorio montado, con interiores de VOO Arquitetura, para que veas de cerca las terminaciones y el tamaño de cada ambiente. Abierto para visitas, con cita previa.' 'A furnished 1-bedroom apartment, with interiors by VOO Arquitetura, where you can see the finishes and the size of each room up close. Open for visits, by appointment.'
       $u.specs = @(@{ v = '1'; l = P 'dormitório' 'dormitorio' 'bedroom' }, @{ v = P '3º' '3.º' '3rd'; l = P 'andar' 'piso' 'floor' }, 'praia')
       $u.hero  = @{ src = "$($fA)dentro/302/sala.jpg"; w = 1800; h = 1010; pos = '45% 50%'; alt = P 'Sala do apartamento 302 decorado, imagem ilustrativa' 'Living del departamento 302 decorado, imagen ilustrativa' 'Living room of the 302 show apartment, illustrative image'; cap = P 'Sala do 302, imagem ilustrativa' 'Living del 302, imagen ilustrativa' 'Living room of 302, illustrative image' }
       if ($ligada) { $u.dentro = @{ id = '302'; h2 = P 'O decorado por dentro.' 'El decorado por dentro.' 'Inside the show apartment.' } }
-      $u.ficha = @{ h2 = P 'Apartamento 302.' 'Departamento 302.' 'Apartment 302.'; rows = @(@{ dt = $UI.dAndar; dd = P '3º andar' '3' '3rd floor' }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P '1 dormitório, sala com jantar e cozinha integrados, banheiro e varanda' '1 dormitorio, living con comedor y cocina integrados, baño y balcón' '1 bedroom, open-plan living, dining and kitchen, bathroom and balcony' }, @{ dt = P 'Visitas' 'Visitas' 'Visits'; dd = P 'Com hora marcada, a partir de 28 de dezembro de 2026' 'Con cita previa, desde el 28 de diciembre de 2026' 'By appointment, from December 28, 2026' }) + $araFichaFim }
+      $u.ficha = @{ h2 = P 'Apartamento 302.' 'Departamento 302.' 'Apartment 302.'; rows = @(@{ dt = $UI.dAndar; dd = P '3º andar' '3' '3rd floor' }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P '1 dormitório, sala com jantar e cozinha integrados, banheiro e varanda' '1 dormitorio, living con comedor y cocina integrados, baño y balcón' '1 bedroom, open-plan living, dining and kitchen, bathroom and balcony' }, @{ dt = P 'Visitas' 'Visitas' 'Visits'; dd = P 'Abertas, com hora marcada' 'Abiertas, con cita previa' 'Open, by appointment' }) + $araFichaFim }
       $u.amb = & $araAmb
     }
     'flat' {
@@ -852,7 +852,7 @@ $lugarBloco
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=60"></script>
 <script src="js/videos.js?v=16"></script>
-<script src="js/unidade.js?v=12"></script>
+<script src="js/unidade.js?v=13"></script>
 <script src="js/menu.js?v=27"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
 <script src="js/i18n-emp.js?v=48"></script>
