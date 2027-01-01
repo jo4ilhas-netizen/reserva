@@ -192,7 +192,49 @@ button.hs-wa,body.hsp .vcta,#unMaq .mq-ir{background:#364868}
 @media(hover:hover){button.hs-wa:hover,body.hsp .vcta:hover,#unMaq .mq-ir:hover{background:#2A3853}}
 .lbx button.hs-wa,body.hsp .vcta{border:1px solid rgba(255,255,255,.45)}
 .hs-u .bt button[data-un]{color:#364868}
-/* Fotos que abrem grandes ao tocar. A faixa da legenda deixa o toque passar para a foto */
-.hs-gal img,.hs-emp .cover{cursor:pointer}
-.hs-gal figcaption{pointer-events:none}
-.hs-gal img:focus-visible,.hs-emp .cover:focus-visible{outline:2px solid var(--copper);outline-offset:-3px}
+/* Galeria dos hotsites (01/01/2027): legenda embaixo da foto, cantos de 4 px e uma foto grande por grupo. Tocar abre grande */
+.hs-gh{font-family:var(--serif);font-weight:500;font-size:1.55rem;color:var(--navy,#364868);margin:2.2rem 0 1rem}
+.hs-gh:first-child{margin-top:1.4rem}
+.hs-gal{gap:1.3rem .8rem}
+.hs-gal.n4{grid-template-columns:repeat(4,1fr)}
+.hs-gal figure,.hs-gal figure:first-child{overflow:visible;border-radius:0;aspect-ratio:auto;display:flex;flex-direction:column}
+.hs-gal img{height:auto;aspect-ratio:4/3;border-radius:4px;cursor:pointer;transition:opacity .3s}
+.hs-gal figure:first-child img{flex:1 1 0;min-height:0}
+.hs-gal .pl img{object-fit:contain;background:#fff}
+.hs-gal figure:hover img{transform:none;opacity:.92}
+.hs-gal figcaption{position:static;padding:.5rem 0 0;background:none;color:var(--muted);font-size:.8rem;line-height:1.35}
+.hs-emp img.cover,.hs-map iframe{border-radius:4px}
+.hs-emp .cover{cursor:pointer}
+.hs-gal img:focus-visible,.hs-emp .cover:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+@media(max-width:820px){
+  .hs-gal,.hs-gal.n4{grid-template-columns:1fr 1fr}
+  .hs-gal figure:first-child img{flex:none}
+  .hs-gal .pl{grid-column:1/-1}
+  .hs-gal.n3 figure:last-child{grid-column:1/-1}
+  .hs-gal.n3 figure:last-child:not(.pl) img{aspect-ratio:16/10}
+  .hs-gal .pl img{aspect-ratio:1600/616}
+}
+/* Foto aberta: fundo areia no lugar do quase preto */
+.lbx{background:#F5F0EA;color:#1A1E26}
+.lbx-h b{color:#364868}
+.lbx-h button,.lbx-f .nav button{border-color:rgba(54,72,104,.35);color:#364868}
+.lbx-s img{border-radius:4px}
+.lbx-s figcaption{opacity:1;color:#5d564e}
+.lbx-s figcaption b{display:block;font-family:var(--serif);font-weight:500;font-size:1.35rem;color:#364868;margin-bottom:.15rem}
+.lbx button.hs-wa{border-color:transparent}
+/* A bolinha de vídeo fica à direita: os títulos começam à esquerda e ela cobria a primeira palavra */
+body.hsp .vdock{left:auto;right:18px;align-items:flex-end}
+@media(max-width:600px){body.hsp .vdock{right:12px}}
+@media(max-width:420px){.hs-card small{letter-spacing:.12em}}
+/* Abertura do Mariscal com o pôr do sol (01/01/2027): no celular a foto fica inteira em cima e termina em areia, como na página do Araucária */
+.hs-hero.hs-hero-mariscal::after{background:linear-gradient(180deg,rgba(12,18,28,.3) 0,rgba(12,18,28,0) 22%,rgba(12,18,28,0) 48%,rgba(12,18,28,.72) 100%)}
+@media(max-width:820px){
+  .hs-hero.hs-hero-mariscal{background:#EFE8DE;color:#364868;flex-direction:column;align-items:stretch;justify-content:flex-end}
+  .hs-hero-mariscal .poster{position:relative;inset:auto;flex:1 1 0;height:auto;min-height:260px;margin-bottom:-34px;object-position:41% 50%;-webkit-mask-image:linear-gradient(#000 66%,transparent 96%);mask-image:linear-gradient(#000 66%,transparent 96%)}
+  .hs-hero.hs-hero-mariscal::after{background:linear-gradient(180deg,rgba(12,18,28,.3) 0,rgba(12,18,28,0) 110px)}
+  .hs-hero.hs-hero-mariscal .hs-in{flex:none}
+  .hs-hero-mariscal h1{color:#364868;text-shadow:none}
+  .hs-hero-mariscal h1 em{color:#A35C2A}
+  .hs-hero.hs-hero-mariscal .hs-eye{color:#86512D;text-shadow:none;font-size:.64rem;letter-spacing:.08em;padding-right:0;white-space:nowrap}
+  .hs-hero-mariscal .hs-card{background:#F5F0EA;border-top:3px solid #A35C2A;border-radius:6px;box-shadow:0 30px 60px -34px rgba(54,72,104,.45)}
+}

@@ -46,8 +46,9 @@
           alt: T("Praia de Mariscal vista do alto", "Playa de Mariscal vista desde lo alto", "Mariscal Beach from above"),
           eye: T("Mariscal e Canto Grande", "Mariscal y Canto Grande", "Mariscal and Canto Grande") + " · Bombinhas · SC",
           h1: T("Dois endereços perto do mar, <em>com quem conhece cada um.</em>", "Dos direcciones junto al mar, <em>con quien conoce cada una.</em>", "Two addresses by the sea, <em>with someone who knows both.</em>") },
-    mariscal: { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4",
-          alt: T("Praia de Mariscal vista do alto", "Playa de Mariscal vista desde lo alto", "Mariscal Beach from above"),
+    /* Pôr do sol da abertura do site, parado e sem vídeo (pedido do Jonatan, 01/01/2027) */
+    mariscal: { pm: "img/abertura-por-do-sol.jpg?v=1", pd: "img/abertura-por-do-sol.jpg?v=1", vm: "", vd: "",
+          alt: T("Pôr do sol na península, com o morro, a baía dos barcos e o mar aberto", "Atardecer en la península, con el morro, la bahía de los barcos y el mar abierto", "Sunset over the peninsula, with the hill, the bay and the open sea"),
           eye: T("Reserva Mariscal · Praia de Mariscal · Bombinhas", "Reserva Mariscal · Playa de Mariscal · Bombinhas", "Reserva Mariscal · Mariscal Beach · Bombinhas"),
           h1: T("Pronto para morar, <em>a 150 metros do mar.</em>", "Listo para vivir, <em>a 150 metros del mar.</em>", "Ready to move in, <em>150 metres from the sea.</em>") },
     araucaria: { pm: "img/hero-araucaria-poster-m.jpg?v=2", pd: "img/hero-araucaria-poster.jpg?v=1", vm: "video/hero-araucaria-m.mp4?v=2", vd: "video/hero-araucaria.mp4?v=1",
@@ -71,6 +72,10 @@
   }[ONE];
   const EQ = isB ? esc(first) : T("a equipe", "el equipo", "our team");
 
+  /* Em cima do nome: sem "seu" nem "sua", serve para homem e mulher, e diz em que a pessoa é especialista (01/01/2027) */
+  const ESP = { mariscal: T("Especialista no Reserva Mariscal", "Especialista en el Reserva Mariscal", "Reserva Mariscal specialist"),
+                araucaria: T("Especialista no Reserva Araucária", "Especialista en el Reserva Araucária", "Reserva Araucária specialist") }[ONE]
+              || T("Especialista Reserva Mariscal", "Especialista Reserva Mariscal", "Reserva Mariscal specialist");
   let h = "";
   /* Abertura */
   h += `<section class="hs-hero hs-hero-${ONE || "geral"}">
@@ -82,11 +87,11 @@
         <h1>${HERO.h1}</h1>
       </div>
       <div class="hs-card">
-        <small>${isB ? T("Seu corretor", "Tu corredor", "Your broker") : T("Atendimento", "Atención", "Contact")}</small>
+        <small>${isB ? ESP : T("Atendimento", "Atención", "Contact")}</small>
         <p class="nm">${esc(b.nome)}</p>
         <p class="cr">${b.creci ? "CRECI " + esc(b.creci) + " · " : ""}+${TEL.slice(0,2)} (${TEL.slice(2,4)}) ${TEL.slice(4,-4)}-${TEL.slice(-4)}</p>
         <div class="acts">
-          <button class="hs-wa" type="button" id="cWa">${T("Conversar no WhatsApp", "Escribir por WhatsApp", "Chat on WhatsApp")}</button>
+          <button class="hs-wa" type="button" id="cWa"${isB ? ` aria-label="${T("Conversar com", "Hablar con", "Chat with")} ${esc(first)}, WhatsApp"` : ""}>${isB ? T("Conversar com", "Hablar con", "Chat with") + " " + esc(first) : T("Conversar no WhatsApp", "Escribir por WhatsApp", "Chat on WhatsApp")}</button>
           <a class="hs-btn2" href="tel:+${TEL}">${T("Ligar", "Llamar", "Call")}</a>
           <button class="hs-btn2" type="button" id="vcf">${T("Salvar contato", "Guardar contacto", "Save contact")}</button>
         </div>
@@ -196,7 +201,7 @@
     lbUn = u; lbD = D;
     document.getElementById("lbxT").textContent = u ? D.nome + " · " + u.un : D.nome;
     lbW.textContent = u ? lbWt : T("Conversar no WhatsApp", "Escribir por WhatsApp", "Chat on WhatsApp");
-    lbS.innerHTML = F.map(f => `<figure><img src="${f[0]}" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join("");
+    lbS.innerHTML = F.map(f => `<figure><img src="${f[0]}" alt="${esc(f[1])}" loading="lazy"><figcaption>${f[2] ? `<b>${esc(f[1])}</b>${esc(f[2])}` : esc(f[1])}</figcaption></figure>`).join("");
     lbx.hidden = false; document.body.style.overflow = "hidden"; lbS.children[n].querySelector("img").loading = "eager"; lbS.scrollLeft = n * lbS.clientWidth; cnt();
     if (!sairLb && window.rmVoltar) sairLb = window.rmVoltar(fechar);
   }
@@ -322,9 +327,50 @@
     if (L.length) pick((L.find(u => u.status === "decorado") || L[0]).un);
     document.getElementById("tabWa").onclick = () => wa(hi + T("pode me mandar a tabela atualizada do " + D.nome + "?", "¿me puedes enviar la tabla actualizada del " + D.nome + "?", "could you send me the current price list for " + D.nome + "?"));
 
-    document.getElementById("galBox").innerHTML = `<div class="hs-gal">${D.galeria.map(g => `<figure><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`;
+    /* Galeria em grupos, cada um com uma foto grande e as outras embaixo. A legenda fica sob a foto.
+       Cada item é [arquivo, nome, frase]. Quando a foto já está em dados.js, a frase vem de lá. A fachada do topo não se repete aqui. */
+    const tr2 = x => window.rmTr ? window.rmTr(x) : x;
+    const g1 = (f, nome, frase) => { const d = D.galeria.find(g => g[0] === f); return [f, nome, frase || (d && d[2] ? tr2(d[2]) : "")]; };
+    const C = "img/mariscal-cond/", A = "img/araucaria/";
+    const GR = { mariscal: [
+      [T("Cobertura 302, decorada", "Penthouse 302, decorado", "Penthouse 302, furnished"), [
+        g1("img/ensaio/02-jantar-terraco.jpg", T("Jantar e terraço", "Comedor y terraza", "Dining and terrace"), T("A esquadria abre por inteiro", "La abertura se abre por completo", "The glass doors open all the way")),
+        g1("img/ensaio/04-terraco.jpg", T("Terraço", "Terraza", "Terrace"), T("Mesa ao ar livre, com o morro à frente", "Mesa al aire libre, con el morro enfrente", "An outdoor table facing the hills")),
+        g1("img/unidades/mariscal-302-61.jpg", "Spa", T("Hidromassagem no terraço", "Hidromasaje en la terraza", "Hot tub on the terrace")),
+        g1("img/ensaio/03-suite.jpg", T("Suíte", "Suite", "Suite"), T("Cabeceira de palhinha", "Cabecera de esterilla", "Cane headboard")),
+        g1("img/unidades/mariscal-302-57.jpg", T("Cozinha e churrasqueira", "Cocina y parrilla", "Kitchen and barbecue"), T("Abertas para o terraço", "Abiertas a la terraza", "Open to the terrace"))]],
+      [T("O condomínio", "El edificio", "The building"), [
+        g1(C + "09-piscina.jpg", T("Piscina", "Piscina", "Pool")),
+        g1(C + "08-deck.jpg", T("Deck", "Deck", "Deck")),
+        g1(C + "06-gourmet.jpg", T("Espaço gourmet", "Espacio gourmet", "Gourmet lounge")),
+        g1(C + "07-gourmet-cozinha.jpg", T("Cozinha gourmet", "Cocina gourmet", "Gourmet kitchen")),
+        g1(C + "10-festas.jpg", T("Salão de jogos", "Salón de juegos", "Games room")),
+        g1(C + "11-festas-mesa.jpg", T("Mesa de jantar", "Mesa de comedor", "Dining table")),
+        g1(C + "12-kids.jpg", T("Espaço kids", "Espacio kids", "Kids' room")),
+        g1(C + "04-hall.jpg", T("Hall de entrada", "Hall de entrada", "Entrance hall")),
+        g1(C + "05-hall-estar.jpg", T("Estar do hall", "Estar del hall", "Hall seating area")),
+        g1(C + "03-porta.jpg", T("Porta de entrada", "Puerta de entrada", "Front door")),
+        g1(C + "02-fachada.jpg", T("Fachada", "Fachada", "Façade")),
+        g1(C + "13-predio-mar.jpg", T("O prédio e o mar", "El edificio y el mar", "The building and the sea")),
+        g1(C + "01-localizacao.jpg", T("Rua Andaluzita", "Rua Andaluzita", "Rua Andaluzita"))]]],
+    araucaria: [
+      [T("Os apartamentos", "Los departamentos", "The apartments"), [
+        g1(A + "dentro/302/sala.jpg", T("302 decorado, sala", "302 decorado, living", "302 show apartment, living room")),
+        g1(A + "dentro/302/cozinha.jpg", T("302, cozinha", "302, cocina", "302, kitchen")),
+        g1(A + "dentro/302/quarto.jpg", T("302, quarto", "302, dormitorio", "302, bedroom")),
+        g1(A + "flat-living.jpg", T("1 dormitório", "1 dormitorio", "1 bedroom")),
+        g1(A + "2s-living.jpg", T("2 suítes", "2 suites", "2 suites")),
+        g1(A + "cob-living.jpg", T("Cobertura", "Penthouse", "Penthouse"))]],
+      [T("O rooftop e o prédio", "El rooftop y el edificio", "The rooftop and the building"), [
+        g1("img/araucaria-piscina.jpg", T("Piscina do rooftop", "Piscina del rooftop", "Rooftop pool")),
+        g1("img/araucaria-salao.jpg", T("Salão gourmet", "Salón gourmet", "Gourmet lounge")),
+        g1(A + "terraco.jpg", T("Pôr do sol", "Atardecer", "Sunset")),
+        g1(A + "fachada-noturna.jpg", T("Entrada à noite", "Entrada de noche", "Entrance at night")),
+        g1(A + "fachada-rua.jpg", T("Avenida Araucária", "Avenida Araucária", "Avenida Araucária")),
+        g1(A + "rooftop-planta.jpg", T("Planta do rooftop", "Plano del rooftop", "Rooftop floor plan"))]]] }[k];
+    document.getElementById("galBox").innerHTML = GR.map(([nome, L]) => `<h3 class="hs-gh">${nome}</h3><div class="hs-gal n${L.length % 4 === 1 ? 4 : 3}">${L.map(g => `<figure${/planta/.test(g[0]) ? ' class="pl"' : ""}><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`).join("");
     /* Tocar na foto da galeria, ou na da fachada lá em cima, abre grande e passa de uma para a outra */
-    const G = D.galeria.some(g => g[0] === D.hero) ? D.galeria : [[D.hero, D.nome]].concat(D.galeria);
+    const G = [[D.hero, T("Fachada", "Fachada", "Façade"), D.nome]].concat(...GR.map(g => g[1]));
     document.querySelectorAll("#galBox img, #empBox .cover").forEach(m => {
       const n = Math.max(0, G.findIndex(g => g[0] === m.getAttribute("src"))), vai = () => { volta = m; janela(D, null, G, n); };
       m.setAttribute("role", "button"); m.tabIndex = 0; m.onclick = vai;
