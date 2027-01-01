@@ -184,25 +184,34 @@
 
   const fotosDe = (D, u) => (D.fotos && D.fotos[u.un]) || (D.fotosTipo && D.fotosTipo[u.tipo]) || [];
   const lbx = document.getElementById("lbx"), lbS = document.getElementById("lbxS");
-  let lbUn = null, lbD = null, sairLb = null;
+  let lbUn = null, lbD = null, sairLb = null, volta = null;
+  const lbW = document.getElementById("lbxWa"), lbWt = lbW.textContent;
   function abrir(D, u) {
-    const F = fotosDe(D, u); if (!F.length) return; lbUn = u; lbD = D;
-    document.getElementById("lbxT").textContent = D.nome + " · " + u.un;
-    lbS.innerHTML = F.map(f => `<figure><img src="${f[0]}" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join("");
-    lbx.hidden = false; document.body.style.overflow = "hidden"; lbS.scrollLeft = 0; cnt();
+    const F = fotosDe(D, u); if (!F.length) return;
     window.rmTrack && rmTrack("ver_unidade", { unidade: u.un, empreendimento: D.nome, origem: "pagina_corretor" });
+    janela(D, u, F, 0);
+  }
+  /* A mesma janela serve às fotos de uma unidade (u) e à galeria do prédio (u vazio), aberta na foto tocada (n) */
+  function janela(D, u, F, n) {
+    lbUn = u; lbD = D;
+    document.getElementById("lbxT").textContent = u ? D.nome + " · " + u.un : D.nome;
+    lbW.textContent = u ? lbWt : T("Conversar no WhatsApp", "Escribir por WhatsApp", "Chat on WhatsApp");
+    lbS.innerHTML = F.map(f => `<figure><img src="${f[0]}" alt="${esc(f[1])}" loading="lazy"><figcaption>${esc(f[1])}</figcaption></figure>`).join("");
+    lbx.hidden = false; document.body.style.overflow = "hidden"; lbS.children[n].querySelector("img").loading = "eager"; lbS.scrollLeft = n * lbS.clientWidth; cnt();
     if (!sairLb && window.rmVoltar) sairLb = window.rmVoltar(fechar);
   }
   const cnt = () => { const n = lbS.children.length, i = Math.round(lbS.scrollLeft / (lbS.clientWidth || 1)); document.getElementById("lbxN").textContent = (i + 1) + T(" de ", " de ", " of ") + n; [i + 1, i + 2].forEach(j => { const f = lbS.children[j], m = f && f.querySelector("img"); if (m) m.loading = "eager"; }); };
-  const fechar = () => { if (lbx.hidden) return; lbx.hidden = true; document.body.style.overflow = ""; if (sairLb) { const s = sairLb; sairLb = null; s(); } };
+  const fechar = () => { if (lbx.hidden) return; lbx.hidden = true; document.body.style.overflow = ""; if (volta) { volta.focus({ preventScroll: true }); volta = null; } if (sairLb) { const s = sairLb; sairLb = null; s(); } };
   lbS.addEventListener("scroll", cnt, { passive: true });
   document.getElementById("lbxX").onclick = fechar;
   addEventListener("keydown", e => { if (lbx.hidden) return; if (e.key === "Escape") fechar(); if (e.key === "ArrowRight") lbS.scrollBy({ left: lbS.clientWidth, behavior: "smooth" }); if (e.key === "ArrowLeft") lbS.scrollBy({ left: -lbS.clientWidth, behavior: "smooth" }); });
   document.getElementById("lbxP").onclick = () => lbS.scrollBy({ left: -lbS.clientWidth, behavior: "smooth" });
   document.getElementById("lbxNx").onclick = () => lbS.scrollBy({ left: lbS.clientWidth, behavior: "smooth" });
-  document.getElementById("lbxWa").onclick = () => wa(hi + T("vi as fotos da unidade " + lbUn.un + " do " + lbD.nome + " na sua página. Pode me mandar o valor e as condições?",
+  lbW.onclick = () => wa(hi + (!lbUn ? T("vi as fotos do " + lbD.nome + " na sua página e quero mais informações.",
+    "vi las fotos del " + lbD.nome + " en tu página y quiero más información.",
+    "I saw the photos of " + lbD.nome + " on your page and would like more information.") : T("vi as fotos da unidade " + lbUn.un + " do " + lbD.nome + " na sua página. Pode me mandar o valor e as condições?",
     "vi las fotos de la unidad " + lbUn.un + " del " + lbD.nome + " en tu página. ¿Me puedes enviar el precio y las condiciones?",
-    "I saw the photos of unit " + lbUn.un + " at " + lbD.nome + " on your page. Could you send me the price and terms?"));
+    "I saw the photos of unit " + lbUn.un + " at " + lbD.nome + " on your page. Could you send me the price and terms?")));
 
   /* Pisos, tipos e status no idioma escolhido */
   const ANDAR = { "Garden": T("Garden", "Garden", "Garden"), "Tipo": T("Tipo", "Planta tipo", "Standard floor"), "Duplex": T("Duplex", "Dúplex", "Duplex") };
@@ -314,6 +323,13 @@
     document.getElementById("tabWa").onclick = () => wa(hi + T("pode me mandar a tabela atualizada do " + D.nome + "?", "¿me puedes enviar la tabla actualizada del " + D.nome + "?", "could you send me the current price list for " + D.nome + "?"));
 
     document.getElementById("galBox").innerHTML = `<div class="hs-gal">${D.galeria.map(g => `<figure><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`;
+    /* Tocar na foto da galeria, ou na da fachada lá em cima, abre grande e passa de uma para a outra */
+    const G = D.galeria.some(g => g[0] === D.hero) ? D.galeria : [[D.hero, D.nome]].concat(D.galeria);
+    document.querySelectorAll("#galBox img, #empBox .cover").forEach(m => {
+      const n = Math.max(0, G.findIndex(g => g[0] === m.getAttribute("src"))), vai = () => { volta = m; janela(D, null, G, n); };
+      m.setAttribute("role", "button"); m.tabIndex = 0; m.onclick = vai;
+      m.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vai(); } };
+    });
 
     /* Vídeos: o botão depois do vídeo leva ao WhatsApp do corretor desta página */
     const V = window.VIDEOS || {}, todos = [].concat(V.mariscal || [], V.araucaria || [], V.obra || [], V.depo || []);

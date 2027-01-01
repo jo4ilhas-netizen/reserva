@@ -192,3 +192,7 @@ button.hs-wa,body.hsp .vcta,#unMaq .mq-ir{background:#364868}
 @media(hover:hover){button.hs-wa:hover,body.hsp .vcta:hover,#unMaq .mq-ir:hover{background:#2A3853}}
 .lbx button.hs-wa,body.hsp .vcta{border:1px solid rgba(255,255,255,.45)}
 .hs-u .bt button[data-un]{color:#364868}
+/* Fotos que abrem grandes ao tocar. A faixa da legenda deixa o toque passar para a foto */
+.hs-gal img,.hs-emp .cover{cursor:pointer}
+.hs-gal figcaption{pointer-events:none}
+.hs-gal img:focus-visible,.hs-emp .cover:focus-visible{outline:2px solid var(--copper);outline-offset:-3px}
