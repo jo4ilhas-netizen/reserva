@@ -249,6 +249,9 @@ body.hsp .vdock{left:auto;right:18px;align-items:flex-end}
 .hs-lugar.em-pe .hs-in{grid-template-columns:1.1fr 1fr}
 .hs-lugar .hs-lead{margin:0;font-size:1.08rem;line-height:1.65}
 .hs-lugar figure{margin:0}
+.hs-ft-v{position:relative}
+.hs-ft-v .viva{position:absolute;inset:0;width:100%;height:100%;border-radius:4px;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.hs-ft-v .viva.on{opacity:1}
 .hs-lugar img{display:block;width:100%;aspect-ratio:1800/1013;object-fit:cover;border-radius:4px}
 .hs-lugar.em-pe img{aspect-ratio:4/5;max-height:80vh;object-position:50% 70%}
 .hs-lugar figcaption{padding:.5rem 0 0;color:var(--muted);font-size:.8rem}
