@@ -113,7 +113,7 @@
     <div><p class="hs-eye" style="color:var(--copper)">${T("O lugar", "El lugar", "The place")}</p>
     <h2>${LUG.h}</h2>
     <p class="hs-lead">${LUG.p}</p></div>
-    <figure><div class="hs-ft-v"><img src="${LUG.f}" alt="${LUG.l}"${ONE === "araucaria" ? ' data-viva="img/por-do-sol-mov.jpg?v=1"' : ""} loading="lazy"></div><figcaption>${LUG.l}</figcaption></figure>
+    <figure><img src="${LUG.f}" alt="${LUG.l}" loading="lazy"><figcaption>${LUG.l}</figcaption></figure>
   </div></section>`;
 
   /* Empreendimentos */
@@ -193,8 +193,6 @@
   </div></section>`;
 
   document.getElementById("hs").innerHTML = h;
-  /* Pôr do sol com movimento (js/foto-viva.js) */
-  if (document.querySelector("img[data-viva]")) { const fv = document.createElement("script"); fv.src = "js/foto-viva.js?v=1"; document.body.appendChild(fv); }
 
   /* Catálogos em PDF. O do Mariscal entra quando houver versão sem o mapa de vagas e sem a página de condições. */
   const CAT = { araucaria: { pt: "docs/catalogo-reserva-araucaria.pdf", es: "docs/catalogo-reserva-araucaria-es.pdf" } };
