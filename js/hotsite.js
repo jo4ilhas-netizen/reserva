@@ -47,12 +47,12 @@
           eye: T("Mariscal e Canto Grande", "Mariscal y Canto Grande", "Mariscal and Canto Grande") + " · Bombinhas · SC",
           h1: T("Dois endereços perto do mar, <em>com quem conhece cada um.</em>", "Dos direcciones junto al mar, <em>con quien conoce cada una.</em>", "Two addresses by the sea, <em>with someone who knows both.</em>") },
     /* Pôr do sol da abertura do site, parado e sem vídeo (pedido do Jonatan, 01/01/2027) */
-    mariscal: { pm: "img/abertura-por-do-sol.jpg?v=1", pd: "img/abertura-por-do-sol.jpg?v=1", vm: "", vd: "",
+    mariscal: { pm: "img/abertura-por-do-sol.jpg?v=1", pd: innerWidth * (window.devicePixelRatio || 1) > 2560 ? "img/por-do-sol-grande.jpg?v=1" : "img/abertura-por-do-sol.jpg?v=1", vm: "", vd: "",
           alt: T("Pôr do sol na península, com o morro, a baía dos barcos e o mar aberto", "Atardecer en la península, con el morro, la bahía de los barcos y el mar abierto", "Sunset over the peninsula, with the hill, the bay and the open sea"),
           eye: T("Reserva Mariscal · Praia de Mariscal · Bombinhas", "Reserva Mariscal · Playa de Mariscal · Bombinhas", "Reserva Mariscal · Mariscal Beach · Bombinhas"),
           h1: T("Pronto para morar, <em>a 150 metros do mar.</em>", "Listo para vivir, <em>a 150 metros del mar.</em>", "Ready to move in, <em>150 metres from the sea.</em>") },
     /* No celular fica a foto larga e parada, que mostra os dois mares juntos (pedido do Jonatan, 01/01/2027). O vídeo continua no computador */
-    araucaria: { pm: "img/hero-araucaria-poster.jpg?v=1", pd: "img/hero-araucaria-poster.jpg?v=1", vm: "", vd: "video/hero-araucaria.mp4?v=1",
+    araucaria: { pm: "img/dois-mares.jpg?v=1", pd: "img/dois-mares.jpg?v=1", vm: "", vd: "video/hero-araucaria.mp4?v=2",
           alt: T("Península do Canto Grande vista do alto, entre dois mares", "Península de Canto Grande vista desde lo alto, entre dos mares", "The Canto Grande peninsula from above, between two seas"),
           eye: "Reserva Araucária · Canto Grande · Bombinhas",
           h1: T("No Canto Grande, <em>entre dois mares.</em>", "En Canto Grande, <em>entre dos mares.</em>", "In Canto Grande, <em>between two seas.</em>") }
@@ -113,7 +113,7 @@
     <div><p class="hs-eye" style="color:var(--copper)">${T("O lugar", "El lugar", "The place")}</p>
     <h2>${LUG.h}</h2>
     <p class="hs-lead">${LUG.p}</p></div>
-    <figure><img src="${LUG.f}" alt="${LUG.l}" loading="lazy"><figcaption>${LUG.l}</figcaption></figure>
+    <figure><div class="hs-cam${ONE === "araucaria" ? " chega" : ""}"><img src="${LUG.f}" alt="${LUG.l}" loading="lazy"></div><figcaption>${LUG.l}</figcaption></figure>
   </div></section>`;
 
   /* Empreendimentos */
@@ -182,7 +182,7 @@
   </div></section>`;
 
   /* Localização */
-  h += `<section class="hs-sec alt">${ONE === "mariscal" ? `<div class="hs-in"><figure class="hs-pan"><img src="img/hero-araucaria-poster.jpg?v=1" alt="${T("A península vista do alto, entre dois mares", "La península vista desde lo alto, entre dos mares", "The peninsula from above, between two seas")}" loading="lazy"><figcaption>${T("A península, entre dois mares", "La península, entre dos mares", "The peninsula, between two seas")}</figcaption></figure></div>` : ""}<div class="hs-in hs-map">
+  h += `<section class="hs-sec alt">${ONE === "mariscal" ? `<div class="hs-in"><figure class="hs-pan"><img src="img/dois-mares.jpg?v=1" alt="${T("A península vista do alto, entre dois mares", "La península vista desde lo alto, entre dos mares", "The peninsula from above, between two seas")}" loading="lazy"><figcaption>${T("A península, entre dois mares", "La península, entre dos mares", "The peninsula, between two seas")}</figcaption></figure></div>` : ""}<div class="hs-in hs-map">
     <div>
       <p class="hs-eye" style="color:var(--copper)">${T("Localização", "Ubicación", "Location")}</p>
       <h2 id="mapH"></h2>
@@ -193,6 +193,9 @@
   </div></section>`;
 
   document.getElementById("hs").innerHTML = h;
+  /* Pôr do sol: a câmera chega devagar, uma vez só. É a foto original, sem efeito nenhum sobre ela */
+  const cam = document.querySelector(".hs-cam.chega");
+  if (cam && "IntersectionObserver" in window) { const oc = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { oc.disconnect(); cam.classList.add("perto"); } }, { threshold: .6 }); oc.observe(cam); }
 
   /* Catálogos em PDF. O do Mariscal entra quando houver versão sem o mapa de vagas e sem a página de condições. */
   const CAT = { araucaria: { pt: "docs/catalogo-reserva-araucaria.pdf", es: "docs/catalogo-reserva-araucaria-es.pdf" } };

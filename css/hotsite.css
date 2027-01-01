@@ -249,7 +249,12 @@ body.hsp .vdock{left:auto;right:18px;align-items:flex-end}
 .hs-lugar.em-pe .hs-in{grid-template-columns:1.1fr 1fr}
 .hs-lugar .hs-lead{margin:0;font-size:1.08rem;line-height:1.65}
 .hs-lugar figure{margin:0}
+.hs-cam{overflow:hidden;border-radius:4px}
 .hs-lugar img{display:block;width:100%;aspect-ratio:1800/1013;object-fit:cover;border-radius:4px}
+/* A câmera segue para as 2 horas, rumo à faixa entre as duas praias. A foto já nasce do tamanho da aproximação e começa reduzida: assim fica nítida do começo ao fim */
+.hs-cam.chega{position:relative;aspect-ratio:1800/1013}
+.hs-cam.chega img{position:absolute;left:-26.4%;top:-14.1%;width:130%;height:130%;max-width:none;aspect-ratio:auto;border-radius:0;transform-origin:88% 47%;transform:scale(.769231)}
+@media (prefers-reduced-motion:no-preference){html:not(.a11y-calmo) .hs-cam.chega img{transition:transform 12s cubic-bezier(.35,.05,.3,1)}html:not(.a11y-calmo) .hs-cam.perto img{transform:none}}
 .hs-lugar.em-pe img{aspect-ratio:4/5;max-height:80vh;object-position:50% 70%}
 .hs-lugar figcaption{padding:.5rem 0 0;color:var(--muted);font-size:.8rem}
 .hs-ass{display:flex;gap:2.4rem;margin:0}
