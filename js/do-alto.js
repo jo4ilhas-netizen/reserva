@@ -22,12 +22,14 @@
       t: T("Rua Andaluzita, 439, a dois minutos a pé da Praia de Mariscal. Entregue e pronto para morar.", "Rua Andaluzita, 439, a dos minutos a pie de la Playa de Mariscal. Entregado y listo para vivir.", "Rua Andaluzita, 439, a two-minute walk from Mariscal Beach. Completed and ready to move in.") }];
   const PR = PT[2], MA = PT[3], INI = { h: T("Olhe <em>em volta.</em>", "Mira <em>alrededor.</em>", "Look <em>around.</em>"), t: T("Arraste a foto, aproxime ou escolha um lugar.", "Desliza la foto, acércala o elige un lugar.", "Drag the photo, zoom in or choose a place.") };
   const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
+  const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
   host.textContent = "";
-  const st = el("div", "da-st", host), cam = el("div", "da-cam", st), g = el("img", "g", cam), ob = el("img", "ob", st), fa = el("img", "ob fa", st), pins = el("div", "da-pn", st), zb = el("div", "da-zo", st), tx = el("div", "da-tx", host);
+  const st = el("div", "da-st", host), cam = el("div", "da-cam", st), g = el("img", "g", cam), ob = el("img", "ob", st), fa = el("img", "ob fa", st), pins = el("div", "da-pn", st), zb = el("div", "da-zo", st), tx = el("div", "da-tx", host), vo = el("button", "da-vo", st);
   st.tabIndex = 0; st.setAttribute("role", "group"); st.setAttribute("aria-label", T("Vista do alto da península. Arraste para os lados.", "Vista desde lo alto de la península. Desliza hacia los lados.", "View of the peninsula from above. Drag from side to side."));
   g.alt = T("Península do Canto Grande ao pôr do sol, entre a baía e o mar aberto", "Península de Canto Grande al atardecer, entre la bahía y el mar abierto", "Canto Grande peninsula at sunset, between the bay and the open sea");
   ob.alt = T("Obra do Reserva Araucária vista do alto, com o mar ao fundo", "Obra del Reserva Araucária vista desde lo alto, con el mar al fondo", "Reserva Araucária under construction seen from above, with the sea behind"); ob.setAttribute("aria-hidden", "true");
   fa.alt = T("Fachada do Reserva Mariscal", "Fachada del Reserva Mariscal", "Reserva Mariscal facade"); fa.setAttribute("aria-hidden", "true");
+  vo.type = "button"; vo.innerHTML = SETA + T("Voltar ao mapa", "Volver al mapa", "Back to the map"); vo.onclick = () => sobe();
   tx.setAttribute("aria-live", "polite"); tx.innerHTML = '<div><h3></h3><p></p></div><div class="da-ac"></div>';
   let mais = 0, menos = 0, alvo = null, quieto = 0, kb = 1, RC = [], W = 0, H = 0, w0 = 0, h0 = 0, S = { x: .5, y: .5, z: 1 }, an = 0, hora = [], longe = true, subindo = false, arrastou = false, mexeu = false, larg = false;
   const zoom = () => larg ? 1.3 : 1.15, amplo = () => larg && W / w0 > .9, CHEGA = () => amplo() ? { x: .588, y: .493, z: 1.3 } : { x: .728, y: .49, z: Math.max(1, Math.min(1.15, W / w0 / .52)) };   // no celular e no tablet em pé, a chegada mostra os quatro pontos juntos, com folga na beirada
@@ -72,27 +74,40 @@
   const mostra = () => { const b = tx.getBoundingClientRect().bottom + 14 - innerHeight, s = st.getBoundingClientRect().top - 130; if (b > 0 && s > 0) scrollBy({ top: Math.min(b, s), behavior: calmo() ? "instant" : "smooth" }); };
   const OS2 = [["Reserva Araucária", () => toca(PR), 1], ["Reserva Mariscal", () => toca(MA)]];
   const IR = { predio: [T("Ver o prédio pronto", "Ver cómo quedará", "See the finished building"), () => desce(), 1],
-    mariscal: [T("Ver o Reserva Mariscal", "Ver el Reserva Mariscal", "See Reserva Mariscal"), () => { location.href = host.dataset.mariscal || ["mariscal.html", "mariscal-es.html", "mariscal-en.html"][LI]; }, 1] };
+    mariscal: [T("Ver o Reserva Mariscal", "Ver el Reserva Mariscal", "See Reserva Mariscal"), () => {
+      const u = host.dataset.mariscal || ["mariscal.html", "mariscal-es.html", "mariscal-en.html"][LI]; guarda("daVolta", aqui);
+      if (history.state && history.state.rmov) location.replace(u); else location.href = u;   // o passo aberto vira a própria página, para o voltar não precisar de dois toques
+    }, 1] };
   PR.f = ob; MA.f = fa;
   let perto = null;
+  /* um passo no histórico: o voltar do celular leva de novo ao mapa em vez de sair da página */
+  let passo = null; const ROLA = "scrollRestoration" in history, rola = m => { if (ROLA) history.scrollRestoration = m; };
+  const abrePasso = () => { if (passo || !window.rmVoltar) return; rola("manual"); passo = window.rmVoltar(() => { passo = null; sobe(); aoMapa(); setTimeout(() => { if (!passo) rola("auto"); }, 700); }); };
+  const fechaPasso = () => { if (!passo) return; const f = passo; passo = null; f(); setTimeout(() => { if (!passo) rola("auto"); }, 700); };
+  const aoMapa = ja => { if (vm) { vm.remove(); vm = null; } const q = st.getBoundingClientRect(); if (ja || q.top < 60 || q.top + q.height * .8 > innerHeight) st.scrollIntoView({ behavior: ja || calmo() ? "instant" : "smooth", block: "center" }); };
+  /* de volta ao mapa na hora, para quem retorna da página do outro prédio */
+  const noMapa = () => { limpa(); clearTimeout(troca); cancelAnimationFrame(an); esconde(); subindo = false; longe = mexeu = true; st.classList.remove("indo", "volta"); pins.inert = false; pins.classList.add("on"); marca(); S = CHEGA(); poe(); diz(INI, OS2); fechaPasso(); };
+  const guarda = (k, v) => { try { if (v === undefined) { const x = sessionStorage.getItem(k); return x; } if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { } return ""; };
+  const aqui = location.pathname + location.search; let vm = null;
   const esconde = () => { if (!perto) return; perto.f.onload = perto.f.onerror = null; perto.f.classList.remove("on"); perto.f.setAttribute("aria-hidden", "true"); g.removeAttribute("aria-hidden"); st.classList.remove("obra"); perto = null; };
   function toca(p) {
-    if (!longe && !subindo) return; if (subindo && !p.casa) { st.classList.remove("indo"); pins.inert = false; longe = true; } subindo = false; mexeu = true; pins.classList.add("on"); marca(p); conta(p.id);
-    if (!p.casa) { vai(amplo() ? { x: p.x, y: .5, z: zoom() } : CHEGA(), 4500); return diz(p, OS2); }   // no celular a vista continua mostrando os quatro pontos
+    if (!longe && !subindo) return; if (subindo && !p.casa) { st.classList.remove("indo", "volta"); pins.inert = false; longe = true; } subindo = false; mexeu = true; pins.classList.add("on"); marca(p); conta(p.id);
+    if (!p.casa) { vai(amplo() ? { x: p.x, y: .5, z: zoom() } : CHEGA(), 3400); return diz(p, OS2); }   // no celular a vista continua mostrando os quatro pontos
     /* os dois prédios seguem o mesmo padrão: a câmera chega perto e a foto do prédio aparece */
-    const foco = tx.contains(document.activeElement) || pins.contains(document.activeElement); longe = false; limpa(); esconde(); perto = p; trazFoto(p); st.classList.add("indo"); pins.inert = true;
-    vai({ x: p.x, y: p.y, z: larg ? 2.6 : 2.3 }, 8000);
-    diz({ h: p.h, t: p.t0 }, [], foco);   // na descida o texto já é o deste prédio, nunca o do ponto tocado antes
-    const f = p.f, chega = () => { st.classList.add("obra"); f.classList.add("on"); f.removeAttribute("aria-hidden"); g.setAttribute("aria-hidden", "true"); diz(p, [[T("Voltar", "Volver", "Back"), sobe], IR[p.id]], foco || tx.contains(document.activeElement)); };
-    depois(() => { const falhou = () => { f.removeAttribute("srcset"); f.removeAttribute("src"); sobe(); }; if (f.complete && f.naturalWidth) chega(); else if (f.complete) falhou(); else { f.onload = () => { if (!longe && perto === p) chega(); }; f.onerror = falhou; } }, 5400);
+    const foco = tx.contains(document.activeElement) || pins.contains(document.activeElement); longe = false; limpa(); esconde(); perto = p; trazFoto(p); abrePasso(); st.classList.remove("volta"); st.classList.add("indo"); pins.inert = true; if (foco) vo.focus({ preventScroll: true });
+    vai({ x: p.x, y: p.y, z: larg ? 2.6 : 2.3 }, 6600);
+    diz({ h: p.h, t: p.t0 }, []);   // na descida o texto já é o deste prédio, nunca o do ponto tocado antes
+    const f = p.f, chega = () => { st.classList.add("obra"); f.classList.add("on"); f.removeAttribute("aria-hidden"); g.setAttribute("aria-hidden", "true"); diz(p, [IR[p.id]], tx.contains(document.activeElement)); };
+    depois(() => { const falhou = () => { f.removeAttribute("srcset"); f.removeAttribute("src"); sobe(); }; if (f.complete && f.naturalWidth) chega(); else if (f.complete) falhou(); else { f.onload = () => { if (!longe && perto === p) chega(); }; f.onerror = falhou; } }, 4400);
   }
   function sobe() {
-    limpa(); subindo = true; esconde(); marca();
-    const foco = tx.contains(document.activeElement); vai(CHEGA(), 6000, () => { st.classList.remove("indo"); pins.inert = false; longe = true; subindo = false; }); diz(INI, OS2, foco);
+    limpa(); fechaPasso(); subindo = true; const foco = tx.contains(document.activeElement) || document.activeElement === vo; esconde(); marca(); st.classList.add("volta"); vai(CHEGA(), 4600, () => { st.classList.remove("indo", "volta"); pins.inert = false; longe = true; subindo = false; if (foco && !tx.contains(document.activeElement)) st.focus({ preventScroll: true }); }); diz(INI, OS2, foco);
   }
   function desce() {
     const a = document.querySelector(host.dataset.ir), v = host.dataset.vista && document.querySelector(host.dataset.vista); if (!a) return; conta("maquete"); if (v && v.getAttribute("aria-pressed") !== "true") v.click();
     a.scrollIntoView({ behavior: calmo() ? "instant" : "smooth", block: "start" });
+    /* da maquete, um toque leva de volta ao mapa */
+    if (!vm) { vm = document.createElement("button"); vm.type = "button"; vm.className = "da-vm"; vm.innerHTML = SETA + vo.textContent; vm.onclick = () => { const o = vm; sobe(); aoMapa(); o.remove(); st.focus({ preventScroll: true }); }; const t = (a.querySelector("h2") || a.firstElementChild).parentNode; t.insertBefore(vm, t.firstChild); }
   }
   function trazFoto(p) {
     const f = p.f; if (f.src) return;
@@ -110,7 +125,7 @@
   }
   /* arrastar: na horizontal anda a foto; na vertical a página continua rolando */
   let pg = null, v = 0, ult = 0;
-  st.addEventListener("pointerdown", e => { arrastou = false; if (!longe || e.button || e.target.closest(".da-zo") || !e.isPrimary) return; if (e.target.closest("button")) cancelAnimationFrame(an); pg = { x: e.clientX, y: e.clientY, sx: S.x, sy: S.y, rato: e.pointerType === "mouse", id: e.pointerId }; v = 0; ult = e.timeStamp; });
+  st.addEventListener("pointerdown", e => { arrastou = false; if (!longe || e.button || e.target.closest(".da-zo,.da-vo") || !e.isPrimary) return; if (e.target.closest("button")) cancelAnimationFrame(an); pg = { x: e.clientX, y: e.clientY, sx: S.x, sy: S.y, rato: e.pointerType === "mouse", id: e.pointerId }; v = 0; ult = e.timeStamp; });
   st.addEventListener("pointermove", e => {
     if (!pg || e.pointerId !== pg.id) return; if (!longe || !e.buttons) { pg = null; st.classList.remove("pega"); return; } if (!pg.on) { if (pg.rato ? Math.hypot(e.clientX - pg.x, e.clientY - pg.y) < 5 : Math.abs(e.clientX - pg.x) < 10) return; pg.on = 1; alvo = null; arrastou = true; pg.sx = S.x; pg.sy = S.y; pg.x = e.clientX; pg.y = e.clientY; mexeu = true; cancelAnimationFrame(an); pins.classList.add("on"); st.setPointerCapture(e.pointerId); st.classList.add("pega"); }
     const n = pg.sx - (e.clientX - pg.x) / (w0 * S.z), dt = Math.max(1, e.timeStamp - ult); v = .7 * v + .3 * (n - S.x) / dt; ult = e.timeStamp; S.x = n; if (pg.rato) S.y = pg.sy - (e.clientY - pg.y) / (h0 * S.z); poe();
@@ -123,8 +138,8 @@
   const mexe = () => { mexeu = true; pins.classList.add("on"); limpa(); cancelAnimationFrame(an); alvo = null; if (!contou) { contou = 1; conta("zoom"); } };
   const lim = z => Math.max(1, Math.min(ZMAX(), z));
   const foca = (wx, wy, cx, cy, z) => ({ z, x: wx - (cx - W / 2) / (w0 * z), y: wy - (cy - H / 2) / (h0 * z) });
-  const passo = f => { if (!longe) return; const b = alvo || { x: S.x, y: S.y, z: S.z }; mexe(); const z = lim(b.z * f); vai({ x: z < 1.01 && !amplo() ? CHEGA().x : b.x, y: b.y + ((f > 1 ? .45 : .5) - b.y) * .6, z }, 700); };
-  [["+", 1.4, T("Aproximar", "Acercar", "Zoom in")], ["\u2212", 1 / 1.4, T("Afastar", "Alejar", "Zoom out")]].forEach(([n, f, l], i) => { const b = el("button", "", zb); b.type = "button"; b.textContent = n; b.setAttribute("aria-label", l); b.onclick = () => { if (b.getAttribute("aria-disabled") !== "true") passo(f); }; if (i) menos = b; else mais = b; });
+  const amplia = f => { if (!longe) return; const b = alvo || { x: S.x, y: S.y, z: S.z }; mexe(); const z = lim(b.z * f); vai({ x: z < 1.01 && !amplo() ? CHEGA().x : b.x, y: b.y + ((f > 1 ? .45 : .5) - b.y) * .6, z }, 700); };
+  [["+", 1.4, T("Aproximar", "Acercar", "Zoom in")], ["\u2212", 1 / 1.4, T("Afastar", "Alejar", "Zoom out")]].forEach(([n, f, l], i) => { const b = el("button", "", zb); b.type = "button"; b.textContent = n; b.setAttribute("aria-label", l); b.onclick = () => { if (b.getAttribute("aria-disabled") !== "true") amplia(f); }; if (i) menos = b; else mais = b; });
   const dois = e => { const r = st.getBoundingClientRect(), [a, b] = e.touches; return { d: Math.max(20, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)), x: (a.clientX + b.clientX) / 2 - r.left, y: (a.clientY + b.clientY) / 2 - r.top }; };
   st.addEventListener("touchstart", e => { if (!longe || e.touches.length !== 2) { pin = null; return; } mexe(); pg = null; arrastou = true; const o = dois(e); pin = { d: o.d, z: S.z, wx: S.x + (o.x - W / 2) / (w0 * S.z), wy: S.y + (o.y - H / 2) / (h0 * S.z) }; }, { passive: true });
   st.addEventListener("touchmove", e => { if (e.touches.length < 2) return; if (e.cancelable) e.preventDefault(); if (!pin || !longe) return; const o = dois(e); S = foca(pin.wx, pin.wy, o.x, o.y, lim(pin.z * o.d / pin.d)); poe(); }, { passive: false });
@@ -138,11 +153,16 @@
   if (window.ResizeObserver) new ResizeObserver(mede).observe(st); else addEventListener("resize", mede);
   g.decoding = "async";
   /* as outras fotos só carregam depois da principal. Os nomes aparecem logo, e a câmera só desliza de leve: a vista já começa com os lugares dentro da foto */
-  const abre = () => { if (mexeu) return; pins.classList.add("on"); depois(() => { if (!mexeu) vai(CHEGA(), amplo() ? 11000 : 14000); }, 700); };
+  const abre = () => { if (mexeu) return; pins.classList.add("on"); depois(() => { if (!mexeu) vai(CHEGA(), amplo() ? 8500 : 10500); }, 700); };
   const carrega = () => { if (!g.src) { cam.style.backgroundImage = "url(img/do-alto-leve.jpg?v=1)"; g.srcset = "img/abertura-por-do-sol.jpg?v=1 2560w, img/por-do-sol-grande.jpg?v=1 3840w"; g.src = "img/abertura-por-do-sol.jpg?v=1"; } };
   if ("IntersectionObserver" in window) {
     new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); carrega(); } }, { rootMargin: "1800px 0px" }).observe(st);
     new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); abre(); const resto = () => { trazFoto(PR); trazFoto(MA); recortes({ x: .8, y: .5, z: 2.4 }); }; setTimeout(() => { if (g.complete) resto(); else g.addEventListener("load", resto, { once: true }); }, 3000); } }, { threshold: .35 }).observe(st);
   } else { carrega(); abre(); }
+  /* quem foi à página do outro prédio e voltou cai no mapa, e não no topo nem na foto */
+  const veio = () => { const o = guarda("daVolta") === aqui, v = guarda("daVai") === aqui, n = (performance.getEntriesByType("navigation")[0] || {}).type; return o && (v || n === "back_forward"); };
+  const chegou = () => { guarda("daVolta", ""); guarda("daVai", ""); noMapa(); let parou = false; const f = () => { parou = true; }; ["wheel", "touchstart", "keydown"].forEach(e => addEventListener(e, f, { once: true, passive: true })); carrega(); [0, 350, 900, 1600].forEach(t => setTimeout(() => { if (!parou) aoMapa(true); if (t === 1600 && !passo) rola("auto"); }, t)); };
+  if (veio()) chegou();
+  addEventListener("pageshow", e => { if (e.persisted && guarda("daVolta") === aqui) chegou(); });
   window.DoAlto = { ponto: i => toca(PT[i]), sobe, desce };
 })();

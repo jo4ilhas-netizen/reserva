@@ -195,7 +195,7 @@
 
   document.getElementById("hs").innerHTML = h;
   /* A vista do alto (js/do-alto.js): a pessoa olha de um lado ao outro e chega até o prédio. A mesma peça está em araucaria.html */
-  if (document.querySelector("[data-do-alto]")) { const a = document.createElement("script"); a.src = "js/do-alto.js?v=3"; document.body.appendChild(a); }
+  if (document.querySelector("[data-do-alto]")) { const a = document.createElement("script"); a.src = "js/do-alto.js?v=4"; document.body.appendChild(a); }
 
   /* Catálogos em PDF. O do Mariscal entra quando houver versão sem o mapa de vagas e sem a página de condições. */
   const CAT = { araucaria: { pt: "docs/catalogo-reserva-araucaria.pdf", es: "docs/catalogo-reserva-araucaria-es.pdf" } };
@@ -305,8 +305,8 @@
     if (pedidaM) return; pedidaM = true;
     const falha = () => { pedidaM = false; vistaA = "esp"; if (!maq.hidden) vista("esp"); };
     const f = new Image(); f.fetchPriority = "high"; f.src = "img/araucaria/volta/m/v" + (maq.clientWidth < 560 ? 308 : 326) + ".webp";   // a primeira imagem do prédio vem junto com o código
-    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/maquete.css?v=10"; c.onerror = falha;
-    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=17"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+    const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/maquete.css?v=11"; c.onerror = falha;
+    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=18"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
     document.head.appendChild(c);
   }
   document.getElementById("unVt").onclick = e => { const x = e.target.closest("button"); if (x) { vistaA = x.dataset.v; vista(vistaA); } };

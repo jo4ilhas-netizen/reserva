@@ -186,3 +186,14 @@
 /* na página dos corretores, enviar ao cliente vem primeiro */
 .mq.mq-dentro[data-corretor] .mq-pn{display:flex;flex-direction:column}.mq.mq-dentro[data-corretor] .mq-ac{order:-1;margin:0 0 1.1rem}
 .mq.mq-dentro:not([data-corretor]) .mq-pn .mq-ac a{display:none}.mq.mq-dentro[data-corretor] .mq-pn .mq-ac a{display:inline-flex}
+/* foto do lugar tocado no rooftop: cobre a maquete, com a legenda embaixo da foto */
+.mq-rf{position:absolute;inset:0;z-index:4;margin:0;display:flex;flex-direction:column;background:#F1EEE9;opacity:0;transition:opacity .3s}.mq-rf.on{opacity:1}
+.mq-rff{position:relative;flex:1;min-height:0;overflow:hidden;background:#DDD6CA;touch-action:pan-y}
+.mq-rff img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .45s;-webkit-user-select:none;user-select:none}.mq-rff img.on{opacity:1}
+.mq-rfv{position:absolute;left:.9rem;top:.9rem;display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:0 1.05rem 0 .7rem;border:1px solid var(--fio);border-radius:4px;background:rgba(251,249,246,.94);color:var(--ol);font-size:.92rem;white-space:nowrap}
+.mq-rf figcaption{flex:none;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:.3rem;min-height:6.2rem;padding:.6rem .4rem;text-align:center;line-height:1.4}
+.mq-rf b{display:block;font-size:1.15rem;font-weight:400;color:var(--ol)}.mq-rf p{margin:.1rem 0 0;font-size:.92rem;color:#4A4B40;text-wrap:balance}.mq-rf small{font-size:.76rem;color:#6A6A5E}
+.mq-rfa,.mq-rfp{width:48px;height:48px;border:0;background:none;color:var(--ol);display:grid;place-items:center;padding:0}
+.mq-foto .mq-tela{z-index:5}
+@media(max-width:640px){.mq-rf figcaption{min-height:6.9rem}}
+@media(hover:hover){.mq-rfv:hover,.mq-rfa:hover,.mq-rfp:hover{color:#86512D}}

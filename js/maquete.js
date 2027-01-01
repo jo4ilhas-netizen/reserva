@@ -351,6 +351,14 @@
       caixa(-.35, 54.35, -.35, 10.35, z + 2.7, z + 3.1, COR.laje, COR.lajeT);
     }
   }
+  /* os lugares do rooftop: o pino abre a foto de cada um (img/araucaria/rooftop). p = posição no desenho, o = parte da foto que fica no quadro */
+  const RF = [
+    { f: "piscina", m: 1, w: 2400, o: "72% 62%", p: [2.4, 3.4, 1.4], n: T("Piscina", "Piscina", "Pool"), t: T("Piscina climatizada com deck e espreguiçadeiras, no 6º andar.", "Piscina climatizada con deck y reposeras, en el 6.º piso.", "Heated pool with deck and sun loungers, on the 6th floor.") },
+    { f: "prainha", w: 1400, o: "0% 20%", p: [2.4, 8.4, 1.4], n: T("Prainha", "Playita", "Kids' splash area"), t: T("A parte rasa da piscina, para as crianças, vista de cima.", "La parte baja de la piscina, para los niños, vista desde arriba.", "The shallow end of the pool, for children, seen from above.") },
+    { f: "spa", m: 1, w: 2000, o: "100% 50%", p: [6.4, 1.3, 1.4], n: "Spa", t: T("O spa fica no deck do rooftop, ao lado da piscina.", "El spa está en el deck del rooftop, al lado de la piscina.", "The spa sits on the rooftop deck, next to the pool.") },
+    { f: "terraco", w: 1280, o: "22% 50%", p: [13.4, .9, .1], n: T("Terraço", "Terraza", "Terrace"), t: T("Terraço aberto, ao lado do salão gourmet.", "Terraza abierta, al lado del salón gourmet.", "Open terrace, next to the gourmet lounge.") },
+    { f: "salao", m: 1, w: 2400, o: "38% 60%", p: [23.5, 4.9, 3.2], n: T("Salão gourmet", "Salón gourmet", "Gourmet lounge"), t: T("Salão gourmet com mesas, bancada e sofá, aberto para o terraço.", "Salón gourmet con mesas, barra y sofá, abierto a la terraza.", "Gourmet lounge with tables, counter and sofa, open to the terrace.") }];
+  let pinos = [];
   function rooftop() {
     const z = 17, L = [], add = (b, d) => L.push({ b, d });
     add([0, 7.45, 0, 10], () => {
@@ -376,7 +384,7 @@
     [[10.2, 2.6, .8], [16.6, 1.5, .65], [53.2, 9.2, .5], [53.3, .8, .45]].forEach(q => add([q[0] - .4, q[0] + .4, q[1] - .4, q[1] + .4], () => moita(q[0], q[1], z + .5, q[2])));
     add([12.2, 14.6, 1.6, 3.4], () => { caixa(12.2, 14.6, 2.7, 3.4, z, z + .45, "#E9E3D7", "#F7F3EB"); caixa(12.9, 13.9, 1.6, 2.2, z, z + .3, "#B08D6C") });
     ordena(L).forEach(x => x.d());
-    if (st.topo > .5) [[T("Piscina", "Piscina", "Pool"), 2.4, 4, 1.4], [T("Prainha", "Playita", "Kids' splash area"), 2.4, 8.4, 1.4], ["Spa", 6, 1.6, 1.4], [T("Terraço", "Terraza", "Terrace"), 13.4, .9, .1], [T("Salão gourmet", "Salón gourmet", "Gourmet lounge"), 23.5, 4.9, 3.2]].forEach(r => rotulos.push([r[0], P(r[1], r[2], z + r[3]), (st.topo - .5) * 2]));
+    if (st.topo > .5) RF.forEach((r, i) => rotulos.push([r.n, P(...r.p.slice(0, 2), z + r.p[2]), (st.topo - .5) * 2, i]));
   }
 
   /* ---------- etiquetas ---------- */
@@ -396,12 +404,21 @@
   function pilula(x, y, t, cor, txt, tam, borda, tp) { const w = larg(t, tam, tp), h = tam * 1.62; g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - h / 2, w, h, h / 2); else g.rect(x - w / 2, y - h / 2, w, h); g.fillStyle = cor; g.fill(); if (borda) { g.lineWidth = 1.5; g.strokeStyle = borda; g.stroke() } g.fillStyle = txt; if (tp) { g.textAlign = "left"; g.font = FN(700, tam); const a = x - w / 2 + tam * .52; g.fillText(t, a, y + tam * .04); const n = g.measureText(t).width; g.font = FN(400, tam * .96); g.fillText(tp, a + n + tam * .5, y + tam * .04); g.textAlign = "center" } else { g.font = FN(700, tam); g.fillText(t, x, y + tam * .04) } return w }
     // vista limpa: vendido não leva etiqueta. Disponível e decorado levam só o número, branco e pequeno, no mesmo traço do nome das avenidas. O tipo aparece no escolhido e sob o mouse
   const ehAp = e => !!e[0] && /^\d/.test(e[0]), ponto = e => ehAp(e) && e[3] && e[0] !== pairo;
+  // lugar do rooftop: nome com um ponto cobre, que abre a foto. Se dois nomes se encostam, um deles sobe ou desce um pouco
+  function pino(r, pq) {
+    const t = pq ? 10.5 : 13, h = t * 2; g.font = FN(700, t); const w = g.measureText(r[0]).width + t * 2.5, x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, r[1][0])); if (Math.abs(x - r[1][0]) > w) return;
+    const y = [0, -.55, .55, -1.1, 1.1].map(q => r[1][1] + q * h).find(y => cabe(x, y, w, h)); if (y === undefined) return; g.globalAlpha = Math.max(0, Math.min(1, r[2])); pinos.push([r[3], x, y, w, h]);
+    g.beginPath(); if (g.roundRect) g.roundRect(x - w / 2, y - h / 2, w, h, h / 2); else g.rect(x - w / 2, y - h / 2, w, h); g.fillStyle = pairo === "R" + r[3] ? "#FFFFFF" : "rgba(251,249,246,.96)"; g.shadowColor = "rgba(47,46,41,.28)"; g.shadowBlur = 7 * D; g.shadowOffsetY = D; g.fill(); g.shadowColor = "transparent"; g.shadowBlur = g.shadowOffsetY = 0;
+    const a = x - w / 2 + t * .95; g.beginPath(); g.arc(a, y, t * .42, 0, 7); g.fillStyle = "#9A5A30"; g.fill(); g.beginPath(); g.arc(a, y, t * .15, 0, 7); g.fillStyle = "#FFFFFF"; g.fill();
+    g.fillStyle = "#3F4235"; g.textAlign = "left"; g.fillText(r[0], a + t * .8, y + t * .04); g.textAlign = "center"; g.globalAlpha = 1;
+  }
   function escreve() {
     // o vendido só leva nome enquanto está escolhido
     g.textAlign = "center"; g.textBaseline = "middle"; const pq = W < 560, tam = pq ? (st.ft > .5 && st.zm < 1.3 ? 9.6 : 10.5) : 14; etiq = etiq.filter(e => { if (sel && UN[sel] && e[0] === sel && e[3] === 0) { e[2] = sel + " " + (UN[sel].status === "reservado" ? T("Reservado", "Reservado", "Reserved") : VEND); e[3] = 1 } return !(ehAp(e) && e[3] === 0) }); const tn = pq ? 9.8 : 13, comTipo = etiq.filter(e => e[3] && UN[e[0]]); comTipo.forEach(e => { e.tp = e[0] === pairo ? tipoEt(e[0]) : ""; e.w = ponto(e) ? larg(e[2], tn, "") * .92 : larg(e[2], tam, e.tp) }); afasta(comTipo, tam * 1.62); ocup = etiq.filter(e => e[3]).map(e => [e.w ? e.x : e[1][0], e[1][1], e.w || tam * 2.1, tam * 1.6]);
     etiq.sort((a, b) => a[3] - b[3]).forEach(e => { if (e[3] === 0) { if (e[4] < 30 || ocup.some(o => Math.abs(o[0] - e[1][0]) < o[2] / 2 + tam && Math.abs(o[1] - e[1][1]) < tam * 1.35)) return; if (st.ft > .5) { pilula(e[1][0], e[1][1], e[2], "rgba(214,209,201,.86)", "#3A3832", pq ? 8.8 : 11.5); return } g.font = "700 " + (pq ? 10.5 : 12.5) + "px Lato,system-ui,sans-serif"; g.lineWidth = 2.4; g.strokeStyle = "rgba(226,221,211,.5)"; g.lineJoin = "round"; g.strokeText(e[2], e[1][0], e[1][1]); g.fillStyle = "#2F2E29"; g.fillText(e[2], e[1][0], e[1][1]) } else if (pq && /^[GT]/.test(e[0]) && e[3] === 1) { g.font = "700 " + (st.q > .5 ? 13 : 10) + "px Lato,system-ui,sans-serif"; g.fillStyle = "#4F5243"; g.fillText(e[2], e[1][0], e[1][1]) } else { const fora = modo === "apt" && !passa(e[0]); if (fora) g.globalAlpha = .28; if (ponto(e)) { const dec = e[3] === 3; g.font = FN(700, e[0] === sel ? tn + 2.5 : tn); g.lineJoin = "round"; g.lineWidth = tn * .3; g.strokeStyle = dec ? "rgba(58,42,14,.78)" : "rgba(47,46,41,.55)"; g.strokeText(e[2], e.x, e[1][1]); g.fillStyle = dec ? "#F6D08A" : "#FFFFFF"; g.fillText(e[2], e.x, e[1][1]); if (fora) g.globalAlpha = 1; return } pilula(e.w ? e.x : e[1][0], e[1][1], e[2], e[3] === 2 ? "#9A5A30" : e[3] === 3 ? "#866019" : "#4F5243", "#FFFFFF", modo === "apt" || modo === "roof" ? tam : pq ? 9.5 : 12.5, "#FFFFFF", e.tp); if (fora) g.globalAlpha = 1 } });
     if (aberta && st.gav > .3) { const m = sai(aberta), r = andar(aberta) === 6 ? (PLANTA[aberta] && PLANTA[aberta].a || COB[aberta]) : TIPO[fin(aberta)], z = andar(aberta) === 6 ? 17 : 7.7 + (andar(aberta) - 3) * 3.1 + 1.35, l = andar(aberta) === 6 ? (vis("o") ? "o" : "l") : ladosDe(r)[0] || "o", f = plano(l, r); [dx, dy, dz] = m; const p = P(...f(l === "o" || l === "l" ? (r[0] + r[1]) / 2 : 5, z, 0)); dx = dy = dz = 0; g.globalAlpha = Math.min(1, (st.gav - .3) * 3); const tp = tipoEt(aberta), wa = larg(aberta, tam + 1.5, tp); pilula(Math.max(wa / 2 + 4, Math.min(W - wa / 2 - 4, p[0])), p[1], aberta, "#9A5A30", "#FFFFFF", tam + 1.5, "#FFFFFF", tp); g.globalAlpha = 1 }
-    rotulos.forEach(r => { const t = pq ? 9.5 : 12.5; g.font = "700 " + t + "px Lato,system-ui,sans-serif"; if (!cabe(r[1][0], r[1][1], g.measureText(r[0]).width + t, t * 1.62)) return; g.globalAlpha = Math.max(0, Math.min(1, r[2])); pilula(r[1][0], r[1][1], r[0], "rgba(251,249,246,.94)", "#4F5243", pq ? 9.5 : 12.5); g.globalAlpha = 1 });
+    pinos = []; rotulos.forEach(r => {
+      if (r[3] !== undefined) return pino(r, pq); const t = pq ? 9.5 : 12.5; g.font = "700 " + t + "px Lato,system-ui,sans-serif"; if (!cabe(r[1][0], r[1][1], g.measureText(r[0]).width + t, t * 1.62)) return; g.globalAlpha = Math.max(0, Math.min(1, r[2])); pilula(r[1][0], r[1][1], r[0], "rgba(251,249,246,.94)", "#4F5243", pq ? 9.5 : 12.5); g.globalAlpha = 1 });
     // nomes das avenidas acompanham a direção da rua
     const claro = st.ft > .5, ya = claro ? -8.7 : pq ? -6.75 : -7.3, xi = claro ? 61.3 : pq ? 60.6 : 61.3, xm = claro ? -6.7 : pq ? -6.4 : -7.1; const rua = (t, a, b, l) => { if (!vis(l)) return; const p = P(...a), q = P(...b); let an = Math.atan2(q[1] - p[1], q[0] - p[0]); if (an > Math.PI / 2) an -= Math.PI; if (an < -Math.PI / 2) an += Math.PI; const comp = Math.hypot(q[0] - p[0], q[1] - p[1]); g.font = "400 " + (pq ? 10.5 : 13.5) + "px Lato,system-ui,sans-serif"; const tw = g.measureText(t).width; if (tw > comp) return; const c = Math.cos(an) * tw / 2, s = Math.sin(an) * tw / 2, tapa = f => { const x = p[0] + (q[0] - p[0]) * f, y = p[1] + (q[1] - p[1]) * f; return [-1, 0, 1].some(i => y + i * s > H - 116 && (x + i * c < 66 || x + i * c > W - 66)) }, f = [.5, .4, .6, .3, .7].find(f => !tapa(f)); if (f === undefined) return; g.save(); g.translate(p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f); g.rotate(an); g.fillStyle = claro ? "#F4F1EA" : "#57564A"; g.fillText(t, 0, 0); g.restore() };
     rua("Avenida Araucária", [8, ya, 0], [46, ya, 0], "o"); rua("Avenida Inajá", [xi, -8, 0], [xi, 13.4, 0], "s"); rua("Avenida Amendoeira", [xm, -8, 0], [xm, 13.4, 0], "n");
@@ -494,7 +511,7 @@
   }
   let dPed = null, dOn = "", dSai = null, dVez = 0, trocando = false, sSai = null, hN = 0;
   // um passo no histórico: o voltar do celular desfaz a última escolha em vez de sair da página, e a página não pula
-  const hEra = "scrollRestoration" in history ? history.scrollRestoration : "", passoH = f => {
+  const hEra = "scrollRestoration" in history ? "auto" : "", passoH = f => {
     if (!window.rmVoltar) return null; if (!hN++ && hEra) history.scrollRestoration = "manual"; const fim = () => { if (!--hN && hEra) setTimeout(() => { if (!hN) history.scrollRestoration = hEra }, 700) }, sai = window.rmVoltar(() => { fim(); f() }); return () => { fim(); sai() };
   }, soltaS = () => { if (sSai) { const f = sSai; sSai = null; f() } };
   const vem = (t, a) => new Promise((ok, no) => { const e = document.createElement(t); Object.assign(e, a); e.onload = ok; e.onerror = () => { e.remove(); no() }; document.head.append(e) });
@@ -502,7 +519,7 @@
   let dDad = null; const trazDados = () => dDad || (dDad = vem("script", { src: BASE + "js/maquete-dentro-dados.js?v=7" }).then(poeLig, e => { dDad = null; throw e }));
   setTimeout(() => (window.requestIdleCallback || (f => f()))(() => trazDados().then(() => eco() || trazD()).catch(() => { }), { timeout: 2500 }), 400);
   const trazD = () => dPed || (dPed = Promise.all([vem("link", { rel: "stylesheet", href: BASE + "css/maquete-dentro.css?v=3" }), trazDados(), vem("script", { src: BASE + "js/maquete-dentro.js?v=5" })]).catch(e => { dPed = null; throw e }));
-  const aCaminho = v => { host.classList.toggle("mq-vai", v); $(".mq-palco").dataset.vai = T("Abrindo", "Abriendo", "Opening") }, fechaD = () => { dVez++; aCaminho(false); if (dOn) window.MaqueteDentro.fecha() };
+  const aCaminho = v => { host.classList.toggle("mq-vai", v); $(".mq-palco").dataset.vai = T("Abrindo", "Abriendo", "Opening") }, fechaD = () => { fechaRF(true); dVez++; aCaminho(false); if (dOn) window.MaqueteDentro.fecha() };
   // convite de visita na ficha do 302, só na página do Araucária. Na dos corretores e na que o corretor manda ao cliente, a visita é com ele
   // na página que o corretor manda ao cliente, o botão fala com o corretor
   const convida = id => HS && UN[id] ? { texto: HS.chama(id), faz: () => { if (cheia) tela(false); HS.fala(id) } } : HS || PARC || !pagina(id) ? null : id !== DECO ? { ver: chama(id), href: pagina(id) } : { wa: "visita ao apartamento " + DECO + " decorado do Reserva Araucária", texto: T("Agendar minha visita", "Agendar mi visita", "Book my visit"), ver: T("Ver todas as fotos e detalhes", "Ver todas las fotos y detalles", "See all photos and details"), href: pagina(id) };
@@ -546,13 +563,34 @@
   const entra = id => { const v = dVez, vai = () => { if (v === dVez && (sel === id || fila === id)) porDentro(id, rt.querySelector(".mq-db")) }; if (temD(id)) { aCaminho(true); vai() } else if (MOLDE[id] && UN[id] && abre(id)) { aCaminho(true); trazDados().then(vai, () => { if (v === dVez) aCaminho(false) }) } };
   // a maquete sumiu (outra vista, janela fechada): a visão por dentro fecha junto. Esc na janela dos corretores volta um passo por vez
   if (window.ResizeObserver) new ResizeObserver(() => { if (!host.offsetWidth) { fechaD(); soltaS() } }).observe(host);
-  if (host.closest("dialog")) host.closest("dialog").addEventListener("cancel", e => { if (dOn) { e.preventDefault(); window.MaqueteDentro.volta() } else if (sel || fila) { e.preventDefault(); muda(modo) } });
+  if (host.closest("dialog")) host.closest("dialog").addEventListener("cancel", e => { if (rf) { e.preventDefault(); fechaRF() } else if (dOn) { e.preventDefault(); window.MaqueteDentro.volta() } else if (sel || fila) { e.preventDefault(); muda(modo) } });
   host.addEventListener("click", e => { const b = e.target.closest("[data-d]"), id = b && b.dataset.d; if (!b) return; if (UN[id] && id !== sel) { escolhe(id); porDentro(id, rt.querySelector(".mq-db")) } else porDentro(id, b) });
   host.addEventListener("pointerdown", e => { const b = e.target.closest("[data-d],[data-u]"); if (b) aquece(b.dataset.d || b.dataset.u) });
+  /* ---------- fotos do rooftop ---------- */
+  let rf = null; const urlRF = (r, m) => BASE + "img/araucaria/rooftop/" + r.f + (m ? "-m" : "") + ".jpg?v=1", trazRF = i => { const r = RF[i], m = new Image(); m.sizes = tamRF(); if (r.m) m.srcset = urlRF(r, 1) + " 1600w, " + urlRF(r) + " " + r.w + "w"; m.src = urlRF(r); return m }, tamRF = () => Math.round(Math.max(W, H * 1.3)) + "px";
+  function abreRF(i) {
+    if (!rf) {
+      para(); const q = document.createElement("figure"); q.className = "mq-rf"; q.innerHTML = '<div class="mq-rff"></div><button type="button" class="mq-rfv">' + ico("M14.5 5.5L8 12l6.5 6.5") + T("Voltar ao rooftop", "Volver al rooftop", "Back to the rooftop") + '</button><figcaption><button type="button" class="mq-rfa" aria-label="' + T("Foto anterior", "Foto anterior", "Previous photo") + '">' + ico("M14.5 5.5L8 12l6.5 6.5") + '</button><div aria-live="polite"><b></b><p></p><small>' + T("Imagem ilustrativa", "Imagen ilustrativa", "Illustrative image") + '</small></div><button type="button" class="mq-rfp" aria-label="' + T("Próxima foto", "Foto siguiente", "Next photo") + '">' + ico("M9.5 5.5L16 12l-6.5 6.5") + "</button></figcaption>";
+      const outros = [...$(".mq-palco").children].filter(x => !x.classList.contains("mq-tela")); outros.forEach(x => { x.inert = true }); $(".mq-palco").append(q); rf = { q, outros, i: -1, sai: passoH(() => { if (rf) { rf.sai = null; fechaRF() } }) }; host.classList.add("mq-foto", "mexeu");
+      q.querySelector(".mq-rfv").onclick = () => fechaRF(); q.querySelector(".mq-rfa").onclick = () => abreRF(rf.i - 1); q.querySelector(".mq-rfp").onclick = () => abreRF(rf.i + 1);
+      let x0 = null; const f = q.firstChild; f.addEventListener("pointerdown", e => { x0 = e.isPrimary ? [e.clientX, e.clientY] : null }); f.addEventListener("pointerup", e => { if (!x0 || !rf) return; const d = e.clientX - x0[0]; if (Math.abs(d) > 40 && Math.abs(d) > Math.abs(e.clientY - x0[1]) * 1.4) abreRF(rf.i + (d < 0 ? 1 : -1)); x0 = null }); f.addEventListener("pointercancel", () => { x0 = null });
+      requestAnimationFrame(() => q.classList.add("on")); q.querySelector(".mq-rfv").focus({ preventScroll: true }); if (!cheia) {   // a foto inteira na tela, sem o botão de voltar atrás do cabeçalho
+        const r = $(".mq-palco").getBoundingClientRect(), j = host.closest("dialog"), alto = j ? j.getBoundingClientRect().top : W < 560 ? 118 : 132, d = r.top < alto ? r.top - alto : Math.min(Math.max(0, r.bottom - innerHeight), r.top - alto);
+        if (d && j) host.scrollIntoView({ behavior: calmo() ? "instant" : "smooth", block: "start" }); else if (d) scrollBy({ top: d, behavior: calmo() ? "instant" : "smooth" });
+      }
+    }
+    i = (i + RF.length) % RF.length; rf.i = i; const r = RF[i], m = trazRF(i), cx = rf.q.firstChild; m.alt = r.n + ". " + r.t; m.draggable = false; m.style.objectPosition = r.o; cx.append(m);
+    const entra = () => { if (!rf || rf.i !== i) return m.remove(); m.classList.add("on"); setTimeout(() => { [...cx.children].forEach(x => { if (x !== m && x.classList.contains("on")) x.remove() }) }, 500) }; m.decode ? m.decode().then(entra, entra) : m.onload = entra;
+    rf.q.querySelector("b").textContent = r.n; rf.q.querySelector("p").textContent = r.t; [1, -1].forEach(k => trazRF((i + k + RF.length) % RF.length)); if (window.rmTrack) window.rmTrack("ver_rooftop", { lugar: r.f });
+  }
+  function fechaRF(ja) {
+    if (!rf) return; const { q, outros, sai } = rf, foco = q.contains(document.activeElement); rf = null; outros.forEach(x => { x.inert = false }); host.classList.remove("mq-foto"); q.inert = true; q.classList.remove("on"); if (ja || calmo()) q.remove(); else setTimeout(() => q.remove(), 320); if (sai) sai(); if (foco) cv.focus({ preventScroll: true });
+  }
+  host.addEventListener("click", e => { if (e.target.closest("[data-rf]")) abreRF(0) });
   const POS = '<p class="mq-onde">' + T("Posição das vagas em 08/12/2026.", "Posición de las cocheras al 08/12/2026.", "Parking status as of 8 December 2026.") + "</p>";   // atualizar junto com VAGAS_LIVRES
   const ABRE = {
     apt: "<p class=\"mq-cv1\">" + T("Toque em um número para ver o apartamento.", "Toca un número para ver el departamento.", "Tap a number to see the apartment.") + "</p><b class=\"mq-gr\">" + T(nLivres.length + " apartamentos disponíveis", nLivres.length + " departamentos disponibles", nLivres.length + " apartments available") + "</b><p class=\"mq-gr\">" + (nFr && nFu ? T(nFr + " de frente e " + nFu + " nos fundos. ", nFr + " al frente y " + nFu + " en la parte de atrás. ", nFr + " at the front and " + nFu + " at the back. ") : "") + T("Toque em um número para ver o apartamento.", "Toca un número para ver el departamento.", "Tap a number to see the apartment.") + "</p>",
-    roof: "<b>Rooftop</b><p>" + T("Piscina climatizada com prainha, spa e salão gourmet no 6º andar, o mesmo das coberturas.", "Piscina climatizada con playita, spa y salón gourmet en el 6.º piso, el mismo de los penthouses.", "Heated pool with a children's splash area, spa and gourmet lounge on the 6th floor, the same floor as the penthouses.") + "</p>",
+    roof: "<b>Rooftop</b><p>" + T("Piscina climatizada com prainha, spa e salão gourmet no 6º andar, o mesmo das coberturas.", "Piscina climatizada con playita, spa y salón gourmet en el 6.º piso, el mismo de los penthouses.", "Heated pool with a children's splash area, spa and gourmet lounge on the 6th floor, the same floor as the penthouses.") + '</p><button type="button" class="mq-db" data-rf>' + T("Ver as fotos do rooftop", "Ver las fotos del rooftop", "See the rooftop photos") + "</button>",
     g1: "<b>" + T("Garagem G1", "Cocheras G1", "Garage G1") + "</b><p>" + T("Fica no 2º pavimento, logo abaixo dos apartamentos. Toque em uma vaga livre.", "Está en el 2.º nivel, justo debajo de los departamentos. Toca una cochera libre.", "On the 2nd level, just below the apartments. Tap an available space.") + "</p>" + POS,
     ter: "<b>" + T("Térreo", "Planta baja", "Ground floor") + "</b><p>" + T("Recepção, minimercado 24h só para moradores, três salas comerciais e vagas. No térreo, as vagas A e B ficam em fila, uma atrás da outra.", "Recepción, minimercado 24 h solo para residentes, tres locales comerciales y cocheras. En la planta baja, las cocheras A y B quedan en fila, una detrás de la otra.", "Reception, 24-hour residents-only mini market, three commercial units and parking. On the ground floor, spaces A and B are in line, one behind the other.") + "</p>" + POS
   };
@@ -673,26 +711,27 @@
   }
   function poeTela() { const b = $(".mq-tela"), t = cheia ? T("Sair da tela cheia", "Salir de pantalla completa", "Exit full screen") : T("Ver em tela cheia", "Ver en pantalla completa", "View full screen"); b.innerHTML = ico(cheia ? "M6 6l12 12M18 6L6 18" : "M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"); b.setAttribute("aria-label", t); b.title = t }
   $(".mq-tela").addEventListener("click", () => tela(!cheia)); document.addEventListener("fullscreenchange", () => { if (nativa && cheia && !document.fullscreenElement) tela(false) });
-  host.addEventListener("keydown", e => { if (e.key === "Escape" && !e.defaultPrevented && !dOn && (sel || fila)) { e.preventDefault(); e.stopPropagation(); volta.click() } else if (e.key === "Escape" && cheia && !document.fullscreenElement) { e.preventDefault(); e.stopPropagation(); tela(false) } });
+  host.addEventListener("keydown", e => { if (rf && !e.defaultPrevented && /^(Escape|ArrowLeft|ArrowRight)$/.test(e.key)) { e.preventDefault(); e.stopPropagation(); if (e.key === "Escape") fechaRF(); else abreRF(rf.i + (e.key === "ArrowLeft" ? -1 : 1)); return } if (e.key === "Escape" && !e.defaultPrevented && !dOn && (sel || fila)) { e.preventDefault(); e.stopPropagation(); volta.click() } else if (e.key === "Escape" && cheia && !document.fullscreenElement) { e.preventDefault(); e.stopPropagation(); tela(false) } });
   ["pointerdown", "keydown"].forEach(n => host.addEventListener(n, para, true));
 
   /* ---------- dedo e mouse ---------- */
   function dentro(p, a) { return emPol(p, a) }
   const emPol = (p, a) => { let r = false; for (let i = 0, j = a.length - 1; i < a.length; j = i++) if (a[i][1] > p[1] !== a[j][1] > p[1] && p[0] < (a[j][0] - a[i][0]) * (p[1] - a[i][1]) / (a[j][1] - a[i][1]) + a[i][0]) r = !r; return r };
-  function acha(x, y, dedo) { if (aberta && st.gav > .5 && solta.some(p => dentro([x, y], p))) return aberta; const e = etiq.filter(e => e[3]).map(e => [e[0], Math.hypot(e[1][0] - x, (e[1][1] - y) * 1.4)]).sort((a, b) => a[1] - b[1])[0]; if (e && e[1] < (dedo ? 20 : 13)) return e[0]; for (let i = alvosToque.length - 1; i >= 0; i--) if (dentro([x, y], alvosToque[i][1])) return alvosToque[i][0]; return null }
+  function achaPino(x, y, dedo) { const f = dedo ? 10 : 2, L = pinos.filter(p => Math.abs(x - p[1]) < p[3] / 2 + f && Math.abs(y - p[2]) < p[4] / 2 + f).sort((a, b) => Math.hypot(a[1] - x, a[2] - y) - Math.hypot(b[1] - x, b[2] - y)); return L.length ? "R" + L[0][0] : null }
+  function acha(x, y, dedo) { if (modo === "roof" && !sel) { const r = achaPino(x, y, dedo); if (r) return r } if (aberta && st.gav > .5 && solta.some(p => dentro([x, y], p))) return aberta; const e = etiq.filter(e => e[3]).map(e => [e[0], Math.hypot(e[1][0] - x, (e[1][1] - y) * 1.4)]).sort((a, b) => a[1] - b[1])[0]; if (e && e[1] < (dedo ? 20 : 13)) return e[0]; for (let i = alvosToque.length - 1; i >= 0; i--) if (dentro([x, y], alvosToque[i][1])) return alvosToque[i][0]; return null }
   let ini = null, mov = 0, giro = false, rasto = [], rato = true, pinca = null, parou = false; const pos = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top] };
   const dedos = new Map(), par = () => { const [a, b] = [...dedos.values()]; return { d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 } }, solto = e => { dedos.delete(e.pointerId); if (dedos.size < 2) pinca = null; ini = null; pede() };
   cv.addEventListener("pointerdown", e => {
     if (e.isPrimary) { rato = e.pointerType === "mouse"; dedos.clear(); pinca = null } if (e.pointerType !== "mouse") dedos.set(e.pointerId, pos(e));
     parou = !calmo() && Math.abs(al.yaw - st.yaw) > 4; if (Math.abs(al.yaw - st.yaw) > .06) { al.yaw = st.yaw; desliza = false }   // encostar o dedo para o giro, e esse toque não escolhe nada
-    if (!parou && dedos.size < 2 && !e.button) { const id = acha(...pos(e), !rato); if (id) aquece(id) }
+    if (!parou && dedos.size < 2 && !e.button) { const id = acha(...pos(e), !rato); if (id && id[0] === "R") trazRF(+id[1]); else if (id) aquece(id) }
     if (dedos.size === 2) { pinca = par(); ini = null; mov = 99; return } if (!e.isPrimary || e.button) { ini = null; return } ini = [e.clientX, st.yaw, e.clientY, al.ox, al.oy]; mov = 0; giro = false
   });
   cv.addEventListener("pointerleave", () => { if (pairo) { pairo = ""; pede() } });
   cv.addEventListener("pointermove", e => {
     if (dedos.has(e.pointerId)) dedos.set(e.pointerId, pos(e));
     if (pinca && dedos.size === 2) { const n = par(); al.ox += n.x - pinca.x; al.oy += n.y - pinca.y; zoom(n.d / pinca.d, n.x, n.y, true); pinca = n; return }
-    if (!ini) { if (e.pointerType === "mouse") { const a = acha(...pos(e)); cv.style.cursor = a ? "pointer" : "grab"; const n = UN[a] ? a : ""; if (n !== pairo) { pairo = n; pede() } } return } if (e.pointerType === "mouse" && !e.buttons) { ini = null; return }
+    if (!ini) { if (e.pointerType === "mouse") { const a = acha(...pos(e)); cv.style.cursor = a ? "pointer" : "grab"; const n = UN[a] || /^R\d/.test(a || "") ? a : ""; if (n !== pairo) { pairo = n; pede() } } return } if (e.pointerType === "mouse" && !e.buttons) { ini = null; return }
     const d = e.clientX - ini[0], v = e.clientY - ini[2], lim = e.pointerType === "mouse" ? 4 : 6; mov = Math.max(mov, Math.hypot(d, v)); if (!giro) { if (Math.abs(d) > lim || al.zm > 1 && mov > lim) { giro = true; ini = [e.clientX, st.yaw, e.clientY, al.ox, al.oy]; rasto = [[e.timeStamp, e.clientX]] } return } rasto.push([e.timeStamp, e.clientX]); if (rasto.length > 6) rasto.shift();
     host.classList.add("mexeu"); try { cv.setPointerCapture(e.pointerId) } catch (x) { }
     if (al.zm > 1) { al.ox = ini[3] + d; al.oy = ini[4] + v; prende(); segue() } else { al.yaw = ini[1] + d * (W < 560 ? .5 : .32); if (!VO.preso) st.yaw = al.yaw } pede()
@@ -704,7 +743,7 @@
   // a roda do mouse continua rolando a página. Só aproxima na tela cheia, com Ctrl ou com a pinça do touchpad
   cv.addEventListener("wheel", e => { if (!cheia && !e.ctrlKey) return; e.preventDefault(); para(); zoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 20 : 1))) * (e.ctrlKey ? .012 : .004)), ...pos(e), true) }, { passive: false });
   // escolhe no clique, e não ao soltar o dedo: o botão que nasce embaixo do dedo não recebe o mesmo toque
-  cv.addEventListener("click", e => { if (parou && e.detail) { parou = false; return } if (mov > (rato ? 4 : 9)) return; const id = acha(...pos(e), !rato); if (!id) return; if (id === sel && (temD(id) || !ir.hidden)) temD(id) ? porDentro(id, rt.querySelector(".mq-db")) : HS ? fotos() : ir.click(); else if (id !== sel && id !== fila) { escolhe(id); entra(id); if (UN[id] && window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" }) } });
+  cv.addEventListener("click", e => { if (parou && e.detail) { parou = false; return } if (mov > (rato ? 4 : 9)) return; const id = acha(...pos(e), !rato); if (!id) return; if (/^R\d/.test(id)) return abreRF(+id[1]); if (id === sel && (temD(id) || !ir.hidden)) temD(id) ? porDentro(id, rt.querySelector(".mq-db")) : HS ? fotos() : ir.click(); else if (id !== sel && id !== fila) { escolhe(id); entra(id); if (UN[id] && window.rmTrack) window.rmTrack("ver_unidade", { unidade: id, empreendimento: "araucaria" }) } });
 
   pega("logo", "img/logos/araucaria-logo-cobre.png", tinge("#FFE3AE", 420)); pega("rm", "img/logo-rm-simbolo.png", tinge("", 260));
   host.classList.add("mq-espera"); $(".mq-palco").dataset.abre = T("Abrindo o prédio", "Abriendo el edificio", "Opening the building"); poeEst(est); diz(ABRE.apt); poeTela(); lista(); if (window.ResizeObserver) new ResizeObserver(mede).observe($(".mq-palco")); else addEventListener("resize", mede); mede(); if (document.fonts && document.fonts.load) document.fonts.load("700 14px Lato").then(pede, () => { });

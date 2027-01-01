@@ -111,8 +111,8 @@ function carregaMaquete(){
   if(maqPedida) return; maqPedida=true;
   const falha=()=>{ maqPedida=false; const b=document.querySelector('.view-toggle [data-v="mapa"]'); if(!$("#viewMaquete").hidden&&b) b.click(); };
   const f=new Image(); f.fetchPriority="high"; f.src="img/araucaria/volta/m/v"+($("#viewMaquete").clientWidth<560?308:326)+".webp";   // a primeira imagem do prédio vem junto com o código, para ele já abrir detalhado
-  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=10"; css.onerror=falha;
-  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=17"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+  const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=11"; css.onerror=falha;
+  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=18"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
   document.head.appendChild(css);
 }
 if($("#viewMaquete")){
