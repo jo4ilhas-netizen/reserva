@@ -51,7 +51,8 @@
           alt: T("Pôr do sol na península, com o morro, a baía dos barcos e o mar aberto", "Atardecer en la península, con el morro, la bahía de los barcos y el mar abierto", "Sunset over the peninsula, with the hill, the bay and the open sea"),
           eye: T("Reserva Mariscal · Praia de Mariscal · Bombinhas", "Reserva Mariscal · Playa de Mariscal · Bombinhas", "Reserva Mariscal · Mariscal Beach · Bombinhas"),
           h1: T("Pronto para morar, <em>a 150 metros do mar.</em>", "Listo para vivir, <em>a 150 metros del mar.</em>", "Ready to move in, <em>150 metres from the sea.</em>") },
-    araucaria: { pm: "img/hero-araucaria-poster-m.jpg?v=2", pd: "img/hero-araucaria-poster.jpg?v=1", vm: "video/hero-araucaria-m.mp4?v=2", vd: "video/hero-araucaria.mp4?v=1",
+    /* No celular fica a foto larga e parada, que mostra os dois mares juntos (pedido do Jonatan, 01/01/2027). O vídeo continua no computador */
+    araucaria: { pm: "img/hero-araucaria-poster.jpg?v=1", pd: "img/hero-araucaria-poster.jpg?v=1", vm: "", vd: "video/hero-araucaria.mp4?v=1",
           alt: T("Península do Canto Grande vista do alto, entre dois mares", "Península de Canto Grande vista desde lo alto, entre dos mares", "The Canto Grande peninsula from above, between two seas"),
           eye: "Reserva Araucária · Canto Grande · Bombinhas",
           h1: T("No Canto Grande, <em>entre dois mares.</em>", "En Canto Grande, <em>entre dos mares.</em>", "In Canto Grande, <em>between two seas.</em>") }
@@ -79,8 +80,8 @@
   let h = "";
   /* Abertura */
   h += `<section class="hs-hero hs-hero-${ONE || "geral"}">
-    <img class="poster" src="${mob ? HERO.pm : HERO.pd}" alt="${HERO.alt}">
-    ${HERO.vd ? `<video id="hv" muted playsinline preload="none" poster="${mob ? HERO.pm : HERO.pd}" aria-hidden="true"></video>` : ""}
+    <div class="hs-ft"><img class="poster" src="${mob ? HERO.pm : HERO.pd}" alt="${HERO.alt}">
+    ${(mob ? HERO.vm : HERO.vd) ? `<video id="hv" muted playsinline preload="none" poster="${mob ? HERO.pm : HERO.pd}" aria-hidden="true"></video>` : ""}</div>
     <div class="hs-in">
       <div>
         <p class="hs-eye">${HERO.eye}</p>
@@ -99,6 +100,22 @@
     </div>
   </section>`;
 
+  /* O lugar, logo depois da abertura: a cena antes do prédio. Só fatos que o site já conta (sol, rua, praia) */
+  const LUG = { mariscal: { f: "img/mariscal-cond/descida-praia.jpg?v=1", c: "em-pe",
+      h: T("A praia <em>antes do café.</em>", "La playa <em>antes del desayuno.</em>", "The beach <em>before breakfast.</em>"),
+      p: T("Em Mariscal o sol nasce no mar. A rua do prédio leva direto à areia, em uns dois minutos a pé.", "En Mariscal el sol sale del mar. La calle del edificio lleva directo a la arena, a unos dos minutos a pie.", "In Mariscal the sun rises out of the sea. The building's street leads straight to the sand, about two minutes on foot."),
+      l: T("A descida para a praia", "La bajada a la playa", "The way down to the beach") },
+    araucaria: { f: "img/abertura-por-do-sol.jpg?v=1", c: "",
+      h: T("De que lado você quer <em>ver o mar hoje?</em>", "¿De qué lado quieres <em>ver el mar hoy?</em>", "Which side will you <em>see the sea from today?</em>"),
+      p: T("O sol nasce na Praia de Mariscal e se põe na baía do Canto Grande. O prédio fica entre as duas, e você vai a pé.", "El sol sale en la Playa de Mariscal y se pone en la bahía de Canto Grande. El edificio está entre las dos, y vas a pie.", "The sun rises over Mariscal Beach and sets over Canto Grande bay. The building sits between the two, and you can walk to both."),
+      l: T("Pôr do sol no Canto Grande", "Atardecer en Canto Grande", "Sunset in Canto Grande") } }[ONE];
+  if (LUG) h += `<section class="hs-sec hs-lugar ${LUG.c}"><div class="hs-in">
+    <div><p class="hs-eye" style="color:var(--copper)">${T("O lugar", "El lugar", "The place")}</p>
+    <h2>${LUG.h}</h2>
+    <p class="hs-lead">${LUG.p}</p></div>
+    <figure><img src="${LUG.f}" alt="${LUG.l}" loading="lazy"><figcaption>${LUG.l}</figcaption></figure>
+  </div></section>`;
+
   /* Empreendimentos */
   h += `<section class="hs-sec"><div class="hs-in">
     <p class="hs-eye" style="color:var(--copper)">${ONE ? T("O empreendimento", "El emprendimiento", "The building") : T("Os empreendimentos", "Los emprendimientos", "The buildings")}</p>
@@ -108,17 +125,21 @@
     <div id="empBox"></div>
   </div></section>`;
 
+  /* Galeria */
+  h += `<section class="hs-sec"><div class="hs-in">
+    <p class="hs-eye" style="color:var(--copper)">${T("Galeria", "Galería", "Gallery")}</p>
+    <h2>${T("Como é <em>por dentro.</em>", "Cómo es <em>por dentro.</em>", "What it's like <em>inside.</em>")}</h2>
+    <div id="galBox"></div>
+    <div id="assBox"></div>
+  </div></section>`;
+
   /* Unidades disponíveis */
   h += `<section class="hs-sec alt" id="unidades"><div class="hs-in">
-    <p class="hs-eye" style="color:var(--copper)">${T("Unidades disponíveis", "Unidades disponibles", "Available units")}</p>
-    <h2>${T("Escolha a sua <em>e peça o valor.</em>", "Elige la tuya <em>y pide el precio.</em>", "Choose yours <em>and ask for the price.</em>")}</h2>
-    <p class="hs-lead">${ONE === "mariscal"
-      ? T("A lista é atualizada pela incorporadora. Valores e condições podem mudar, por isso " + EQ + " manda a tabela do dia direto no seu WhatsApp.",
-          "La lista la actualiza la desarrolladora. Precios y condiciones pueden cambiar, por eso " + EQ + " te envía la tabla del día directo a tu WhatsApp.",
-          "The developer keeps this list up to date. Prices and terms may change, so " + EQ + " sends today's price list straight to your WhatsApp.")
-      : T("A lista é atualizada pela incorporadora. Valores e condições mudam ao longo da obra, por isso " + EQ + " manda a tabela do dia direto no seu WhatsApp.",
-      "La lista la actualiza la desarrolladora. Precios y condiciones cambian durante la obra, por eso " + EQ + " te envía la tabla del día directo a tu WhatsApp.",
-      "The developer keeps this list up to date. Prices and terms change as the build progresses, so " + EQ + " sends today's price list straight to your WhatsApp.")}</p>
+    <p class="hs-eye" style="color:var(--copper)">${T("As unidades", "Las unidades", "The units")}</p>
+    <h2>${T("Disponíveis hoje, <em>andar por andar.</em>", "Disponibles hoy, <em>piso por piso.</em>", "Available today, <em>floor by floor.</em>")}</h2>
+    <p class="hs-lead">${T("A incorporadora mantém a lista em dia. O valor de cada unidade, " + EQ + " envia pelo WhatsApp.",
+      "La desarrolladora mantiene la lista al día. El precio de cada unidad te lo envía " + EQ + " por WhatsApp.",
+      "The developer keeps this list up to date. For the price of any unit, " + EQ + " will reply on WhatsApp.")}</p>
     <div id="espelho" data-v="esp">
       <div class="hs-vc"><p class="hs-cnt" id="unCnt"></p>
       <div class="hs-vt" id="unVt" role="group" aria-label="${T("Como ver as unidades", "Cómo ver las unidades", "How to view the units")}" hidden><button type="button" data-v="maq" aria-pressed="false">${T("Maquete 3D", "Maqueta 3D", "3D model")}</button><button type="button" data-v="esp" aria-pressed="true">${T("Espelho", "Mapa", "Chart")}</button></div></div>
@@ -126,13 +147,6 @@
       <div id="unBox"></div>
     </div>
     <div class="hs-tabela"><p>${T("Quer a tabela completa, com todas as unidades, valores e formas de pagamento?", "¿Quieres la tabla completa, con todas las unidades, precios y formas de pago?", "Would you like the full price list, with every unit, price and payment option?")}</p><button class="hs-wa" type="button" id="tabWa">${T("Pedir a tabela atualizada", "Pedir la tabla actualizada", "Request the current price list")}</button></div>
-  </div></section>`;
-
-  /* Galeria */
-  h += `<section class="hs-sec"><div class="hs-in">
-    <p class="hs-eye" style="color:var(--copper)">${T("Galeria", "Galería", "Gallery")}</p>
-    <h2>${T("Como é <em>por dentro.</em>", "Cómo es <em>por dentro.</em>", "What it's like <em>inside.</em>")}</h2>
-    <div id="galBox"></div>
   </div></section>`;
 
   /* Vídeos escolhidos do empreendimento */
@@ -168,7 +182,7 @@
   </div></section>`;
 
   /* Localização */
-  h += `<section class="hs-sec alt"><div class="hs-in hs-map">
+  h += `<section class="hs-sec alt">${ONE === "mariscal" ? `<div class="hs-in"><figure class="hs-pan"><img src="img/hero-araucaria-poster.jpg?v=1" alt="${T("A península vista do alto, entre dois mares", "La península vista desde lo alto, entre dos mares", "The peninsula from above, between two seas")}" loading="lazy"><figcaption>${T("A península, entre dois mares", "La península, entre dos mares", "The peninsula, between two seas")}</figcaption></figure></div>` : ""}<div class="hs-in hs-map">
     <div>
       <p class="hs-eye" style="color:var(--copper)">${T("Localização", "Ubicación", "Location")}</p>
       <h2 id="mapH"></h2>
@@ -259,6 +273,14 @@
   /* Unidades do Araucária: maquete 3D (a mesma da página do empreendimento) e espelho.
      js/maquete.js e css/maquete.css só carregam quando a pessoa chega perto. Se falharem, fica o espelho.
      Aqui a maquete fala sempre com o corretor desta página: valor e visita abrem o WhatsApp dele, e o apartamento enviado leva o link dele. */
+  /* Link desta página aberta numa unidade, com o corretor junto */
+  const linkUn = (k, un) => { const p = new URLSearchParams(); if (isB) { p.set("n", b.nome); p.set("f", b.fone); if (b.creci) p.set("cr", b.creci); } if (LG !== "pt") p.set("lang", LG); ["utm_source", "utm_medium", "utm_campaign"].forEach(x => { if (q.get(x)) p.set(x, q.get(x)); }); p.set("apto", un); return "corretor-" + k + ".html?" + p; };
+  function enviaUn(k, u, bt) {
+    const url = new URL(linkUn(k, u.un), location.href).href, era = bt.textContent, t = E[k].nome + ", " + T("unidade ", "unidad ", "unit ") + u.un + ". " + T("Veja como é.", "Mira cómo es.", "See what it's like.");
+    const copia = () => { const p = () => prompt(T("Copie o link", "Copia el enlace", "Copy the link"), url), ok = () => { bt.textContent = T("Link copiado", "Enlace copiado", "Link copied"); setTimeout(() => { bt.textContent = era; }, 2200); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(ok, p); else p(); };
+    window.rmTrack && rmTrack("envia_unidade", { unidade: u.un, empreendimento: k });
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: E[k].nome, text: t, url }).catch(e => { if (e && e.name !== "AbortError") copia(); }); else copia();
+  }
   const maq = document.getElementById("unMaq"), esp = document.getElementById("espelho");
   let vistaA = "maq", pertoM = false, pedidaM = false;
   const unA = un => E.araucaria.unidades.find(u => u.un === un), decoA = un => unA(un).status === "vendido";
@@ -269,7 +291,7 @@
     chama: un => decoA(un) ? T("Combinar visita ao ", "Coordinar visita al ", "Arrange a visit to ") + un : T("Pedir o valor " + (/^60/.test(un) ? "da " : "do "), "Pedir el precio del ", "Ask the price of ") + un,
     wa: un => "https://wa.me/" + b.fone + "?text=" + encodeURIComponent(falaA(un)), fala: un => wa(falaA(un)),
     temFotos: un => !decoA(un) && fotosDe(E.araucaria, unA(un)).length > 0, fotos: un => abrir(E.araucaria, unA(un)),
-    link: un => { const p = new URLSearchParams(); if (isB) { p.set("n", b.nome); p.set("f", b.fone); if (b.creci) p.set("cr", b.creci); } if (LG !== "pt") p.set("lang", LG); ["utm_source", "utm_medium", "utm_campaign"].forEach(x => { if (q.get(x)) p.set(x, q.get(x)); }); p.set("apto", un); return "corretor-araucaria.html?" + p; }
+    link: un => linkUn("araucaria", un)
   };
   function vista(v) {
     esp.dataset.v = v; maq.hidden = v !== "maq"; document.getElementById("unBox").hidden = v === "maq";
@@ -307,7 +329,7 @@
     const andarNome = a => andarTr((D.andares && D.andares[a]) || (a == 1 ? "Térreo · garden" : a + "º andar"));
     const cardU = u => `<div class="hs-u"><div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">${T("Decorado", "Decorado", "Show unit")}</i>` : `<i>${T("Disponível", "Disponible", "Available")}</i>`}</div>
       <p>${/\d/.test(andarNome(u.andar)) ? esc(andarNome(u.andar)) + " · " : ""}${esc(tipoTr(u.tipo))}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + pl(u.suites, T("suíte", "suite", "suite"), T("suítes", "suites", "suites"))} · ${numFmt(u.priv.toFixed(2))} ${T("m² privativos", "m² privados", "m² private area")}${u.vagas ? " · " + pl(u.vagas, T("vaga", "cochera", "parking space"), T("vagas", "cocheras", "parking spaces")) : ""}</p>
-      <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">${T("Ver fotos e planta", "Ver fotos y plano", "See photos and floor plan")}</button>` : ""}<button type="button" data-un="${u.un}">${T("Pedir valor desta unidade", "Pedir el precio de esta unidad", "Ask for this unit's price")}</button></div></div>`;
+      <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">${fotosDe(D,u).some(f => /planta/i.test(f[1])) ? T("Ver fotos e planta", "Ver fotos y plano", "See photos and floor plan") : T("Ver fotos", "Ver fotos", "See photos")}</button>` : ""}<button type="button" data-un="${u.un}">${T("Pedir valor desta unidade", "Pedir el precio de esta unidad", "Ask for this unit's price")}</button><button type="button" data-env="${u.un}">${T("Enviar esta unidade", "Enviar esta unidad", "Share this unit")}</button></div></div>`;
     const andares = [...new Set(D.unidades.map(u => u.andar))].sort((a, b) => b - a);
     const ST2 = { disponivel: T("Disponível", "Disponible", "Available"), decorado: T("Decorado à venda", "Decorado a la venta", "Show unit for sale"), vendido: T("Vendida", "Vendida", "Sold"), reservado: T("Reservada", "Reservada", "Reserved") };
     document.getElementById("unCnt").innerHTML = L.length ? `<b>${L.length}</b> ${T("de " + D.unidades.length + " unidades disponíveis.", "de " + D.unidades.length + " unidades disponibles.", "of " + D.unidades.length + " units available.")} <span class="hs-dc">${T("Toque numa unidade clara para ver os detalhes.", "Toca una unidad clara para ver los detalles.", "Tap a light-coloured unit to see the details.")}</span>` : "";
@@ -322,9 +344,10 @@
       s.querySelector("[data-un]").onclick = () => wa(hi + T("vi na sua página a unidade " + u.un + " do " + D.nome + ". Pode me mandar o valor e as condições?",
         "vi en tu página la unidad " + u.un + " del " + D.nome + ". ¿Me puedes enviar el precio y las condiciones?",
         "I saw unit " + u.un + " at " + D.nome + " on your page. Could you send me the price and terms?"));
-      const f = s.querySelector("[data-ft]"); if (f) f.onclick = () => abrir(D, u); };
+      const f = s.querySelector("[data-ft]"); if (f) f.onclick = () => abrir(D, u);
+      const en = s.querySelector("[data-env]"); if (en) en.onclick = () => enviaUn(k, u, en); };
     document.querySelectorAll("#unBox .unit").forEach(x => x.onclick = () => { pick(x.dataset.pick); if (mob) document.getElementById("unSel").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
-    if (L.length) pick((L.find(u => u.status === "decorado") || L[0]).un);
+    if (L.length) pick((L.find(u => u.un === q.get("apto")) || L.find(u => u.status === "decorado") || L[0]).un);
     document.getElementById("tabWa").onclick = () => wa(hi + T("pode me mandar a tabela atualizada do " + D.nome + "?", "¿me puedes enviar la tabla actualizada del " + D.nome + "?", "could you send me the current price list for " + D.nome + "?"));
 
     /* Galeria em grupos, cada um com uma foto grande e as outras embaixo. A legenda fica sob a foto.
@@ -369,6 +392,10 @@
         g1(A + "fachada-rua.jpg", T("Avenida Araucária", "Avenida Araucária", "Avenida Araucária")),
         g1(A + "rooftop-planta.jpg", T("Planta do rooftop", "Plano del rooftop", "Rooftop floor plan"))]]] }[k];
     document.getElementById("galBox").innerHTML = GR.map(([nome, L]) => `<h3 class="hs-gh">${nome}</h3><div class="hs-gal n${L.length % 4 === 1 ? 4 : 3}">${L.map(g => `<figure${/planta/.test(g[0]) ? ' class="pl"' : ""}><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`).join("");
+    /* Quem assina cada projeto, em linha discreta no fim da galeria */
+    const ASS = { mariscal: [["Fernanda Consonni", T("Interiores da cobertura 302", "Interiores del penthouse 302", "Penthouse 302 interiors")], ["4 Elementos", T("Móveis da cobertura e dos salões", "Muebles del penthouse y de los salones", "Furniture in the penthouse and lounges")]],
+      araucaria: [["Cibeli Spolti", T("Arquitetura", "Arquitectura", "Architecture")], ["VOO Arquitetura", T("Interiores", "Interiores", "Interiors")], ["4 Elementos", T("Móveis do salão e do decorado", "Muebles del salón y del decorado", "Furniture in the lounge and show apartment")]] }[k];
+    document.getElementById("assBox").innerHTML = `<h3 class="hs-gh">${T("Quem assina", "Quiénes firman", "Designed by")}</h3><dl class="hs-ass">${ASS.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl>`;
     /* Tocar na foto da galeria, ou na da fachada lá em cima, abre grande e passa de uma para a outra */
     const G = [[D.hero, T("Fachada", "Fachada", "Façade"), D.nome]].concat(...GR.map(g => g[1]));
     document.querySelectorAll("#galBox img, #empBox .cover").forEach(m => {
@@ -401,17 +428,27 @@
     }
 
     document.getElementById("mapH").innerHTML = esc(D.endereco.split("·")[0].trim()) + ` <em>${esc(k === "mariscal" ? "Mariscal" : "Canto Grande")}</em>`;
-    document.getElementById("mapP").textContent = perto[k];
+    document.getElementById("mapP").textContent = ONE === "mariscal" ? "" : perto[k];   // no Mariscal a distância já está na abertura e em O lugar
     document.getElementById("mapGo").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(D.mapa);
     document.getElementById("mapF").src = "https://www.google.com/maps?q=" + encodeURIComponent(D.mapa) + "&output=embed&hl=" + (LG === "pt" ? "pt-BR" : LG);
   }
   document.querySelectorAll(".hs-tabs button").forEach(x => x.onclick = () => show(x.dataset.k));
   show(keys[0]);
+  /* Fundos alternados, contando só as partes que aparecem */
+  const fundos = () => [...document.querySelectorAll("#hs > .hs-sec")].filter(x => !x.hidden).forEach((x, i) => x.classList.toggle("alt", i % 2 === 1));
+  fundos(); document.querySelectorAll(".hs-tabs button").forEach(x => x.addEventListener("click", fundos));
   if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); pertoM = true; if (!maq.hidden) carregaMaq(); } }, { rootMargin: "900px 0px" }); io.observe(esp); } else { pertoM = true; if (!maq.hidden) carregaMaq(); }
   /* link de um apartamento (?apto=308): leva direto à maquete, que abre com ele fora do prédio */
   if (!maq.hidden && unA(q.get("apto"))) {
     let mexeu = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, () => { mexeu = true; }, { once: true, passive: true }));
     const vai = () => { if (!mexeu) maq.scrollIntoView({ behavior: "instant", block: "start" }); };
+    vai(); addEventListener("load", () => { vai(); setTimeout(vai, 350); });
+  }
+
+  /* No Mariscal, que não tem maquete, o mesmo link abre no cartão da unidade */
+  if (ONE === "mariscal" && livres("mariscal").some(u => u.un === q.get("apto"))) {
+    let mexeu = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(t => addEventListener(t, () => { mexeu = true; }, { once: true, passive: true }));
+    const vai = () => { if (!mexeu) document.getElementById("unSel").scrollIntoView({ behavior: "instant", block: "center" }); };
     vai(); addEventListener("load", () => { vai(); setTimeout(vai, 350); });
   }
 
@@ -438,8 +475,6 @@
   /* Rodapé no idioma escolhido e de acordo com a página */
   const setT = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
   if (LG !== "pt") {
-    setT("#ftBig", ONE === "araucaria" ? T("", "¿Quieres visitar la obra o recibir la tabla?", "Would you like to visit the site or get the price list?") : T("", "¿Quieres visitar el decorado o recibir la tabla?", "Would you like to see the show unit or get the price list?"));
-    setT("#ftWa", T("", "Escribir por WhatsApp", "Message on WhatsApp"));
     const lg = document.querySelectorAll(".legal2 p");
     if (lg[0]) lg[0].textContent = T("", "Página del corredor asociado, hecha a partir del sitio de Reserva Mariscal Empreendimentos (CNPJ 40.059.576/0001-49). La atención la brinda el corredor indicado arriba.",
       "Partner broker page, built from the Reserva Mariscal Empreendimentos website (CNPJ 40.059.576/0001-49). You will be assisted by the broker shown above.");
@@ -451,6 +486,24 @@
     document.getElementById("ftSite").textContent = T("Ver a página completa do ", "Ver la página completa del ", "See the full page for ") + E[ONE].nome;
     if (ONE === "mariscal" && LG === "pt") document.querySelectorAll(".legal2 p").forEach(p => { p.innerHTML = p.innerHTML.replace(/ Reserva Araucária com incorporação registrada[^<]*/, ""); });
   } else if (LG !== "pt") setT("#ftSite", T("", "Ver el sitio completo de Reserva Mariscal", "See the full Reserva Mariscal website"));
+
+  /* Fim da página: o convite para a visita, com o nome de quem enviou o link */
+  setT("#ftBig", ""); document.getElementById("ftBig").innerHTML = T("Uma visita <em>no seu tempo.</em>", "Una visita <em>a tu ritmo.</em>", "A visit <em>at your own pace.</em>");
+  const quem = isB ? esc(first) : T("Nossa equipe", "Nuestro equipo", "Our team");
+  document.getElementById("ftBig").insertAdjacentHTML("afterend", `<p class="hs-lead">${{
+      mariscal: T("A cobertura 302 está decorada, pronta para você ver por dentro.", "El penthouse 302 está decorado, listo para que lo veas por dentro.", "Penthouse 302 is furnished and ready for you to see inside."),
+      araucaria: T("O apartamento 302 decorado recebe visitas com hora marcada.", "El departamento 302 decorado recibe visitas con cita previa.", "Show apartment 302 is open for visits by appointment.") }[ONE]
+      || T("Os dois prédios têm um decorado para você ver por dentro.", "Los dos edificios tienen un decorado para que lo veas por dentro.", "Both buildings have a show apartment you can see inside.")} ${quem} ${T("combina o dia e o horário com você.", "coordina el día y el horario contigo.", "will arrange the day and time with you.")}</p>${isB ? `<p class="hs-fn">${esc(b.nome)}</p>${b.creci ? `<p class="hs-fc">CRECI ${esc(b.creci)}</p>` : ""}` : ""}`);
+  const ftW = document.getElementById("ftWa");
+  ftW.textContent = isB ? T("Conversar com ", "Hablar con ", "Chat with ") + first : T("Combinar uma visita", "Coordinar una visita", "Arrange a visit");
+  ftW.onclick = () => wa(hi + T("quero combinar uma visita" + (ONE ? " ao " + E[ONE].nome : "") + ". Quais horários você tem?", "quiero coordinar una visita" + (ONE ? " al " + E[ONE].nome : "") + ". ¿Qué horarios tienes?", "I would like to arrange a visit" + (ONE ? " to " + E[ONE].nome : "") + ". What times do you have?"));
+  /* Página com corretor: nada leva o cliente para o site. A marca sobe para o início e o link do rodapé sai */
+  if (isB) {
+    const ts = document.getElementById("toSite"); ts.href = "#"; ts.setAttribute("aria-label", T("Voltar ao início", "Volver al inicio", "Back to top"));
+    ts.onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); };
+    document.getElementById("ftSite").closest("p").hidden = true;
+    document.querySelectorAll('.legal2 a[href^="politica"]').forEach(a => { a.target = "_blank"; a.rel = "noopener"; });
+  }
 
   /* Botão do vídeo aberto pelo balão: a conversa vai para o corretor desta página */
   document.addEventListener("click", e => {
