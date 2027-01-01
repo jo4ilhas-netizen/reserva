@@ -50,7 +50,7 @@
     mariscal: { pm: "img/abertura-por-do-sol.jpg?v=1", pd: innerWidth * (window.devicePixelRatio || 1) > 2560 ? "img/por-do-sol-grande.jpg?v=1" : "img/abertura-por-do-sol.jpg?v=1", vm: "", vd: "",
           alt: T("Pôr do sol na península, com o morro, a baía dos barcos e o mar aberto", "Atardecer en la península, con el morro, la bahía de los barcos y el mar abierto", "Sunset over the peninsula, with the hill, the bay and the open sea"),
           eye: T("Reserva Mariscal · Praia de Mariscal · Bombinhas", "Reserva Mariscal · Playa de Mariscal · Bombinhas", "Reserva Mariscal · Mariscal Beach · Bombinhas"),
-          h1: T("Pronto para morar, <em>a 150 metros do mar.</em>", "Listo para vivir, <em>a 150 metros del mar.</em>", "Ready to move in, <em>150 metres from the sea.</em>") },
+          h1: T("Pronto para morar, <em>a dois minutos do mar.</em>", "Listo para vivir, <em>a dos minutos del mar.</em>", "Ready to move in, <em>two minutes from the sea.</em>") },
     /* No celular fica a foto larga e parada, que mostra os dois mares juntos (pedido do Jonatan, 01/01/2027). O vídeo continua no computador */
     araucaria: { pm: "img/dois-mares.jpg?v=1", pd: "img/dois-mares.jpg?v=1", vm: "", vd: "video/hero-araucaria.mp4?v=2",
           alt: T("Península do Canto Grande vista do alto, entre dois mares", "Península de Canto Grande vista desde lo alto, entre dos mares", "The Canto Grande peninsula from above, between two seas"),
@@ -103,17 +103,18 @@
   /* O lugar, logo depois da abertura: a cena antes do prédio. Só fatos que o site já conta (sol, rua, praia) */
   const LUG = { mariscal: { f: "img/mariscal-cond/descida-praia.jpg?v=1", c: "em-pe",
       h: T("A praia <em>antes do café.</em>", "La playa <em>antes del desayuno.</em>", "The beach <em>before breakfast.</em>"),
-      p: T("Em Mariscal o sol nasce no mar. A rua do prédio leva direto à areia, em uns dois minutos a pé.", "En Mariscal el sol sale del mar. La calle del edificio lleva directo a la arena, a unos dos minutos a pie.", "In Mariscal the sun rises out of the sea. The building's street leads straight to the sand, about two minutes on foot."),
+      p: T("Em Mariscal, o sol nasce no mar. Da porta do prédio até a areia são dois minutos a pé, sem carro e sem pressa. Dá tempo de ver o dia começar e voltar para o café.", "En Mariscal, el sol sale del mar. De la puerta del edificio a la arena son dos minutos a pie, sin auto y sin prisa. Da tiempo de ver empezar el día y volver para el desayuno.", "In Mariscal, the sun rises out of the sea. From the front door to the sand is a two-minute walk, no car and no hurry. There is time to watch the day begin and be back for breakfast."),
       l: T("A descida para a praia", "La bajada a la playa", "The way down to the beach") },
-    araucaria: { f: "img/abertura-por-do-sol.jpg?v=1", c: "",
+    araucaria: { c: "do-alto",
       h: T("De que lado você quer <em>ver o mar hoje?</em>", "¿De qué lado quieres <em>ver el mar hoy?</em>", "Which side will you <em>see the sea from today?</em>"),
-      p: T("O sol nasce na Praia de Mariscal e se põe na baía do Canto Grande. O prédio fica entre as duas, e você vai a pé.", "El sol sale en la Playa de Mariscal y se pone en la bahía de Canto Grande. El edificio está entre las dos, y vas a pie.", "The sun rises over Mariscal Beach and sets over Canto Grande bay. The building sits between the two, and you can walk to both."),
-      l: T("Pôr do sol no Canto Grande", "Atardecer en Canto Grande", "Sunset in Canto Grande") } }[ONE];
+      p: T("O sol nasce na Praia de Mariscal e se põe na baía do Canto Grande. O prédio fica entre as duas, e você vai a pé.", "El sol sale en la Playa de Mariscal y se pone en la bahía de Canto Grande. El edificio está entre las dos, y vas a pie.", "The sun rises over Mariscal Beach and sets over Canto Grande bay. The building sits between the two, and you can walk to both.") } }[ONE];
+  /* do alto também se vê o Reserva Mariscal: o toque leva à página dele com o mesmo corretor */
+  const irMar = () => { const p = new URLSearchParams(location.search); p.delete("apto"); p.delete("dentro"); p.delete("e"); if (LG !== "pt") p.set("lang", LG); else p.delete("lang"); return "corretor-mariscal.html" + (p.toString() ? "?" + p : ""); };
   if (LUG) h += `<section class="hs-sec hs-lugar ${LUG.c}"><div class="hs-in">
     <div><p class="hs-eye" style="color:var(--copper)">${T("O lugar", "El lugar", "The place")}</p>
     <h2>${LUG.h}</h2>
     <p class="hs-lead">${LUG.p}</p></div>
-    <figure><div class="hs-cam${ONE === "araucaria" ? " chega" : ""}"><img src="${LUG.f}" alt="${LUG.l}" loading="lazy"></div><figcaption>${LUG.l}</figcaption></figure>
+    ${ONE === "araucaria" ? `<div class="da" data-do-alto data-idioma="${LG}" data-ir="#unidades" data-vista='#unVt [data-v="maq"]' data-mariscal="${esc(irMar())}"></div>` : `<figure><div class="hs-cam"><img src="${LUG.f}" alt="${LUG.l}" loading="lazy"></div><figcaption>${LUG.l}</figcaption></figure>`}
   </div></section>`;
 
   /* Empreendimentos */
@@ -193,16 +194,15 @@
   </div></section>`;
 
   document.getElementById("hs").innerHTML = h;
-  /* Pôr do sol: a câmera chega devagar, uma vez só. É a foto original, sem efeito nenhum sobre ela */
-  const cam = document.querySelector(".hs-cam.chega");
-  if (cam && "IntersectionObserver" in window) { const oc = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { oc.disconnect(); cam.classList.add("perto"); } }, { threshold: .6 }); oc.observe(cam); }
+  /* A vista do alto (js/do-alto.js): a pessoa olha de um lado ao outro e chega até o prédio. A mesma peça está em araucaria.html */
+  if (document.querySelector("[data-do-alto]")) { const a = document.createElement("script"); a.src = "js/do-alto.js?v=1"; document.body.appendChild(a); }
 
   /* Catálogos em PDF. O do Mariscal entra quando houver versão sem o mapa de vagas e sem a página de condições. */
   const CAT = { araucaria: { pt: "docs/catalogo-reserva-araucaria.pdf", es: "docs/catalogo-reserva-araucaria-es.pdf" } };
   const prazo = { mariscal: T("Pronto para morar · entregue em 2023", "Listo para vivir · entregado en 2023", "Ready to move in · completed in 2023"),
                   araucaria: T("Em obras · entrega prevista para setembro de 2028", "En obra · entrega prevista para septiembre de 2028", "Under construction · completion expected September 2028") };
   const perto = { mariscal: T("A 150 metros da Praia de Mariscal, cerca de 2 minutos a pé.", "A 150 metros de la Playa de Mariscal, unos 2 minutos a pie.", "150 metres from Mariscal Beach, about a 2-minute walk."),
-                  araucaria: T("No Canto Grande, a 3 minutos a pé das praias dos dois lados da península.", "En Canto Grande, a 3 minutos a pie de las playas de los dos lados de la península.", "In Canto Grande, a 3-minute walk from the beaches on both sides of the peninsula.") };
+                  araucaria: T("No Canto Grande, entre a Praia de Mariscal e a baía. Você vai a pé a uma e à outra.", "En Canto Grande, entre la Playa de Mariscal y la bahía. Vas a pie a una y a la otra.", "In Canto Grande, between Mariscal Beach and the bay. You can walk to both.") };
 
   const fotosDe = (D, u) => (D.fotos && D.fotos[u.un]) || (D.fotosTipo && D.fotosTipo[u.tipo]) || [];
   const lbx = document.getElementById("lbx"), lbS = document.getElementById("lbxS");
@@ -396,9 +396,14 @@
         g1(A + "rooftop-planta.jpg", T("Planta do rooftop", "Plano del rooftop", "Rooftop floor plan"))]]] }[k];
     document.getElementById("galBox").innerHTML = GR.map(([nome, L]) => `<h3 class="hs-gh">${nome}</h3><div class="hs-gal n${L.length % 4 === 1 ? 4 : 3}">${L.map(g => `<figure${/planta/.test(g[0]) ? ' class="pl"' : ""}><img src="${g[0]}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join("")}</div>`).join("");
     /* Quem assina cada projeto, em linha discreta no fim da galeria */
-    const ASS = { mariscal: [["Fernanda Consonni", T("Interiores da cobertura 302", "Interiores del penthouse 302", "Penthouse 302 interiors")], ["4 Elementos", T("Móveis da cobertura e dos salões", "Muebles del penthouse y de los salones", "Furniture in the penthouse and lounges")]],
-      araucaria: [["Cibeli Spolti", T("Arquitetura", "Arquitectura", "Architecture")], ["VOO Arquitetura", T("Interiores", "Interiores", "Interiors")], ["4 Elementos", T("Móveis do salão e do decorado", "Muebles del salón y del decorado", "Furniture in the lounge and show apartment")]] }[k];
-    document.getElementById("assBox").innerHTML = `<h3 class="hs-gh">${T("Quem assina", "Quiénes firman", "Designed by")}</h3><dl class="hs-ass">${ASS.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl>`;
+    const ASS = { mariscal: [["Fernanda Consonni", T("Interiores do prédio e das áreas comuns", "Interiores del edificio y de las áreas comunes", "Interiors of the building and common areas")], ["4 Elementos", T("Móveis do decorado e das áreas comuns", "Muebles del decorado y de las áreas comunes", "Furniture in the show apartment and common areas")]],
+      araucaria: [["Cibeli Spolti", T("Arquitetura", "Arquitectura", "Architecture")], ["VOO Arquitetura", T("Interiores", "Interiores", "Interiors")], ["4 Elementos", T("Móveis do decorado e das áreas comuns", "Muebles del decorado y de las áreas comunes", "Furniture in the show apartment and common areas")]] }[k];
+    document.getElementById("assBox").innerHTML = `<h3 class="hs-gh">${T("Quem assina", "Quiénes firman", "Designed by")}</h3><dl class="hs-ass">${ASS.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("")}</dl>
+      <div class="hs-4e${k === "mariscal" ? "" : " so"}"><div><h3>${T("Móveis <em>com autor.</em>", "Muebles <em>con autor.</em>", "Furniture <em>with a signature.</em>")}</h3>
+      <p>${T("Um bom móvel tem nome e sobrenome. Alguém desenhou a curva do encosto, a altura do braço, o encaixe da madeira.", "Un buen mueble tiene nombre y apellido. Alguien dibujó la curva del respaldo, la altura del brazo, el encastre de la madera.", "A good piece of furniture has a name behind it. Someone drew the curve of the back, the height of the arm, the joint in the wood.")}</p>
+      <p>${T("Encontrar essas peças é o trabalho da 4 Elementos, de Balneário Camboriú. Desde 2004, a casa reúne o desenho de brasileiros como Sergio Rodrigues e de grandes nomes de fora.", "Encontrar esas piezas es el trabajo de 4 Elementos, de Balneário Camboriú. Desde 2004, la casa reúne el diseño de brasileños como Sergio Rodrigues y de grandes nombres de afuera.", "Finding those pieces is the work of 4 Elementos, in Balneário Camboriú. Since 2004, the house has brought together designs by Brazilians such as Sergio Rodrigues and by leading names from abroad.")}</p>
+      <p>${T("O nome vem de terra, água, ar e fogo. Para eles, a terra é sensação, a água é sentimento, o ar é pensamento e o fogo é intuição. É com esse olhar que escolhem cada peça.", "El nombre viene de tierra, agua, aire y fuego. Para ellos, la tierra es sensación, el agua es sentimiento, el aire es pensamiento y el fuego es intuición. Con esa mirada eligen cada pieza.", "The name comes from earth, water, air and fire. To them, earth is sensation, water is feeling, air is thought and fire is intuition. That is how they choose each piece.")}</p></div>
+      ${k === "mariscal" ? `<figure><img src="img/unidades/mariscal-302-04.jpg" alt="${T("Sala da cobertura 302", "Living del penthouse 302", "Living room of penthouse 302")}" loading="lazy"><figcaption>${T("Sala da cobertura 302", "Living del penthouse 302", "Living room of penthouse 302")}</figcaption></figure>` : ""}</div>`;
     /* Tocar na foto da galeria, ou na da fachada lá em cima, abre grande e passa de uma para a outra */
     const G = [[D.hero, T("Fachada", "Fachada", "Façade"), D.nome]].concat(...GR.map(g => g[1]));
     document.querySelectorAll("#galBox img, #empBox .cover").forEach(m => {

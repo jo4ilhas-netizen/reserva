@@ -55,9 +55,9 @@
   applyZ();
   /* Some devagar (0,6 s, classe fora em css/site.css) enquanto a seção de vídeos, o espelho de disponibilidade
      (#espelho, onde ela tampava a legenda e a lista) ou o rodapé está na parte de baixo da tela, onde a bolinha fica.
-     Só nesses três lugares: em cima de cada título ela não some. */
+     Também na vista do alto (js/do-alto.js), onde cobria o botão. Só nesses lugares: em cima de cada título ela não some. */
   if(IO){ const fora=new Set(), io=new IO(es=>{ es.forEach(e=>e.isIntersecting?fora.add(e.target):fora.delete(e.target)); dock.classList.toggle("fora",fora.size>0); },{rootMargin:"-60% 0px 0px 0px"});
-    document.querySelectorAll("section.videos,#espelho,footer").forEach(s=>io.observe(s)); }
+    document.querySelectorAll("section.videos,#espelho,footer,[data-do-alto]").forEach(s=>io.observe(s)); }
   const show=()=>{ dock.classList.toggle("on", scrollY > (hero?hero.offsetHeight*.6:400));
     if(scrollY>40) boot(); /* já no primeiro toque de rolagem, para a capa chegar pronta */
     const rh=(rib&&rib.classList.contains("show")&&getComputedStyle(rib).display!=="none")?rib.offsetHeight:0;

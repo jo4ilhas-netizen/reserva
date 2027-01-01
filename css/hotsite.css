@@ -247,20 +247,27 @@ body.hsp .vdock{left:auto;right:18px;align-items:flex-end}
 /* O lugar, quem assina e o fim da página (01/01/2027) */
 .hs-lugar .hs-in{display:grid;grid-template-columns:1fr 1.5fr;gap:3.5rem;align-items:center}
 .hs-lugar.em-pe .hs-in{grid-template-columns:1.1fr 1fr}
+.hs-lugar.do-alto .hs-in{display:block}.hs-lugar.do-alto .hs-lead{margin:0 0 2rem}
 .hs-lugar .hs-lead{margin:0;font-size:1.08rem;line-height:1.65}
 .hs-lugar figure{margin:0}
 .hs-cam{overflow:hidden;border-radius:4px}
 .hs-lugar img{display:block;width:100%;aspect-ratio:1800/1013;object-fit:cover;border-radius:4px}
 /* A câmera segue para as 2 horas, rumo à faixa entre as duas praias. A foto já nasce do tamanho da aproximação e começa reduzida: assim fica nítida do começo ao fim */
-.hs-cam.chega{position:relative;aspect-ratio:1800/1013}
-.hs-cam.chega img{position:absolute;left:-26.4%;top:-14.1%;width:130%;height:130%;max-width:none;aspect-ratio:auto;border-radius:0;transform-origin:88% 47%;transform:scale(.769231)}
-@media (prefers-reduced-motion:no-preference){html:not(.a11y-calmo) .hs-cam.chega img{transition:transform 12s cubic-bezier(.35,.05,.3,1)}html:not(.a11y-calmo) .hs-cam.perto img{transform:none}}
 .hs-lugar.em-pe img{aspect-ratio:4/5;max-height:80vh;object-position:50% 70%}
 .hs-lugar figcaption{padding:.5rem 0 0;color:var(--muted);font-size:.8rem}
 .hs-ass{display:flex;gap:2.4rem;margin:0}
 .hs-ass div{flex:1;border-top:1px solid rgba(54,72,104,.18);padding:.9rem 0 0}
 .hs-ass dt{font-family:var(--serif);font-weight:500;font-size:1.4rem;line-height:1.15;color:#364868}
 .hs-ass dd{margin:.2rem 0 0;color:var(--muted);font-size:.86rem}
+.hs-4e{display:grid;grid-template-columns:1fr 1.25fr;gap:3.2rem;align-items:center;margin-top:3rem}
+.hs-4e.so{grid-template-columns:minmax(0,62ch)}
+.hs-4e h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.8rem,3vw,2.3rem);line-height:1.1;color:#364868;margin:0 0 1rem}
+.hs-4e h3 em{color:var(--copper)}
+.hs-4e p{margin:0 0 .9rem;color:var(--muted);line-height:1.65;text-wrap:pretty}
+.hs-4e figure{margin:0}
+.hs-4e img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.hs-4e figcaption{padding:.5rem 0 0;color:var(--muted);font-size:.8rem}
+@media(max-width:820px){.hs-4e,.hs-4e.so{grid-template-columns:1fr;gap:1.4rem;margin-top:2.2rem}}
 .hs-foot .big{margin-bottom:1rem}
 .hs-foot .big em{color:var(--copper)}
 .hs-foot .hs-lead{margin:0 0 1.5rem;font-size:1rem;line-height:1.6;max-width:44ch}

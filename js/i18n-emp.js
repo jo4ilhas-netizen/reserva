@@ -6,6 +6,8 @@
    ===================================================================== */
 (function(){
 const D = {
+  /* a vista do alto (js/do-alto.js traduz o resto) */
+  "O lugar":["El lugar","The place"],"De que lado você quer ver o mar hoje?":["¿De qué lado quieres ver el mar hoy?","Which side will you see the sea from today?"],"O sol nasce na Praia de Mariscal e se põe na baía do Canto Grande. O prédio fica entre as duas, e você vai a pé.":["El sol sale en la Playa de Mariscal y se pone en la bahía de Canto Grande. El edificio está entre las dos, y vas a pie.","The sun rises over Mariscal Beach and sets over Canto Grande bay. The building sits between the two, and you can walk to both."],
   /* evolução da obra do Araucária (títulos, status e nomes fixos das etapas) */
   "Evolução da obra":["Evolución de la obra","Construction progress"],"Onde a obra está.":["Dónde está la obra.","Where the build stands."],"Escolha o mês":["Elige el mes","Choose the month"],
   "Concluída":["Concluida","Completed"],"Em andamento":["En curso","In progress"],"A iniciar":["Por iniciar","Not started"],"hoje":["hoy","today"],"realizado":["realizado","done"],"previsto":["previsto","planned"],
