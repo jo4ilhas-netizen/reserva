@@ -288,11 +288,11 @@ $UNIDADES = @(
     fim = P 'A cobertura 304 está pronta e pode ser visitada.' 'El penthouse 304 está listo y se puede visitar.' 'Penthouse 304 is ready and open for visits.'
   },
   @{
-    emp = 'mariscal'; un = '203'; slug = 'apartamento-203-reserva-mariscal'; beds = 2; area = 82.67; total = 133.98
+    emp = 'mariscal'; un = '203'; slug = 'apartamento-203-reserva-mariscal'; beds = 2; area = 82.67; total = 133.98; vagas = 2
     nome   = P 'o apartamento 203 do Reserva Mariscal' 'el departamento 203 del Reserva Mariscal' 'apartment 203 at Reserva Mariscal'
     crumb  = P 'Apartamento 203' 'Departamento 203' 'Apartment 203'
     title  = P 'Apartamento 203 com 2 suítes na Praia de Mariscal, Bombinhas | Reserva Mariscal' 'Departamento 203 con 2 suites en Playa de Mariscal, Bombinhas | Reserva Mariscal' 'Apartment 203 with 2 suites at Mariscal Beach, Bombinhas | Reserva Mariscal'
-    desc   = P 'Apartamento com 2 suítes, 82,67 m² privativos e living com churrasqueira e vista para o morro, a 150 m da Praia de Mariscal, em Bombinhas, SC. Pronto para morar.' 'Departamento con 2 suites, 82,67 m² privados y living con parrilla y vista al cerro, a 150 m de Playa de Mariscal, en Bombinhas, Brasil. Listo para vivir.' 'Apartment with 2 suites, 82.67 m² of private area and a living room with barbecue and hillside view, 150 m from Mariscal Beach in Bombinhas, Brazil. Ready to move in.'
+    desc   = P 'Apartamento com 2 suítes, 82,67 m² privativos, 2 vagas, um box e living com churrasqueira e vista para o morro, a 150 m da Praia de Mariscal, em Bombinhas, SC. Pronto para morar.' 'Departamento con 2 suites, 82,67 m² privados, 2 cocheras, un box y living con parrilla y vista al cerro, a 150 m de Playa de Mariscal, en Bombinhas, Brasil. Listo para vivir.' 'Apartment with 2 suites, 82.67 m² of private area, 2 parking spaces, a storage unit and a living room with barbecue and hillside view, 150 m from Mariscal Beach in Bombinhas, Brazil. Ready to move in.'
     ogt    = P 'Apartamento 203 | Reserva Mariscal' 'Departamento 203 | Reserva Mariscal' 'Apartment 203 | Reserva Mariscal'
     ogd    = P 'Apartamento com 2 suítes, a 150 metros da Praia de Mariscal, em Bombinhas, SC.' 'Departamento con 2 suites, a 150 metros de Playa de Mariscal, en Bombinhas, Brasil.' 'Two-suite apartment, 150 metres from Mariscal Beach in Bombinhas, Brazil.'
     h1     = P 'Apartamento 203,' 'Departamento 203,' 'Apartment 203,'
@@ -300,7 +300,7 @@ $UNIDADES = @(
     quem = $marQuem; predio = $marPredio; compraT = $marCompraT
     texto  = P '82,67 m² privativos no 2º andar, com duas suítes. Sala, jantar e churrasqueira dividem o mesmo living, aberto por uma janela ampla para o verde do morro. A Praia de Mariscal fica a 150 metros da porta do prédio.' '82,67 m² privados en el 2.º piso, con dos suites. Sala, comedor y parrilla comparten el mismo living, abierto por una amplia ventana al verde del cerro. Playa de Mariscal está a 150 metros de la puerta del edificio.' '82.67 m² of private area on the 2nd floor, with two suites. Lounge, dining and barbecue share one living room, opened by a wide window onto the green hillside. Mariscal Beach is 150 metres from the front door.'
     st = 'disponivel'; stTxt = P 'Disponível' 'Disponible' 'Available'
-    specs = @('priv','suites','praia')
+    specs = @('priv','suites','vagas','praia')
     hero = @{ src = "$($fMar)203-04.jpg"; w = 1600; h = 1067; pos = '55% 50%'; alt = P 'Living do apartamento 203 com churrasqueira e janela ampla para o morro' 'Living del departamento 203 con parrilla y amplia ventana al cerro' 'Living room of apartment 203 with barbecue and a wide window onto the hillside'; cap = P 'O living da 203' 'El living de la 203' 'The living room of 203' }
     amb = @{
       h2 = $lStd
@@ -315,6 +315,7 @@ $UNIDADES = @(
     ficha = @{
       h2 = P 'Apartamento 203.' 'Departamento 203.' 'Apartment 203.'
       rows = @(
+        @{ dt = P 'Box' 'Box' 'Storage unit'; dd = P 'Um box privativo' 'Un box privado' 'One private storage unit' },
         @{ dt = $UI.dAndar; dd = P '2º andar' '2.º piso' '2nd floor' },
         @{ dt = P 'Living' 'Living' 'Living room'; dd = P 'Com churrasqueira e vista para o morro' 'Con parrilla y vista al cerro' 'With barbecue and hillside view' }
       ) + (MarFim $marQuem)
@@ -468,21 +469,21 @@ foreach ($a in $ARA) {
       $u.ficha = @{ h2 = Fill (P 'Apartamento {un}.' 'Departamento {un}.' 'Apartment {un}.') $v; rows = @($andar2, $ambRow) + $(if ($a.t -eq '2s06') { @($movRow) } else { @() }) + $araFichaFim }
       $u.amb = & $araAmb
     }
-    'deco' {   # 302 decorado: já vendido, aberto para visita. Sem metragem, que ainda precisa ser confirmada
-      $u.slug = 'apartamento-302-reserva-araucaria'; $u.beds = 1; $u.deco = $true; $u.st = 'vendido'; $u.stTxt = P 'Unidade vendida' 'Unidad vendida' 'Sold'
+    'deco' {   # 302 decorado: à venda desde 02/01/2027, entregue mobiliado e decorado, aberto para visita. Sem metragem, que ainda precisa ser confirmada
+      $u.slug = 'apartamento-302-reserva-araucaria'; $u.beds = 1; $u.deco = $true
       $u.nome  = P 'o apartamento 302 decorado do Reserva Araucária' 'el departamento 302 decorado del Reserva Araucária' 'the 302 show apartment at Reserva Araucária'
       $u.crumb = P 'Apartamento 302' 'Departamento 302' 'Apartment 302'
       $u.title = P 'Apartamento 302 decorado, de 1 dormitório, no Canto Grande, Bombinhas | Reserva Araucária' 'Departamento 302 decorado, de 1 dormitorio, en Canto Grande, Bombinhas | Reserva Araucária' 'Apartment 302, the 1-bedroom show apartment in Canto Grande, Bombinhas | Reserva Araucária'
-      $u.desc  = P 'Veja por dentro o apartamento 302, o decorado de 1 dormitório do Reserva Araucária, com interiores da VOO Arquitetura, no Canto Grande, Bombinhas, SC. Aberto para visitas, com hora marcada.' 'Mira por dentro el departamento 302, el decorado de 1 dormitorio del Reserva Araucária, con interiores de VOO Arquitetura, en Canto Grande, Bombinhas, Brasil. Abierto para visitas, con cita previa.' 'See inside apartment 302, the 1-bedroom show apartment at Reserva Araucária, with interiors by VOO Arquitetura, in Canto Grande, Bombinhas, Brazil. Open for visits, by appointment.'
+      $u.desc  = P 'Veja por dentro o apartamento 302, o decorado de 1 dormitório do Reserva Araucária, com interiores da VOO Arquitetura, no Canto Grande, Bombinhas, SC. À venda, entregue mobiliado e decorado. Visitas com hora marcada.' 'Mira por dentro el departamento 302, el decorado de 1 dormitorio del Reserva Araucária, con interiores de VOO Arquitetura, en Canto Grande, Bombinhas, Brasil. En venta, se entrega amueblado y decorado. Visitas con cita previa.' 'See inside apartment 302, the 1-bedroom show apartment at Reserva Araucária, with interiors by VOO Arquitetura, in Canto Grande, Bombinhas, Brazil. For sale, delivered furnished and decorated. Visits by appointment.'
       $u.ogt   = P 'Apartamento 302 decorado | Reserva Araucária' 'Departamento 302 decorado | Reserva Araucária' '302 show apartment | Reserva Araucária'
       $u.ogd   = P 'O decorado de 1 dormitório no Canto Grande, a 3 minutos a pé da praia, em Bombinhas, SC.' 'El decorado de 1 dormitorio en Canto Grande, a 3 minutos a pie de la playa, en Bombinhas, Brasil.' 'The 1-bedroom show apartment in Canto Grande, a 3-minute walk from the beach, in Bombinhas, Brazil.'
       $u.h1    = P 'Apartamento 302,' 'Departamento 302,' 'Apartment 302,'
       $u.h1em  = P 'o decorado do Araucária.' 'el decorado del Araucária.' 'the Araucária show apartment.'
-      $u.texto = P 'Um apartamento de 1 dormitório montado, com interiores da VOO Arquitetura, para você ver de perto o acabamento e o tamanho de cada ambiente. Aberto para visitas, com hora marcada.' 'Un departamento de 1 dormitorio montado, con interiores de VOO Arquitetura, para que veas de cerca las terminaciones y el tamaño de cada ambiente. Abierto para visitas, con cita previa.' 'A furnished 1-bedroom apartment, with interiors by VOO Arquitetura, where you can see the finishes and the size of each room up close. Open for visits, by appointment.'
+      $u.texto = P 'Um apartamento de 1 dormitório entregue mobiliado e decorado, com interiores da VOO Arquitetura. Ele está aberto para visitas, com hora marcada, e você vê de perto o acabamento e o tamanho de cada ambiente.' 'Un departamento de 1 dormitorio que se entrega amueblado y decorado, con interiores de VOO Arquitetura. Está abierto para visitas, con cita previa, y ves de cerca las terminaciones y el tamaño de cada ambiente.' 'A 1-bedroom apartment delivered furnished and decorated, with interiors by VOO Arquitetura. It is open for visits, by appointment, so you can see the finishes and the size of each room up close.'
       $u.specs = @(@{ v = '1'; l = P 'dormitório' 'dormitorio' 'bedroom' }, @{ v = P '3º' '3.º' '3rd'; l = P 'andar' 'piso' 'floor' }, 'praia')
       $u.hero  = @{ src = "$($fA)dentro/302/sala.jpg"; w = 1800; h = 1010; pos = '45% 50%'; alt = P 'Sala do apartamento 302 decorado, imagem ilustrativa' 'Living del departamento 302 decorado, imagen ilustrativa' 'Living room of the 302 show apartment, illustrative image'; cap = P 'Sala do 302, imagem ilustrativa' 'Living del 302, imagen ilustrativa' 'Living room of 302, illustrative image' }
       if ($ligada) { $u.dentro = @{ id = '302'; h2 = P 'O decorado por dentro.' 'El decorado por dentro.' 'Inside the show apartment.' } }
-      $u.ficha = @{ h2 = P 'Apartamento 302.' 'Departamento 302.' 'Apartment 302.'; rows = @(@{ dt = $UI.dAndar; dd = P '3º andar' '3' '3rd floor' }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P '1 dormitório, sala com jantar e cozinha integrados, banheiro e varanda' '1 dormitorio, living con comedor y cocina integrados, baño y balcón' '1 bedroom, open-plan living, dining and kitchen, bathroom and balcony' }, @{ dt = P 'Visitas' 'Visitas' 'Visits'; dd = P 'Abertas, com hora marcada' 'Abiertas, con cita previa' 'Open, by appointment' }) + $araFichaFim }
+      $u.ficha = @{ h2 = P 'Apartamento 302.' 'Departamento 302.' 'Apartment 302.'; rows = @(@{ dt = $UI.dAndar; dd = P '3º andar' '3' '3rd floor' }, @{ dt = P 'Ambientes' 'Ambientes' 'Rooms'; dd = P '1 dormitório, sala com jantar e cozinha integrados, banheiro e varanda' '1 dormitorio, living con comedor y cocina integrados, baño y balcón' '1 bedroom, open-plan living, dining and kitchen, bathroom and balcony' }, @{ dt = P 'Móveis e decoração' 'Muebles y decoración' 'Furniture and decor'; dd = P 'Inclusos. O apartamento é entregue mobiliado e decorado' 'Incluidos. El departamento se entrega amueblado y decorado' 'Included. The apartment is delivered furnished and decorated' }, @{ dt = P 'Visitas' 'Visitas' 'Visits'; dd = P 'Abertas, com hora marcada' 'Abiertas, con cita previa' 'Open, by appointment' }) + $araFichaFim }
       $u.amb = & $araAmb
     }
     'flat' {
@@ -604,7 +605,7 @@ function Page($u) {
   $imgJ = ($imgs | ForEach-Object { "`"$site$($_ -replace '[?#].*$','')`"" }) -join ','
   $bedJ = if ($u.beds) { ",`"numberOfBedrooms`":$($u.beds)" } else { '' }
   $areaJ = if ($u.deco) { '' } else { ",`"floorSize`":{`"@type`":`"QuantitativeValue`",`"value`":$(([double]$u.area).ToString([Globalization.CultureInfo]::InvariantCulture)),`"unitCode`":`"MTK`"}" }
-  $avail = if ($u.deco) { 'SoldOut' } else { $B.avail }
+  $avail = if ($u.st -eq 'vendido') { 'SoldOut' } else { $B.avail }
   $ld = "{`"@context`":`"https://schema.org`",`"@graph`":[" + $nl +
     "{`"@type`":`"BreadcrumbList`",`"itemListElement`":[{`"@type`":`"ListItem`",`"position`":1,`"name`":`"$(J (T $UI.home))`",`"item`":`"$site$(if ($l -eq 'pt') { '' } else { Pg 'index' })`"},{`"@type`":`"ListItem`",`"position`":2,`"name`":`"$($B.nome)`",`"item`":`"$site$pgEmp`"},{`"@type`":`"ListItem`",`"position`":3,`"name`":`"$(J (T $u.crumb))`",`"item`":`"$url`"}]}," + $nl +
     "{`"@type`":`"RealEstateListing`",`"name`":`"$(J ((T $u.title) -replace ' \|.*$',''))`",`"url`":`"$url`",`"inLanguage`":`"$lang`",`"description`":`"$(J (T $u.desc))`",`"image`":[$imgJ]," + $nl +
@@ -850,12 +851,12 @@ $lugarBloco
 </div>
 
 <script src="js/corretor-mes.js"></script>
-<script src="js/dados.js?v=61"></script>
+<script src="js/dados.js?v=62"></script>
 <script src="js/videos.js?v=16"></script>
 <script src="js/unidade.js?v=14"></script>
 <script src="js/menu.js?v=30"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=50"></script>
+<script src="js/i18n-emp.js?v=51"></script>
 <script src="js/medicao.js?v=13" defer></script>
 </body>
 </html>

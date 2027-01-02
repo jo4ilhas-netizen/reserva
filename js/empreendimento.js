@@ -112,7 +112,7 @@ function carregaMaquete(){
   const falha=()=>{ maqPedida=false; const b=document.querySelector('.view-toggle [data-v="mapa"]'); if(!$("#viewMaquete").hidden&&b) b.click(); };
   const f=new Image(); f.fetchPriority="high"; f.src="img/araucaria/volta/m/v"+($("#viewMaquete").clientWidth<560?308:326)+".webp";   // a primeira imagem do prédio vem junto com o código, para ele já abrir detalhado
   const css=document.createElement("link"); css.rel="stylesheet"; css.href="css/maquete.css?v=11"; css.onerror=falha;
-  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=19"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+  css.onload=()=>{ const s=document.createElement("script"); s.src="js/maquete.js?v=20"; s.onerror=falha; s.onload=()=>{ if(!$("#viewMaquete").classList.contains("mq")) falha(); }; document.body.appendChild(s); };
   document.head.appendChild(css);
 }
 if($("#viewMaquete")){
@@ -160,7 +160,7 @@ function select(un){
     <h3>Unidade ${u.un}</h3><span class="st ${u.status}">${ST[u.status]}</span>
     ${livre&&(E.paginas||{})[u.un]?`<a class="btn btn-line p-pg" href="${E.paginas[u.un].replace(/\.html$/,{es:"-es.html",en:"-en.html"}[(document.documentElement.getAttribute("data-lang-force")||"")]||".html")}">Ver a página completa da unidade</a>`:""}
     <dl><div><dt>Privativa</dt><dd>${fmt(u.priv)} m²</dd></div><div><dt>Total</dt><dd>${fmt(u.total)} m²</dd></div>
-    ${!u.suites&&u.dorms?`<div><dt>Dormitórios</dt><dd>${u.dorms}</dd></div>`:u.suites?`<div><dt>Suítes</dt><dd>${u.suites}</dd></div>`:""}${u.vagas!=null?`<div><dt>Vagas</dt><dd>${u.vagas}</dd></div>`:""}</dl>
+    ${!u.suites&&u.dorms?`<div><dt>Dormitórios</dt><dd>${u.dorms}</dd></div>`:u.suites?`<div><dt>Suítes</dt><dd>${u.suites}</dd></div>`:""}${u.vagas!=null?`<div><dt>Vagas</dt><dd>${u.vagas}</dd></div>`:""}${u.box?`<div><dt>Box</dt><dd>${u.box}</dd></div>`:""}</dl>
     ${livre ? `<button class="btn btn-copper" data-wa="unidade ${u.un} do ${E.nome}">Receber valor e condições</button>
                <button class="btn btn-line" data-wa="visita à unidade ${u.un} do ${E.nome}">Agendar visita</button>
                <p class="note">Valores e condições são enviados pelo WhatsApp, pelo comercial ou pelo seu corretor.</p>`

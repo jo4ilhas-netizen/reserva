@@ -164,7 +164,7 @@ if(uCap&&todas.length>1&&!uCap.querySelector(".u-nf")) uCap.insertAdjacentHTML("
     const P=cx.querySelector(".u-dt-p"), F=cx.querySelector(".u-dt-f"), av=cx.querySelector(".u-dt-av"); let vai=false;
     const vem=(tag,at)=>new Promise((ok,er)=>{ const e=document.createElement(tag); Object.assign(e,at); e.onload=ok; e.onerror=()=>{ e.remove(); er(); }; document.head.append(e); });
     const abre=async()=>{ if(vai) return; vai=true;
-      try{ await Promise.all([vem("link",{rel:"stylesheet",href:"css/maquete-dentro.css?v=3"}),vem("script",{src:"js/maquete-dentro-dados.js?v=7"}),vem("script",{src:"js/maquete-dentro.js?v=5"})]);
+      try{ await Promise.all([vem("link",{rel:"stylesheet",href:"css/maquete-dentro.css?v=3"}),vem("script",{src:"js/maquete-dentro-dados.js?v=8"}),vem("script",{src:"js/maquete-dentro.js?v=5"})]);
         const D=window["DENTRO_"+cx.dataset.dentro];
         /* fora da lista DENTRO_LIGADAS (js/maquete-dentro-dados.js): a seção e o link do menu somem, sem deixar vazio */
         if(!D||!(window.DENTRO_LIGADAS||[]).includes(cx.dataset.dentro)){ cx.hidden=true; document.querySelectorAll('a[href="#uDentro"]').forEach(a=>{ a.style.display="none"; }); return; }

@@ -1,6 +1,6 @@
 /* =====================================================================
    DADOS DOS EMPREENDIMENTOS
-   Fonte: tabela interna de disponibilidade (dez/2026).
+   Fonte: tabela interna de disponibilidade (jan/2027).
    Aqui fica SÓ o que pode ser público: unidade, tipologia, área, vagas e status.
    Valores e condições NÃO entram aqui (ficam na área do corretor).
    Status: "disponivel" | "decorado" | "vendido" | "reservado"
@@ -59,7 +59,7 @@ window.EMPREENDIMENTOS = {
       { un: "102", andar: 1, tipo: "Garden", suites: 3, priv: 151.00, total: 216.97, vagas: null, status: "disponivel" },
       { un: "201", andar: 2, tipo: "Tipo", suites: 2, priv: 82.05, total: 133.23, vagas: null, status: "vendido" },
       { un: "202", andar: 2, tipo: "Tipo", suites: 3, priv: 94.78, total: 148.68, vagas: 2, status: "vendido" },
-      { un: "203", andar: 2, tipo: "Tipo", suites: 2, priv: 82.67, total: 133.98, vagas: null, status: "disponivel" },
+      { un: "203", andar: 2, tipo: "Tipo", suites: 2, priv: 82.67, total: 133.98, vagas: 2, box: 1, status: "disponivel" },
       { un: "204", andar: 2, tipo: "Tipo", suites: 2, priv: 75.63, total: 125.43, vagas: null, status: "vendido" },
       { un: "205", andar: 2, tipo: "Tipo", suites: 2, priv: 75.63, total: 125.43, vagas: null, status: "vendido" },
       { un: "301", andar: 3, tipo: "Duplex", suites: 3, priv: 142.49, total: 206.12, vagas: 2, status: "vendido" },
@@ -114,7 +114,7 @@ window.EMPREENDIMENTOS = {
     paginas: { "301": "apartamento-301-reserva-araucaria.html", "302": "apartamento-302-reserva-araucaria.html", "401": "apartamento-401-reserva-araucaria.html", "501": "apartamento-501-reserva-araucaria.html", "306": "apartamento-306-reserva-araucaria.html", "308": "flat-308-reserva-araucaria.html", "309": "flat-309-reserva-araucaria.html", "408": "flat-408-reserva-araucaria.html", "409": "flat-409-reserva-araucaria.html", "601": "cobertura-601-reserva-araucaria.html", "603": "cobertura-603-reserva-araucaria.html" },
     unidades: [
       { un: "301", andar: 3, tipo: "2 suítes", suites: 2, priv: 74.10, total: 119.20, vagas: 2, status: "disponivel" },
-      { un: "302", andar: 3, tipo: "Flat", suites: 0, dorms: 1, priv: 41.33, total: 41.33, vagas: 1, status: "vendido" },
+      { un: "302", andar: 3, tipo: "Flat", suites: 0, dorms: 1, priv: 41.33, total: 41.33, vagas: 1, status: "disponivel" },
       { un: "303", andar: 3, tipo: "Flat", suites: 0, dorms: 1, priv: 41.30, total: 41.30, vagas: 1, status: "vendido" },
       { un: "304", andar: 3, tipo: "Flat", suites: 0, dorms: 1, priv: 41.30, total: 41.30, vagas: 1, status: "vendido" },
       { un: "305", andar: 3, tipo: "Flat", suites: 0, dorms: 1, priv: 42.81, total: 42.81, vagas: 1, status: "vendido" },

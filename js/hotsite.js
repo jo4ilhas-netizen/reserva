@@ -314,7 +314,7 @@
     const falha = () => { pedidaM = false; vistaA = "esp"; if (!maq.hidden) vista("esp"); };
     const f = new Image(); f.fetchPriority = "high"; f.src = "img/araucaria/volta/m/v" + (maq.clientWidth < 560 ? 308 : 326) + ".webp";   // a primeira imagem do prédio vem junto com o código
     const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/maquete.css?v=11"; c.onerror = falha;
-    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=19"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=20"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
     document.head.appendChild(c);
   }
   document.getElementById("unVt").onclick = e => { const x = e.target.closest("button"); if (x) { vistaA = x.dataset.v; vista(vistaA); } };
@@ -339,7 +339,7 @@
     const L = livres(k);
     const andarNome = a => andarTr((D.andares && D.andares[a]) || (a == 1 ? "Térreo · garden" : a + "º andar"));
     const cardU = u => `<div class="hs-u"><div class="n"><b>${u.un}</b>${u.status === "decorado" ? `<i class="dec">${T("Decorado", "Decorado", "Show unit")}</i>` : `<i>${T("Disponível", "Disponible", "Available")}</i>`}</div>
-      <p>${/\d/.test(andarNome(u.andar)) ? esc(andarNome(u.andar)) + " · " : ""}${esc(tipoTr(u.tipo))}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + pl(u.suites, T("suíte", "suite", "suite"), T("suítes", "suites", "suites"))} · ${numFmt(u.priv.toFixed(2))} ${T("m² privativos", "m² privados", "m² private area")}${u.vagas ? " · " + pl(u.vagas, T("vaga", "cochera", "parking space"), T("vagas", "cocheras", "parking spaces")) : ""}</p>
+      <p>${/\d/.test(andarNome(u.andar)) ? esc(andarNome(u.andar)) + " · " : ""}${esc(tipoTr(u.tipo))}${/su[ií]te/i.test(u.tipo) || !(u.suites > 0) ? "" : " · " + pl(u.suites, T("suíte", "suite", "suite"), T("suítes", "suites", "suites"))} · ${numFmt(u.priv.toFixed(2))} ${T("m² privativos", "m² privados", "m² private area")}${u.vagas ? " · " + pl(u.vagas, T("vaga", "cochera", "parking space"), T("vagas", "cocheras", "parking spaces")) : ""}${u.box ? " · " + T("1 box", "1 box", "1 storage unit") : ""}</p>
       <div class="bt">${fotosDe(D,u).length ? `<button type="button" data-ft="${u.un}">${fotosDe(D,u).some(f => /planta/i.test(f[1])) ? T("Ver fotos e planta", "Ver fotos y plano", "See photos and floor plan") : T("Ver fotos", "Ver fotos", "See photos")}</button>` : ""}<button type="button" data-un="${u.un}">${T("Pedir valor desta unidade", "Pedir el precio de esta unidad", "Ask for this unit's price")}</button><button type="button" data-env="${u.un}">${T("Enviar esta unidade", "Enviar esta unidad", "Share this unit")}</button></div></div>`;
     const andares = [...new Set(D.unidades.map(u => u.andar))].sort((a, b) => b - a);
     const ST2 = { disponivel: T("Disponível", "Disponible", "Available"), decorado: T("Decorado à venda", "Decorado a la venta", "Show unit for sale"), vendido: T("Vendida", "Vendida", "Sold"), reservado: T("Reservada", "Reservada", "Reserved") };

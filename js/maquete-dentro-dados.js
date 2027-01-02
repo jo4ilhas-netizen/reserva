@@ -55,7 +55,7 @@ window.DENTRO_302 = {
     verFoto: { pt: "Ver a foto grande", es: "Ver la foto grande", en: "See the large photo" }, fechaFoto: { pt: "Fechar a foto", es: "Cerrar la foto", en: "Close the photo" },
     fotoAntes: { pt: "Foto anterior", es: "Foto anterior", en: "Previous photo" }, fotoDepois: { pt: "Próxima foto", es: "Foto siguiente", en: "Next photo" },
     legenda: { pt: "Imagem ilustrativa do projeto de interiores, VOO Arquitetura.", es: "Imagen ilustrativa del proyecto de interiores, VOO Arquitetura.", en: "Illustrative image of the interior design, VOO Arquitetura." },
-    nota: { pt: "Esta unidade já foi vendida. Imagem ilustrativa.", es: "Esta unidad ya está vendida. Imagen ilustrativa.", en: "This unit has already been sold. Illustrative image." }
+    nota: { pt: "Imagem ilustrativa.", es: "Imagen ilustrativa.", en: "Illustrative image." }
   }
 };
 window.DENTRO_306 = {
