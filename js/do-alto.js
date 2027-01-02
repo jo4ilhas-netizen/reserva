@@ -20,10 +20,10 @@
     { id: "mariscal", casa: 1, alt: 88, x: .9216, y: .437, n: "Reserva Mariscal",
       h: "Reserva <em>Mariscal.</em>", t0: T("Rua Andaluzita, 439, em Mariscal.", "Rua Andaluzita, 439, en Mariscal.", "Rua Andaluzita, 439, in Mariscal."),
       t: T("Rua Andaluzita, 439, a dois minutos a pé da Praia de Mariscal. Entregue e pronto para morar.", "Rua Andaluzita, 439, a dos minutos a pie de la Playa de Mariscal. Entregado y listo para vivir.", "Rua Andaluzita, 439, a two-minute walk from Mariscal Beach. Completed and ready to move in.") }];
-  const PR = PT[2], MA = PT[3], INI = { h: T("Olhe <em>em volta.</em>", "Mira <em>alrededor.</em>", "Look <em>around.</em>"), t: T("Arraste a foto, aproxime ou escolha um lugar.", "Desliza la foto, acércala o elige un lugar.", "Drag the photo, zoom in or choose a place.") };
+  const PR = PT[2], MA = PT[3], CASA = "casa" in host.dataset, INI = CASA ? { h: T("Toque em um <em>prédio.</em>", "Toca un <em>edificio.</em>", "Tap a <em>building.</em>"), t: T("A câmera desce e leva você até a porta.", "La cámara baja y te lleva hasta la puerta.", "The camera descends and takes you to the door.") } : { h: T("Olhe <em>em volta.</em>", "Mira <em>alrededor.</em>", "Look <em>around.</em>"), t: T("Arraste a foto, aproxime ou escolha um lugar.", "Desliza la foto, acércala o elige un lugar.", "Drag the photo, zoom in or choose a place.") };
   const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
   const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
-  host.textContent = "";
+  host.textContent = ""; if (CASA) host.classList.add("convida");
   const st = el("div", "da-st", host), cam = el("div", "da-cam", st), g = el("img", "g", cam), ob = el("img", "ob", st), fa = el("img", "ob fa", st), pins = el("div", "da-pn", st), zb = el("div", "da-zo", st), tx = el("div", "da-tx", host), vo = el("button", "da-vo", st);
   st.tabIndex = 0; st.setAttribute("role", "group"); st.setAttribute("aria-label", T("Vista do alto da península. Arraste para os lados.", "Vista desde lo alto de la península. Desliza hacia los lados.", "View of the peninsula from above. Drag from side to side."));
   g.alt = T("Península do Canto Grande ao pôr do sol, entre a baía e o mar aberto", "Península de Canto Grande al atardecer, entre la bahía y el mar abierto", "Canto Grande peninsula at sunset, between the bay and the open sea");
@@ -73,11 +73,10 @@
   /* se o texto ficou abaixo da tela, a página sobe só o que falta para ele aparecer junto com a foto */
   const mostra = () => { const b = tx.getBoundingClientRect().bottom + 14 - innerHeight, s = st.getBoundingClientRect().top - 130; if (b > 0 && s > 0) scrollBy({ top: Math.min(b, s), behavior: calmo() ? "instant" : "smooth" }); };
   const OS2 = [["Reserva Araucária", () => toca(PR), 1], ["Reserva Mariscal", () => toca(MA)]];
-  const IR = { predio: [T("Ver o prédio pronto", "Ver cómo quedará", "See the finished building"), () => desce(), 1],
-    mariscal: [T("Ver o Reserva Mariscal", "Ver el Reserva Mariscal", "See Reserva Mariscal"), () => {
-      const u0 = host.dataset.mariscal || ["mariscal.html", "mariscal-es.html", "mariscal-en.html"][LI]; const u = window.RM_LEVA ? RM_LEVA(u0) : u0; guarda("daVolta", aqui);
-      if (history.state && history.state.rmov) location.replace(u); else location.href = u;   // o passo aberto vira a própria página, para o voltar não precisar de dois toques
-    }, 1] };
+  const sai = (u0, k) => { const u = window.RM_LEVA ? RM_LEVA(u0) : u0; conta(k); guarda("daVolta", aqui);
+    if (history.state && history.state.rmov) location.replace(u); else location.href = u; };   // o passo aberto vira a própria página, para o voltar não precisar de dois toques
+  const IR = { predio: CASA ? [T("Ver o Reserva Araucária", "Ver el Reserva Araucária", "See Reserva Araucária"), () => sai(["araucaria.html", "araucaria-es.html", "araucaria-en.html"][LI], "abrir_araucaria"), 1] : [T("Ver o prédio pronto", "Ver cómo quedará", "See the finished building"), () => desce(), 1],
+    mariscal: [T("Ver o Reserva Mariscal", "Ver el Reserva Mariscal", "See Reserva Mariscal"), () => sai(host.dataset.mariscal || ["mariscal.html", "mariscal-es.html", "mariscal-en.html"][LI], "abrir_mariscal"), 1] };
   PR.f = ob; MA.f = fa;
   let perto = null;
   /* um passo no histórico: o voltar do celular leva de novo ao mapa em vez de sair da página */
@@ -91,7 +90,7 @@
   const aqui = location.pathname + location.search; let vm = null;
   const esconde = () => { if (!perto) return; perto.f.onload = perto.f.onerror = null; perto.f.classList.remove("on"); perto.f.setAttribute("aria-hidden", "true"); g.removeAttribute("aria-hidden"); st.classList.remove("obra"); perto = null; };
   function toca(p) {
-    if (!longe && !subindo) return; if (subindo && !p.casa) { st.classList.remove("indo", "volta"); pins.inert = false; longe = true; } subindo = false; mexeu = true; pins.classList.add("on"); marca(p); conta(p.id);
+    if (!longe && !subindo) return; if (subindo && !p.casa) { st.classList.remove("indo", "volta"); pins.inert = false; longe = true; } subindo = false; mexeu = true; host.classList.remove("convida"); pins.classList.add("on"); marca(p); conta(p.id);
     if (!p.casa) { vai(amplo() ? { x: p.x, y: .5, z: zoom() } : CHEGA(), 3400); return diz(p, OS2); }   // no celular a vista continua mostrando os quatro pontos
     /* os dois prédios seguem o mesmo padrão: a câmera chega perto e a foto do prédio aparece */
     const foco = tx.contains(document.activeElement) || pins.contains(document.activeElement); longe = false; limpa(); esconde(); perto = p; trazFoto(p); abrePasso(); st.classList.remove("volta"); st.classList.add("indo"); pins.inert = true; if (foco) vo.focus({ preventScroll: true });
@@ -149,11 +148,12 @@
   st.addEventListener("gesturestart", e => { e.preventDefault(); gz = longe && !pin ? S.z : 0; if (gz) mexe(); });
   st.addEventListener("gesturechange", e => { e.preventDefault(); if (gz && !pin && longe) noPonto(e, gz * e.scale); });
   st.addEventListener("wheel", e => { if (!e.ctrlKey || !longe) return; e.preventDefault(); mexe(); noPonto(e, S.z * Math.exp(-Math.max(-20, Math.min(20, e.deltaY)) * .01)); }, { passive: false });
-  diz(INI, OS2); mede(); S = amplo() ? { x: .56, y: .497, z: 1.13 } : { x: .5, y: .5, z: 1 }; poe(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { larguras(); poe(); });
+  diz(INI, OS2); mede(); S = amplo() ? { x: .56, y: .497, z: 1.13 } : CASA ? CHEGA() : { x: .5, y: .5, z: 1 }; poe();   // na página inicial, os dois prédios já estão à vista desde o começo
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { larguras(); poe(); });
   if (window.ResizeObserver) new ResizeObserver(mede).observe(st); else addEventListener("resize", mede);
   g.decoding = "async";
   /* as outras fotos só carregam depois da principal. Os nomes aparecem logo, e a câmera só desliza de leve: a vista já começa com os lugares dentro da foto */
-  const abre = () => { if (mexeu) return; pins.classList.add("on"); depois(() => { if (!mexeu) vai(CHEGA(), amplo() ? 8500 : 10500); }, 700); };
+  const abre = () => { if (mexeu) return; pins.classList.add("on"); if (CASA && !amplo()) return; depois(() => { if (!mexeu) vai(CHEGA(), amplo() ? 8500 : 10500); }, 700); };
   const carrega = () => { if (!g.src) { cam.style.backgroundImage = "url(img/do-alto-leve.jpg?v=1)"; g.srcset = "img/abertura-por-do-sol.jpg?v=1 2560w, img/por-do-sol-grande.jpg?v=1 3840w"; g.src = "img/abertura-por-do-sol.jpg?v=1"; } };
   if ("IntersectionObserver" in window) {
     new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); carrega(); } }, { rootMargin: "1800px 0px" }).observe(st);

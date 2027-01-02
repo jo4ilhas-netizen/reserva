@@ -63,7 +63,8 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
 /* no celular a previsão do tempo fica numa linha só, no centro, sem a hora local (posição em css/site.css) */
 .walk-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;margin:1.5rem 0 0;color:#364868;font-size:.95rem}.walk-now span{color:#A35C2A;font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase}.walk-now b{font-weight:500}.walk-now small{font-size:inherit}
 </style>
-<style>/* vista do alto: foto inteira e limpa, texto e botão embaixo */.emps{padding-bottom:clamp(5rem,11vh,8rem)}.alto{padding:0 0 clamp(6rem,15vh,10rem)}.alto-ph{display:block;border-radius:4px;overflow:hidden;background:#E8E0D5}.alto-ph img{display:block;width:100%;height:auto;transition:transform 1.6s var(--ease)}@media (hover:hover){.alto-ph:hover img{transform:scale(1.02)}}.alto-tx{display:grid;grid-template-columns:1fr 1fr;gap:1rem clamp(2rem,5vw,5rem);align-items:start;margin-top:clamp(1.8rem,4vh,2.8rem)}.alto-tx h2{margin:.6rem 0 0}.alto-tx .lead{margin:0 0 1.6rem;color:var(--muted)}@media (max-width:800px){.alto-tx{grid-template-columns:1fr}.alto-tx .btn{width:100%;justify-content:center}}</style>
+<link rel="stylesheet" href="css/do-alto.css?v=5">
+<style>/* vista do alto na página inicial: título, foto com os dois prédios marcados e um botão para cada um */.emps{padding-bottom:clamp(5rem,11vh,8rem)}.alto.da-sec{padding:0 0 clamp(5rem,13vh,9rem)}.alto.da-sec .alto-h h2{margin:.6rem 0 clamp(1.4rem,3.5vh,2.4rem);max-width:none}</style>
 <style>/* âncoras do menu param logo abaixo do cabeçalho fixo */:where([id]){scroll-margin-top:84px}/* bloco que ainda vai subir 40px ao aparecer */:where(.rv[id]:not(.in)){scroll-margin-top:124px}</style>
 <style>/* links para o decorado do Araucária (302) */.lk302{text-decoration:underline 1px #A35C2A;text-underline-offset:4px;transition:color .3s}.lk302:hover{color:#8D4E22}.lk302.so{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:.3rem;font-size:.95rem}</style>
 </head>
@@ -175,13 +176,10 @@ html.a11y-calmo .hero-fio i{animation:none;transform:none}
 </section>
 
 <!-- VISTA DO ALTO: porta de entrada para o mapa na foto (araucaria.html#doAlto) -->
-<section class="alto" id="vista-do-alto">
+<section class="alto da-sec" id="vista-do-alto">
   <div class="wrap">
-    <a class="alto-ph rv" href="araucaria-es.html#doAlto" aria-label="Ver a região do alto" data-i18n-a="aria-label:alB"><picture><source media="(max-width:700px)" srcset="img/peninsula-do-alto-m.jpg" width="1400" height="1531"><img loading="lazy" decoding="async" src="img/peninsula-do-alto.jpg" alt="Península de Canto Grande vista desde lo alto, entre la bahía y la Playa de Mariscal" data-i18n-a="alt:alA" width="2000" height="788"></picture></a>
-    <div class="alto-tx rv">
-      <div><p class="eyebrow" data-i18n="alE">Entre dois mares</p><h2 data-i18n="alH">Veja onde fica cada prédio.</h2></div>
-      <div><p class="lead" data-i18n="alP">De um lado, a Praia de Mariscal. Do outro, a baía do Canto Grande. Aproxime a foto e chegue até a porta de cada um.</p><a class="btn btn-copper" href="araucaria-es.html#doAlto" data-i18n="alB">Ver a região do alto</a></div>
-    </div>
+    <div class="alto-h rv"><p class="eyebrow" data-i18n="alE">Entre dois mares</p><h2 data-i18n="alH">Veja onde fica cada prédio.</h2></div>
+    <div class="da" data-do-alto data-casa><img src="img/do-alto-leve.jpg?v=1" alt="Península de Canto Grande vista desde lo alto, entre la bahía y la Playa de Mariscal" data-i18n-a="alt:alA" loading="lazy" decoding="async"></div>
   </div>
 </section>
 
@@ -1064,9 +1062,9 @@ fq8q:"What costs are there on top of the price?",fq8a:"ITBI, a transfer tax paid
 Object.assign(PT,{tzMore:"Saber mais",tzDayE:"Um dia em Bombinhas",tzDayH:"Do amanhecer à noite, a pé.",tzDayP:"Areia às 6h30, água calma às 10h, trilha à tarde e o pôr do sol na baía do Canto Grande, a três minutos de casa."});
 Object.assign(ES,{tzMore:"Saber más",tzDayE:"Un día en Bombinhas",tzDayH:"Del amanecer a la noche, a pie.",tzDayP:"Arena a las 6:30, agua calma a las 10, sendero por la tarde y el atardecer en la bahía de Canto Grande, a tres minutos de casa."});
 Object.assign(EN,{tzMore:"Learn more",tzDayE:"A day in Bombinhas",tzDayH:"From sunrise to night, on foot.",tzDayP:"Sand at 6:30 am, calm water at 10, a hike in the afternoon and sunset over Canto Grande bay, three minutes from home."});
-Object.assign(PT,{alE:"Entre dois mares",alH:"Veja onde fica cada prédio.",alP:"De um lado, a Praia de Mariscal. Do outro, a baía do Canto Grande. Aproxime a foto e chegue até a porta de cada um.",alB:"Ver a região do alto",alA:"Península do Canto Grande vista do alto, entre a baía e a Praia de Mariscal"});
-Object.assign(ES,{alE:"Entre dos mares",alH:"Mira dónde está cada edificio.",alP:"De un lado, la Playa de Mariscal. Del otro, la bahía de Canto Grande. Acerca la foto y llega hasta la puerta de cada uno.",alB:"Ver la zona desde lo alto",alA:"Península de Canto Grande vista desde lo alto, entre la bahía y la Playa de Mariscal"});
-Object.assign(EN,{alE:"Between two seas",alH:"See where each building stands.",alP:"On one side, Mariscal Beach. On the other, the bay of Canto Grande. Zoom into the photo and arrive at each front door.",alB:"See the area from above",alA:"The Canto Grande peninsula from above, between the bay and Mariscal Beach"});
+Object.assign(PT,{alE:"Entre dois mares",alH:"Veja onde fica cada prédio.",alA:"Península do Canto Grande vista do alto, entre a baía e a Praia de Mariscal"});
+Object.assign(ES,{alE:"Entre dos mares",alH:"Mira dónde está cada edificio.",alA:"Península de Canto Grande vista desde lo alto, entre la bahía y la Playa de Mariscal"});
+Object.assign(EN,{alE:"Between two seas",alH:"See where each building stands.",alA:"The Canto Grande peninsula from above, between the bay and Mariscal Beach"});
 Object.assign(ES,{ae1:"Playa de Mariscal, entre el mar y la mata. El terreno cerca de la arena es escaso y el plan director de Bombinhas limita la altura de lo que se construye en la costa",ae2:"En la bahía de Canto Grande el mar es calmo, los barcos descansan en el muelle y el sol se pone sobre el agua. Es el atardecer más lindo de la ciudad",ae3:"Verano en Mariscal. La franja de arena sigue amplia y la playa tiene Bandera Azul, certificación internacional que evalúa la calidad del agua cada año",ae6:"De la puerta del Reserva Mariscal a esta sombrilla hay 150 metros"});
 Object.assign(EN,{ae1:"Mariscal Beach, between the sea and the forest. Land near the sand is scarce, and Bombinhas zoning limits how tall anything on the seafront can be",ae2:"In Canto Grande bay the sea is calm, boats rest at the pier and the sun sets over the water. It is the most beautiful sunset in town",ae3:"Summer in Mariscal. The beach stays wide and holds the Blue Flag, an international certification that checks water quality every year",ae6:"From the door of Reserva Mariscal to this umbrella is 150 metres"});
 Object.assign(ES,{c4H:"Pieza por pieza, ambiente por ambiente.",c4P:"Abre la curaduría y recorre los decorados y las áreas comunes que 4 Elementos amuebló en Reserva Mariscal, del comedor a la terraza del penthouse.",c4B:"Ver la curaduría",c4T:"Curaduría en los emprendimientos Reserva",c4X:"Cerrar"});
@@ -1085,7 +1083,8 @@ applyLang(lang);
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=61"></script>
 <script src="js/videos.js?v=16"></script>
-<script src="js/menu.js?v=28"></script>
+<script src="js/menu.js?v=29"></script>
+<script src="js/do-alto.js?v=6"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
 <script>
 /* Balões de vídeo da página inicial (institucional) */
