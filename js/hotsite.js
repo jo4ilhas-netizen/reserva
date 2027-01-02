@@ -230,6 +230,12 @@
     lbx.hidden = false; document.body.style.overflow = "hidden"; lbS.children[n].querySelector("img").loading = "eager"; lbS.scrollLeft = n * lbS.clientWidth; cnt();
     if (!sairLb && window.rmVoltar) sairLb = window.rmVoltar(fechar);
   }
+  /* A foto e a legenda dela respondem ao toque */
+  function toca(m, D, F, n) {
+    const vai = () => { volta = m; janela(D, null, F, n); }, fg = m.closest("figure") || m;
+    m.setAttribute("role", "button"); m.tabIndex = 0; fg.onclick = vai; fg.style.cursor = "pointer";
+    m.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vai(); } };
+  }
   const cnt = () => { const n = lbS.children.length, i = Math.round(lbS.scrollLeft / (lbS.clientWidth || 1)); document.getElementById("lbxN").textContent = (i + 1) + T(" de ", " de ", " of ") + n; [i + 1, i + 2].forEach(j => { const f = lbS.children[j], m = f && f.querySelector("img"); if (m) m.loading = "eager"; }); };
   const fechar = () => { if (lbx.hidden) return; lbx.hidden = true; document.body.style.overflow = ""; if (volta) { volta.focus({ preventScroll: true }); volta = null; } if (sairLb) { const s = sairLb; sairLb = null; s(); } };
   lbS.addEventListener("scroll", cnt, { passive: true });
@@ -412,13 +418,14 @@
       <p>${T("Encontrar essas peças é o trabalho da 4 Elementos, de Balneário Camboriú. Desde 2004, a casa reúne o desenho de brasileiros como Sergio Rodrigues e de grandes nomes de fora.", "Encontrar esas piezas es el trabajo de 4 Elementos, de Balneário Camboriú. Desde 2004, la casa reúne el diseño de brasileños como Sergio Rodrigues y de grandes nombres de afuera.", "Finding those pieces is the work of 4 Elementos, in Balneário Camboriú. Since 2004, the house has brought together designs by Brazilians such as Sergio Rodrigues and by leading names from abroad.")}</p>
       <p>${T("O nome vem de terra, água, ar e fogo. Para eles, a terra é sensação, a água é sentimento, o ar é pensamento e o fogo é intuição. É com esse olhar que escolhem cada peça.", "El nombre viene de tierra, agua, aire y fuego. Para ellos, la tierra es sensación, el agua es sentimiento, el aire es pensamiento y el fuego es intuición. Con esa mirada eligen cada pieza.", "The name comes from earth, water, air and fire. To them, earth is sensation, water is feeling, air is thought and fire is intuition. That is how they choose each piece.")}</p></div>
       ${k === "mariscal" ? `<figure><img src="img/unidades/mariscal-302-04.jpg" alt="${T("Sala da cobertura 302", "Living del penthouse 302", "Living room of penthouse 302")}" loading="lazy"><figcaption>${T("Sala da cobertura 302", "Living del penthouse 302", "Living room of penthouse 302")}</figcaption></figure>` : ""}</div>`;
-    /* Tocar na foto da galeria, ou na da fachada lá em cima, abre grande e passa de uma para a outra */
+    /* Tocar na foto da galeria ou na legenda dela, ou na da fachada lá em cima, abre grande e passa de uma para a outra */
     const G = [[D.hero, T("Fachada", "Fachada", "Façade"), D.nome]].concat(...GR.map(g => g[1]));
     document.querySelectorAll("#galBox img, #empBox .cover").forEach(m => {
-      const n = Math.max(0, G.findIndex(g => g[0] === m.getAttribute("src"))), vai = () => { volta = m; janela(D, null, G, n); };
-      m.setAttribute("role", "button"); m.tabIndex = 0; m.onclick = vai;
-      m.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); vai(); } };
+      toca(m, D, G, Math.max(0, G.findIndex(g => g[0] === m.getAttribute("src"))));
     });
+    /* As fotos soltas da página (a descida para a praia, a península, a sala da cobertura) abrem do mesmo jeito */
+    const SO = [...document.querySelectorAll(".hs-cam img, .hs-pan img, .hs-4e img")], SG = SO.map(m => [m.getAttribute("src"), m.closest("figure").querySelector("figcaption").textContent]);
+    SO.forEach((m, n) => toca(m, D, SG, n));
 
     /* Vídeos: o botão depois do vídeo leva ao WhatsApp do corretor desta página */
     const V = window.VIDEOS || {}, todos = [].concat(V.mariscal || [], V.araucaria || [], V.obra || [], V.depo || []);

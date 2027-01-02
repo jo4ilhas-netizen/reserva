@@ -65,6 +65,9 @@ window.rmVoltar=window.rmVoltar||(function(){
     f.addEventListener('click',function(){abre(n)});
     f.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); abre(n); } });
   });
+  /* a legenda também responde ao toque: abre a primeira foto daquela figura */
+  fotos.forEach(function(f,n){ var fg=f.closest('figure'), c=fg&&fg.querySelector('figcaption'); if(!c||c.ampOk) return; c.ampOk=1;
+    c.addEventListener('click',function(e){ if(!e.target.closest('a,button')) abre(n); }); });
   lb.querySelector('.x').onclick=fecha; lb.querySelector('.pv').onclick=function(){mostra(i-1)}; lb.querySelector('.nx').onclick=function(){mostra(i+1)};
   lb.addEventListener('click',function(e){ if(e.target===lb) fecha(); });
   document.addEventListener('keydown',function(e){ if(!lb.classList.contains('on')) return; if(e.key==='Escape') fecha(); if(e.key==='ArrowLeft') mostra(i-1); if(e.key==='ArrowRight') mostra(i+1); });
