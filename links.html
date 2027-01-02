@@ -806,7 +806,7 @@ html:has(dialog[open]){overflow:hidden}
   [].forEach.call(els,function(el){io.observe(el)});
 })()</script>
 <script src="/js/corretor-mes.js"></script>
-<script src="/js/dados.js?v=60"></script>
+<script src="/js/dados.js?v=61"></script>
 <script>(function(){
   var O=window.OBRA, a=document.getElementById("obrA"); if(!O||!a) return;
   var c=O.curva.filter(function(x){return x[0]===O.atual})[0]; if(!c) return;
@@ -974,7 +974,7 @@ html:has(dialog[open]){overflow:hidden}
     if(!m||maqP)return;maqP=1;
     var f1=new Image();f1.fetchPriority="high";f1.src="/img/araucaria/volta/m/v"+($("espM").clientWidth<560?308:326)+".webp"; /* a primeira imagem do prédio vem junto com o código */
     var falha=function(){maqP=0;if(!$("espM").hidden)vista("esp")},c=document.createElement("link");c.rel="stylesheet";c.href="/css/maquete.css?v=11";c.onerror=falha;
-    c.onload=function(){var s=document.createElement("script");s.src="/js/maquete.js?v=18";s.onerror=falha;s.onload=function(){if(!$("espM").classList.contains("mq"))falha()};document.body.appendChild(s)};document.head.appendChild(c);
+    c.onload=function(){var s=document.createElement("script");s.src="/js/maquete.js?v=19";s.onerror=falha;s.onload=function(){if(!$("espM").classList.contains("mq"))falha()};document.body.appendChild(s)};document.head.appendChild(c);
   }
   $("espV").addEventListener("click",function(e){var b=e.target.closest("button");if(b)vista(b.getAttribute("data-v"))});
   function open(k){

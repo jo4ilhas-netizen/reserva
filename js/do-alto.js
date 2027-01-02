@@ -75,7 +75,7 @@
   const OS2 = [["Reserva Araucária", () => toca(PR), 1], ["Reserva Mariscal", () => toca(MA)]];
   const IR = { predio: [T("Ver o prédio pronto", "Ver cómo quedará", "See the finished building"), () => desce(), 1],
     mariscal: [T("Ver o Reserva Mariscal", "Ver el Reserva Mariscal", "See Reserva Mariscal"), () => {
-      const u = host.dataset.mariscal || ["mariscal.html", "mariscal-es.html", "mariscal-en.html"][LI]; guarda("daVolta", aqui);
+      const u0 = host.dataset.mariscal || ["mariscal.html", "mariscal-es.html", "mariscal-en.html"][LI]; const u = window.RM_LEVA ? RM_LEVA(u0) : u0; guarda("daVolta", aqui);
       if (history.state && history.state.rmov) location.replace(u); else location.href = u;   // o passo aberto vira a própria página, para o voltar não precisar de dois toques
     }, 1] };
   PR.f = ob; MA.f = fa;

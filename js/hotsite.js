@@ -5,11 +5,11 @@
   const E = window.EMPREENDIMENTOS, q = new URLSearchParams(location.search);
   const LG = window.RM_LANG || "pt";
   const T = (p, e, n) => LG === "es" ? e : LG === "en" ? n : p;
-  const store=(()=>{const L=k=>{try{return localStorage.getItem(k)}catch(e){return null}},S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},CK=/^rm-corretor(-x)?$/,SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};/* Corretor do link vale só nesta visita (aba aberta). Nunca fica gravado no aparelho. ?c=comercial limpa na hora. */try{["rm-corretor","rm-corretor-x","rm-corretor-t","rm-corretor-x-t"].forEach(k=>localStorage.removeItem(k))}catch(e){}if((new URLSearchParams(location.search).get("c")||"").toLowerCase()==="comercial"){SS.del("rm-corretor");SS.del("rm-corretor-x");}return{get:k=>CK.test(k)?SS.get(k):L(k),set:(k,v)=>CK.test(k)?SS.set(k,v):S(k,v)};})();
+  const store=(()=>{const L=k=>{try{return localStorage.getItem(k)}catch(e){return null}},S=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},CK=/^rm-corretor(-x)?$/,SS={get:k=>(window.RM_COR||{})[k]||null,set:()=>{},del:()=>{}};/* Corretor só pelo endereço da página, sem guardar nada (regra em js/dados.js) */try{["rm-corretor","rm-corretor-x","rm-corretor-t","rm-corretor-x-t"].forEach(k=>localStorage.removeItem(k))}catch(e){}if((new URLSearchParams(location.search).get("c")||"").toLowerCase()==="comercial"){SS.del("rm-corretor");SS.del("rm-corretor-x");}return{get:k=>CK.test(k)?SS.get(k):L(k),set:(k,v)=>CK.test(k)?SS.set(k,v):S(k,v)};})();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const COMERCIAL = { nome: T("Comercial Reserva Mariscal", "Ventas Reserva Mariscal", "Reserva Mariscal Sales"), fone: (window.CONTATO && CONTATO.comercial) || "554797326550", tel: "5547997326550" };
 
-  /* Corretor vem do link (?n=Nome&f=55DDDNUMERO&cr=CRECI). Sem link válido, usa o último salvo; sem nada, o comercial. */
+  /* Corretor vem do link (?n=Nome&f=55DDDNUMERO&cr=CRECI). Sem link válido, o comercial. Nada fica guardado. */
   let b = null; const n = (q.get("n")||"").trim(), f = (q.get("f")||"").replace(/\D/g,""), cr = (q.get("cr")||"").trim().slice(0,20);
   if (n && f.length >= 12 && f.length <= 13) { b = { nome: n.slice(0,40), fone: f, creci: cr }; store.set("rm-corretor-x", JSON.stringify(b)); }
   else { try { b = JSON.parse(store.get("rm-corretor-x") || "null"); } catch(e) {} }
@@ -195,7 +195,7 @@
 
   document.getElementById("hs").innerHTML = h;
   /* A vista do alto (js/do-alto.js): a pessoa olha de um lado ao outro e chega até o prédio. A mesma peça está em araucaria.html */
-  if (document.querySelector("[data-do-alto]")) { const a = document.createElement("script"); a.src = "js/do-alto.js?v=4"; document.body.appendChild(a); }
+  if (document.querySelector("[data-do-alto]")) { const a = document.createElement("script"); a.src = "js/do-alto.js?v=5"; document.body.appendChild(a); }
 
   /* Catálogos em PDF. O do Mariscal entra quando houver versão sem o mapa de vagas e sem a página de condições. */
   const CAT = { araucaria: { pt: "docs/catalogo-reserva-araucaria.pdf", es: "docs/catalogo-reserva-araucaria-es.pdf" } };
@@ -306,7 +306,7 @@
     const falha = () => { pedidaM = false; vistaA = "esp"; if (!maq.hidden) vista("esp"); };
     const f = new Image(); f.fetchPriority = "high"; f.src = "img/araucaria/volta/m/v" + (maq.clientWidth < 560 ? 308 : 326) + ".webp";   // a primeira imagem do prédio vem junto com o código
     const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "css/maquete.css?v=11"; c.onerror = falha;
-    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=18"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
+    c.onload = () => { const s = document.createElement("script"); s.src = "js/maquete.js?v=19"; s.onerror = falha; s.onload = () => { if (!maq.classList.contains("mq")) falha(); }; document.body.appendChild(s); };
     document.head.appendChild(c);
   }
   document.getElementById("unVt").onclick = e => { const x = e.target.closest("button"); if (x) { vistaA = x.dataset.v; vista(vistaA); } };

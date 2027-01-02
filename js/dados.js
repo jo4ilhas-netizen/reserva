@@ -195,6 +195,34 @@ window.rmDesenho = s => /\/(?:[\w-]*planta[\w-]*|cob-60\d[\w-]*)\.jpg(?:[?#]|$)/
 /* foto virada: o mesmo arquivo do apartamento irmão, espelhado na tela (309 e 409) */
 if (RM_ARA_DENTRO.some(u => u === "309" || u === "409")) document.head.insertAdjacentHTML("beforeend", '<style>img[src$="#espelho"],.u-thumbs button[style*="#espelho"]{scale:-1 1}</style>');
 window.CONTATO = { comercial: "554797326550", corretores: {} };
+/* CORRETOR DO LINK. Vale só na página cujo ENDEREÇO traz ?n=Nome&f=55DDDNUMERO (ou ?c=apelido).
+   Nada é guardado, nem na aba: reservamariscal.com.br sem esses dados fala sempre com o comercial.
+   Para o cliente do corretor continuar com ele ao passear pelo site, os links internos levam os dados no endereço.
+   NÃO voltar a usar sessionStorage ou localStorage para isso. */
+(function(){
+  var M=window.RM_COR={}, p=new URLSearchParams(location.search);
+  ["rm-corretor","rm-corretor-x","rm-corretor-t","rm-corretor-x-t"].forEach(function(k){ try{sessionStorage.removeItem(k)}catch(e){} try{localStorage.removeItem(k)}catch(e){} });
+  var c=(p.get("c")||"").trim().toLowerCase(), n=(p.get("n")||"").trim().slice(0,40), f=(p.get("f")||"").replace(/\D/g,""), cr=(p.get("cr")||"").trim().slice(0,20);
+  if(c&&c!=="comercial") M["rm-corretor"]=c;
+  if(c!=="comercial"&&n&&f.length>=12&&f.length<=13) M["rm-corretor-x"]=JSON.stringify({nome:n,fone:f});
+  /* leva o corretor do endereço atual para outra página nossa; sem corretor, devolve o link como está */
+  window.RM_LEVA=function(h){
+    var ap=M["rm-corretor"]&&(window.CONTATO.corretores||{})[M["rm-corretor"]]; if(!ap&&!M["rm-corretor-x"]) return h;
+    try{
+      var u=new URL(h,location.href);
+      if(u.origin!==location.origin||!/(\/|\.html)$/.test(u.pathname)||/\/(links|bio)\.html$|\/(links|bio)\/$/.test(u.pathname)) return h;
+      if(u.searchParams.has("n")||u.searchParams.has("f")||u.searchParams.has("c")) return h;
+      if(ap) u.searchParams.set("c",c); else { u.searchParams.set("n",n); u.searchParams.set("f",f); if(cr) u.searchParams.set("cr",cr); }
+      return u.href;
+    }catch(e){ return h; }
+  };
+  /* na janela e antes de todos: vale também para menu, rodapé e links criados depois, no toque, no botão do meio e no "abrir em nova aba" */
+  ["pointerdown","click","auxclick","contextmenu"].forEach(function(t){ window.addEventListener(t,function(e){
+    var a=e.target&&e.target.closest&&e.target.closest("a[href]"); if(!a) return;
+    var r=a.getAttribute("href"); if(!r||r.charAt(0)==="#"||/^(mailto|tel|whatsapp|javascript|blob|data):/i.test(r)) return;
+    var v=window.RM_HREF?window.RM_HREF(r):r, G=window.RM_FORCE; if((G==="es"||G==="en")&&!a.hasAttribute("hreflang")) v=v.replace(/^(\/?politica-de-privacidade)\.html/,"$1-"+G+".html"); var h=window.RM_LEVA(v); if(h!==v) a.setAttribute("href",h);
+  },true); });
+})();
 
 /* =====================================================================
    VÍDEOS (Drive). Para tocar no site, o vídeo precisa estar como

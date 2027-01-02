@@ -42,8 +42,8 @@
   <div class="nf-img" role="img" aria-label="Guarda-sol na areia da Praia de Mariscal"></div>
 </main>
 <script src="/js/corretor-mes.js"></script>
-<script src="/js/dados.js?v=60"></script>
-<script>document.addEventListener("click",e=>{const t=e.target.closest("[data-wa]");if(!t)return;e.preventDefault();/* cliente que veio pelo link de um corretor continua com ele, como em js/pagina.js */let f=window.CONTATO.comercial;try{const q=(new URLSearchParams(location.search).get("c")||"").toLowerCase();if(q==="comercial"){sessionStorage.removeItem("rm-corretor");sessionStorage.removeItem("rm-corretor-x");}const b=(window.CONTATO.corretores||{})[q||(sessionStorage.getItem("rm-corretor")||"").toLowerCase()]||JSON.parse(sessionStorage.getItem("rm-corretor-x")||"null");if(b&&b.fone)f=b.fone;}catch(x){}window.open("https://wa.me/"+f+"?text="+encodeURIComponent("Olá! Vi o site da Reserva Mariscal e quero mais informações."),"_blank","noopener");});</script>
+<script src="/js/dados.js?v=61"></script>
+<script>document.addEventListener("click",e=>{const t=e.target.closest("[data-wa]");if(!t)return;e.preventDefault();/* cliente que veio pelo link de um corretor continua com ele, como em js/pagina.js */let f=window.CONTATO.comercial;try{const M=window.RM_COR||{},b=(window.CONTATO.corretores||{})[M["rm-corretor"]]||JSON.parse(M["rm-corretor-x"]||"null");if(b&&b.fone)f=b.fone;}catch(x){}window.open("https://wa.me/"+f+"?text="+encodeURIComponent("Olá! Vi o site da Reserva Mariscal e quero mais informações."),"_blank","noopener");});</script>
 <script src="/js/medicao.js?v=13" defer></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* Formulário "Entre em contato" das páginas dos prédios (mariscal.html, araucaria.html).
    Site estático: nada é gravado nem enviado a servidor. Ao enviar, monta a mensagem e abre o WhatsApp
    (ou o e-mail, se a pessoa preferir). Mesma regra de corretor dos botões de WhatsApp (js/empreendimento.js):
-   quem veio pelo link de um corretor fala com ele; o WhatsApp do corretor fica só nesta visita (sessionStorage).
+   quem veio pelo link de um corretor fala com ele; o corretor vale só pelo endereço da página, nada fica guardado (js/dados.js).
    Textos em pt/es/en conforme <html lang>, trocando junto quando o idioma muda.
    Na página: <section class="ct" id="contato" data-ct-emp="Reserva Mariscal" [data-ct-reg="R2-46.545"]> com <div id="ctBox">. */
 (function(){
@@ -68,8 +68,8 @@ const T={
 };
 const L=()=>({es:"es",en:"en"}[(document.documentElement.lang||"pt").slice(0,2).toLowerCase()]||"pt");
 
-/* corretor: mesma leitura de js/empreendimento.js (que já gravou na sessão o que veio no link) */
-const SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}}};
+/* corretor: mesma leitura de js/empreendimento.js (só pelo endereço) */
+const SS={get:k=>(window.RM_COR||{})[k]||null};
 function corretor(){
   const C=window.CONTATO||{}, p=new URLSearchParams(location.search);
   const cKey=(p.get("c")||SS.get("rm-corretor")||"").toLowerCase();
