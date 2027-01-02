@@ -54,7 +54,6 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,6.1vw,1.75rem
 .cta:active{transform:scale(.98)}
 
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.dois svg{width:18px;height:18px}
 .dois a{gap:8px;display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid rgba(54,72,104,.42);border-radius:2px;color:var(--navy);font-size:1rem;letter-spacing:.01em;transition:background .3s}
 .dois a:hover,.dois a:active{background:var(--s2)}
 
@@ -117,20 +116,14 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,6.1vw,1.75rem
 .casa4 b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(1.15rem,5.6vw,1.42rem);line-height:1.15;margin-top:12px}
 .casa4 p{font-size:.94rem;line-height:1.55;color:var(--muted);margin-top:6px;text-wrap:pretty}
 
-/* linhas com ícone */
-.lista{margin-top:-6px}.lista a:last-child{border-bottom:0}
-.lista a{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:13px 8px 13px 4px;border-bottom:1px solid var(--line);transition:background .3s,padding .4s var(--ease)}
-.lista a:hover{background:var(--s2);padding-inline:10px}
-.lista a:active{background:var(--s2)}
-.lista i{width:44px;height:44px;border-radius:50%;background:var(--s2);box-shadow:inset 0 0 0 1px rgba(163,92,44,.28);display:grid;place-items:center;color:var(--copper);transition:background .45s var(--ease),color .45s var(--ease),box-shadow .45s}
-.lista a:hover i{background:var(--navy);color:var(--s1);box-shadow:none}
-.lista i svg{width:20px;height:20px}
-.lista small{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-txt);font-weight:500}
-.lista b{display:block;font-family:var(--serif);font-weight:500;font-size:1.32rem;line-height:1.15;margin-top:2px}
-.lista .arr{font-size:1.05rem}
-.lista a:hover .arr{transform:translateX(4px)}
+/* par de fotos da 4 Elementos, a peça como protagonista */
+.par4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.par4 img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--s3)}
+.par4 figcaption{grid-column:1/-1;margin-top:-3px;font-size:.82rem;line-height:1.4;color:var(--muted);text-align:center}
 
-@media (max-width:389px){.lista a{gap:10px}.lista b{font-size:1.18rem}}
+/* chegada pelo botão "Sou corretor" do topo */
+#corretor{scroll-margin-top:6px}#corretor .dest b{margin-top:0}
+
 /* ===== f) prova e canais ===== */
 header{text-align:center}
 .prova{margin-top:24px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border-radius:4px;background:var(--s2);transition:background .3s,transform .25s var(--ease)}
@@ -189,7 +182,7 @@ header{text-align:center}
   <a class="cta" aria-label="Falar com o comercial pelo WhatsApp" href="https://wa.me/554797326550?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Reserva%20Mariscal." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.7a8.3 8.3 0 0 1-12.3 7.3l-4.1 1.2 1.3-3.9a8.3 8.3 0 1 1 15.1-4.6Z"/><path d="M9.2 8.1c.3-.4.6-.5.9-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6a6 6 0 0 0 2.8 2.8l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3-.2.6-.5.9-.6.4-1.3.5-2 .3-2.3-.7-4.5-2.9-5.2-5.2-.2-.7-.1-1.4.3-2Z"/></svg>Falar com o comercial <span class="arr" aria-hidden="true">→</span></a>
   <nav class="dois" aria-label="Site e corretores">
     <a href="/">Ver o site</a>
-    <a href="https://wa.me/554797326550?text=Ol%C3%A1!%20Sou%20corretor%20e%20vim%20pelo%20Instagram.%20Quero%20acessar%20a%20central%20do%20corretor%20da%20Reserva%20Mariscal." target="_blank" rel="noopener" aria-label="Sou corretor, pedir acesso à central do corretor pelo WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.7a8.3 8.3 0 0 1-12.3 7.3l-4.1 1.2 1.3-3.9a8.3 8.3 0 1 1 15.1-4.6Z"/><path d="M9.2 8.1c.3-.4.6-.5.9-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6a6 6 0 0 0 2.8 2.8l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3-.2.6-.5.9-.6.4-1.3.5-2 .3-2.3-.7-4.5-2.9-5.2-5.2-.2-.7-.1-1.4.3-2Z"/></svg>Sou corretor</a>
+    <a href="#corretor">Sou corretor <span class="arr" aria-hidden="true">↓</span></a>
   </nav>
 
   <!-- tour: a vista do alto funciona aqui dentro -->
@@ -243,15 +236,25 @@ header{text-align:center}
       <b>Quem assina os móveis dos decorados</b>
       <p>Em Balneário Camboriú desde 2004, a 4&nbsp;Elementos reúne design brasileiro e internacional. Na curadoria estão nomes como Sergio Rodrigues, Lina Bo Bardi, Patricia Urquiola e Philippe Starck.</p>
     </div>
+    <figure class="par4 rv">
+      <img src="/img/deco/4e-cadeiras.jpg" alt="Cadeiras curvas de madeira ao lado de uma mesa redonda, com remos na parede" width="1000" height="1250" loading="lazy" decoding="async">
+      <img src="/img/deco/4e-luminaria.jpg" alt="Luminária de fibra acesa sobre a mesa redonda com cadeiras de palhinha, contra a luz da janela" width="720" height="900" loading="lazy" decoding="async">
+      <figcaption>Detalhes de dois decorados do Reserva Mariscal</figcaption>
+    </figure>
   </section>
 
-  <!-- e) para quem está escolhendo -->
-  <section aria-labelledby="g-esc">
-    <h2 class="rot rv" id="g-esc"><span>Para quem está escolhendo</span></h2>
-    <nav class="lista rv" aria-labelledby="g-esc">
-      <a href="/mariscal-ou-canto-grande.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><path d="M3 19c1.5 0 1.5-1 3-1s1.5 1 3 1 1.5-1 3-1 1.5 1 3 1 1.5-1 3-1 1.5 1 3 1"/><circle cx="16.5" cy="7.5" r="2.8"/></svg></i><span><small>As duas praias</small><b>Mariscal ou Canto Grande</b></span><span class="arr" aria-hidden="true">→</span></a>
-      <a href="/bombinhas.html"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></i><span><small>A cidade</small><b>Conheça Bombinhas</b></span><span class="arr" aria-hidden="true">→</span></a>
-    </nav>
+  <!-- e) para corretores: o acesso é pedido pelo WhatsApp; nunca pôr aqui o endereço da central, que tem preço -->
+  <section id="corretor" aria-labelledby="g-cor">
+    <h2 class="rot rv" id="g-cor"><span>Para corretores</span></h2>
+    <p class="frase rv">O cliente que chega com você segue com você.</p>
+    <article class="dest mar rv">
+      <div class="tx">
+        <b>O site da Reserva com o seu nome</b>
+        <p>A sua página fica pronta com nome, CRECI e WhatsApp. Nela, todo botão de contato chama você.</p>
+        <p>No mesmo acesso, a tabela do mês, fotos, vídeos e textos para enviar ao cliente.</p>
+        <a class="btn" aria-label="Pedir meu acesso de corretor pelo WhatsApp" href="https://wa.me/554797326550?text=Ol%C3%A1!%20Vim%20pelo%20Instagram%20da%20Reserva%20Mariscal.%20Sou%20corretor%20e%20quero%20pedir%20meu%20acesso%20e%20a%20minha%20p%C3%A1gina." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.7a8.3 8.3 0 0 1-12.3 7.3l-4.1 1.2 1.3-3.9a8.3 8.3 0 1 1 15.1-4.6Z"/><path d="M9.2 8.1c.3-.4.6-.5.9-.5h.4c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6a6 6 0 0 0 2.8 2.8l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.4c0 .3-.2.6-.5.9-.6.4-1.3.5-2 .3-2.3-.7-4.5-2.9-5.2-5.2-.2-.7-.1-1.4.3-2Z"/></svg>Pedir meu acesso</a>
+      </div>
+    </article>
   </section>
 
   <!-- f) prova e canais -->
