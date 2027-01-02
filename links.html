@@ -157,19 +157,19 @@ html.js .rv.in{opacity:1;transform:none}
 .pn-h h3{font-family:var(--hd);font-weight:500;font-size:1.9rem;line-height:1.1;color:var(--tx)}
 .pn.ara .pn-h h3{font-weight:400;letter-spacing:.04em;font-size:1.6rem}
 /* quadros de material */
-.feat{display:grid;grid-template-columns:1.1fr 1fr;border-radius:6px;overflow:hidden;background:var(--bg);color:var(--tx);transition:box-shadow .5s var(--ease)}
+.feats{--tx:var(--navy);--ac:var(--copper);--bg:var(--s2);--hd:var(--serif);display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.8rem}
+.feat.ara{--tx:#4F5243;--ac:#A8683C;--bg:#E1DDD8;--hd:Lato,system-ui,sans-serif}
+.feat{display:flex;flex-direction:column;border-radius:6px;overflow:hidden;background:var(--bg);color:var(--tx);transition:box-shadow .5s var(--ease)}
 .feat:hover{box-shadow:0 18px 40px rgba(14,20,32,.1)}
-.feat .th{position:relative;overflow:hidden;min-height:15rem}
+.feat .th{position:relative;overflow:hidden;aspect-ratio:16/9}
 .feat .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.feat:hover .th img{transform:scale(1.04)}
-.feat .tx{padding:1.8rem 1.8rem 1.6rem;display:flex;flex-direction:column;justify-content:center}
+.feat:hover .th img{transform:scale(1.04)}.feat.ara .th img{transform:scale(1.7);transform-origin:72% 47%}.feat.ara:hover .th img{transform:scale(1.77)}
+.feat .tx{flex:1;padding:1.5rem 1.6rem 1.5rem;display:flex;flex-direction:column}
 .feat small{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--ac)}
 .feat b{font-family:var(--hd);font-weight:500;font-size:clamp(1.8rem,3vw,2.3rem);line-height:1.05;margin-top:.4rem}
-.pn.ara .feat b{font-weight:400;letter-spacing:.02em;font-size:clamp(1.5rem,2.6vw,1.9rem)}
+.feat.ara b{font-weight:400;letter-spacing:.02em;font-size:clamp(1.5rem,2.6vw,1.9rem)}
 .feat b:first-letter{text-transform:uppercase}
-.feat em{font-style:normal;font-size:.9rem;color:var(--muted);margin-top:.5rem;max-width:22rem}
-.pn.ara .feat em{color:rgba(79,82,67,.82)}
-.feat .go{margin-top:1.2rem;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--tx);display:inline-flex;gap:.6rem;align-items:center}
+.feat .go{margin-top:auto;padding-top:1rem;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--tx);display:inline-flex;gap:.6rem;align-items:center}
 .feat .go .arr{color:var(--ac)}
 .feat:hover .go .arr{transform:translateX(5px)}
 .xtra{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1rem}
@@ -446,9 +446,11 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   .salasw button{font-size:.56rem;letter-spacing:.14em;padding:.95rem .4rem}
   .pn.ara{margin-inline:-.8rem;padding:1.3rem .8rem 1.5rem}
   .pn-h h3{font-size:1.6rem}.pn.ara .pn-h h3{font-size:1.35rem}
-  .feat{grid-template-columns:1fr}
-  .feat .th{min-height:0;aspect-ratio:16/10}
-  .feat .tx{padding:1.2rem 1.2rem 1.3rem}
+  .feats{gap:.7rem;margin-bottom:1.4rem}
+  .feat .th{aspect-ratio:4/3}
+  .feat .tx{padding:.9rem .85rem 1rem}
+  .feat b{font-size:1.5rem}.feat.ara b{font-size:1.25rem}
+  .feat .go{padding-top:.7rem}#sala{padding-top:3rem}.feats .feat small{letter-spacing:.03em;white-space:nowrap}
   .xtra,#p-mar .xtra{grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.7rem}
   .tl .tx{padding:.7rem .8rem .85rem;padding-right:2.4rem}
   .tl b{font-size:1.12rem}.pn.ara .tl b{font-size:.95rem}
@@ -569,6 +571,16 @@ html:has(dialog[open]){overflow:hidden}
       <div><p class="eyebrow">Os dois prédios</p><h2 id="t-tab">Tabela <em>e materiais</em></h2></div>
       <p class="note">Tabela corrigida todo mês pelo CUB/SC. Se um arquivo não abrir, fale com o comercial.</p>
     </div>
+    <div class="feats">
+      <a class="feat" href="https://drive.google.com/file/d/1fDwNUeCQjyQRXIzIkVjNZYUXZUulYCYQ/view" target="_blank" rel="noopener">
+        <span class="th"><img src="/img/mariscal-cond/13-predio-mar.jpg" alt="" width="2000" height="1125" loading="lazy"></span>
+        <span class="tx"><small>Reserva Mariscal</small><b class="tMes">Tabela do mês</b><span class="go">Abrir tabela <span class="arr">→</span></span></span>
+      </a>
+      <a class="feat ara" href="https://drive.google.com/file/d/1f2KApw6UFaLG9ss1mWXJ3ZO_ekUfWanu/view" target="_blank" rel="noopener">
+        <span class="th"><img src="/img/araucaria/fachada-rua.jpg" alt="" width="1800" height="1427" loading="lazy"></span>
+        <span class="tx"><small>Reserva Araucária</small><b class="tMes">Tabela do mês</b><span class="go">Abrir tabela <span class="arr">→</span></span></span>
+      </a>
+    </div>
     <div class="cub" id="cub" hidden>
       <p><small>Tabela de</small><b id="cMes"></b></p>
       <p id="cVarP"><small>CUB/SC</small><b id="cVar" style="white-space:nowrap"></b><em>Variação no mês</em></p>
@@ -583,10 +595,6 @@ html:has(dialog[open]){overflow:hidden}
     <!-- Reserva Mariscal -->
     <div class="pn" id="p-mar" role="tabpanel" aria-labelledby="s-mar">
       <div class="pn-h"><img src="/img/logo-rm-simbolo.png" alt=""><div><small>Praia de Mariscal · Pronto</small><h3>Reserva Mariscal</h3><p class="pn-f"><span id="eM">14 unidades</span>, a 150 metros da praia. Aceita financiamento bancário e consórcio.</p></div></div>
-      <a class="feat" href="https://drive.google.com/file/d/1fDwNUeCQjyQRXIzIkVjNZYUXZUulYCYQ/view" target="_blank" rel="noopener">
-        <span class="th"><img src="/img/mariscal-cond/02-fachada.jpg" alt="Fachada do Reserva Mariscal" width="2000" height="1125" loading="lazy"></span>
-        <span class="tx"><small>Disponibilidade e valores</small><b class="tMes">Tabela do mês</b><span class="go">Abrir tabela <span class="arr">→</span></span></span>
-      </a>
       <nav class="xtra" aria-label="Materiais do Reserva Mariscal">
         <a class="tl" href="/mariscal.html#espelho" data-esp="mariscal"><span class="th"><span class="mesp" data-mesp="mariscal"></span></span><span class="tx"><small>Espelho de vendas</small><b>Unidades à venda</b></span><span class="arr">→</span></a>
         <a class="tl" href="https://drive.google.com/uc?export=download&amp;id=1dLytUh4PMiLIGlHsniEZ-gxkADZmWJcG" rel="noopener"><span class="th"><img src="/img/ensaio/05-gourmet.jpg" alt="" width="2000" height="1334" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6.5 3.5h7.5l4 4v13h-11.5Z"/><path d="M14 3.5v4h4M9.5 12h5M9.5 15h5M9.5 18h3"/></svg></span></span><span class="tx"><small>Apresentação</small><b>Baixar o PDF</b></span><span class="arr">→</span></a>
@@ -600,10 +608,6 @@ html:has(dialog[open]){overflow:hidden}
     <!-- Reserva Araucária -->
     <div class="pn ara" id="p-ara" role="tabpanel" aria-labelledby="s-ara" hidden>
       <div class="pn-h"><img src="/img/logos/araucaria-simbolo-cobre.png" alt=""><div><small>Canto Grande · Em obra</small><h3>Reserva Araucária</h3><p class="pn-f"><span id="eA">30 unidades</span>, com entrega em 2028.</p></div></div>
-      <a class="feat" href="https://drive.google.com/file/d/1f2KApw6UFaLG9ss1mWXJ3ZO_ekUfWanu/view" target="_blank" rel="noopener">
-        <span class="th"><img src="/img/araucaria/fachada-rua.jpg" alt="Perspectiva da fachada do Reserva Araucária" width="1800" height="1427" loading="lazy"></span>
-        <span class="tx"><small>Disponibilidade e valores</small><b class="tMes">Tabela do mês</b><span class="go">Abrir tabela <span class="arr">→</span></span></span>
-      </a>
       <nav class="xtra" aria-label="Materiais do Reserva Araucária">
         <a class="tl" href="/araucaria.html#espelho" data-esp="araucaria"><span class="th"><span class="mesp" data-mesp="araucaria"></span></span><span class="tx"><small>Maquete 3D e espelho</small><b>Unidades à venda</b></span><span class="arr">→</span></a>
         <a class="tl" href="/docs/catalogo-reserva-araucaria.pdf" download="Reserva Araucaria - Apresentacao.pdf"><span class="th"><img src="/img/araucaria-fachada-card.jpg" alt="" width="1040" height="1330" loading="lazy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M6.5 3.5h7.5l4 4v13h-11.5Z"/><path d="M14 3.5v4h4M9.5 12h5M9.5 15h5M9.5 18h3"/></svg></span></span><span class="tx"><small>Apresentação</small><b>Baixar o PDF</b></span><span class="arr">→</span></a>
