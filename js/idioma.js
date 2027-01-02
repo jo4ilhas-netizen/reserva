@@ -3,6 +3,16 @@
    As versões es/en são geradas por ferramentas/gerar-idiomas.ps1 e trazem <html data-lang-force="es|en">.
    Na versão em português: ?lang=, escolha salva (rm-lang) ou idioma do navegador levam à versão certa. Robôs de busca ficam no português.
    Carregar no <head>, logo depois dos <link rel="alternate" hreflang>. */
+/* Toque em um link antes de dados.js carregar: o corretor do endereço segue junto. Depois disso quem cuida é RM_LEVA, em dados.js. Nada é guardado */
+(function(){
+  var p=new URLSearchParams(location.search), k=(p.get("n")&&p.get("f"))?["n","f","cr"]:p.get("c")?["c"]:null; if(!k) return;
+  addEventListener("click",function(e){
+    if(window.RM_LEVA) return; var a=e.target&&e.target.closest&&e.target.closest("a[href]"); if(!a) return;
+    var r=a.getAttribute("href"); if(!r||r.charAt(0)==="#") return;
+    try{ var u=new URL(r,location.href); if(u.origin!==location.origin||!/(\/|\.html)$/.test(u.pathname)||/\/(links|bio)\.html$/.test(u.pathname)||u.searchParams.has("n")||u.searchParams.has("c")) return;
+      k.forEach(function(x){ if(p.get(x)) u.searchParams.set(x,p.get(x)); }); a.setAttribute("href",r.split(/[?#]/)[0]+u.search+u.hash); }catch(x){}
+  },true);
+})();
 (function(){
   var h=document.documentElement, F=h.getAttribute("data-lang-force")||"";
   var S={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};

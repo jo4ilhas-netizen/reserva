@@ -17,7 +17,7 @@
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=148">
+<link rel="stylesheet" href="css/site.css?v=149">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 </head>
 <body>
@@ -37,7 +37,7 @@
   <div class="wrap legal-in">
     <p class="eyebrow">Privacidade e proteção de dados</p>
     <h1>Política de Privacidade</h1>
-    <p class="legal-upd">Versão de 13 de dezembro de 2026</p>
+    <p class="legal-upd">Versão de 1º de janeiro de 2027</p>
 
     <nav class="legal-toc" aria-label="Seções">
       <a href="#s1">1. Quem cuida dos seus dados</a>
@@ -79,8 +79,9 @@
 
     <section id="s3">
       <h2>3. Que dados recebemos</h2>
-      <p>O site não tem formulário de cadastro e não pede CPF, endereço ou dados bancários. Recebemos dados em três situações.</p>
+      <p>O site não pede CPF, endereço ou dados bancários. Recebemos dados nestas situações.</p>
       <ul>
+        <li><b>Quando você preenche o contato ou cria um link de corretor.</b> No contato, seu nome e o que você escolhe vão na mensagem de WhatsApp que você mesmo envia. No link de corretor, nome, telefone e CRECI ficam escritos no próprio endereço do link.</li>
         <li><b>Quando você fala com o comercial pelo WhatsApp.</b> Recebemos seu nome e número como aparecem no WhatsApp, a mensagem que você envia e, se você informar, o nome do corretor que já atende você.</li>
         <li><b>Quando você aceita os cookies de medição.</b> O Google Analytics e o Microsoft Clarity registram páginas vistas, cliques, tempo na página, tipo de aparelho, navegador, cidade aproximada e endereço IP. O Clarity grava a navegação de forma anônima e mascara o que é digitado.</li>
         <li><b>Quando você aceita os cookies de anúncios.</b> O Pixel da Meta registra as páginas vistas, os cliques no WhatsApp e as unidades consultadas, junto com dados do navegador e endereço IP. A Meta usa isso para mostrar nossos anúncios no Instagram e no Facebook a quem já visitou o site e para medir o resultado desses anúncios.</li>
@@ -206,7 +207,7 @@
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=61"></script>
 <script>document.addEventListener("click",e=>{const t=e.target.closest("[data-wa]");if(!t)return;e.preventDefault();/* cliente que veio pelo link de um corretor continua com ele, como em js/pagina.js */let f=window.CONTATO.comercial;try{const M=window.RM_COR||{},b=(window.CONTATO.corretores||{})[M["rm-corretor"]]||JSON.parse(M["rm-corretor-x"]||"null");if(b&&b.fone)f=b.fone;}catch(x){}window.open("https://wa.me/"+f+"?text="+encodeURIComponent("Olá! Vi o site da Reserva Mariscal e quero mais informações."),"_blank","noopener");});</script>
-<script src="js/menu.js?v=29"></script>
+<script src="js/menu.js?v=30"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
 <script src="js/medicao.js?v=13" defer></script>
 </body>

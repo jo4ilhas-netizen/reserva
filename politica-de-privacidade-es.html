@@ -14,11 +14,11 @@
 <link rel="alternate" hreflang="es" href="https://reservamariscal.com.br/politica-de-privacidade-es.html">
 <link rel="alternate" hreflang="en" href="https://reservamariscal.com.br/politica-de-privacidade-en.html">
 <link rel="alternate" hreflang="x-default" href="https://reservamariscal.com.br/politica-de-privacidade.html">
-<script src="js/idioma.js?v=4"></script>
+<script src="js/idioma.js?v=5"></script>
 <link rel="icon" href="img/logo-rm.png">
 <link rel="apple-touch-icon" href="/img/icone-180.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Mariscal">
 <link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
-<link rel="stylesheet" href="css/site.css?v=148">
+<link rel="stylesheet" href="css/site.css?v=149">
 <style>/* troca de página suave: a adesão fica aqui no HTML, porque o Chrome decide a transição antes de o site.css terminar de chegar (o efeito em si está em css/site.css) */@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 </head>
 <body>
@@ -38,7 +38,7 @@
   <div class="wrap legal-in">
     <p class="eyebrow">Privacidad y protección de datos</p>
     <h1>Política de Privacidad</h1>
-    <p class="legal-upd">Versión del 13 de diciembre de 2026</p>
+    <p class="legal-upd">Versión del 1 de enero de 2027</p>
     <p class="legal-upd">Traducción de la <a href="politica-de-privacidade.html" hreflang="pt-BR" style="text-decoration:underline">versión original en portugués</a>, que prevalece en caso de diferencia. Los nombres de leyes y órganos de Brasil aparecen también en portugués, entre paréntesis.</p>
 
     <nav class="legal-toc" aria-label="Secciones">
@@ -81,8 +81,9 @@
 
     <section id="s3">
       <h2>3. Qué datos recibimos</h2>
-      <p>El sitio no tiene formulario de registro y no pide CPF (número de contribuyente de Brasil), dirección ni datos bancarios. Recibimos datos en estas situaciones.</p>
+      <p>El sitio no pide CPF (número de contribuyente de Brasil), dirección ni datos bancarios. Recibimos datos en estas situaciones.</p>
       <ul>
+        <li><b>Cuando completas el contacto o creas un enlace de corredor.</b> En el contacto, tu nombre y lo que eliges van en el mensaje de WhatsApp que tú mismo envías. En el enlace de corredor, el nombre, el teléfono y el CRECI quedan escritos en la propia dirección del enlace.</li>
         <li><b>Cuando hablas con el área comercial por WhatsApp.</b> Recibimos tu nombre y número tal como aparecen en WhatsApp, el mensaje que envías y, si lo informas, el nombre del corredor que ya te atiende.</li>
         <li><b>Cuando aceptas las cookies de medición.</b> Google Analytics y Microsoft Clarity registran páginas vistas, clics, tiempo en la página, tipo de dispositivo, navegador, ciudad aproximada y dirección IP. Clarity graba la navegación de forma anónima y oculta lo que se escribe.</li>
         <li><b>Cuando aceptas las cookies de anuncios.</b> El Píxel de Meta registra las páginas vistas, los clics en WhatsApp y las unidades consultadas, junto con datos del navegador y la dirección IP. Meta usa esto para mostrar nuestros anuncios en Instagram y Facebook a quien ya visitó el sitio y para medir el resultado de esos anuncios.</li>
@@ -208,7 +209,7 @@
 <script src="js/corretor-mes.js"></script>
 <script src="js/dados.js?v=61"></script>
 <script>document.addEventListener("click",e=>{const t=e.target.closest("[data-wa]");if(!t)return;e.preventDefault();/* cliente que veio pelo link de um corretor continua com ele, como em js/pagina.js */let f=window.CONTATO.comercial;try{const M=window.RM_COR||{},b=(window.CONTATO.corretores||{})[M["rm-corretor"]]||JSON.parse(M["rm-corretor-x"]||"null");if(b&&b.fone)f=b.fone;}catch(x){}window.open("https://wa.me/"+f+"?text="+encodeURIComponent("¡Hola! Vi el sitio de Reserva Mariscal y quiero más información."),"_blank","noopener");});</script>
-<script src="js/menu.js?v=29"></script>
+<script src="js/menu.js?v=30"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
 <script src="js/medicao.js?v=13" defer></script>
 </body>

@@ -154,7 +154,7 @@
 .hs-top .hs-lang button{padding:.3rem .55rem;color:inherit}
 .hs-top .hs-lang button.on span{color:var(--navy-deep)}
 .hs-top.solid .hs-lang button.on span{color:#fff}
-@media (max-width:700px){.hs-top .hs-lang{font-size:.62rem}.hs-top .hs-lang button{padding:.3rem .45rem}}
+@media (max-width:700px){.hs-top .hs-lang{font-size:.72rem;letter-spacing:.06em;overflow:visible}.hs-top .hs-lang button{position:relative;padding:.35rem .62rem}.hs-top .hs-lang button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px}}
 /* Página do corretor do Araucária: abertura sem bloco escuro, a foto se desfaz em areia */
 .hs-hero-araucaria{--vh:72svh;background:#EFE8DE;color:#364868}
 .hs-hero-araucaria video,.hs-hero-araucaria .poster{bottom:auto;height:var(--vh)}

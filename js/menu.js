@@ -74,7 +74,12 @@ window.rmVoltar=window.rmVoltar||(function(){
   const open=()=>{ render(); ov.classList.add("open"); ov.setAttribute("aria-hidden","false"); btn.setAttribute("aria-expanded","true"); document.documentElement.style.overflow="hidden"; if(!sair) sair=window.rmVoltar(close); };
   const close=()=>{ if(!ov.classList.contains("open")) return; ov.classList.remove("open"); ov.setAttribute("aria-hidden","true"); btn.setAttribute("aria-expanded","false"); document.documentElement.style.overflow=""; if(sair){ const s=sair; sair=null; s(); } };
   btn.onclick=()=>ov.classList.contains("open")?close():open();
-  ov.addEventListener("click",e=>{ const a=e.target.closest(".mnav-list a, .mnav-home"); if(a&&a.getAttribute("href").startsWith("#")){ e.preventDefault(); close(); const s=document.querySelector(a.getAttribute("href")); history.replaceState(null,"",a.getAttribute("href")); requestAnimationFrame(()=>s?s.scrollIntoView({behavior:"smooth"}):scrollTo({top:0,behavior:"smooth"})); return; } if(e.target.closest(".mnav-x")||a||e.target.closest(".mnav-wa,.mnav-a11y")) close(); });
+  /* na primeira visita, com as fotos ainda chegando, a rolagem pode parar no meio do caminho: aí a página completa o trajeto. Se a pessoa tocar na tela, quem manda é ela */
+  const vaiAte=s=>{ let fim=false, y=-1, n=0; const ev=["wheel","touchstart","pointerdown","keydown"], f=()=>{ fim=true; ev.forEach(k=>removeEventListener(k,f)); }; ev.forEach(k=>addEventListener(k,f,{passive:true}));
+    s.scrollIntoView({behavior:"smooth"});
+    (function q(){ setTimeout(()=>{ if(fim) return; const falta=s.getBoundingClientRect().top-(parseFloat(getComputedStyle(s).scrollMarginTop)||0), d=document.documentElement, acabou=falta>0&&scrollY+innerHeight>=d.scrollHeight-2;
+      if(Math.abs(scrollY-y)<2&&Math.abs(falta)>45&&!acabou) s.scrollIntoView({behavior:"instant"}); y=scrollY; if(++n<12) q(); else f(); },300); })(); };
+  ov.addEventListener("click",e=>{ const a=e.target.closest(".mnav-list a, .mnav-home"); if(a&&a.getAttribute("href").startsWith("#")){ e.preventDefault(); close(); const s=document.querySelector(a.getAttribute("href")); history.replaceState(null,"",a.getAttribute("href")); requestAnimationFrame(()=>s?vaiAte(s):scrollTo({top:0,behavior:"smooth"})); return; } if(e.target.closest(".mnav-x")||a||e.target.closest(".mnav-wa,.mnav-a11y")) close(); });
   addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
   new MutationObserver(()=>{ lbl(); if(ov.classList.contains("open")) render(); }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 })();

@@ -119,7 +119,7 @@ $PREDIO = @{
   mariscal = @{
     nome = 'Reserva Mariscal'; page = 'mariscal'
     head = '<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=148','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/mariscal-id.css?v=5','css/unidade.css?v=10')
+    css  = @('css/site.css?v=149','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/mariscal-id.css?v=5','css/unidade.css?v=11')
     lugar = P 'Reserva Mariscal · Praia de Mariscal, Bombinhas' 'Reserva Mariscal · Playa de Mariscal, Bombinhas' 'Reserva Mariscal · Mariscal Beach, Bombinhas'
     conhecer = P 'Conhecer o Reserva Mariscal' 'Conocer el Reserva Mariscal' 'Discover Reserva Mariscal'
     end = 'Rua Andaluzita, 439'
@@ -147,7 +147,7 @@ $PREDIO = @{
   araucaria = @{
     nome = 'Reserva Araucária'; page = 'araucaria'
     head = '<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">'
-    css  = @('css/site.css?v=148','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/araucaria-id.css?v=7','css/unidade.css?v=10')
+    css  = @('css/site.css?v=149','css/revista-mariscal.css?v=5','css/empreendimento.css?v=26','css/araucaria-id.css?v=8','css/unidade.css?v=11')
     lugar = P 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas' 'Reserva Araucária · Canto Grande, Bombinhas'
     conhecer = P 'Conhecer o Reserva Araucária' 'Conocer el Reserva Araucária' 'Discover Reserva Araucária'
     end = 'Avenida Araucária, 192'
@@ -186,7 +186,7 @@ $fMar = 'img/unidades/mariscal-'
 $marObra = @{ dt = P 'Construção' 'Construcción' 'Construction'; dd = P 'Reserva Mariscal Empreendimentos, com capital próprio' 'Reserva Mariscal Empreendimentos, con capital propio' 'Reserva Mariscal Empreendimentos, self-funded' }
 $marArq = P 'Arq. Fernanda Consonni' 'Arq. Fernanda Consonni' 'Fernanda Consonni, architect'
 $marQuem = @(
-  @{ dt = P 'Interiores dos decorados' 'Interiores de los decorados' 'Show unit interiors'; dd = $marArq },
+  @{ dt = P 'Interiores do prédio e das áreas comuns' 'Interiores del edificio y de las áreas comunes' 'Interiors of the building and common areas'; dd = $marArq },
   @{ dt = P 'Móveis das áreas comuns' 'Muebles de las áreas comunes' 'Common-area furniture'; dd = '4 Elementos' },
   $marObra
 )
@@ -230,7 +230,7 @@ $UNIDADES = @(
     texto  = P '138,69 m² privativos em dois pavimentos, com três suítes e três vagas de garagem. Living, jantar e cozinha formam um só ambiente, aberto para o terraço com hidromassagem e churrasqueira diante do morro. Entregue decorada e mobiliada, a 150 metros da Praia de Mariscal.' '138,69 m² privados en dos plantas, con tres suites y tres cocheras. Living, comedor y cocina forman un solo ambiente, abierto a la terraza con hidromasaje y parrilla frente al cerro. Se entrega decorado y amueblado, a 150 metros de Playa de Mariscal.' '138.69 m² of private area over two floors, with three suites and three parking spaces. Living, dining and kitchen form a single space that opens onto the terrace, with its hot tub and barbecue facing the hillside. Delivered decorated and furnished, 150 metres from Mariscal Beach.'
     st = 'decorado'; stTxt = P 'Decorada · à venda' 'Decorado · a la venta' 'Decorated · for sale'
     specs = @('priv','suites','vagas','praia')
-    hero = @{ src = 'img/ensaio/04-terraco.jpg'; w = 2000; h = 1333; pos = '62% 50%'; alt = P 'Terraço da cobertura 302 com mesa externa, hidromassagem e vista para a mata' 'Terraza del penthouse 302 con mesa exterior, hidromasaje y vista a la vegetación' 'Terrace of penthouse 302 with outdoor table, hot tub and view of the greenery'; cap = P 'O terraço da 302' 'La terraza de la 302' 'The terrace of 302' }
+    hero = @{ src = 'img/ensaio/04-terraco.jpg'; w = 2000; h = 1333; pos = '62% 50%'; alt = P 'Terraço da cobertura 302 com mesa externa, hidromassagem e vista para a mata' 'Terraza del penthouse 302 con mesa exterior, hidromasaje y vista a la vegetación' 'Terrace of penthouse 302 with outdoor table, hot tub and view of the greenery'; cap = P 'O terraço da 302' 'La terraza del 302' 'The terrace of 302' }
     amb = @{
       h2 = P 'Fotografada como está hoje.' 'Fotografiado tal como está hoy.' 'Photographed as it is today.'
       lead = P 'A cobertura foi decorada pelo escritório da arquiteta Fernanda Consonni, com mobiliário de curadoria da 4 Elementos. Quem compra recebe a chave com tudo no lugar.' 'El penthouse fue decorado por el estudio de la arquitecta Fernanda Consonni, con mobiliario de la curaduría de 4 Elementos. Quien compra recibe la llave con todo en su lugar.' "The penthouse was decorated by architect Fernanda Consonni's studio, with furniture curated by 4 Elementos. The buyer receives the keys with everything in place."
@@ -249,7 +249,7 @@ $UNIDADES = @(
         @{ dt = P 'Terraço' 'Terraza' 'Terrace'; dd = P 'Com hidromassagem, churrasqueira, cooktop e pia' 'Con hidromasaje, parrilla, anafe y bacha' 'With hot tub, barbecue, cooktop and sink' }
       ) + (MarFim $marQuem302)
     }
-    video = @{ file = 'video/apt-302.mp4'; poster = 'img/video/n-apt-302.jpg'; cover = 'img/cob302-spa.jpg?v=3'; t = P 'Cobertura 302 decorada' 'Penthouse 302 decorado' 'Decorated penthouse 302'; h2 = P 'Um passeio pela 302.' 'Un recorrido por la 302.' 'A walk through 302.'; p = P 'Do hall do andar ao terraço, decorada e mobiliada como está hoje.' 'Del hall del piso a la terraza, decorado y amueblado tal como está hoy.' 'From the floor lobby to the terrace, decorated and furnished as it is today.' }
+    video = @{ file = 'video/apt-302.mp4'; poster = 'img/video/n-apt-302.jpg'; cover = 'img/cob302-spa.jpg?v=3'; t = P 'Cobertura 302 decorada' 'Penthouse 302 decorado' 'Decorated penthouse 302'; h2 = P 'Um passeio pela 302.' 'Un recorrido por el 302.' 'A walk through 302.'; p = P 'Do hall do andar ao terraço, decorada e mobiliada como está hoje.' 'Del hall del piso a la terraza, decorado y amueblado tal como está hoy.' 'From the floor lobby to the terrace, decorated and furnished as it is today.' }
     fim = P 'A cobertura 302 está decorada e pode ser visitada.' 'El penthouse 302 está decorado y se puede visitar.' 'Penthouse 302 is decorated and open for visits.'
   },
   @{
@@ -261,12 +261,12 @@ $UNIDADES = @(
     ogt    = P 'Cobertura 304 | Reserva Mariscal' 'Penthouse 304 | Reserva Mariscal' 'Penthouse 304 | Reserva Mariscal'
     ogd    = P 'Cobertura duplex com vista para o mar, a 150 metros da Praia de Mariscal, em Bombinhas, SC.' 'Penthouse dúplex con vista al mar, a 150 metros de Playa de Mariscal, en Bombinhas, Brasil.' 'Duplex penthouse with sea view, 150 metres from Mariscal Beach in Bombinhas, Brazil.'
     h1     = P 'Cobertura 304,' 'Penthouse 304,' 'Penthouse 304,'
-    h1em   = P 'com o mar na sacada.' 'con el mar en el balcón.' 'with the sea from the balcony.'
+    h1em   = P 'com o mar na sacada.' 'con el mar en el balcón.' 'with a sea view from the balcony.'
     quem = $marQuem; predio = $marPredio; compraT = $marCompraT
     texto  = P '87,62 m² privativos em dois pavimentos, com duas suítes e duas vagas de garagem. Embaixo, living e cozinha integrados se abrem para a sacada envidraçada, com churrasqueira e vista para o mar. Uma escada de degraus vazados leva às suítes, no pavimento de cima.' '87,62 m² privados en dos plantas, con dos suites y dos cocheras. Abajo, living y cocina integrados se abren al balcón cerrado, con parrilla y vista al mar. Una escalera de peldaños calados lleva a las suites, en la planta de arriba.' '87.62 m² of private area over two floors, with two suites and two parking spaces. Downstairs, the open-plan living room and kitchen lead onto the glazed balcony, with its barbecue and sea view. An open-tread staircase rises to the suites on the upper floor.'
     st = 'disponivel'; stTxt = P 'Disponível' 'Disponible' 'Available'
     specs = @('priv','suites','vagas','praia')
-    hero = @{ src = "$($fMar)304-08.jpg"; w = 1600; h = 1067; pos = '50% 50%'; alt = P 'Sacada envidraçada da cobertura 304 com churrasqueira e vista para o mar' 'Balcón cerrado del penthouse 304 con parrilla y vista al mar' 'Glazed balcony of penthouse 304 with barbecue and sea view'; cap = P 'A sacada da 304' 'El balcón de la 304' 'The balcony of 304' }
+    hero = @{ src = "$($fMar)304-08.jpg"; w = 1600; h = 1067; pos = '50% 50%'; alt = P 'Sacada envidraçada da cobertura 304 com churrasqueira e vista para o mar' 'Balcón cerrado del penthouse 304 con parrilla y vista al mar' 'Glazed balcony of penthouse 304 with barbecue and sea view'; cap = P 'A sacada da 304' 'El balcón del 304' 'The balcony of 304' }
     amb = @{
       h2 = P 'Pronta para o seu projeto.' 'Listo para tu proyecto.' 'Ready for your design.'
       lead = P 'A cobertura está com o acabamento entregue e sem mobília, pronta para receber o projeto de interiores de quem compra.' 'El penthouse tiene las terminaciones entregadas y está sin muebles, listo para recibir el proyecto de interiores de quien lo compre.' "The penthouse has its finishes in place and no furniture, ready for the buyer's own interior design."
@@ -284,7 +284,7 @@ $UNIDADES = @(
         @{ dt = P 'Sacada' 'Balcón' 'Balcony'; dd = P 'Envidraçada, com churrasqueira e vista para o mar' 'Cerrado con vidrio, con parrilla y vista al mar' 'Glazed, with barbecue and sea view' }
       ) + (MarFim $marQuem)
     }
-    video = @{ file = 'video/apt-304.mp4'; poster = 'img/video/c-c304.jpg'; cover = 'img/video/c-c304.jpg'; t = P 'Cobertura 304' 'Penthouse 304' 'Penthouse 304'; h2 = P 'Um passeio pela 304.' 'Un recorrido por la 304.' 'A walk through 304.'; p = P 'Do living à sacada com vista para o mar.' 'Del living al balcón con vista al mar.' 'From the living room to the sea-view balcony.' }
+    video = @{ file = 'video/apt-304.mp4'; poster = 'img/video/c-c304.jpg'; cover = 'img/video/c-c304.jpg'; t = P 'Cobertura 304' 'Penthouse 304' 'Penthouse 304'; h2 = P 'Um passeio pela 304.' 'Un recorrido por el 304.' 'A walk through 304.'; p = P 'Do living à sacada com vista para o mar.' 'Del living al balcón con vista al mar.' 'From the living room to the sea-view balcony.' }
     fim = P 'A cobertura 304 está pronta e pode ser visitada.' 'El penthouse 304 está listo y se puede visitar.' 'Penthouse 304 is ready and open for visits.'
   },
   @{
@@ -714,7 +714,7 @@ $pi
 <meta name="geo.placename" content="Bombinhas">
 <link rel="canonical" href="$url">
 $alts
-<script src="js/idioma.js?v=4"></script>
+<script src="js/idioma.js?v=5"></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reserva Mariscal Empreendimentos">
 <meta property="og:locale" content="$loc">
@@ -853,9 +853,9 @@ $lugarBloco
 <script src="js/dados.js?v=61"></script>
 <script src="js/videos.js?v=16"></script>
 <script src="js/unidade.js?v=14"></script>
-<script src="js/menu.js?v=29"></script>
+<script src="js/menu.js?v=30"></script>
 <script src="js/acessibilidade.js?v=10" defer></script>
-<script src="js/i18n-emp.js?v=48"></script>
+<script src="js/i18n-emp.js?v=50"></script>
 <script src="js/medicao.js?v=13" defer></script>
 </body>
 </html>

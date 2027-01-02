@@ -20,7 +20,7 @@
     { id: "mariscal", casa: 1, alt: 88, x: .9216, y: .437, n: "Reserva Mariscal",
       h: "Reserva <em>Mariscal.</em>", t0: T("Rua Andaluzita, 439, em Mariscal.", "Rua Andaluzita, 439, en Mariscal.", "Rua Andaluzita, 439, in Mariscal."),
       t: T("Rua Andaluzita, 439, a dois minutos a pé da Praia de Mariscal. Entregue e pronto para morar.", "Rua Andaluzita, 439, a dos minutos a pie de la Playa de Mariscal. Entregado y listo para vivir.", "Rua Andaluzita, 439, a two-minute walk from Mariscal Beach. Completed and ready to move in.") }];
-  const PR = PT[2], MA = PT[3], CASA = "casa" in host.dataset, INI = CASA ? { h: T("Toque em um <em>prédio.</em>", "Toca un <em>edificio.</em>", "Tap a <em>building.</em>"), t: T("A câmera desce e leva você até a porta.", "La cámara baja y te lleva hasta la puerta.", "The camera descends and takes you to the door.") } : { h: T("Olhe <em>em volta.</em>", "Mira <em>alrededor.</em>", "Look <em>around.</em>"), t: T("Arraste a foto, aproxime ou escolha um lugar.", "Desliza la foto, acércala o elige un lugar.", "Drag the photo, zoom in or choose a place.") };
+  const PR = PT[2], MA = PT[3], CASA = "casa" in host.dataset, INI = CASA ? { h: "", t: "" }   /* na página inicial o convite fica acima da foto, no HTML */ : { h: T("Olhe <em>em volta.</em>", "Mira <em>alrededor.</em>", "Look <em>around.</em>"), t: T("Arraste a foto, aproxime ou escolha um lugar.", "Desliza la foto, acércala o elige un lugar.", "Drag the photo, zoom in or choose a place.") };
   const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; if (p) p.appendChild(e); return e; };
   const SETA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>';
   host.textContent = ""; if (CASA) host.classList.add("convida");
@@ -65,14 +65,17 @@
   function diz(o, bts, foco) {
     const poeTexto = () => {
       tx.querySelector("h3").innerHTML = o.h; tx.querySelector("p").textContent = o.t; const a = tx.querySelector(".da-ac"); a.textContent = "";
-      bts.forEach(([n, f, c]) => { const b = el("button", c ? "f" : "", a); b.type = "button"; b.textContent = n; b.onclick = f; if (foco && c) b.focus({ preventScroll: true }); }); tx.classList.remove("sai"); if (mexeu) mostra();
+      bts.forEach(([n, f, c]) => { const b = el("button", c ? "f" : "", a); b.type = "button"; b.textContent = n; b.onclick = f; if (foco && c === 1) b.focus({ preventScroll: true }); }); tx.classList.toggle("so", !o.h); tx.classList.remove("sai"); if (mexeu) mostra();
     };
     clearTimeout(troca); if (!tx.querySelector("h3").textContent || calmo()) return poeTexto(); tx.classList.add("sai"); troca = setTimeout(poeTexto, 260);
   }
   const marca = p => PT.forEach(o => o.b.setAttribute("aria-pressed", o === p)), conta = p => window.rmTrack && window.rmTrack("ver_do_alto", { ponto: p });
   /* se o texto ficou abaixo da tela, a página sobe só o que falta para ele aparecer junto com a foto */
-  const mostra = () => { const b = tx.getBoundingClientRect().bottom + 14 - innerHeight, s = st.getBoundingClientRect().top - 130; if (b > 0 && s > 0) scrollBy({ top: Math.min(b, s), behavior: calmo() ? "instant" : "smooth" }); };
-  const OS2 = [["Reserva Araucária", () => toca(PR), 1], ["Reserva Mariscal", () => toca(MA)]];
+  const mostra = () => { const b = tx.getBoundingClientRect().bottom + 14 - innerHeight, s = st.getBoundingClientRect().top - 130; let d = Math.min(b, s);
+    /* na página inicial o título fica inteiro à vista ou sai inteiro, nunca cortado pelo cabeçalho */
+    if (CASA) { const t = host.parentNode.querySelector("h2"), k = st.getBoundingClientRect().top - 94; d = k <= 0 ? 0 : t && b > t.getBoundingClientRect().top - 92 ? k : b; }
+    if (b > 0 && d > 0) scrollBy({ top: d, behavior: calmo() ? "instant" : "smooth" }); };
+  const OS2 = [["Reserva Araucária", () => toca(PR), 1], ["Reserva Mariscal", () => toca(MA), CASA ? 2 : 0]];   // na página inicial os dois têm o mesmo peso
   const sai = (u0, k) => { const u = window.RM_LEVA ? RM_LEVA(u0) : u0; conta(k); guarda("daVolta", aqui);
     if (history.state && history.state.rmov) location.replace(u); else location.href = u; };   // o passo aberto vira a própria página, para o voltar não precisar de dois toques
   const IR = { predio: CASA ? [T("Ver o Reserva Araucária", "Ver el Reserva Araucária", "See Reserva Araucária"), () => sai(["araucaria.html", "araucaria-es.html", "araucaria-en.html"][LI], "abrir_araucaria"), 1] : [T("Ver o prédio pronto", "Ver cómo quedará", "See the finished building"), () => desce(), 1],
@@ -89,9 +92,12 @@
   const guarda = (k, v) => { try { if (v === undefined) { const x = sessionStorage.getItem(k); return x; } if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch (e) { } return ""; };
   const aqui = location.pathname + location.search; let vm = null;
   const esconde = () => { if (!perto) return; perto.f.onload = perto.f.onerror = null; perto.f.classList.remove("on"); perto.f.setAttribute("aria-hidden", "true"); g.removeAttribute("aria-hidden"); st.classList.remove("obra"); perto = null; };
+  /* praia e baía: a câmera chega um pouco mais perto, na mesma foto. O enquadramento guarda os dois prédios; se não couberem, guarda o mais próximo */
+  const praia = p => { const c = CHEGA(), cabe = o => (W - 84) / ((o.x - p.x) * w0), a = amplo() ? 1.5 : c.z * 1.34, o = cabe(MA) >= c.z * 1.2 ? MA : PR, z = Math.min(ZMAX(), a, cabe(o));
+    return { z, x: Math.max(p.x, o.x - (W / 2 - 40) / (w0 * z)), y: (p.y + .46) / 2 }; };
   function toca(p) {
     if (!longe && !subindo) return; if (subindo && !p.casa) { st.classList.remove("indo", "volta"); pins.inert = false; longe = true; } subindo = false; mexeu = true; host.classList.remove("convida"); pins.classList.add("on"); marca(p); conta(p.id);
-    if (!p.casa) { vai(amplo() ? { x: p.x, y: .5, z: zoom() } : CHEGA(), 3400); return diz(p, OS2); }   // no celular a vista continua mostrando os quatro pontos
+    if (!p.casa) { vai(praia(p), 3800); return diz(p, OS2); }
     /* os dois prédios seguem o mesmo padrão: a câmera chega perto e a foto do prédio aparece */
     const foco = tx.contains(document.activeElement) || pins.contains(document.activeElement); longe = false; limpa(); esconde(); perto = p; trazFoto(p); abrePasso(); st.classList.remove("volta"); st.classList.add("indo"); pins.inert = true; if (foco) vo.focus({ preventScroll: true });
     vai({ x: p.x, y: p.y, z: larg ? 2.6 : 2.3 }, 6600);

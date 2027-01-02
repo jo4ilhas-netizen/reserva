@@ -412,7 +412,7 @@ footer.ft{background:#E8E0D5;color:#5C5752;padding:9vh 0 3.5vh;font-size:.88rem}
 .emp-media .badge,.emp-media .emp-logo{z-index:2}
 .emp:hover .emp-media img:not(.emp-logo){transform:scale(1.035)}
 .emp h3 a{text-decoration:none;color:inherit;background:linear-gradient(#A35C2A,#A35C2A) 0 100%/0 1px no-repeat;transition:background-size .45s}
-.emp-go{display:inline-flex;align-items:center;gap:.9rem;margin:.4rem 0 1.4rem;color:#A35C2A;text-decoration:none;font-size:var(--lbl-size);letter-spacing:var(--lbl-track);text-transform:uppercase;font-weight:500}
+.emp-go{display:inline-flex;align-items:center;gap:.9rem;margin:.4rem 0 1.4rem;color:#8D4E22;text-decoration:none;font-size:var(--lbl-size);letter-spacing:var(--lbl-track);text-transform:uppercase;font-weight:500}
 .emp-go i{position:relative;width:38px;height:1px;background:currentColor;transition:width .45s cubic-bezier(.2,.7,.2,1)}
 .emp-go i::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
 .emp-go:hover i,.emp:hover .emp-go i{width:64px}
@@ -428,11 +428,11 @@ footer.ft{background:#E8E0D5;color:#5C5752;padding:9vh 0 3.5vh;font-size:.88rem}
 .burger{display:block;position:relative;width:42px;height:42px;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;cursor:pointer;margin-left:.4rem;flex:none;overflow:visible}
 .burger span{position:absolute;left:12px;right:12px;height:1px;background:currentColor;transition:transform .35s}
 .burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:24px;left:17px}
-.burger-t{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);font-style:normal;font-family:var(--sans);font-size:.5rem;letter-spacing:.24em;text-transform:uppercase;line-height:1;white-space:nowrap;padding-left:.24em;pointer-events:none}
+.burger-t{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);font-style:normal;font-family:var(--sans);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;line-height:1;white-space:nowrap;padding-left:.08em;pointer-events:none}
 .mnav{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 32px calc(40px + env(safe-area-inset-bottom,0px));background:rgba(245,240,234,.86);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);color:var(--ink);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .4s,transform .4s,visibility 0s .4s}
 .mnav.open{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .4s}
 @media (min-width:901px){.mnav{left:auto;width:min(420px,100%);box-shadow:-30px 0 60px -30px rgba(28,38,56,.35)}}
-.mnav-top{position:sticky;top:calc(-18px - env(safe-area-inset-top,0px));z-index:2;background:#F5F0EA;display:grid;grid-template-columns:40px 1fr 40px;justify-content:space-between;align-items:center;margin:calc(-18px - env(safe-area-inset-top,0px)) 0 1.9rem;padding:calc(18px + env(safe-area-inset-top,0px)) 0 1.5rem;border-bottom:1px solid rgba(28,38,56,.14)}
+.mnav-top{position:sticky;top:calc(-18px - env(safe-area-inset-top,0px));z-index:2;background:#F5F0EA;display:grid;grid-template-columns:40px 1fr 40px;justify-content:space-between;align-items:center;margin:calc(-18px - env(safe-area-inset-top,0px)) -32px 1.9rem;padding:calc(18px + env(safe-area-inset-top,0px)) 32px 1.5rem;border-bottom:1px solid rgba(28,38,56,.14)}
 .mnav-x{display:grid;place-items:center;gap:.5rem;width:40px;height:40px;padding:0;border:0;border-radius:999px;background:none;color:#364868;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
 .mnav-x b{font-weight:300;font-size:1.9rem;line-height:1}
 .mnav-home{justify-self:center;display:block;line-height:0}
@@ -478,8 +478,8 @@ footer.ft{background:#E8E0D5;color:#5C5752;padding:9vh 0 3.5vh;font-size:.88rem}
 .loc .eyebrow{color:#F2C9A6}
 /* Abertura limpa, no espírito institucional: foto, frase e um único convite */
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,28,.42) 0%,rgba(12,18,28,.18) 38%,rgba(12,18,28,0) 55%,rgba(12,18,28,.35) 100%);pointer-events:none}
-.hero-go{display:inline-block;margin-top:2.2rem;color:#fff;text-decoration:none;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;padding-bottom:.6rem;border-bottom:1px solid rgba(255,255,255,.6);transition:border-color .3s,letter-spacing .4s}
-.hero-go:hover{border-color:#F2C9A6;letter-spacing:.36em}
+.hero-go{display:inline-block;margin-top:2.2rem;color:#fff;text-decoration:none;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;padding-bottom:.6rem;border-bottom:1px solid rgba(255,255,255,.6);transition:border-color .3s,letter-spacing .4s}
+.hero-go:hover{border-color:#F2C9A6;letter-spacing:.28em}
 @media (max-width:600px){.hero-content{padding-top:150px}}
 /* "Agora em Mariscal" volta como uma linha discreta no pé da foto */
 .hero .now{display:flex;position:absolute;z-index:1;left:50%;bottom:calc(clamp(1.4rem,4vh,2.4rem) + var(--consent-h,0px));transform:translateX(-50%);align-items:center;gap:.9rem;white-space:nowrap;min-width:0;padding:.55rem 1.1rem;border-radius:2px;border:1px solid rgba(255,255,255,.28);background:rgba(10,16,24,.28);backdrop-filter:blur(8px);font-size:.78rem}
@@ -660,7 +660,7 @@ h1,h2,h3,.hero h1{text-wrap:balance}.emp-body{display:flex;flex-direction:column
 .sb-bg.sb-pool{object-position:50% 62%}
 
 /* ===== Linguagem única (referência FG): botões de contorno fino, rótulos iguais, cartões limpos ===== */
-:root{--lbl-size:.66rem;--lbl-track:.26em}
+:root{--lbl-size:.75rem;--lbl-track:.14em}   /* 12 px, o mínimo confortável; menos espaço entre as letras para caber na mesma linha */
 /* botões */
 .btn{border-radius:2px;padding:.95rem 1.7rem;font-size:var(--lbl-size);letter-spacing:var(--lbl-track);font-weight:500}
 .btn:hover{transform:none}
@@ -678,12 +678,12 @@ h1,h2,h3,.hero h1{text-wrap:balance}.emp-body{display:flex;flex-direction:column
 .btn-line[data-wa]:hover{background:#364868!important;border-color:#364868!important;color:#fff!important}
 .mnav-wa{color:#364868}
 .dcard .btn-wa{align-self:flex-start;margin-top:1.1rem}
-.nav .btn{padding:.7rem 1.2rem;font-size:.62rem}
+.nav .btn{padding:.7rem 1.2rem;font-size:.72rem}
 /* rótulos */
 .eyebrow{font-size:var(--lbl-size);letter-spacing:.3em;font-weight:500}
 /* 10 px entre a linha pequena e o título onde os dois ficavam colados (o bloco .buy-loc já tem a sua folga) */
 :is(.why-hero,.faq,.bb-pq-head) .eyebrow:not(.buy-loc)+:is(h1,h2){margin-top:10px}
-.badge{border-radius:2px;background:rgba(255,255,255,.94);font-size:.58rem;letter-spacing:var(--lbl-track);padding:.5rem .8rem;color:#364868}
+.badge{border-radius:2px;background:rgba(255,255,255,.94);font-size:.75rem;letter-spacing:.1em;padding:.5rem .8rem;color:#364868}
 .emp-hit span{font-size:var(--lbl-size);letter-spacing:var(--lbl-track)}
 /* cartões dos empreendimentos */
 .emp-grid{gap:clamp(1.6rem,3vw,3rem)}
@@ -691,7 +691,7 @@ h1,h2,h3,.hero h1{text-wrap:balance}.emp-body{display:flex;flex-direction:column
 .emp-body{padding:1.4rem 0 0}
 .emp-body h3{font-size:clamp(1.7rem,2.4vw,2.1rem);font-weight:400}
 .emp-body .where{font-size:.8rem;margin:.3rem 0 1rem}
-.emp-perks{display:block;background:none;padding:0;margin:0 0 1.2rem;border-radius:0;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#A35C2A}
+.emp-perks{display:block;background:none;padding:0;margin:0 0 1.2rem;border-radius:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:#8D4E22}
 .specs{border-color:rgba(54,72,104,.12)}
 .specs b{font-weight:400}
 .price{border-top:1px solid rgba(54,72,104,.12);padding-top:1.2rem}
@@ -961,10 +961,9 @@ html.a11y-escuro :is(.hero-bg,.vthumb,.u-gal button,.dob-ph,.nf-img,.vb-open){fi
 @media (max-width:700px){
   .hero-bg .sea{font-size:.5625rem;letter-spacing:.2em;max-width:66px}
   .hero .hero-cap{font-size:.625rem;letter-spacing:.1em}
-  .hero .hero-go{font-size:.625rem;letter-spacing:.16em}
-  .burger-t{font-size:.5625rem;letter-spacing:.2em}
-  .badge{font-size:.625rem}
-  .emp-perks{font-size:.65625rem;letter-spacing:.16em;line-height:1.6}
+  .hero .hero-go{font-size:.75rem;letter-spacing:.14em}
+  .burger-t{font-size:.75rem;letter-spacing:.06em}
+  .emp-perks{line-height:1.6}
   .mnav-two a{font-size:.65625rem!important;letter-spacing:.2em}
 }
 /* Celular: acessibilidade vira um botão redondo acima do WhatsApp, longe do texto */
@@ -1206,4 +1205,7 @@ html:has(.vmodal.open),html:has(.modal.open){overflow:hidden}
 @media (max-width:600px){.evo-chart{margin-top:3.8rem}}
 /* celular deitado: o vídeo em pé usa a altura toda, sem a legenda */
 @media (max-height:480px){.vframe.vert{width:calc((100svh - 110px)*var(--ar,.5625))}.vframe.vert video{max-height:calc(100svh - 110px)}.vframe.vert iframe{width:100%}.vframe.vert>p{display:none}.vframe.vert .vsnd.mudo{padding:0}.vframe.vert .vsnd.mudo span{display:none}}
-
+/* área de toque: o link fica com o mesmo desenho e aceita o dedo em 44 px de altura */
+.hero-go,.emp-go,.teaser-go,.dq-play{position:relative}
+.hero-go::after,.emp-go::after,.teaser-go::after,.dq-play::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px}
+@media (max-width:700px){.un-links{row-gap:1.2rem}.un-links a{position:relative}.un-links a::after{content:"";position:absolute;left:-.3rem;right:-.3rem;top:50%;height:40px;margin-top:-20px}}

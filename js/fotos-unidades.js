@@ -24,12 +24,12 @@ window.RM_FOTOS_PG={
  }
 };
 window.RM_FOTOS_PG_TR={
- "O terraço da 302":["La terraza de la 302","The terrace of 302"],
+ "O terraço da 302":["La terraza del 302","The terrace of 302"],
  "A mesa diante da mata":["La mesa frente a la vegetación","The table facing the forest"],
  "A suíte":["La suite","The suite"],
  "O spa":["El spa","The spa"],
  "A cozinha ao ar livre":["La cocina al aire libre","The outdoor kitchen"],
- "A sacada da 304":["El balcón de la 304","The balcony of 304"],
+ "A sacada da 304":["El balcón del 304","The balcony of 304"],
  "O mar à frente":["El mar enfrente","The sea ahead"],
  "A escada":["La escalera","The staircase"],
  "O living":["El living","The living room"],

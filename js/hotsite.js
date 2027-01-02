@@ -42,8 +42,8 @@
   const livres = k => E[k].unidades.filter(u => u.status === "disponivel" || u.status === "decorado");
 
   const HERO = {
-    "": { pm: "img/hero-mariscal-poster-m.jpg?v=4", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "video/hero-mariscal-m.mp4?v=4", vd: "video/hero-mariscal.mp4?v=4",
-          alt: T("Praia de Mariscal vista do alto", "Playa de Mariscal vista desde lo alto", "Mariscal Beach from above"),
+    "": { pm: "img/abertura-por-do-sol.jpg?v=1", pd: "img/hero-mariscal-poster.jpg?v=4", vm: "", vd: "video/hero-mariscal.mp4?v=4",
+          alt: mob ? T("Península do Canto Grande ao pôr do sol, entre a baía e a Praia de Mariscal", "Península de Canto Grande al atardecer, entre la bahía y la Playa de Mariscal", "Canto Grande peninsula at sunset, between the bay and Mariscal Beach") : T("Praia de Mariscal vista do alto", "Playa de Mariscal vista desde lo alto", "Mariscal Beach from above"),
           eye: T("Mariscal e Canto Grande", "Mariscal y Canto Grande", "Mariscal and Canto Grande") + " · Bombinhas · SC",
           h1: T("Dois endereços perto do mar, <em>com quem conhece cada um.</em>", "Dos direcciones junto al mar, <em>con quien conoce cada una.</em>", "Two addresses by the sea, <em>with someone who knows both.</em>") },
     /* Pôr do sol da abertura do site, parado e sem vídeo (pedido do Jonatan, 01/01/2027) */
@@ -195,7 +195,7 @@
 
   document.getElementById("hs").innerHTML = h;
   /* A vista do alto (js/do-alto.js): a pessoa olha de um lado ao outro e chega até o prédio. A mesma peça está em araucaria.html */
-  if (document.querySelector("[data-do-alto]")) { const a = document.createElement("script"); a.src = "js/do-alto.js?v=6"; document.body.appendChild(a); }
+  if (document.querySelector("[data-do-alto]")) { const a = document.createElement("script"); a.src = "js/do-alto.js?v=7"; document.body.appendChild(a); }
 
   /* Catálogos em PDF. O do Mariscal entra quando houver versão sem o mapa de vagas e sem a página de condições. */
   const CAT = { araucaria: { pt: "docs/catalogo-reserva-araucaria.pdf", es: "docs/catalogo-reserva-araucaria-es.pdf" } };

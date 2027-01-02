@@ -149,8 +149,12 @@ function select(un){
   lbSet = G.lista;
   /* planta ou desenho (window.rmDesenho, em js/dados.js): inteiro, sobre papel claro, sem corte (classe pl, css/empreendimento.css) */
   const pl = s => window.rmDesenho && window.rmDesenho(s) ? " pl" : "";
-  const galHTML = fotos.length ? `<div class="u-gal"><button class="u-main${pl(fotos[0][0])}" data-f="${G.ini}" style="background-image:url(${fotos[0][0]})" aria-label="Ver fotos"><span>${G.lista.length} fotos</span></button>
-    <div class="u-thumbs">${fotos.slice(1,5).map((f,i)=>`<button${pl(f[0])?' class="pl"':""} data-f="${G.ini+i+1}" style="background-image:url(${f[0]})" aria-label="${f[1]}"></button>`).join("")}</div></div>` : "";
+  /* Reserva Mariscal: a foto grande é a da abertura da página da unidade (terraço, sacada, living), e não a da porta */
+  const AB = id==="mariscal" && (((window.RM_FOTOS_PG||{})[id]||{})[u.un]||{}).abre, iA = AB ? G.lista.findIndex(f=>soArq(f[0])===soArq(AB[0])) : -1;
+  const im = iA<0 ? G.ini : iA, MAIN = iA<0 ? fotos[0] : G.lista[iA];
+  const MIN = fotos.map((f,i)=>[f,G.ini+i]).filter((x,i)=>i>0 && x[1]!==im).slice(0,4);
+  const galHTML = fotos.length ? `<div class="u-gal"><button class="u-main${pl(MAIN[0])}" data-f="${im}" style="background-image:url(${MAIN[0]})" aria-label="Ver fotos"><span>${G.lista.length} fotos</span></button>
+    <div class="u-thumbs">${MIN.map(([f,i])=>`<button${pl(f[0])?' class="pl"':""} data-f="${i}" style="background-image:url(${f[0]})" aria-label="${f[1]}"></button>`).join("")}</div></div>` : "";
   panel.innerHTML = `<button class="x pclose" aria-label="Fechar">×</button>${galHTML}
     <small style="letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-size:.66rem">${E.nome} · <span>${rot(u.tipo)}</span></small>
     <h3>Unidade ${u.un}</h3><span class="st ${u.status}">${ST[u.status]}</span>
