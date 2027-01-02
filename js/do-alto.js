@@ -1,4 +1,6 @@
 /* Do alto ao prédio. A pessoa arrasta a foto do pôr do sol, toca em um lugar e a câmera chega até a obra; dali desce para a maquete 3D.
+   data-casa: convite fora da peça e os dois prédios com o mesmo peso. Destinos opcionais: data-araucaria e data-mariscal (endereço da página),
+   data-aba-araucaria e data-aba-mariscal (botão da aba, na página do corretor) e data-aqui="mariscal" (a própria página é a do Mariscal).
    Uso: <div class="da" data-do-alto data-ir="#espelho" data-vista="seletor do botão da maquete"></div> e este arquivo. data-idioma é opcional.
    É a foto original, sem efeito sobre a água nem o céu: só a câmera anda.
    x e y são frações da foto. Os pontos dos dois prédios vêm do GPS gravado pelo drone e do mapa (rumo e distância), conferidos com o traçado da praia. */
@@ -78,8 +80,9 @@
   const OS2 = [["Reserva Araucária", () => toca(PR), 1], ["Reserva Mariscal", () => toca(MA), CASA ? 2 : 0]];   // na página inicial os dois têm o mesmo peso
   const sai = (u0, k) => { const u = window.RM_LEVA ? RM_LEVA(u0) : u0; conta(k); guarda("daVolta", aqui);
     if (history.state && history.state.rmov) location.replace(u); else location.href = u; };   // o passo aberto vira a própria página, para o voltar não precisar de dois toques
-  const IR = { predio: CASA ? [T("Ver o Reserva Araucária", "Ver el Reserva Araucária", "See Reserva Araucária"), () => sai(["araucaria.html", "araucaria-es.html", "araucaria-en.html"][LI], "abrir_araucaria"), 1] : [T("Ver o prédio pronto", "Ver cómo quedará", "See the finished building"), () => desce(), 1],
-    mariscal: [T("Ver o Reserva Mariscal", "Ver el Reserva Mariscal", "See Reserva Mariscal"), () => sai(host.dataset.mariscal || ["mariscal.html", "mariscal-es.html", "mariscal-en.html"][LI], "abrir_mariscal"), 1] };
+  const DS = host.dataset, VT = T("Ver tabela e materiais", "Ver tabla y materiales", "See prices and materials");
+  const IR = { predio: DS.abaAraucaria ? [VT, () => desce(DS.abaAraucaria), 1] : CASA ? [T("Ver o Reserva Araucária", "Ver el Reserva Araucária", "See Reserva Araucária"), () => sai(DS.araucaria || ["araucaria.html", "araucaria-es.html", "araucaria-en.html"][LI], "abrir_araucaria"), 1] : [T("Ver o prédio pronto", "Ver cómo quedará", "See the finished building"), () => desce(), 1],
+    mariscal: DS.abaMariscal ? [VT, () => desce(DS.abaMariscal), 1] : DS.aqui === "mariscal" ? [T("Ver as unidades", "Ver las unidades", "See the units"), () => desce(), 1] : [T("Ver o Reserva Mariscal", "Ver el Reserva Mariscal", "See Reserva Mariscal"), () => sai(host.dataset.mariscal || ["mariscal.html", "mariscal-es.html", "mariscal-en.html"][LI], "abrir_mariscal"), 1] };
   PR.f = ob; MA.f = fa;
   let perto = null;
   /* um passo no histórico: o voltar do celular leva de novo ao mapa em vez de sair da página */
@@ -108,8 +111,8 @@
   function sobe() {
     limpa(); fechaPasso(); subindo = true; const foco = tx.contains(document.activeElement) || document.activeElement === vo; esconde(); marca(); st.classList.add("volta"); vai(CHEGA(), 4600, () => { st.classList.remove("indo", "volta"); pins.inert = false; longe = true; subindo = false; if (foco && !tx.contains(document.activeElement)) st.focus({ preventScroll: true }); }); diz(INI, OS2, foco);
   }
-  function desce() {
-    const a = document.querySelector(host.dataset.ir), v = host.dataset.vista && document.querySelector(host.dataset.vista); if (!a) return; conta("maquete"); if (v && v.getAttribute("aria-pressed") !== "true") v.click();
+  function desce(aba) {
+    const a = document.querySelector(host.dataset.ir), q = aba || host.dataset.vista, v = q && document.querySelector(q); if (!a) return; conta(CASA ? "unidades" : "maquete"); if (v && v.getAttribute("aria-pressed") !== "true") v.click();
     a.scrollIntoView({ behavior: calmo() ? "instant" : "smooth", block: "start" });
     /* da maquete, um toque leva de volta ao mapa */
     if (!vm) { vm = document.createElement("button"); vm.type = "button"; vm.className = "da-vm"; vm.innerHTML = SETA + vo.textContent; vm.onclick = () => { const o = vm; sobe(); aoMapa(); o.remove(); st.focus({ preventScroll: true }); }; const t = (a.querySelector("h2") || a.firstElementChild).parentNode; t.insertBefore(vm, t.firstChild); }

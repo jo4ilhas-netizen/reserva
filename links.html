@@ -23,7 +23,7 @@
 <meta name="theme-color" content="#FBF9F6">
 <link rel="icon" href="/img/icone-corretor-192.png">
 <link rel="apple-touch-icon" href="/img/icone-corretor-180.png"><link rel="manifest" href="/links.webmanifest"><meta name="apple-mobile-web-app-title" content="Reserva Corretor">
-<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1">
+<link rel="preload" href="/fonts/cormorant-500-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/jost-400-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/fontes.css?v=1"><link rel="stylesheet" href="/css/do-alto.css?v=7">
 <link rel="preload" as="image" href="/img/abertura-por-do-sol-m.jpg?v=1" media="(max-width:700px)">
 <link rel="preload" as="image" href="/img/abertura-por-do-sol.jpg?v=1" media="(min-width:701px)">
 <script>document.documentElement.className+=" js"</script>
@@ -516,6 +516,7 @@ html:has(dialog[open]){overflow:hidden}
 .sl-bt .env{background:#364868;border-color:#364868;color:#F5F0EA}.sl-bt .env:hover{background:#2c3b56}
 .sl-bt a{white-space:nowrap}#t-hot em,#t-vis em{white-space:nowrap}.sl figcaption i,.vc .th em,.ft-base,.links small span{font-size:.75rem!important}
 .xtra .tl[data-esp]{grid-column:span 2}.xtra .tl[data-esp] .th{aspect-ratio:8/3}.xtra .tl[data-esp] .mesp{padding:1rem 22%}
+.da>img{width:100%;border-radius:4px}#vista-do-alto .da-ac button{border-radius:2px}#vista-do-alto .head{margin-bottom:1.1rem;gap:.6rem 1.5rem}#vista-do-alto{padding-top:3rem}
 .mapa{position:relative;border-bottom:1px solid rgba(163,92,44,.45);white-space:nowrap}.mapa::after,.vc .alt::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px}
 .vc .alt{position:relative;margin-top:1.5rem}
 .esp-x,.lb-x{width:2.75rem;height:2.75rem}.esp-f a{display:inline-flex;align-items:center;min-height:44px;border-bottom:0;text-decoration:underline;text-decoration-color:rgba(163,92,44,.5);text-underline-offset:.3em}
@@ -553,10 +554,15 @@ html:has(dialog[open]){overflow:hidden}
     <p class="eyebrow" id="novT">Novidades</p>
     <ul aria-labelledby="novT">
       <li><a href="#hotsite">Seu hotsite</a>, o site da Reserva com o seu nome, CRECI e WhatsApp.</li>
-      <li><a href="/#vista-do-alto" target="_blank" rel="noopener">Vista do alto</a>. Toque em um prédio e a câmera desce até a porta.</li>
+      <li><a href="#vista-do-alto">Vista do alto</a>, para mostrar ao cliente onde fica cada prédio.</li>
       <li><a href="#visita">Apartamento 302 decorado do Reserva Araucária</a>, aberto para visitas com hora marcada.</li>
     </ul>
   </div>
+
+  <section id="vista-do-alto" aria-labelledby="t-alto">
+    <div class="head rv"><div><p class="eyebrow">Vista do alto</p><h2 id="t-alto">Veja onde fica <em>cada prédio</em></h2></div><p class="note">Toque em um prédio e a câmera desce até a porta. O seu cliente encontra esta vista no seu hotsite.</p></div>
+    <div class="da" data-do-alto data-casa data-ir="#sala" data-aba-araucaria="#s-ara" data-aba-mariscal="#s-mar"><img src="/img/do-alto-leve.jpg?v=1" alt="Península do Canto Grande vista do alto, entre a baía e a Praia de Mariscal" loading="lazy" decoding="async"></div>
+  </section>
 
   <section id="sala" aria-labelledby="t-tab">
     <div class="head rv">
@@ -803,6 +809,7 @@ html:has(dialog[open]){overflow:hidden}
 })()</script>
 <script src="/js/corretor-mes.js"></script>
 <script src="/js/dados.js?v=61"></script>
+<script src="/js/ampliar.js?v=6"></script><script src="/js/do-alto.js?v=8"></script>
 <script>(function(){
   var O=window.OBRA, a=document.getElementById("obrA"); if(!O||!a) return;
   var c=O.curva.filter(function(x){return x[0]===O.atual})[0]; if(!c) return;

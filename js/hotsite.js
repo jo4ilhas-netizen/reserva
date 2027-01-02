@@ -109,12 +109,12 @@
       h: T("De que lado você quer <em>ver o mar hoje?</em>", "¿De qué lado quieres <em>ver el mar hoy?</em>", "Which side will you <em>see the sea from today?</em>"),
       p: T("O sol nasce na Praia de Mariscal e se põe na baía do Canto Grande. O prédio fica entre as duas, e você vai a pé.", "El sol sale en la Playa de Mariscal y se pone en la bahía de Canto Grande. El edificio está entre las dos, y vas a pie.", "The sun rises over Mariscal Beach and sets over Canto Grande bay. The building sits between the two, and you can walk to both.") } }[ONE];
   /* do alto também se vê o Reserva Mariscal: o toque leva à página dele com o mesmo corretor */
-  const irMar = () => { const p = new URLSearchParams(location.search); p.delete("apto"); p.delete("dentro"); p.delete("e"); if (LG !== "pt") p.set("lang", LG); else p.delete("lang"); return "corretor-mariscal.html" + (p.toString() ? "?" + p : ""); };
+  const irPara = k => { const p = new URLSearchParams(location.search); p.delete("apto"); p.delete("dentro"); p.delete("e"); if (LG !== "pt") p.set("lang", LG); else p.delete("lang"); return "corretor-" + k + ".html" + (p.toString() ? "?" + p : ""); };
   if (LUG) h += `<section class="hs-sec hs-lugar ${LUG.c}"><div class="hs-in">
     <div><p class="hs-eye" style="color:var(--copper)">${T("O lugar", "El lugar", "The place")}</p>
     <h2>${LUG.h}</h2>
     <p class="hs-lead">${LUG.p}</p></div>
-    ${ONE === "araucaria" ? `<div class="da" data-do-alto data-idioma="${LG}" data-ir="#unidades" data-vista='#unVt [data-v="maq"]' data-mariscal="${esc(irMar())}"></div>` : `<figure><div class="hs-cam"><img src="${LUG.f}" alt="${LUG.l}" loading="lazy"></div><figcaption>${LUG.l}</figcaption></figure>`}
+    ${ONE === "araucaria" ? `<div class="da" data-do-alto data-idioma="${LG}" data-ir="#unidades" data-vista='#unVt [data-v="maq"]' data-mariscal="${esc(irPara("mariscal"))}"></div>` : `<figure><div class="hs-cam"><img src="${LUG.f}" alt="${LUG.l}" loading="lazy"></div><figcaption>${LUG.l}</figcaption></figure>`}
   </div></section>`;
 
   /* Empreendimentos */
@@ -124,6 +124,14 @@
     <p class="hs-lead">${SEC[1]}</p>
     ${keys.length > 1 ? `<div class="hs-tabs" role="tablist">${keys.map((k,i) => `<button type="button" data-k="${k}" class="${i?"":"on"}">${E[k].nome}</button>`).join("")}</div>` : ""}
     <div id="empBox"></div>
+  </div></section>`;
+
+  /* Vista do alto com os dois prédios, no hotsite geral e no do Mariscal (02/01/2027). No do Araucária ela já está em O lugar */
+  if (ONE !== "araucaria") h += `<section class="hs-sec hs-alto" id="vista-do-alto"><div class="hs-in">
+    <p class="hs-eye" style="color:var(--copper)">${T("Entre dois mares", "Entre dos mares", "Between two seas")}</p>
+    <h2>${T("Veja onde fica <em>cada prédio.</em>", "Mira dónde está <em>cada edificio.</em>", "See where <em>each building stands.</em>")}</h2>
+    <p class="hs-lead">${T("Toque em um prédio e a câmera desce até a porta.", "Toca un edificio y la cámara baja hasta la puerta.", "Tap a building and the camera descends to the door.")}</p>
+    <div class="da" data-do-alto data-casa data-idioma="${LG}" data-ir="#unidades" data-araucaria="${esc(irPara("araucaria"))}" ${ONE ? 'data-aqui="mariscal"' : `data-mariscal="${esc(irPara("mariscal"))}"`}></div>
   </div></section>`;
 
   /* Galeria */
@@ -195,7 +203,7 @@
 
   document.getElementById("hs").innerHTML = h;
   /* A vista do alto (js/do-alto.js): a pessoa olha de um lado ao outro e chega até o prédio. A mesma peça está em araucaria.html */
-  if (document.querySelector("[data-do-alto]")) { const a = document.createElement("script"); a.src = "js/do-alto.js?v=7"; document.body.appendChild(a); }
+  if (document.querySelector("[data-do-alto]")) { const a = document.createElement("script"); a.src = "js/do-alto.js?v=8"; document.body.appendChild(a); }
 
   /* Catálogos em PDF. O do Mariscal entra quando houver versão sem o mapa de vagas e sem a página de condições. */
   const CAT = { araucaria: { pt: "docs/catalogo-reserva-araucaria.pdf", es: "docs/catalogo-reserva-araucaria-es.pdf" } };
